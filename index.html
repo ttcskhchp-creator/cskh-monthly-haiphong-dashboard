@@ -20,19 +20,34 @@
             --primary: #ec4899;
             --secondary: #3b82f6;
         }
+        *, *::before, *::after { box-sizing: border-box; }
+        html {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
         body {
             font-family: 'Nunito', sans-serif;
             color: var(--ink);
             background-color: var(--bg);
             background-image: radial-gradient(rgba(236, 72, 153, 0.16) 2px, transparent 2px);
             background-size: 28px 28px;
-            min-height: 100vh;
-            padding-bottom: 94px;
+            width: 100%;
+            min-height: 100dvh;
+            margin: 0;
             overflow-x: hidden;
+            overflow-y: visible;
+            touch-action: pan-y;
+            /* Khoảng đệm đáy đủ lớn để luôn kéo được các thẻ cuối lên trên thanh điều hướng */
+            padding-bottom: calc(136px + env(safe-area-inset-bottom, 16px));
         }
+
         .btn-bounce { transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.12s; }
-        .btn-bounce:active { transform: scale(0.95); }
-        .spinner { border: 4px solid #fce7f3; border-top-color: var(--primary); border-radius: 50%; width: 28px; height: 28px; animation: spin 0.9s linear infinite; }
+        .btn-bounce:active { transform: scale(0.96); }
+        .spinner { border: 4px solid #fce7f3; border-top-color: var(--primary); border-radius: 50%; width: 26px; height: 26px; animation: spin 0.9s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
         /* Marquee */
@@ -42,18 +57,44 @@
 
         /* Watermark */
         #wm { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-        #wm i { position: absolute; font-style: normal; opacity: 0.11; animation: fl 9s ease-in-out infinite alternate; }
+        #wm i { position: absolute; font-style: normal; opacity: 0.1; animation: fl 9s ease-in-out infinite alternate; }
         @keyframes fl { to { transform: translateY(-16px); } }
 
-        /* Karaoke Subtitle Interactive Reader */
+        /* ==================== KHUNG ĐỌC PHỤ ĐỀ KARAOKE ==================== */
         #readerStage {
-            line-height: 2.2;
-            font-size: 18px;
+            position: relative;
+            width: 100%;
+            min-width: 0;
+            /* Cho phép vuốt trang mượt mà trên mobile/tablet, không khóa cuộn ngoài */
+            touch-action: pan-y;
+            overscroll-behavior: auto;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            height: clamp(230px, 42vh, 420px);
+            padding: 14px 16px;
+            font-size: 17.5px;
+            line-height: 2.1;
             word-spacing: 2px;
+            overflow-wrap: break-word;
+            word-break: normal;
         }
         @media (min-width: 768px) {
-            #readerStage { font-size: 20.5px; line-height: 2.35; }
+            #readerStage {
+                height: clamp(320px, 48vh, 520px);
+                padding: 18px 22px;
+                font-size: 19.5px;
+                line-height: 2.25;
+            }
         }
+        @media (min-width: 1024px) {
+            #readerStage {
+                height: clamp(380px, 54vh, 580px);
+                font-size: 20.5px;
+                line-height: 2.35;
+            }
+        }
+
         .r-sent {
             display: inline;
             padding: 3px 5px;
@@ -61,7 +102,7 @@
             transition: background-color 0.2s ease;
         }
         .r-sent.sent-active {
-            background-color: rgba(254, 240, 138, 0.42);
+            background-color: rgba(254, 240, 138, 0.45);
             box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
         }
         .r-word {
@@ -81,39 +122,122 @@
         .r-word.has-phrase {
             border-bottom-color: #c084fc;
         }
-        /* Hiệu ứng phụ đề phóng to + in đậm + tô bóng khi đọc tới */
+        /* Hiệu ứng phụ đề phóng to + in đậm + tô bóng vàng nổi bật trên mọi thiết bị */
         .r-word.word-speaking {
-            background: linear-gradient(135deg, #fef08a 0%, #fde047 100%) !important;
-            color: #9a3412 !important;
+            background: linear-gradient(135deg, #fef08a 0%, #facc15 100%) !important;
+            color: #7c2d12 !important;
             font-weight: 900 !important;
-            transform: scale(1.24) translateY(-2px);
-            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.48), 0 0 0 2px #f59e0b;
-            z-index: 10;
+            transform: scale(1.14) translateY(-1px);
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.55), 0 0 0 2px #ea580c;
+            z-index: 5;
             position: relative;
         }
-
-        /* Bottom Nav 5 Tabs */
-        #nav {
-            position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-            display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
-            padding: 6px; padding-bottom: max(6px, env(safe-area-inset-bottom));
-            background: rgba(255, 255, 255, 0.97);
-            backdrop-filter: blur(8px);
-            border-top: 3px solid var(--primary);
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+        @media (min-width: 768px) {
+            .r-word.word-speaking {
+                transform: scale(1.2) translateY(-2px);
+            }
         }
+
+        /* ==================== THANH ĐIỀU HƯỚNG RESPONSIVE (MOBILE / TABLET / PC) ==================== */
+        /* Mobile & Tablet: thanh tab cố định dưới đáy */
+        #nav {
+            position: fixed;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            z-index: 50;
+            width: min(100%, 820px);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+            padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            border-top: 3px solid var(--primary);
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.09);
+        }
+        @media (min-width: 768px) and (max-width: 1023px) {
+            #nav {
+                bottom: 10px;
+                border-radius: 20px;
+                border: 2px solid rgba(236, 72, 153, 0.35);
+                border-top: 3px solid var(--primary);
+                padding: 7px 10px;
+            }
+        }
+        /* PC (>= 1024px): thanh tab nằm gọn trên cùng ngay dưới tiêu đề, giải phóng hoàn toàn đáy màn hình */
+        @media (min-width: 1024px) {
+            body {
+                padding-bottom: 48px;
+            }
+            #nav {
+                position: sticky;
+                top: 10px;
+                left: auto;
+                bottom: auto;
+                transform: none;
+                width: 100%;
+                max-width: 1240px;
+                margin: 0 auto 16px auto;
+                border-radius: 20px;
+                border: 2px solid rgba(236, 72, 153, 0.3);
+                padding: 6px 10px;
+                box-shadow: 0 6px 22px rgba(0, 0, 0, 0.07);
+            }
+            #nav button {
+                flex-direction: row !important;
+                gap: 8px;
+                min-height: 44px !important;
+                font-size: 18px !important;
+            }
+            #nav button span {
+                font-size: 14px !important;
+                margin-top: 0 !important;
+            }
+        }
+
         #nav button {
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            font-size: 20px; font-weight: 900; border-radius: 14px; min-height: 54px;
-            color: var(--ink); transition: all 0.15s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 900;
+            border-radius: 14px;
+            min-height: 50px;
+            color: var(--ink);
+            transition: all 0.15s;
+            cursor: pointer;
         }
         #nav button span { font-size: 11px; margin-top: 1px; }
-        #nav button.on { background: var(--primary); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3); }
+        #nav button.on { background: var(--primary); color: #fff; box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3); }
 
-        /* Mascot */
-        #mascot { position: fixed; right: 10px; bottom: 76px; z-index: 40; text-align: right; pointer-events: none; }
-        #me { font-size: 42px; cursor: pointer; pointer-events: auto; display: inline-block; animation: fl 2.2s ease-in-out infinite alternate; user-select: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15)); }
-        #mb { display: inline-block; max-width: 220px; background: #fff; border: 3px solid var(--primary); border-radius: 16px; padding: 6px 10px; font-size: 12px; font-weight: 800; color: #9d174d; box-shadow: 0 6px 16px rgba(0,0,0,0.12); margin-bottom: 4px; text-align: left; transition: opacity 0.3s; }
+        /* Mascot góc phải - không cản trở thao tác vuốt */
+        #mascot { position: fixed; right: 10px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 35; text-align: right; pointer-events: none; }
+        #me { font-size: 38px; cursor: pointer; pointer-events: auto; display: inline-block; animation: fl 2.2s ease-in-out infinite alternate; user-select: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15)); }
+        #mb { display: inline-block; max-width: 210px; background: #fff; border: 3px solid var(--primary); border-radius: 16px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; color: #9d174d; box-shadow: 0 6px 16px rgba(0,0,0,0.12); margin-bottom: 4px; text-align: left; transition: opacity 0.3s; }
+        @media (max-width: 640px) {
+            #mascot { right: 6px; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+            #me { font-size: 32px; }
+            #mb { max-width: 175px; font-size: 10.5px; padding: 4px 8px; }
+        }
+        @media (min-width: 1024px) {
+            #mascot { bottom: 18px; right: 18px; }
+        }
+
+        /* Popover tra cụm từ */
+        #phrasePopover {
+            max-width: calc(100vw - 20px);
+            max-height: min(68vh, 480px);
+            overflow-y: auto;
+        }
+        @media (max-width: 640px) {
+            #phrasePopover {
+                left: 10px !important;
+                right: 10px !important;
+                width: auto !important;
+            }
+        }
 
         /* Game & Effects */
         .fx { position: fixed; z-index: 9999; pointer-events: none; font-size: 22px; line-height: 1; }
@@ -121,93 +245,14 @@
         .gtile b { font-size: 26px; }
         .gtile:active { transform: translateY(3px); box-shadow: none; }
         .hid { display: none !important; }
-
-        /* ===== Responsive layout refinement (mobile + desktop) ===== */
-        *, *::before, *::after { box-sizing: border-box; }
-        html { width: 100%; overflow-x: clip; scroll-behavior: smooth; }
-        body { width: 100%; min-width: 0; overflow-x: clip; }
-        main, header, #readerStage, [data-tab-panel], [data-tab-panel] > *,
-        [data-tab-panel] .grid, [data-tab-panel] .flex { min-width: 0; }
-        button, input, select, textarea { max-width: 100%; }
-        button { line-height: 1.25; }
-        #readerStage {
-            position: relative;
-            isolation: isolate;
-            width: 100%; min-width: 0;
-            height: clamp(280px, 52vh, 560px);
-            max-height: 560px;
-            overflow-x: hidden;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            overflow-anchor: none;
-            scroll-behavior: smooth;
-            scrollbar-gutter: stable;
-            overflow-wrap: anywhere;
-            word-break: normal;
-            padding: clamp(12px, 2.2vw, 24px);
-            line-height: 2.05;
-        }
-        #readerStage p { max-width: 100%; overflow-wrap: anywhere; }
-        #readerStage .r-word { max-width: 100%; }
-        #readerStage .r-word.word-speaking {
-            transform: scale(1.08) translateY(-1px);
-            transform-origin: center;
-            z-index: 2;
-        }
-        #storyText { width: 100%; min-width: 0; max-width: 100%; resize: vertical; }
-        #nav {
-            left: 50%; right: auto; transform: translateX(-50%);
-            width: min(100%, 1040px);
-            padding: 7px 10px max(7px, env(safe-area-inset-bottom));
-            border: 1px solid rgba(236,72,153,.28);
-            border-top: 3px solid var(--primary);
-            border-radius: 18px 18px 0 0;
-        }
-        #nav button { min-width: 0; font-size: 19px; min-height: 52px; }
-        #nav button span { font-size: 11px; }
-        #mascot { max-width: min(250px, 35vw); }
-        #mb { max-width: 100%; }
-        #phrasePopover { max-width: calc(100vw - 20px); max-height: min(70vh, 520px); overflow-y: auto; }
-
-        @media (min-width: 900px) {
-            body { padding-left: 24px; padding-right: 24px; padding-bottom: 100px; }
-            main, header, body > .w-full.max-w-5xl { max-width: 1180px; }
-            #readerStage { height: min(58vh, 620px); max-height: 620px; font-size: 19px; line-height: 2.15; }
-            #nav { bottom: 10px; border-radius: 18px; box-shadow: 0 5px 24px rgba(0,0,0,.12); }
-            #nav button { min-height: 48px; }
-        }
-        @media (max-width: 640px) {
-            body { padding: 8px 8px 88px; }
-            header h1 { font-size: clamp(20px, 6vw, 28px); line-height: 1.15; }
-            main { gap: 12px; }
-            [data-tab-panel] { width: 100%; }
-            [data-tab-panel] .rounded-3xl { border-radius: 18px; }
-            #readerStage { height: 48vh; min-height: 260px; max-height: 470px; font-size: 17px; line-height: 2.0; }
-            #readerStage .r-word { padding: 1px 3px; margin: 0; }
-            #readerStage .r-word.word-speaking { transform: none; box-shadow: 0 2px 8px rgba(245,158,11,.3); }
-            #nav { width: 100%; border-radius: 16px 16px 0 0; padding: 5px 4px max(5px, env(safe-area-inset-bottom)); gap: 2px; }
-            #nav button { min-height: 48px; border-radius: 12px; font-size: 18px; }
-            #nav button span { font-size: 10px; }
-            #mascot { display: none; }
-            #phrasePopover { left: 10px !important; right: 10px !important; width: auto !important; }
-            .marquee-container { white-space: nowrap; }
-            [data-tab-panel="read"] > .bg-white { padding: 12px; }
-            [data-tab-panel="read"] .grid.grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            [data-tab-panel="read"] .grid.grid-cols-4 button { min-height: 44px; padding: 9px 5px; font-size: 12px; }
-            #voiceNow { overflow-wrap: anywhere; }
-            #storyList { min-height: 90px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-        }
     </style>
 </head>
-<body class="p-2 md:p-5 flex flex-col items-center">
+<body class="px-2.5 pt-2 md:px-6 md:pt-4 flex flex-col items-center">
     <div id="wm"></div>
     <div id="toastMessage" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] px-5 py-2.5 rounded-full font-extrabold text-xs md:text-sm shadow-xl transition-all duration-300 opacity-0 pointer-events-none text-center min-w-[220px]"></div>
 
     <!-- Top Status & Theme Bar -->
-    <div class="w-full max-w-5xl flex flex-wrap justify-between items-center gap-2 relative z-30 mb-2">
+    <div class="w-full max-w-7xl flex flex-wrap justify-between items-center gap-2 relative z-30 mb-2">
         <div class="flex items-center gap-1.5">
             <span id="streakBadge" class="bg-white border-2 border-orange-300 text-orange-600 px-3 py-1 rounded-full font-black text-xs md:text-sm shadow-sm">🔥 1 ngày</span>
             <button id="toeicLevelPill" onclick="cycleToeicLevel()" class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white px-3 py-1 rounded-full font-black text-xs md:text-sm shadow-sm btn-bounce" title="Bấm để đổi mục tiêu TOEIC">
@@ -220,15 +265,24 @@
         </div>
     </div>
 
-    <header class="text-center w-full max-w-5xl relative z-10 mb-3">
-        <h1 class="text-2xl md:text-4xl font-black text-pink-600 drop-shadow-sm mb-1.5">🌟 Magic Story & TOEIC Coach 🌟</h1>
+    <header class="text-center w-full max-w-7xl relative z-10 mb-3">
+        <h1 class="text-xl sm:text-2xl md:text-4xl font-black text-pink-600 drop-shadow-sm mb-1.5">🌟 Magic Story & TOEIC Coach 🌟</h1>
         <div class="marquee-container rounded-xl shadow-sm">
             <span class="marquee-text text-xs md:text-sm" id="greetingMarquee">Welcome! Luyện đọc phụ đề karaoke thông minh & Chinh phục TOEIC 300–650 mỗi ngày ✨</span>
         </div>
     </header>
 
+    <!-- Navigation Bar (Sticky Top on PC, Fixed Bottom on Phone/Tablet) -->
+    <nav id="nav">
+        <button data-t="home" class="on">🏠<span>Nhiệm vụ</span></button>
+        <button data-t="read">📖<span>Đọc</span></button>
+        <button data-t="practice">🗣️<span>Luyện</span></button>
+        <button data-t="toeic">🎓<span>TOEIC</span></button>
+        <button data-t="play">🎮<span>Chơi</span></button>
+    </nav>
+
     <!-- MAIN CONTAINER -->
-    <main class="w-full max-w-5xl flex flex-col gap-4 relative z-10">
+    <main class="w-full max-w-7xl flex flex-col gap-4 relative z-10 pb-8">
 
         <!-- ==================== TAB 1: HOME (THÀNH VIÊN, NHIỆM VỤ 6H, BẢNG VÀNG) ==================== -->
         <section data-tab-panel="home" class="space-y-4">
@@ -259,7 +313,7 @@
                             <div id="weeklyProgressBar" class="bg-gradient-to-r from-indigo-500 to-pink-500 h-full transition-all duration-500" style="width: 0%"></div>
                         </div>
                         <p id="kidReminderMsg" class="text-xs font-bold text-indigo-900 leading-snug">Đang đồng bộ Cloud... ☁️</p>
-                        <button onclick="openCfgModal()" class="w-full mt-2.5 py-1.5 text-xs bg-purple-100 hover:bg-purple-200 text-purple-800 font-black rounded-xl btn-bounce">⚙️ Cài đặt chuẩn điểm & Quà (Bố Mẹ)</button>
+                        <button onclick="openCfgModal()" class="w-full mt-2.5 py-2 text-xs bg-purple-100 hover:bg-purple-200 text-purple-800 font-black rounded-xl btn-bounce">⚙️ Cài đặt chuẩn điểm & Quà (Bố Mẹ)</button>
                     </div>
                 </div>
 
@@ -301,7 +355,7 @@
                 </button>
             </div>
 
-            <!-- Bảng vàng & Lịch sử quà -->
+            <!-- Bảng vàng & Lịch sử quà (luôn cuộn lên được rõ ràng trên mọi màn hình) -->
             <div class="bg-teal-50 p-4 rounded-3xl shadow-md border-4 border-teal-300">
                 <div class="flex justify-between items-center mb-2.5">
                     <h2 class="text-base md:text-lg font-black text-teal-700">🏆 Bảng Vàng Tuần Này (Cloud)</h2>
@@ -313,226 +367,247 @@
         </section>
 
         <!-- ==================== TAB 2: READ (ĐỌC PHỤ ĐỀ KARAOKE, TRA CỤM TỪ VĂN CẢNH, KHO BÀI) ==================== -->
-        <section data-tab-panel="read" class="hid space-y-4">
-            <!-- Thanh chọn chủ đề bài đọc mẫu phong phú -->
-            <div class="bg-white p-3.5 rounded-3xl shadow-md border-4 border-pink-200">
-                <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
-                    <h2 class="text-sm md:text-base font-black text-pink-600">📚 1. Chọn Bài Đọc Đa Dạng Hoặc Tải File (Ảnh/PDF/Word)</h2>
-                    <span class="text-[11px] font-bold text-slate-400">Tích hợp văn cảnh từ đa nghĩa & TOEIC</span>
-                </div>
-                <div id="builtInTopics" class="flex flex-wrap gap-1.5 mb-2.5"></div>
-                <div id="builtInStoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 mb-3"></div>
+        <section data-tab-panel="read" class="hid">
+            <!-- Layout 1 cột trên Mobile/Tablet, 2 cột thông minh trên PC (lg:grid-cols-12) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <!-- CỘT TRÁI (PC: 4 cột): Chọn bài đọc mẫu, Tải File OCR/PDF/Word, Kho Cloud -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="bg-white p-3.5 rounded-3xl shadow-md border-4 border-pink-200">
+                        <div class="flex flex-wrap justify-between items-center gap-1 mb-2">
+                            <h2 class="text-sm md:text-base font-black text-pink-600">📚 1. Chọn Bài Đọc Đa Dạng</h2>
+                            <span class="text-[11px] font-bold text-slate-400">TOEIC & Truyện</span>
+                        </div>
+                        <div id="builtInTopics" class="flex flex-wrap gap-1.5 mb-2.5"></div>
+                        <div id="builtInStoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 max-h-[260px] overflow-y-auto pr-1"></div>
+                    </div>
 
-                <!-- Tải file & Kho Cloud -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-pink-100">
-                    <div class="bg-pink-50/60 p-2.5 rounded-2xl border border-pink-200">
-                        <input type="file" id="fileInput" multiple accept="image/*,.pdf,.txt,.md,.docx" class="sr-only">
-                        <label for="fileInput" class="flex items-center justify-center bg-white rounded-xl border-2 border-dashed border-pink-300 min-h-[46px] px-3 py-2 cursor-pointer hover:bg-pink-50 text-xs font-black text-pink-700 text-center">
-                            📸 Chạm chọn Ảnh sách, PDF, Word (.docx)
-                        </label>
-                        <div id="fileChips" class="flex flex-wrap gap-1 mt-1.5"></div>
-                        <button id="extractBtn" class="w-full mt-1.5 py-2 bg-pink-500 hover:bg-pink-600 text-white text-xs font-black rounded-xl shadow btn-bounce flex justify-center items-center gap-1">
-                            🪄 Quét & Đọc chữ từ File
-                        </button>
-                        <div id="loadingStatus" class="hidden mt-1.5 flex items-center justify-center gap-2 text-pink-600 text-xs font-bold">
-                            <div class="spinner"></div><span id="statusText">Đang nhận diện chữ...</span>
+                    <div class="bg-white p-3.5 rounded-3xl shadow-md border-4 border-indigo-200 space-y-3">
+                        <div class="bg-pink-50/70 p-2.5 rounded-2xl border border-pink-200">
+                            <div class="text-xs font-black text-pink-700 mb-1.5">📸 Quét chữ từ Ảnh, PDF, Word</div>
+                            <input type="file" id="fileInput" multiple accept="image/*,.pdf,.txt,.md,.docx" class="sr-only">
+                            <label for="fileInput" class="flex items-center justify-center bg-white rounded-xl border-2 border-dashed border-pink-300 min-h-[44px] px-3 py-2 cursor-pointer hover:bg-pink-50 text-xs font-black text-pink-700 text-center">
+                                + Chọn file Ảnh / PDF / .docx
+                            </label>
+                            <div id="fileChips" class="flex flex-wrap gap-1 mt-1.5"></div>
+                            <button id="extractBtn" class="w-full mt-1.5 py-2 bg-pink-500 hover:bg-pink-600 text-white text-xs font-black rounded-xl shadow btn-bounce flex justify-center items-center gap-1">
+                                🪄 Quét & Đọc chữ từ File
+                            </button>
+                            <div id="loadingStatus" class="hidden mt-1.5 flex items-center justify-center gap-2 text-pink-600 text-xs font-bold">
+                                <div class="spinner"></div><span id="statusText">Đang nhận diện chữ...</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-50/70 p-2.5 rounded-2xl border border-indigo-200 flex flex-col max-h-[220px]">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="text-xs font-black text-indigo-700">☁️ Kho Bài Đã Lưu <span id="storyListCount"></span></span>
+                                <button onclick="saveToCloud()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-black btn-bounce">💾 Lưu bài</button>
+                            </div>
+                            <div id="storyList" class="space-y-1 overflow-y-auto flex-1 pr-1 text-xs">
+                                <p class="text-indigo-400 italic text-center py-2">Đang tải kho truyện...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CỘT PHẢI (PC: 8 cột): Sân khấu Đọc Phụ Đề Karaoke & Nghe Hiểu -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="bg-white p-3.5 md:p-5 rounded-3xl shadow-lg border-4 border-blue-300 relative">
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                            <div class="flex items-center gap-2">
+                                <h2 class="text-base md:text-lg font-black text-blue-700">🎬 2. Đọc Phụ Đề Tương Tác</h2>
+                                <button id="toggleEditModeBtn" onclick="toggleReaderMode()" class="px-2.5 py-1 rounded-full text-xs font-black bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 btn-bounce">
+                                    ✏️ Sửa chữ
+                                </button>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="startPassageToeicQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 rounded-lg shadow-sm btn-bounce text-xs font-black">🎓 Test Đọc Hiểu Bài Này</button>
+                                <button onclick="exportToWord()" class="bg-blue-100 text-blue-700 px-2.5 py-1 rounded-lg btn-bounce text-xs font-bold">🖨️ Word</button>
+                                <button onclick="exportToMP3()" id="btnMp3" class="bg-green-100 text-green-700 px-2.5 py-1 rounded-lg btn-bounce text-xs font-bold">🎵 Audio</button>
+                            </div>
+                        </div>
+
+                        <!-- Điều khiển tốc độ & giọng đọc -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2.5 bg-blue-50/80 p-2.5 rounded-2xl border border-blue-100">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-black text-blue-800 whitespace-nowrap">Tốc độ:</span>
+                                <span class="text-sm">🐢</span>
+                                <input type="range" id="speedSlider" min="0.5" max="1.3" step="0.1" value="0.85" class="flex-1 h-2 bg-blue-200 rounded-lg accent-blue-600 cursor-pointer">
+                                <span class="text-sm">🐇</span>
+                                <span id="speedVal" class="text-xs font-black text-blue-700 w-8">0.85x</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-black text-indigo-700 whitespace-nowrap">🎙️ Giọng:</span>
+                                <select id="voiceMode" class="flex-1 min-w-0 text-xs font-bold border-2 border-indigo-200 rounded-xl px-2 py-1 bg-white"></select>
+                                <button id="voiceTry" type="button" class="px-2.5 py-1 bg-indigo-500 text-white text-xs font-black rounded-xl btn-bounce">Thử</button>
+                            </div>
+                        </div>
+                        <div id="voiceNow" class="text-xs font-bold text-indigo-600 mb-1.5 min-h-[18px]"></div>
+
+                        <!-- Hướng dẫn tương tác -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-purple-50 border border-purple-200 rounded-xl px-3 py-1.5 mb-2.5 text-xs font-bold text-purple-800">
+                            <span>💡 <b>Chạm vào từ bất kỳ</b> để xem nghĩa theo văn cảnh & nghe đọc thành <b>cụm từ</b>!</span>
+                            <span class="text-[11px] text-purple-600">Hiệu ứng phụ đề đang bật ✨</span>
+                        </div>
+
+                        <!-- Sân khấu Phụ đề tương tác -->
+                        <div id="readerStage" class="w-full rounded-2xl border-2 border-blue-200 bg-gradient-to-b from-blue-50/40 to-white shadow-inner mb-3 text-slate-800 font-semibold select-none"></div>
+
+                        <!-- Textarea chỉnh sửa văn bản -->
+                        <textarea id="storyText" class="hidden w-full p-3 rounded-2xl border-2 border-blue-300 focus:border-blue-500 outline-none text-base text-slate-700 leading-relaxed min-h-[240px] shadow-inner mb-3 bg-blue-50/40 font-semibold" placeholder="Dán hoặc nhập đoạn văn tiếng Anh vào đây..."></textarea>
+
+                        <!-- Dàn nút điều khiển đọc (2x2 trên Mobile, 4 cột trên Tablet/PC) -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button id="cleanBtn" class="py-2.5 px-2 bg-yellow-400 hover:bg-yellow-500 text-yellow-950 text-xs sm:text-sm font-black rounded-xl shadow btn-bounce flex items-center justify-center gap-1">🧹 Làm sạch</button>
+                            <button id="playBtn" class="py-2.5 px-2 bg-green-500 hover:bg-green-600 text-white text-xs sm:text-sm font-black rounded-xl shadow btn-bounce flex items-center justify-center gap-1">▶️ Đọc To</button>
+                            <button id="playCursorBtn" class="py-2.5 px-2 bg-cyan-500 hover:bg-cyan-600 text-white text-xs sm:text-sm font-black rounded-xl shadow btn-bounce flex items-center justify-center gap-1">👆 Từ Trỏ</button>
+                            <button id="stopBtn" class="py-2.5 px-2 bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-black rounded-xl shadow btn-bounce flex items-center justify-center gap-1">⏹️ Dừng</button>
                         </div>
                     </div>
 
-                    <div class="bg-indigo-50/70 p-2.5 rounded-2xl border border-indigo-200 flex flex-col max-h-[175px]">
-                        <div class="flex justify-between items-center mb-1.5">
-                            <span class="text-xs font-black text-indigo-700">☁️ Kho Bài Đã Lưu <span id="storyListCount"></span></span>
-                            <button onclick="saveToCloud()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-black btn-bounce">💾 Lưu bài này</button>
+                    <!-- Thẻ Nghe hiểu từng câu -->
+                    <div id="cardComp" class="bg-white p-4 rounded-3xl shadow-md border-4 border-cyan-300">
+                        <div class="flex justify-between items-center mb-2 gap-2">
+                            <h3 class="font-black text-cyan-700 text-base">👂 Nghe Hiểu Từng Câu Trong Bài</h3>
+                            <span id="cpStat" class="text-xs font-black bg-cyan-100 text-cyan-800 px-2.5 py-1 rounded-full">Sẵn sàng</span>
                         </div>
-                        <div id="storyList" class="space-y-1 overflow-y-auto flex-1 pr-1 text-xs">
-                            <p class="text-indigo-400 italic text-center py-2">Đang tải kho truyện...</p>
+                        <div id="cpArea" class="text-sm font-bold text-slate-700">
+                            <p class="text-slate-500 mb-2 text-xs">Nghe máy đọc 1 câu rồi trả lời từ khóa tiếng Anh theo ngữ cảnh.</p>
+                            <button id="cpStart" class="w-full py-2.5 bg-cyan-500 hover:bg-cyan-600 text-white font-black text-sm rounded-2xl btn-bounce">▶️ Bắt đầu nghe hiểu</button>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <!-- KHUNG ĐỌC PHỤ ĐỀ KARAOKE & TRA CỤM TỪ VĂN CẢNH -->
-            <div class="bg-white p-3.5 md:p-5 rounded-3xl shadow-lg border-4 border-blue-300 relative">
-                <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
-                    <div class="flex items-center gap-2">
-                        <h2 class="text-base md:text-lg font-black text-blue-700">🎬 2. Đọc Phụ Đề Tương Tác</h2>
-                        <button id="toggleEditModeBtn" onclick="toggleReaderMode()" class="px-2.5 py-1 rounded-full text-xs font-black bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 btn-bounce">
-                            ✏️ Sửa chữ
-                        </button>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5">
-                        <button onclick="startPassageToeicQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 rounded-lg shadow-sm btn-bounce text-xs font-black">🎓 Test Đọc Hiểu Bài Này</button>
-                        <button onclick="exportToWord()" class="bg-blue-100 text-blue-700 px-2.5 py-1 rounded-lg btn-bounce text-xs font-bold">🖨️ Word</button>
-                        <button onclick="exportToMP3()" id="btnMp3" class="bg-green-100 text-green-700 px-2.5 py-1 rounded-lg btn-bounce text-xs font-bold">🎵 Audio</button>
-                    </div>
-                </div>
-
-                <!-- Điều khiển tốc độ & giọng đọc -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2.5 bg-blue-50/80 p-2.5 rounded-2xl border border-blue-100">
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-black text-blue-800 whitespace-nowrap">Tốc độ:</span>
-                        <span class="text-sm">🐢</span>
-                        <input type="range" id="speedSlider" min="0.5" max="1.3" step="0.1" value="0.85" class="flex-1 h-2 bg-blue-200 rounded-lg accent-blue-600 cursor-pointer">
-                        <span class="text-sm">🐇</span>
-                        <span id="speedVal" class="text-xs font-black text-blue-700 w-8">0.85x</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <span class="text-xs font-black text-indigo-700 whitespace-nowrap">🎙️ Giọng:</span>
-                        <select id="voiceMode" class="flex-1 min-w-0 text-xs font-bold border-2 border-indigo-200 rounded-xl px-2 py-1 bg-white"></select>
-                        <button id="voiceTry" type="button" class="px-2.5 py-1 bg-indigo-500 text-white text-xs font-black rounded-xl btn-bounce">Thử</button>
-                    </div>
-                </div>
-                <div id="voiceNow" class="text-xs font-bold text-indigo-600 mb-1.5 min-h-[18px]"></div>
-
-                <!-- Hướng dẫn tương tác -->
-                <div class="flex flex-wrap items-center justify-between gap-2 bg-purple-50 border border-purple-200 rounded-xl px-3 py-1.5 mb-2.5 text-xs font-bold text-purple-800">
-                    <span>💡 <b>Trỏ/Chạm vào từ bất kỳ</b> để xem nghĩa theo văn cảnh & nghe đọc thành <b>cụm từ</b>!</span>
-                    <span class="text-[11px] text-purple-600">Đang bật hiệu ứng phụ đề ✨</span>
-                </div>
-
-                <!-- Sân khấu Phụ đề tương tác (Interactive Reader) -->
-                <div id="readerStage" class="w-full p-3.5 md:p-5 rounded-2xl border-2 border-blue-200 bg-gradient-to-b from-blue-50/40 to-white min-h-[240px] max-h-[420px] overflow-y-auto shadow-inner mb-3 text-slate-800 font-semibold select-none"></div>
-
-                <!-- Textarea chỉnh sửa văn bản -->
-                <textarea id="storyText" class="hidden w-full p-3 rounded-2xl border-2 border-blue-300 focus:border-blue-500 outline-none text-base text-slate-700 leading-relaxed min-h-[240px] shadow-inner mb-3 bg-blue-50/40 font-semibold" placeholder="Dán hoặc nhập đoạn văn tiếng Anh vào đây..."></textarea>
-
-                <!-- Dàn nút điều khiển đọc -->
-                <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
-                    <button id="cleanBtn" class="py-2.5 px-2 bg-yellow-400 hover:bg-yellow-500 text-yellow-950 text-xs sm:text-sm font-black rounded-xl shadow btn-bounce flex items-center justify-center gap-1">🧹 Làm sạch</button>
-                    <button id="playBtn" class="py-2.5 px-2 bg-green-500 hover:bg-green-600 text-white text-xs sm:text-sm font-black rounded-xl shadow btn-bounce flex items-center justify-center gap-1">▶️ Đọc To</button>
-                    <button id="playCursorBtn" class="py-2.5 px-2 bg-cyan-500 hover:bg-cyan-600 text-white text-xs sm:text-sm font-black rounded-xl shadow btn-bounce flex items-center justify-center gap-1">👆 Từ Trỏ</button>
-                    <button id="stopBtn" class="py-2.5 px-2 bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-black rounded-xl shadow btn-bounce flex items-center justify-center gap-1">⏹️ Dừng</button>
-                </div>
-            </div>
-
-            <!-- Thẻ Nghe hiểu từng câu -->
-            <div id="cardComp" class="bg-white p-4 rounded-3xl shadow-md border-4 border-cyan-300">
-                <div class="flex justify-between items-center mb-2 gap-2">
-                    <h3 class="font-black text-cyan-700 text-base">👂 Nghe Hiểu Từng Câu Trong Bài</h3>
-                    <span id="cpStat" class="text-xs font-black bg-cyan-100 text-cyan-800 px-2.5 py-1 rounded-full">Sẵn sàng</span>
-                </div>
-                <div id="cpArea" class="text-sm font-bold text-slate-700">
-                    <p class="text-slate-500 mb-2 text-xs">Nghe máy đọc 1 câu rồi trả lời từ khóa tiếng Anh theo ngữ cảnh.</p>
-                    <button id="cpStart" class="w-full py-2.5 bg-cyan-500 hover:bg-cyan-600 text-white font-black text-sm rounded-2xl btn-bounce">▶️ Bắt đầu nghe hiểu</button>
                 </div>
             </div>
         </section>
 
         <!-- ==================== TAB 3: PRACTICE (LUYỆN PHÁT ÂM CÂU & TỪ VỰNG NGỮ CẢNH) ==================== -->
-        <section data-tab-panel="practice" class="hid space-y-4">
-            <div id="cardSentenceSection" class="p-4 bg-emerald-50 border-4 border-emerald-300 rounded-3xl shadow-md">
-                <div class="flex justify-between items-center mb-2.5">
-                    <h3 class="font-black text-emerald-800 text-base">🎙️ Thử Thách Đọc Cả Câu (Chấm phát âm AI)</h3>
-                    <button onclick="generateSentenceChallenge()" class="text-xs font-black bg-emerald-200 hover:bg-emerald-300 text-emerald-900 px-3 py-1 rounded-xl btn-bounce">🔄 Đổi câu khác</button>
+        <section data-tab-panel="practice" class="hid">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <div id="cardSentenceSection" class="lg:col-span-6 p-4 bg-emerald-50 border-4 border-emerald-300 rounded-3xl shadow-md">
+                    <div class="flex justify-between items-center mb-2.5">
+                        <h3 class="font-black text-emerald-800 text-base">🎙️ Thử Thách Đọc Cả Câu</h3>
+                        <button onclick="generateSentenceChallenge()" class="text-xs font-black bg-emerald-200 hover:bg-emerald-300 text-emerald-900 px-3 py-1 rounded-xl btn-bounce">🔄 Đổi câu khác</button>
+                    </div>
+                    <div id="sentenceChallengeArea" class="space-y-2.5 text-xs font-bold text-slate-700"></div>
                 </div>
-                <div id="sentenceChallengeArea" class="space-y-2.5 text-xs font-bold text-slate-700"></div>
-            </div>
 
-            <div id="cardVocabSection" class="p-4 bg-purple-50 border-4 border-purple-200 rounded-3xl shadow-md">
-                <h3 class="font-black text-purple-700 text-base mb-2">📚 Từ Vựng & Cụm Từ Đa Nghĩa Thông Minh</h3>
-                <div class="mb-3 grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2 bg-white border-2 border-purple-200 rounded-2xl p-2.5">
-                    <input id="kidWordInput" type="search" autocomplete="off" placeholder="Nhập từ hoặc cụm từ tiếng Anh (VD: take off, bank, run)..." class="min-w-0 w-full rounded-xl border border-purple-200 px-3 py-2 text-sm font-bold outline-none focus:border-purple-500">
-                    <button id="kidWordSearch" type="button" class="rounded-xl bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 text-sm font-black btn-bounce">🔎 Tra ngữ cảnh</button>
-                    <div id="kidWordResult" class="sm:col-span-2 text-sm text-slate-600">Nhập từ hoặc cụm từ để xem các sắc thái nghĩa và nghe phát âm.</div>
+                <div id="cardVocabSection" class="lg:col-span-6 p-4 bg-purple-50 border-4 border-purple-200 rounded-3xl shadow-md">
+                    <h3 class="font-black text-purple-700 text-base mb-2">📚 Từ Vựng & Cụm Từ Đa Nghĩa Thông Minh</h3>
+                    <div class="mb-3 grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2 bg-white border-2 border-purple-200 rounded-2xl p-2.5">
+                        <input id="kidWordInput" type="search" autocomplete="off" placeholder="Nhập từ hoặc cụm từ (VD: take off, bank, run)..." class="min-w-0 w-full rounded-xl border border-purple-200 px-3 py-2 text-sm font-bold outline-none focus:border-purple-500">
+                        <button id="kidWordSearch" type="button" class="rounded-xl bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 text-sm font-black btn-bounce">🔎 Tra ngữ cảnh</button>
+                        <div id="kidWordResult" class="sm:col-span-2 text-sm text-slate-600">Nhập từ hoặc cụm từ để xem các sắc thái nghĩa và nghe phát âm.</div>
+                    </div>
+                    <div id="vocabList" class="flex flex-wrap gap-2 text-xs font-bold text-purple-800"></div>
                 </div>
-                <div id="vocabList" class="flex flex-wrap gap-2 text-xs font-bold text-purple-800"></div>
             </div>
         </section>
 
         <!-- ==================== TAB 4: TEST TOEIC (300 - 650 ĐIỂM CHẤM TỨC THÌ) ==================== -->
-        <section data-tab-panel="toeic" class="hid space-y-4">
-            <div class="bg-white p-4 md:p-5 rounded-3xl shadow-lg border-4 border-indigo-300">
-                <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                    <div>
-                        <h2 class="text-lg md:text-xl font-black text-indigo-700">🎓 Bài Test Tiếng Anh Chuẩn TOEIC (300 – 650đ)</h2>
-                        <p class="text-xs font-bold text-slate-500">Chấm điểm tự động ngay sau khi hoàn thành • Lồng ghép Nghe, Ngữ pháp & Đọc hiểu văn cảnh</p>
+        <section data-tab-panel="toeic" class="hid">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <!-- Cột cấu hình & lịch sử điểm TOEIC (PC: 4 cột) -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="bg-white p-4 rounded-3xl shadow-md border-4 border-indigo-200">
+                        <h2 class="text-base md:text-lg font-black text-indigo-700 mb-1">🎓 Luyện Thi TOEIC (300–650đ)</h2>
+                        <p class="text-xs font-bold text-slate-500 mb-3">Chọn trình độ mục tiêu và chủ đề bài thi:</p>
+
+                        <div class="space-y-2 mb-3">
+                            <button onclick="selectToeicLevel(1)" id="lvlCard1" class="w-full p-2.5 rounded-2xl border-2 text-left transition-all btn-bounce">
+                                <div class="flex justify-between items-center font-black text-xs md:text-sm text-emerald-700">
+                                    <span>🌱 Level 1: Nền Tảng</span>
+                                    <span class="bg-emerald-100 px-2 py-0.5 rounded-full text-xs">300–400đ</span>
+                                </div>
+                                <p class="text-[11px] font-bold text-slate-500 mt-0.5">Từ vựng đời sống, câu ngắn & thông báo cơ bản.</p>
+                            </button>
+                            <button onclick="selectToeicLevel(2)" id="lvlCard2" class="w-full p-2.5 rounded-2xl border-2 text-left transition-all btn-bounce">
+                                <div class="flex justify-between items-center font-black text-xs md:text-sm text-blue-700">
+                                    <span>🚀 Level 2: Trung Cấp</span>
+                                    <span class="bg-blue-100 px-2 py-0.5 rounded-full text-xs">405–525đ</span>
+                                </div>
+                                <p class="text-[11px] font-bold text-slate-500 mt-0.5">Giao tiếp công việc, cụm động từ & email.</p>
+                            </button>
+                            <button onclick="selectToeicLevel(3)" id="lvlCard3" class="w-full p-2.5 rounded-2xl border-2 text-left transition-all btn-bounce">
+                                <div class="flex justify-between items-center font-black text-xs md:text-sm text-purple-700">
+                                    <span>👑 Level 3: Chinh Phục</span>
+                                    <span class="bg-purple-100 px-2 py-0.5 rounded-full text-xs">530–650đ</span>
+                                </div>
+                                <p class="text-[11px] font-bold text-slate-500 mt-0.5">Từ đa nghĩa văn cảnh thương mại & đọc hiểu suy luận.</p>
+                            </button>
+                        </div>
+
+                        <select id="toeicTopicSelect" class="w-full bg-indigo-50 border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs font-black text-indigo-900 outline-none mb-2.5">
+                            <option value="mixed">🌈 Tổng hợp đa chủ đề (10 câu)</option>
+                            <option value="daily">🏡 Đời sống, Gia đình & Du lịch</option>
+                            <option value="work">💼 Văn phòng, Dịch vụ & Thương mại</option>
+                            <option value="story">📖 Đọc hiểu Truyện & Từ đa nghĩa</option>
+                        </select>
+
+                        <div class="grid grid-cols-1 gap-2">
+                            <button onclick="startToeicTest()" class="w-full py-2.5 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-black text-sm rounded-xl shadow btn-bounce">
+                                ▶️ Bắt Đầu Làm Bài Test
+                            </button>
+                            <button onclick="startPassageToeicQuiz()" class="w-full py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 rounded-xl text-xs font-black btn-bounce">
+                                📖 Tạo Đề Từ Bài Đang Đọc
+                            </button>
+                        </div>
                     </div>
-                    <button onclick="startPassageToeicQuiz()" class="px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 rounded-xl text-xs font-black btn-bounce">
-                        📖 Test theo bài đang đọc
-                    </button>
+
+                    <div class="bg-white p-4 rounded-3xl shadow-md border-2 border-slate-200">
+                        <h3 class="font-black text-slate-700 text-sm mb-2">📊 Bảng Thành Tích TOEIC Gần Đây</h3>
+                        <div id="toeicHistoryList" class="space-y-1.5 text-xs font-bold text-slate-600">
+                            <p class="italic text-slate-400">Chưa có lịch sử làm bài test TOEIC.</p>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Chọn Level học viên -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
-                    <button onclick="selectToeicLevel(1)" id="lvlCard1" class="p-3 rounded-2xl border-2 text-left transition-all btn-bounce">
-                        <div class="flex justify-between items-center font-black text-sm text-emerald-700">
-                            <span>🌱 Level 1: Nền Tảng</span>
-                            <span class="bg-emerald-100 px-2 py-0.5 rounded-full text-xs">300–400đ</span>
+                <!-- Cột bài thi & kết quả chấm điểm (PC: 8 cột) -->
+                <div class="lg:col-span-8 bg-white p-4 md:p-5 rounded-3xl shadow-lg border-4 border-indigo-300 min-h-[260px]">
+                    <div id="toeicTestArea">
+                        <div class="text-center py-8 px-4">
+                            <div class="text-5xl mb-3">🎓📝</div>
+                            <h3 class="text-base md:text-lg font-black text-indigo-800 mb-1">Sẵn Sàng Kiểm Tra Trình Độ TOEIC</h3>
+                            <p class="text-xs md:text-sm font-bold text-slate-500 max-w-md mx-auto mb-4">
+                                Hệ thống tự động chấm điểm ngay sau khi nộp bài theo chuẩn 300–650 điểm, giải thích chi tiết từng câu và cộng điểm vào Nhiệm vụ 6 tiếng.
+                            </p>
+                            <button onclick="startToeicTest()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm rounded-2xl shadow-md btn-bounce">
+                                🚀 Bắt Đầu Đề Thi 10 Câu Ngay
+                            </button>
                         </div>
-                        <p class="text-[11px] font-bold text-slate-500 mt-1">Từ vựng đời sống, câu ngắn, đọc hiểu truyện & thông báo cơ bản.</p>
-                    </button>
-                    <button onclick="selectToeicLevel(2)" id="lvlCard2" class="p-3 rounded-2xl border-2 text-left transition-all btn-bounce">
-                        <div class="flex justify-between items-center font-black text-sm text-blue-700">
-                            <span>🚀 Level 2: Trung Cấp</span>
-                            <span class="bg-blue-100 px-2 py-0.5 rounded-full text-xs">405–525đ</span>
-                        </div>
-                        <p class="text-[11px] font-bold text-slate-500 mt-1">Giao tiếp công việc, cụm động từ, email & đọc hiểu suy luận.</p>
-                    </button>
-                    <button onclick="selectToeicLevel(3)" id="lvlCard3" class="p-3 rounded-2xl border-2 text-left transition-all btn-bounce">
-                        <div class="flex justify-between items-center font-black text-sm text-purple-700">
-                            <span>👑 Level 3: Chinh Phục</span>
-                            <span class="bg-purple-100 px-2 py-0.5 rounded-full text-xs">530–650đ</span>
-                        </div>
-                        <p class="text-[11px] font-bold text-slate-500 mt-1">Từ đa nghĩa trong văn cảnh thương mại, ngữ pháp phức & bài báo.</p>
-                    </button>
-                </div>
-
-                <!-- Chọn chủ đề & bắt đầu -->
-                <div class="flex flex-wrap items-center gap-2 bg-indigo-50 p-3 rounded-2xl border border-indigo-200 mb-4">
-                    <select id="toeicTopicSelect" class="flex-1 min-w-[180px] bg-white border-2 border-indigo-200 rounded-xl px-3 py-2 text-xs md:text-sm font-black text-indigo-900 outline-none">
-                        <option value="mixed">🌈 Tổng hợp đa chủ đề (10 câu chuẩn TOEIC)</option>
-                        <option value="daily">🏡 Đời sống, Gia đình & Du lịch</option>
-                        <option value="work">💼 Văn phòng, Dịch vụ & Thương mại</option>
-                        <option value="story">📖 Đọc hiểu Truyện & Từ đa nghĩa văn cảnh</option>
-                    </select>
-                    <button onclick="startToeicTest()" class="px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-black text-sm rounded-xl shadow-md btn-bounce">
-                        ▶️ Bắt Đầu Làm Bài Test
-                    </button>
-                </div>
-
-                <!-- Khu vực hiển thị bài thi & kết quả chấm điểm -->
-                <div id="toeicTestArea" class="min-h-[160px]"></div>
-            </div>
-
-            <!-- Lịch sử điểm TOEIC của học viên -->
-            <div class="bg-white p-4 rounded-3xl shadow-md border-2 border-slate-200">
-                <h3 class="font-black text-slate-700 text-sm mb-2">📊 Bảng Thành Tích TOEIC Gần Đây</h3>
-                <div id="toeicHistoryList" class="space-y-1.5 text-xs font-bold text-slate-600">
-                    <p class="italic text-slate-400">Chưa có lịch sử làm bài test TOEIC.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- ==================== TAB 5: PLAY (PHÒNG GAME TỪ VỰNG) ==================== -->
-        <section data-tab-panel="play" class="hid space-y-4">
-            <div id="cardGameSection" class="p-4 bg-sky-50 border-4 border-sky-200 rounded-3xl shadow-md">
-                <h3 class="font-black text-sky-700 mb-3 text-base">🕹️ Phòng Game Luyện Trí Nhớ Từ Vựng</h3>
+        <section data-tab-panel="play" class="hid">
+            <div id="cardGameSection" class="p-4 md:p-5 bg-sky-50 border-4 border-sky-200 rounded-3xl shadow-md">
+                <h3 class="font-black text-sky-700 mb-3 text-base md:text-lg">🕹️ Phòng Game Luyện Trí Nhớ Từ Vựng</h3>
                 <div id="gameMenu" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3"></div>
-                <div id="gameArea" class="bg-white rounded-2xl p-3 text-sm font-bold text-slate-700 min-h-[100px] border border-sky-200">
-                    <span class="italic font-normal text-sky-500 text-xs">Chọn một trò chơi ở trên để luyện từ vựng và tích điểm nhiệm vụ nhé! 🎮</span>
+                <div id="gameArea" class="bg-white rounded-2xl p-4 text-sm font-bold text-slate-700 min-h-[140px] border border-sky-200">
+                    <span class="italic font-normal text-sky-500 text-xs md:text-sm">Chọn một trò chơi ở trên để luyện từ vựng và tích điểm nhiệm vụ nhé! 🎮</span>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- FLOATING CONTEXTUAL PHRASE POPOVER -->
-    <div id="phrasePopover" class="hidden fixed z-[90] w-[min(94vw,390px)] bg-white rounded-2xl shadow-2xl border-4 border-purple-400 p-3.5 text-left">
+    <div id="phrasePopover" class="hidden fixed z-[90] w-[min(94vw,400px)] bg-white rounded-2xl shadow-2xl border-4 border-purple-400 p-3.5 text-left">
         <div class="flex justify-between items-start gap-2 mb-1.5">
             <div>
                 <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">Cụm từ & Văn cảnh</span>
                 <h4 id="popPhraseTitle" class="text-base md:text-lg font-black text-purple-900 mt-1 leading-tight"></h4>
             </div>
-            <button onclick="closePhrasePopover()" class="text-slate-400 hover:text-slate-700 font-black text-lg px-1.5">✕</button>
+            <button onclick="closePhrasePopover()" class="text-slate-400 hover:text-slate-700 font-black text-lg px-2 py-0.5">✕</button>
         </div>
 
         <div class="flex flex-wrap gap-1.5 my-2">
-            <button id="popSpeakPhraseBtn" class="flex-1 py-1.5 px-2.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-black rounded-xl shadow-sm btn-bounce">
+            <button id="popSpeakPhraseBtn" class="flex-1 py-2 px-2.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-black rounded-xl shadow-sm btn-bounce">
                 🔊 Đọc cụm từ
             </button>
-            <button id="popSpeakWordBtn" class="py-1.5 px-2.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-xs font-black rounded-xl btn-bounce">
+            <button id="popSpeakWordBtn" class="py-2 px-2.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-xs font-black rounded-xl btn-bounce">
                 🔈 Từ đơn
             </button>
-            <button id="popSpeakSentBtn" class="py-1.5 px-2.5 bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-black rounded-xl btn-bounce">
+            <button id="popSpeakSentBtn" class="py-2 px-2.5 bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-black rounded-xl btn-bounce">
                 📖 Cả câu
             </button>
         </div>
@@ -591,15 +666,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Bottom Navigation 5 Tabs -->
-    <nav id="nav">
-        <button data-t="home" class="on">🏠<span>Nhiệm vụ</span></button>
-        <button data-t="read">📖<span>Đọc</span></button>
-        <button data-t="practice">🗣️<span>Luyện</span></button>
-        <button data-t="toeic">🎓<span>TOEIC</span></button>
-        <button data-t="play">🎮<span>Chơi</span></button>
-    </nav>
 
     <!-- Mascot -->
     <div id="mascot">
@@ -873,10 +939,10 @@
     function renderBuiltInLibrary() {
         const topics = [
             { id: 'all', label: '🌈 Tất cả' },
-            { id: 'story', label: '📖 Truyện ngụ ngôn' },
+            { id: 'story', label: '📖 Truyện' },
             { id: 'daily', label: '🌸 Đời sống' },
             { id: 'travel', label: '✈️ Du lịch' },
-            { id: 'work', label: '💼 Công sở TOEIC' },
+            { id: 'work', label: '💼 Công sở' },
             { id: 'science', label: '🔭 Khoa học' }
         ];
         $('builtInTopics').innerHTML = topics.map(t => `
@@ -887,12 +953,12 @@
 
         const list = activeTopicFilter === 'all' ? BUILTIN_STORIES : BUILTIN_STORIES.filter(s => s.topic === activeTopicFilter);
         $('builtInStoriesGrid').innerHTML = list.map(s => `
-            <button onclick="loadBuiltInStory('${s.id}')" class="p-2.5 rounded-2xl bg-gradient-to-br from-slate-50 to-pink-50/50 hover:from-pink-50 hover:to-purple-50 border-2 border-pink-200 text-left transition-all btn-bounce flex flex-col justify-between">
-                <div class="flex items-center justify-between gap-1 mb-1">
-                    <span class="text-lg">${s.icon}</span>
-                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">TOEIC ${s.level}</span>
+            <button onclick="loadBuiltInStory('${s.id}')" class="p-2.5 rounded-2xl bg-gradient-to-br from-slate-50 to-pink-50/60 hover:from-pink-50 hover:to-purple-50 border-2 border-pink-200 text-left transition-all btn-bounce flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-xl shrink-0">${s.icon}</span>
+                    <span class="font-black text-xs text-slate-800 truncate">${esc(s.title)}</span>
                 </div>
-                <div class="font-black text-xs text-slate-800 line-clamp-1">${esc(s.title)}</div>
+                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 shrink-0">${s.level}</span>
             </button>
         `).join('');
     }
@@ -905,7 +971,7 @@
         renderInteractiveStage(s.text);
         prepareSentencesAndVocab(s.text);
         showToast(`Đã mở bài: "${s.title}" 📖`, 'success');
-        talk(`Bài "${s.title}" đã sẵn sàng! Bấm "Đọc To" để xem hiệu ứng phụ đề hoặc trỏ vào từ để học cụm từ nhé! ✨`);
+        talk(`Bài "${s.title}" đã sẵn sàng! Bấm "Đọc To" để xem hiệu ứng phụ đề hoặc chạm vào từ để học cụm từ nhé! ✨`);
     }
 
     // ==================== 4. SÂN KHẤU PHỤ ĐỀ KARAOKE & TRA CỤM TỪ VĂN CẢNH ====================
@@ -1063,13 +1129,10 @@
             wordEl.classList.add('word-speaking');
             const stage = $('readerStage');
             if (stage) {
-                // offsetTop is relative to offsetParent (often not the scroll box),
-                // so using it directly makes karaoke subtitles jump outside the stage.
-                // Measure both elements in viewport coordinates, then convert to stage scroll coordinates.
                 const wordRect = wordEl.getBoundingClientRect();
                 const stageRect = stage.getBoundingClientRect();
                 const visibleTop = stageRect.top + 18;
-                const visibleBottom = stageRect.bottom - 54;
+                const visibleBottom = stageRect.bottom - 50;
                 if (wordRect.top < visibleTop || wordRect.bottom > visibleBottom) {
                     const wordTopInContent = wordRect.top - stageRect.top + stage.scrollTop;
                     const targetTop = wordTopInContent - (stage.clientHeight * 0.42);
@@ -1096,15 +1159,15 @@
 
         pop.classList.remove('hidden');
         const rect = anchorEl.getBoundingClientRect();
-        const popW = Math.min(window.innerWidth * 0.94, 390);
+        const popW = Math.min(window.innerWidth * 0.94, 400);
         const left = Math.max(10, Math.min(window.innerWidth - popW - 10, rect.left + rect.width / 2 - popW / 2));
-        const spaceBelow = window.innerHeight - rect.bottom - 85;
-        if (spaceBelow >= 210) {
+        const spaceBelow = window.innerHeight - rect.bottom - 95;
+        if (spaceBelow >= 215) {
             pop.style.top = (rect.bottom + 8) + 'px';
             pop.style.bottom = 'auto';
         } else {
             pop.style.top = 'auto';
-            pop.style.bottom = '86px';
+            pop.style.bottom = '92px';
         }
         pop.style.left = left + 'px';
 
@@ -1171,7 +1234,7 @@
         }
     });
 
-    // ==================== 5. BỘ MÁY ĐỌC GIỌNG NÓI + ĐỒNG BỘ PHỤ ĐỀ KARAOKE ====================
+    // ==================== 5. BỘ MÁY ĐỌC GIỌNG NÓI + ĐỒNG BỘ PHỤ ĐỀ KARAOKE (FIXED MOBILE/PC) ====================
     const PERSONAS = [
         { id: 'mia', k: 0, ic: '👧', name: 'Bé Mia', age: 'bé gái', g: 'f', pitch: 1.35, rate: 1.0 },
         { id: 'emma', k: 1, ic: '👩', name: 'Cô Emma', age: 'giọng nữ Mỹ', g: 'f', pitch: 1.08, rate: 1.0 },
@@ -1283,22 +1346,32 @@
             if ($('voiceNow')) $('voiceNow').textContent = `🔊 Đang đọc phụ đề: ${per.ic} ${per.name}`;
 
             const t0 = Date.now();
-            let boundaryFired = false;
+            let lastNativeBoundaryAt = 0;
 
-            let estIdx = 0;
+            // Tính mốc thời gian theo độ dài từng từ để phụ đề chạy khớp tự nhiên trên mọi thiết bị
             const totalChars = Math.max(1, sentenceText.length);
-            const totalEstMs = (totalChars * 68) / rate;
-            const stepMs = Math.max(155, totalEstMs / sentWords.length);
+            const totalEstMs = (totalChars * 66) / rate;
+            let accChars = 0;
+            const wordTimings = sentWords.map(w => {
+                const startFrac = accChars / totalChars;
+                accChars += w.rawWord.length + 1;
+                return { regIdx: w.regIdx, startMs: startFrac * totalEstMs };
+            });
 
             highlightSpeakingWord(sentWords[0].regIdx);
             clearInterval(subtitleFallbackTimer);
             subtitleFallbackTimer = setInterval(() => {
                 if (!isStoryPlaying || token !== playSessionToken) { clearInterval(subtitleFallbackTimer); return; }
-                if (!boundaryFired && estIdx < sentWords.length - 1) {
-                    estIdx++;
-                    highlightSpeakingWord(sentWords[estIdx].regIdx);
+                // Nếu trình duyệt hỗ trợ native word boundary thực sự (có sự kiện trong 500ms gần đây), ưu tiên native
+                if (Date.now() - lastNativeBoundaryAt < 500) return;
+                const elapsed = Date.now() - t0;
+                let activeWord = wordTimings[0];
+                for (let i = 0; i < wordTimings.length; i++) {
+                    if (elapsed >= wordTimings[i].startMs) activeWord = wordTimings[i];
+                    else break;
                 }
-            }, stepMs);
+                if (activeWord) highlightSpeakingWord(activeWord.regIdx);
+            }, 75);
 
             if (window.speechSynthesis && VOICES_EN.length) {
                 const u = new SpeechSynthesisUtterance(sentenceText);
@@ -1308,11 +1381,8 @@
 
                 u.onboundary = e => {
                     if (token !== playSessionToken) return;
-                    if (e.name === 'word' || typeof e.charIndex === 'number') {
-                        if (!boundaryFired) {
-                            boundaryFired = true;
-                            clearInterval(subtitleFallbackTimer);
-                        }
+                    if (e.name === 'word' && typeof e.charIndex === 'number' && e.charIndex > 0) {
+                        lastNativeBoundaryAt = Date.now();
                         let accLen = 0;
                         for (let i = 0; i < sentWords.length; i++) {
                             const wLen = sentWords[i].rawWord.length + 1;
@@ -1441,9 +1511,9 @@
             const card = $('lvlCard' + i);
             if (!card) return;
             if (i === currentToeicLevel) {
-                card.className = 'p-3 rounded-2xl border-4 border-indigo-500 bg-indigo-50/70 text-left transition-all shadow-sm btn-bounce';
+                card.className = 'w-full p-2.5 rounded-2xl border-4 border-indigo-500 bg-indigo-50/80 text-left transition-all shadow-sm btn-bounce';
             } else {
-                card.className = 'p-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-left transition-all btn-bounce';
+                card.className = 'w-full p-2.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-left transition-all btn-bounce';
             }
         });
     }
@@ -2108,6 +2178,7 @@
     let currentKidId = store.get('magicCurrentKid') || 'kid_1';
     let currentSharedQuest = null;
     let sessionTracker = { readStories: new Set(), sentencesPassed: 0, compOk: 0, toeicPassed: 0, gamesPlayed: 0, scoreEarned: 0 };
+    let recentPrizes = [];
 
     function getKidRank(done) {
         let r = CFG.ranks[0];
@@ -2167,11 +2238,11 @@
 
         box.innerHTML = list.map(r => `
             <div class="flex items-center justify-between gap-2 p-2 rounded-xl border-2 ${r.ok ? 'bg-emerald-50 border-emerald-300' : 'bg-white border-amber-200'}">
-                <div class="flex items-center gap-2">
-                    <span class="text-base">${r.ok ? '✅' : r.ic}</span>
-                    <span>${r.n}: <b class="${r.ok ? 'text-emerald-700' : 'text-orange-600'}">${Math.min(r.h, 999)}/${r.d} ${r.u}</b></span>
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-base shrink-0">${r.ok ? '✅' : r.ic}</span>
+                    <span class="truncate">${r.n}: <b class="${r.ok ? 'text-emerald-700' : 'text-orange-600'}">${Math.min(r.h, 999)}/${r.d} ${r.u}</b></span>
                 </div>
-                ${!r.ok ? `<button onclick="setTab('${r.tab}')" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-[11px] font-black">Làm ngay</button>` : ''}
+                ${!r.ok ? `<button onclick="setTab('${r.tab}')" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-[11px] font-black shrink-0">Làm ngay</button>` : ''}
             </div>
         `).join('');
 
@@ -2204,6 +2275,10 @@
             try {
                 const { data } = await db.from('magic_kids').select('*').order('score', { ascending: false });
                 if (data && data.length) cachedKids = data;
+            } catch (e) {}
+            try {
+                const { data: rw } = await db.from('kid_rewards').select('*').order('created_at', { ascending: false }).limit(6);
+                if (rw && rw.length) recentPrizes = rw;
             } catch (e) {}
         }
         renderKidSelector();
@@ -2337,13 +2412,23 @@
     function renderLeaderboard() {
         const sorted = [...cachedKids].sort((a, b) => (b.score || 0) - (a.score || 0));
         $('leaderboardList').innerHTML = sorted.map((k, i) => `
-            <div class="bg-white px-3 py-1.5 rounded-2xl border border-teal-200 shadow-sm flex items-center gap-1.5 ${k.id === currentKidId ? 'ring-2 ring-teal-500' : ''}">
+            <div class="bg-white px-3 py-2 rounded-2xl border border-teal-200 shadow-sm flex items-center gap-1.5 ${k.id === currentKidId ? 'ring-2 ring-teal-500' : ''}">
                 <span>${['🥇', '🥈', '🥉'][i] || '🎗️'}</span>
                 <span class="text-lg">${k.icon}</span>
                 <span class="text-xs font-black text-slate-800">${esc(k.name)}</span>
                 <span class="text-xs font-black text-teal-700">(${k.score || 0}đ)</span>
             </div>
         `).join('');
+
+        const pb = $('prizeBoard');
+        if (pb) {
+            if (recentPrizes.length) {
+                pb.innerHTML = `<div class="text-xs font-black text-teal-800 mb-1.5">🎁 Quà đã quay gần đây:</div>` +
+                    recentPrizes.slice(0, 4).map(r => `<div class="text-xs font-bold bg-white/80 px-3 py-1.5 rounded-xl border border-teal-200 mb-1">🎉 <b>${esc(r.kid_name || 'Học viên')}</b> nhận được: <span class="text-pink-600">${esc(r.prize)}</span></div>`).join('');
+            } else {
+                pb.innerHTML = `<div class="text-[11px] font-bold text-teal-700/80 text-center pt-1">Hoàn thành Nhiệm vụ 6 tiếng để mở lượt Quay Thưởng nhận quà nhé! 🎁</div>`;
+            }
+        }
     }
 
     async function fetchStories() {
@@ -2499,6 +2584,10 @@
                 if (hasReal) {
                     store.del(spinKey);
                     const kid = cachedKids.find(k => k.id === currentKidId);
+                    if (kid) {
+                        recentPrizes.unshift({ kid_name: kid.name, prize });
+                        renderLeaderboard();
+                    }
                     if (db && kid) db.from('kid_rewards').insert([{ kid_id: kid.id, kid_name: kid.name, prize }]).then(() => {}, () => {});
                     updateSessionUI();
                 }
@@ -2507,6 +2596,7 @@
     }
 
     function setTab(tabName) {
+        closePhrasePopover();
         document.querySelectorAll('[data-tab-panel]').forEach(sec => {
             sec.classList.toggle('hid', sec.dataset.tabPanel !== tabName);
         });
@@ -2528,7 +2618,7 @@
         $('themePanel').classList.toggle('hidden');
     });
     document.addEventListener('click', e => { if (!e.target.closest('#themePanel,#themeBtn')) $('themePanel').classList.add('hidden'); });
-    $('me').addEventListener('click', () => { burst(innerWidth - 45, innerHeight - 90, WIN, 8); talk('Trỏ vào từ trong bài đọc để xem nghĩa cụm từ hoặc vào tab 🎓 TOEIC để thi thử ngay nhé! 🚀'); });
+    $('me').addEventListener('click', () => { burst(innerWidth - 45, innerHeight - 90, WIN, 8); talk('Chạm vào từ trong bài đọc để xem nghĩa cụm từ hoặc vào tab 🎓 TOEIC để thi thử ngay nhé! 🚀'); });
 
     // ==================== KHỞI TẠO BAN ĐẦU ====================
     document.addEventListener('DOMContentLoaded', () => {
