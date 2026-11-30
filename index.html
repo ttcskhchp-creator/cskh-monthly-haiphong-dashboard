@@ -687,6 +687,15 @@
     <!-- Embedded Common Words Dictionary -->
     <script type="text/plain" id="wlEmbedded">a an the and or but so if of to in on at by for with from as is are was were be been am do does did have has had will would can could should may might must not no yes it its he she we they you i me my your his her our their them him us this that these those here there what when where who why how which all any some many much more most very too also just only then than now up down out over under again once one two three four five six seven eight nine ten eleven twelve twenty thirty hundred thousand first second third last next dog cat rabbit bear fox wolf lion tiger elephant monkey duck horse cow pig sheep frog turtle butterfly bee bird fish mouse dragon snake owl deer chicken hen rooster goat donkey squirrel crab whale dolphin shark parrot goose geese puppy kitten lamb calf bull ox camel zebra giraffe hippo kangaroo koala panda penguin eagle hawk crow swan pigeon ant spider ladybug worm snail beetle fly mosquito cricket tortoise lizard crocodile alligator octopus jellyfish seal otter beaver hedgehog bat bunny pony cub fawn foal tadpole insect animal pet hunter farmer teacher doctor nurse baker cook driver pilot sailor soldier fisherman shepherd miner builder painter singer dancer police policeman fireman worker captain merchant student knight wizard witch fairy giant king queen prince princess elf troll ogre mermaid pirate robber thief villager neighbor stranger guard servant mother father mom dad mum brother sister grandma grandpa grandmother grandfather uncle aunt cousin son daughter baby child children boy girl man woman people family friend friends husband wife twin head hair face eye eyes ear ears nose mouth lip lips tooth teeth tongue neck shoulder arm arms elbow hand hands finger fingers thumb chest back stomach belly leg legs knee foot feet toe toes skin bone heart blood voice tail wing wings feather feathers fur paw paws claw horn beak apple banana orange grape lemon peach pear cherry berry strawberry melon mango pineapple coconut carrot potato tomato onion garlic corn pea bean rice bread butter cheese egg eggs milk water juice tea coffee sugar salt honey candy chocolate cake cookie pie pizza soup salad sandwich meat beef pork sausage jam cream ice breakfast lunch dinner supper snack meal food dish plate bowl cup glass spoon fork knife bottle basket bag box tree trees flower flowers grass leaf leaves branch root seed forest wood woods jungle garden field meadow farm hill mountain valley river lake pond sea ocean beach sand shore island cave rock stone mud path road bridge street village town city castle palace tower house home room kitchen bedroom bathroom door window wall floor roof stairs barn shed hut cottage tent market shop store school class library hospital church park playground zoo yard fence gate well fountain sun moon star stars sky cloud clouds rain snow wind storm thunder lightning rainbow fog fire smoke light shadow day night morning afternoon evening noon midnight today tomorrow yesterday week month year season spring summer autumn winter weather hot cold warm cool wet dry red blue green yellow pink purple black white brown gray grey gold golden silver colorful bright dark big small little large huge tiny tall short long wide narrow fat thin heavy fast slow quick old new young good bad great best better worse nice kind gentle fierce brave scared afraid happy sad angry hungry thirsty tired sleepy lazy busy clever smart wise silly foolish greedy rich poor lonely proud shy polite rude friendly lovely beautiful pretty ugly strong weak sweet sour bitter fresh clean dirty empty full soft hard rough smooth sharp loud quiet noisy safe dangerous magic magical wonderful terrible amazing special secret strange funny sick healthy hurt go goes went gone going come came coming see saw seen look looked watch watched hear heard listen listened say said tell told ask asked answer answered call called shout shouted whisper whispered cry cried laugh laughed smile smiled sing sang song dance danced play played run ran walk walked jump jumped climb climbed swim swam flew crawl hop skip kick throw threw catch caught push pushed pull pulled carry carried hold held give gave take took bring brought put got get make made build built break broke open opened close closed cut fix fixed wash washed cooked bake baked eat ate drink drank sleep slept wake woke dream dreamed sit sat stand stood lie lay fall fell hide hid seek found find lose lost win won try tried help helped want wanted need needed like liked love loved hate hope hoped wish wished think thought know knew learn learned teach taught read write wrote draw drew paint count meet met visit visited live lived work worked rest wait waited stop stopped start started begin began end ended finish finished leave left stay stayed return returned follow followed chase chased share shared forget forgot remember remembered feel felt touch touched taste smell pick picked plant planted grow grew dig dug fill filled pour poured wear wore dress rescue rescued save saved trick tricked promise promised warn warned agree agreed marry married sell sold buy bought pay paid suddenly finally quickly slowly quietly loudly happily sadly bravely carefully gently softly always never often sometimes soon later early together alone away near far inside outside above below behind between around across along through into onto toward beside beyond upon twice book books page story tale letter word words name picture paper pencil pen crayon desk chair table bed pillow blanket lamp clock mirror toy toys ball doll kite bike bicycle car bus train boat ship plane airplane rocket wagon cart wheel rope ladder key lock bucket broom hat cap shirt skirt pants shoes shoe boots socks coat jacket scarf gloves glasses ring crown sword shield treasure coin coins jewel diamond map flag drum bell candle torch adventure journey trip spell wand potion mystery danger trouble problem idea plan lesson game party gift present birthday holiday festival music sound noise joy fun fear courage kindness truth luck chance reason moment time sort part piece side top bottom middle edge corner line circle square shape number size please thank thanks sorry hello hi goodbye bye oh hey wow okay welcome greed amazed kingdom monster alive shiny valuable world desert mice woodcutter monday tuesday wednesday thursday friday saturday sunday weekend dawn sunset jelly holy july lily speed breed indeed says keep kept let every each other another because after before while during without about everyone everything something nothing someone anyone both either neither same different important lives chapter title don't can't it's i'm i'll i've that's let's didn't isn't he's she's we're they're you're won't wasn't couldn't wouldn't there's what's who's company office manager meeting client schedule budget project report contract invoice delivery order customer service flight hotel airport ticket reservation station passenger luggage departure arrival delay policy safety equipment quality maintenance problem solution issue result success goal plan team staff colleague department salary bonus training skill experience application interview resume position candidate proposal deadline presentation employee employer organization survey feedback purchase</script>
 
+    <!-- AI Speech-to-Text Engine (Whisper Tiny English - Chạy trực tiếp trên trình duyệt, chấm phát âm từng từ) -->
+    <script type="module">
+        import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
+        env.allowLocalModels = false;
+        env.useBrowserCache = true;
+        window.__whisperPipelineFactory = pipeline;
+        window.__whisperReadyLib = true;
+    </script>
+
     <script>
     // ==================== 1. CẤU HÌNH SUPABASE & HỆ THỐNG LƯU TRỮ ====================
     // Nếu đổi dự án Supabase mới, chỉ cần thay 2 dòng dưới đây bằng Project URL và anon public key mới:
@@ -1864,27 +1873,96 @@
     $('kidWordSearch').addEventListener('click', lookupWordOrPhrase);
     $('kidWordInput').addEventListener('keydown', e => { if (e.key === 'Enter') lookupWordOrPhrase(); });
 
-    // ==================== 8. HỆ THỐNG MICRO & THU ÂM KÉP CHỐNG CHẶN (V13 DUAL-ENGINE) ====================
+    // ==================== 8. HỆ THỐNG THU ÂM & CHẤM ĐIỂM PHÁT ÂM AI CHUẨN XÁC (V14 WHISPER + ASR) ====================
     const UA = navigator.userAgent || '';
     const IS_IOS = /iP(hone|ad|od)/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const IS_INAPP = /FBAN|FBAV|FB_IAB|Instagram|Zalo|Line\/|MicroMessenger|Messenger|; wv\)/i.test(UA);
     const getSpeechRecClass = () => window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    // Chế độ micro: 'auto' (ưu tiên nhận chữ AI, tự chuyển thu âm sóng âm nếu trình duyệt chặn), 'asr' (nhận chữ AI), 'rec' (thu âm sóng âm)
-    let preferredMicEngine = store.get('magicMicEngine') || 'auto';
-    let asrBrokenOnDevice = false;
+    // 'whisper' (Thu âm + AI Whisper chấm từng từ - chạy mọi điện thoại), 'asr' (Nhận giọng trình duyệt), 'auto' (Tự động)
+    let preferredMicEngine = store.get('magicMicEngine') || 'whisper';
+    let whisperTranscriber = null;
+    let whisperLoadingPromise = null;
 
     const MIC_HELP = {
         'not-allowed': IS_IOS
             ? '🔒 Micro đang bị chặn. Vào Cài đặt > Safari > Micrô chọn Cho phép (hoặc chạm "aA" trên thanh địa chỉ > Cài đặt trang web), rồi tải lại trang.'
-            : '🔒 Micro đang bị chặn quyền. Chạm biểu tượng ổ khóa 🔒 (hoặc cài đặt trang) trên thanh địa chỉ Chrome, bật Cho phép Micrô rồi thử lại.',
-        'service-not-allowed': '⚙️ Trình duyệt này chặn dịch vụ nhận chữ trực tuyến. Hệ thống đã tự chuyển sang Thu âm sóng âm để bạn luyện đọc bình thường.',
+            : '🔒 Micro đang bị chặn quyền. Chạm biểu tượng ổ khóa 🔒 cạnh thanh địa chỉ trình duyệt, bật Cho phép Micrô rồi thử lại.',
+        'service-not-allowed': '⚙️ Trình duyệt này chặn dịch vụ nhận chữ của Google. Hãy dùng chế độ "🤖 AI Whisper (Chấm từng từ)" để chấm phát âm chuẩn xác.',
         'audio-capture': '🎤 Không tìm thấy micro hoặc micro đang bận (cuộc gọi/Zalo/ghi âm khác). Hãy tắt ứng dụng khác rồi thử lại.',
-        'network': '📶 Nhận diện chữ tiếng Anh cần mạng Internet ổn định. Bạn có thể dùng chế độ Thu âm sóng âm ngay bên dưới.',
-        'language-not-supported': '🌐 Máy chưa cài gói nhận giọng tiếng Anh. Hệ thống đã tự bật chế độ Thu âm sóng âm.',
-        'no-start': '⏳ Trình duyệt không khởi động được bộ nhận chữ trực tiếp. Hệ thống tự chuyển sang Thu âm sóng âm.',
-        'unsupported': '📵 Trình duyệt này không hỗ trợ nhận chữ trực tiếp — đang dùng Thu âm sóng âm.'
+        'network': '📶 Cần kết nối mạng để tải bộ AI chấm phát âm (chỉ tải 1 lần đầu, sau đó lưu vĩnh viễn trên máy).',
+        'language-not-supported': '🌐 Máy chưa bật gói giọng tiếng Anh hệ thống — đang dùng AI Whisper.',
+        'no-start': '⏳ Bộ nhận giọng trình duyệt không phản hồi — đang dùng AI Whisper.',
+        'unsupported': '📵 Trình duyệt không hỗ trợ WebAudio/Micro.'
     };
+
+    // Chuyển đổi Blob ghi âm (webm/mp4/ogg) sang Float32Array 16kHz chuẩn đầu vào cho AI Whisper
+    async function audioBlobTo16kFloat32(blob) {
+        const arrayBuf = await blob.arrayBuffer();
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AC();
+        const decoded = await ctx.decodeAudioData(arrayBuf);
+        let float32;
+        if (decoded.sampleRate === 16000) {
+            float32 = decoded.getChannelData(0);
+        } else {
+            const targetLen = Math.max(1, Math.ceil(decoded.duration * 16000));
+            const offline = new OfflineAudioContext(1, targetLen, 16000);
+            const src = offline.createBufferSource();
+            src.buffer = decoded;
+            src.connect(offline.destination);
+            src.start(0);
+            const rendered = await offline.startRendering();
+            float32 = rendered.getChannelData(0);
+        }
+        try { await ctx.close(); } catch (e) {}
+        return float32;
+    }
+
+    // Nạp mô hình AI Whisper tiếng Anh (tự lưu cache trình duyệt sau lần tải đầu tiên)
+    async function getWhisperTranscriber(onProgress) {
+        if (whisperTranscriber) return whisperTranscriber;
+        if (whisperLoadingPromise) return whisperLoadingPromise;
+
+        whisperLoadingPromise = (async () => {
+            let factory = window.__whisperPipelineFactory;
+            if (!factory) {
+                const mod = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+                mod.env.allowLocalModels = false;
+                mod.env.useBrowserCache = true;
+                factory = mod.pipeline;
+                window.__whisperPipelineFactory = factory;
+            }
+            const pipe = await factory('automatic-speech-recognition', 'Xenova/whisper-tiny.en', {
+                quantized: true,
+                progress_callback: info => {
+                    if (!onProgress || !info) return;
+                    if (info.status === 'progress' && typeof info.progress === 'number') {
+                        onProgress(Math.round(info.progress));
+                    } else if (info.status === 'ready') {
+                        onProgress(100);
+                    }
+                }
+            });
+            whisperTranscriber = pipe;
+            return pipe;
+        })();
+
+        try {
+            return await whisperLoadingPromise;
+        } catch (err) {
+            whisperLoadingPromise = null;
+            throw err;
+        }
+    }
+
+    async function transcribeBlobWithWhisper(blob, onProgress) {
+        const pipe = await getWhisperTranscriber(onProgress);
+        const audio16k = await audioBlobTo16kFloat32(blob);
+        const out = await pipe(audio16k, { chunk_length_s: 30, stride_length_s: 5, return_timestamps: false });
+        const raw = (out && out.text ? out.text : '').replace(/\[.*?\]|\(.*?\)/g, ' ').replace(/\s+/g, ' ').trim();
+        return raw;
+    }
 
     // Bảng từ đồng âm & biến thể phát âm tiếng Anh
     const HOMO_GROUPS = 'to,too,two|no,know|write,right,rite|see,sea|be,bee|by,buy,bye|for,four,fore|hear,here|new,knew|one,won|son,sun|their,there,theyre|your,youre|whole,hole|wood,would|meet,meat|mail,male|tail,tale|sail,sale|pair,pear,pare|bear,bare|dear,deer|flower,flour|hair,hare|read,red,reed|road,rode|sight,site|steal,steel|wait,weight|way,weigh|weak,week|wear,where,were|which,witch|break,brake|blue,blew|eight,ate|night,knight|nose,knows|not,knot|plain,plane|peace,piece|rain,reign|ring,wring|some,sum|stair,stare|toe,tow|waist,waste|aunt,ant|aloud,allowed|berry,bury|cell,sell|fair,fare|feet,feat|fur,fir|flea,flee|great,grate|hi,high|hour,our|need,knead|made,maid|main,mane|pain,pane|peak,peek|role,roll|root,route|scene,seen|seem,seam|so,sew,sow|sole,soul|steak,stake|tea,tee|tide,tied|vain,vein|whale,wail|wine,whine|eye,i|sent,scent,cent|pour,pore,poor|bored,board|die,dye|heard,herd|him,hymn|horse,hoarse|pray,prey|real,reel|rap,wrap|sauce,source|shore,sure|soar,sore|story,storey|sweet,suite|team,teem|tear,tier|throne,thrown|time,thyme|weather,whether|then,than|cant,cannot|dont,donot|its,itis|thats,thatis|lets,letus|im,iam|ill,iwill|youre,youare|were,weare|theyre,theyare|hes,heis|shes,sheis|whats,whatis|gonna,goingto|wanna,wantto|gotta,gottato|goose,goods|market,markit|golden,goldin';
@@ -2034,7 +2112,7 @@
         }
     }
 
-    // Engine 1: Nhận diện giọng nói trực tiếp SpeechRecognition (1 phiên duy nhất trong user-gesture, không restart nền gây lỗi)
+    // Engine 1: Nhận diện giọng nói trình duyệt (Web Speech API)
     function startSpeechListener(o) {
         abortActiveMic();
         try { stopAudio(); } catch (e) {}
@@ -2043,7 +2121,7 @@
         let rec = null, done = false, ready = false, stopping = false;
         let tStart = 0, iv = null, gto = null, lastErr = '';
         let finalTranscript = '', interimTranscript = '', alts = [], resolve;
-        let lastAct = Date.now(), gotAnyEvent = false;
+        let lastAct = Date.now();
         const hardCap = o.manual ? 120000 : 60000;
         let maxMs = o.manual ? 120000 : o.maxMs;
         const pr = new Promise(r => resolve = r);
@@ -2063,15 +2141,13 @@
             if (activeMicCtl === ctl) activeMicCtl = null;
             const t = fullText();
             const durationMs = tStart ? (Date.now() - tStart) : 0;
-            // Nếu SpeechRecognition tự sập dưới 1.2 giây mà không thu được chữ nào -> báo fastFail để tự chuyển sang Thu âm sóng âm
-            const fastFail = !stopping && !t && durationMs < 1200;
+            const fastFail = !stopping && !t && durationMs < 1500;
             resolve({
                 text: t,
                 alts: alts.length ? alts : (t ? [t] : []),
                 reason: reason === 'ok' && !t ? 'silence' : reason,
                 err: lastErr,
-                fastFail,
-                durationMs
+                fastFail
             });
         };
 
@@ -2091,7 +2167,6 @@
         const markReady = () => {
             if (ready) return;
             ready = true;
-            gotAnyEvent = true;
             tStart = Date.now();
             o.onReady && o.onReady();
             iv = setInterval(() => {
@@ -2119,7 +2194,6 @@
             rec = new SRClass();
             rec.lang = 'en-US';
             rec.interimResults = true;
-            // Giữ 1 phiên liên tục duy nhất trong suốt lần bấm nút của người dùng
             rec.continuous = true;
             rec.maxAlternatives = 5;
 
@@ -2180,7 +2254,7 @@
         return ctl;
     }
 
-    // Engine 2: Thu âm thực tế MediaRecorder + Phân tích sóng âm & nhịp âm tiết (Chạy 100% trên mọi điện thoại/trình duyệt)
+    // Engine 2: Thu âm thực tế MediaRecorder (Trả về cả Audio Blob + URL + thời lượng giọng nói)
     function startAudioRecorder(o) {
         const AC = window.AudioContext || window.webkitAudioContext;
         const ac = AC ? new AC() : null;
@@ -2216,21 +2290,23 @@
             const buf = an ? new Uint8Array(an.fftSize) : null;
             const t0 = Date.now();
             let voiced = 0, last = t0, floor = 0, n = 0, peakLevel = 0;
-            let syllableBursts = 0, inBurst = false;
 
             return await new Promise(res => {
                 const fin = async () => {
                     if (stopped) return;
                     stopped = true;
                     clearInterval(iv);
-                    let url = '';
+                    let url = '', blob = null;
                     if (mr && mr.state !== 'inactive') {
                         await new Promise(r => { mr.onstop = r; try { mr.stop(); } catch (e) { r(); } });
                     }
-                    if (chunks.length) url = URL.createObjectURL(new Blob(chunks, { type: mime || 'audio/webm' }));
+                    if (chunks.length) {
+                        blob = new Blob(chunks, { type: mime || 'audio/webm' });
+                        url = URL.createObjectURL(blob);
+                    }
                     stream.getTracks().forEach(t => t.stop());
                     try { ac && ac.close(); } catch (e) {}
-                    res({ ok: true, url, voicedMs: voiced, totalMs: Date.now() - t0, peakLevel, syllableBursts });
+                    res({ ok: true, url, blob, voicedMs: voiced, totalMs: Date.now() - t0, peakLevel });
                 };
                 stopFn = fin;
                 const iv = setInterval(() => {
@@ -2252,9 +2328,6 @@
                         if (rms > thresh) {
                             voiced += now - last;
                             lastVoice = now;
-                            if (!inBurst) { inBurst = true; syllableBursts++; }
-                        } else {
-                            inBurst = false;
                         }
                     }
                     last = now;
@@ -2311,11 +2384,9 @@
 
     const isManualMic = () => store.get('magicMicManual') === '1';
     const maxMsForWords = count => Math.min(45000, Math.max(15000, count * 900 + 7000));
-    const shouldUseRecorderDirectly = () => preferredMicEngine === 'rec' || asrBrokenOnDevice || !getSpeechRecClass() || IS_INAPP;
 
     window.setMicEngineMode = mode => {
         preferredMicEngine = mode;
-        if (mode === 'asr') asrBrokenOnDevice = false;
         store.set('magicMicEngine', mode);
         generateSentenceChallenge();
     };
@@ -2329,22 +2400,23 @@
         }
         document.querySelectorAll('.sentence-item').forEach(it => it._ctl && it._ctl.kill());
         const chosen = shuf(allStorySentences).slice(0, Math.min(3, allStorySentences.length));
-        const recDirect = shouldUseRecorderDirectly();
 
         const toolbar = `
             <div class="bg-white/95 p-3 rounded-2xl border border-emerald-200 text-xs font-bold text-slate-700 space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5">
-                        <span class="text-emerald-800 font-black">Chế độ Micro:</span>
+                        <span class="text-emerald-800 font-black">Bộ chấm phát âm:</span>
                         <select onchange="setMicEngineMode(this.value)" class="border-2 border-emerald-300 rounded-xl px-2 py-1 text-xs font-black bg-emerald-50 text-emerald-900">
-                            <option value="auto" ${preferredMicEngine === 'auto' ? 'selected' : ''}>⚡ Tự động (AI + Sóng âm)</option>
-                            <option value="rec" ${preferredMicEngine === 'rec' ? 'selected' : ''}>🎙️ Thu âm sóng âm (Mọi máy)</option>
-                            <option value="asr" ${preferredMicEngine === 'asr' ? 'selected' : ''}>🎤 Nhận chữ AI trực tiếp</option>
+                            <option value="whisper" ${preferredMicEngine === 'whisper' ? 'selected' : ''}>🤖 AI Whisper (Thu âm & Chấm từng từ)</option>
+                            <option value="asr" ${preferredMicEngine === 'asr' ? 'selected' : ''}>🎤 Trình duyệt nhận giọng trực tiếp</option>
                         </select>
                     </div>
                     <button type="button" onclick="runMicDiagnosticTest()" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl font-black text-xs shadow-sm btn-bounce">
-                        🧪 Kiểm tra Micro
+                        🧪 Kiểm tra Micro & AI
                     </button>
+                </div>
+                <div class="text-[11px] text-slate-500">
+                    💡 Sau khi chấm điểm, <b>chạm vào từ màu đỏ</b> trong câu để nghe phát âm chuẩn của riêng từ đó!
                 </div>
                 <label class="flex items-center gap-1.5 cursor-pointer text-[11px] text-slate-600">
                     <input type="checkbox" ${isManualMic() ? 'checked' : ''} onchange="store.set('magicMicManual', this.checked ? '1' : '0')" class="w-4 h-4 accent-emerald-600">
@@ -2354,19 +2426,23 @@
             <div id="micTestBox" class="hid"></div>
         `;
 
-        area.innerHTML = toolbar + chosen.map((s, idx) => buildSentenceCardHTML(s, idx, recDirect)).join('');
+        area.innerHTML = toolbar + chosen.map((s, idx) => buildSentenceCardHTML(s, idx)).join('');
     }
 
-    function buildSentenceCardHTML(s, idx, recDirect = shouldUseRecorderDirectly()) {
+    function buildSentenceCardHTML(s, idx) {
         const enc = encodeURIComponent(s);
-        const wordSpans = s.split(/\s+/).map(w => `<span>${esc(w)}</span>`).join(' ');
-        const btnLabel = recDirect ? '🎙️ Thu âm nói' : '🎤 Bé nói';
+        // Mỗi từ trong câu đều bấm được để nghe phát âm chuẩn của riêng từ đó
+        const wordSpans = s.split(/\s+/).map(w => {
+            const cleanW = w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, '');
+            return `<span data-w="${esc(cleanW)}" onclick="event.stopPropagation();if(this.dataset.w)speakOneShot(this.dataset.w,0.75)" title="Chạm để nghe từ này" class="cursor-pointer hover:underline">${esc(w)}</span>`;
+        }).join(' ');
+        const btnLabel = preferredMicEngine === 'asr' ? '🎤 Bé nói' : '🎙️ Thu âm chấm điểm';
         return `
             <div class="bg-white p-3 rounded-2xl border-2 border-emerald-200 shadow-sm sentence-item" data-sent="${enc}" data-idx="${idx}">
                 <div class="flex flex-wrap justify-between items-center gap-1.5 mb-2">
                     <div class="flex items-center gap-1.5">
                         <span class="text-emerald-800 font-black text-xs">Câu ${idx + 1}:</span>
-                        <span class="mic-pct-badge hidden px-2 py-0.5 rounded-full text-[11px] font-black bg-slate-100 text-slate-700">Khớp: 0%</span>
+                        <span class="mic-pct-badge hidden px-2 py-0.5 rounded-full text-[11px] font-black bg-slate-100 text-slate-700">Chưa chấm</span>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
                         <button onclick="speakOneShot(decodeURIComponent('${enc}'), 0.82)" class="px-2.5 py-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-black rounded-xl btn-bounce">🔊 Nghe mẫu</button>
@@ -2377,7 +2453,7 @@
                 <p class="sent-text text-slate-800 text-sm md:text-base font-bold leading-relaxed mb-1.5 italic">"${wordSpans}"</p>
                 <div class="mic-cd hid"></div>
                 <div class="mic-live text-xs text-indigo-700 font-bold min-h-[16px]"></div>
-                <div class="sent-fb text-xs text-slate-500 mt-1">Nghe mẫu rồi bấm <b>"${btnLabel}"</b> để đọc và chấm điểm % nhé!</div>
+                <div class="sent-fb text-xs text-slate-500 mt-1">Nghe mẫu rồi bấm <b>"${btnLabel}"</b> — AI sẽ nghe và kiểm tra từng từ bạn đọc!</div>
             </div>
         `;
     }
@@ -2395,29 +2471,52 @@
         item.replaceWith(tmp.firstElementChild);
     }
 
-    function switchCardToRecorderFallback(btn) {
-        const item = btn.closest('.sentence-item');
-        if (!item) return;
-        item.dataset.forceRec = '1';
-        const goBtn = item.querySelector('.mic-go');
-        if (goBtn) {
-            goBtn.textContent = '🎙️ Thu âm nói';
-            goBtn.click();
-        }
-    }
-
-    function updateLiveWordHighlights(item, sentence, heardText) {
-        const sc = scoreSentenceMatch(sentence, [heardText]);
-        item.querySelectorAll('.sent-text span').forEach((sp, i) => {
-            sp.className = sc.marks[i] ? 'ok' : '';
-        });
+    // Hiển thị kết quả chấm điểm từ bất kỳ engine nào (Whisper AI hoặc Web Speech)
+    function applyPronunciationGrading(item, btn, sentence, heardTexts, audioUrl = '') {
+        const fb = item.querySelector('.sent-fb');
         const badge = item.querySelector('.mic-pct-badge');
+        const wordCount = sentence.split(/\s+/).length;
+        const sc = scoreSentenceMatch(sentence, heardTexts);
+
+        item.querySelectorAll('.sent-text span').forEach((sp, i) => {
+            sp.className = 'cursor-pointer hover:underline ' + (sc.marks[i] ? 'ok' : 'bad');
+        });
+
+        const missedWords = sentence.split(/\s+/).filter((_, i) => !sc.marks[i]).map(w => w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, '')).filter(Boolean);
+        const threshold = wordCount >= 10 ? 60 : 65;
+
         if (badge) {
             badge.classList.remove('hidden');
-            badge.textContent = `Đang khớp: ${sc.pct}% (${sc.matchedWords}/${sc.totalWords} từ)`;
-            badge.className = `mic-pct-badge px-2 py-0.5 rounded-full text-[11px] font-black ${sc.pct >= 60 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
+            badge.textContent = `Chuẩn xác: ${sc.pct}% (${sc.matchedWords}/${sc.totalWords} từ)`;
+            badge.className = `mic-pct-badge px-2.5 py-0.5 rounded-full text-[11px] font-black ${sc.pct >= threshold ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
         }
-        return sc;
+
+        const audioPlayerHTML = audioUrl ? `<audio controls src="${audioUrl}" class="w-full h-9 my-1.5"></audio>` : '';
+        const heardLine = `<div class="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 my-1">👂 <b>AI nghe bạn đọc là:</b> <i>"${esc(sc.heard || '(Không rõ chữ tiếng Anh)')}"</i></div>`;
+
+        if (sc.pct >= threshold) {
+            fb.innerHTML = `
+                <div class="text-emerald-700 font-black">🎉 Đọc chuẩn ${sc.pct}% (${sc.matchedWords}/${sc.totalWords} từ)! (+10đ)</div>
+                ${heardLine}
+                ${missedWords.length ? `<div class="text-amber-700">💡 Có thể luyện thêm từ: <b>${missedWords.map(esc).join(', ')}</b> (chạm vào từ đỏ ở trên để nghe mẫu)</div>` : ''}
+                ${audioPlayerHTML}
+            `;
+            if (!item.dataset.done) {
+                item.dataset.done = '1';
+                sessionTracker.sentencesPassed++;
+                sessionTracker.scoreEarned += 10;
+                updateSessionUI();
+                burst(...ctr(), WIN, 12);
+                talk(`Phát âm chuẩn ${sc.pct}%! Cộng +10 điểm nhiệm vụ! 👏`);
+            }
+        } else {
+            fb.innerHTML = `
+                <div class="text-rose-600 font-black">📊 Độ chuẩn xác: ${sc.pct}% (${sc.matchedWords}/${sc.totalWords} từ) — cần đạt ≥ ${threshold}%.</div>
+                ${heardLine}
+                ${missedWords.length ? `<div class="text-rose-700">🔴 <b>Từ phát âm chưa chuẩn:</b> ${missedWords.slice(0, 8).map(esc).join(', ')} <i>(Chạm vào từ đỏ ở trên để nghe đọc mẫu rồi thử lại!)</i></div>` : ''}
+                ${audioPlayerHTML}
+            `;
+        }
     }
 
     async function recordSentenceCheck(btn, enc) {
@@ -2433,125 +2532,59 @@
         const live = item.querySelector('.mic-live');
         const badge = item.querySelector('.mic-pct-badge');
         const cdu = makeCountdownUI(item.querySelector('.mic-cd'));
-        const useRec = shouldUseRecorderDirectly() || item.dataset.forceRec === '1';
-        const idleLabel = useRec ? '🎙️ Thu âm nói' : '🎤 Bé nói';
 
         cdu.manual = manual;
         live.textContent = '';
-        item.querySelectorAll('.sent-text span').forEach(sp => { sp.className = ''; });
+        item.querySelectorAll('.sent-text span').forEach(sp => { sp.className = 'cursor-pointer hover:underline'; });
 
-        if (useRec) {
-            return runRecorderFallbackMode(item, btn, sentence, maxMs, fb, live, badge, cdu, manual);
-        }
+        // Chế độ Web Speech trực tiếp (chỉ dùng khi người dùng chủ động chọn 'asr')
+        if (preferredMicEngine === 'asr' && getSpeechRecClass() && !IS_INAPP) {
+            const idleLabel = '🎤 Bé nói';
+            setMicBtnState(btn, true, idleLabel);
+            fb.innerHTML = '<span class="text-slate-600">⏳ Đang bật micro...</span>';
 
-        setMicBtnState(btn, true, idleLabel);
-        fb.innerHTML = '<span class="text-slate-600">⏳ Đang kết nối micro...</span>';
+            const ctl = startSpeechListener({
+                maxMs,
+                manual,
+                extend: !manual,
+                done: manual ? null : t => scoreSentenceMatch(sentence, [t]).pct >= 94,
+                onReady: () => {
+                    fb.innerHTML = '<span class="text-emerald-700 font-black">🟢 Micro ĐÃ BẬT! Mời bạn đọc to cả câu!</span>';
+                    cdu.show();
+                },
+                onTick: (l, t, e) => cdu.tick(l, t, e),
+                onText: t => { live.textContent = `👂 Đang nghe: "${t}"`; }
+            });
+            item._ctl = ctl;
+            const r = await ctl.promise;
+            item._ctl = null;
+            cdu.hide();
+            setMicBtnState(btn, false, idleLabel);
+            live.textContent = '';
 
-        let lastDomRenderAt = 0;
-
-        const ctl = startSpeechListener({
-            maxMs,
-            manual,
-            extend: !manual,
-            done: manual ? null : t => scoreSentenceMatch(sentence, [t]).pct >= 94,
-            onPrep: m => { fb.innerHTML = `<span class="text-slate-600">${m}</span>`; },
-            onReady: () => {
-                fb.innerHTML = manual
-                    ? '<span class="text-emerald-700 font-black">🟢 Micro ĐÃ BẬT! Đọc xong bấm ⏹️ Xong rồi.</span>'
-                    : '<span class="text-emerald-700 font-black">🟢 Micro ĐÃ BẬT! Hãy đọc to cả câu nào!</span>';
-                cdu.show();
-            },
-            onVoiceDetected: () => {
-                if (Date.now() - lastDomRenderAt > 250) {
-                    fb.innerHTML = '<span class="text-pink-600 font-black">🎙️ Đang nhận giọng nói của bạn...</span>';
-                }
-            },
-            onTick: (l, t, e) => cdu.tick(l, t, e),
-            onExtend: () => {
-                fb.innerHTML = '<span class="text-emerald-600 font-black">✨ Bạn đang đọc nên hệ thống tự cộng thêm thời gian!</span>';
-            },
-            onFinishing: () => {
-                fb.innerHTML = '<span class="text-slate-500">⏳ Đang tính điểm %...</span>';
-            },
-            onText: t => {
-                live.textContent = `👂 Đang nghe: "${t}"`;
-                const now = Date.now();
-                if (now - lastDomRenderAt >= 180) {
-                    lastDomRenderAt = now;
-                    updateLiveWordHighlights(item, sentence, t);
-                }
+            if (r.reason === 'stopped') return;
+            if (r.reason === 'error' || r.fastFail) {
+                preferredMicEngine = 'whisper';
+                store.set('magicMicEngine', 'whisper');
+                showToast('Trình duyệt hạn chế nhận giọng trực tiếp — đang dùng AI Whisper! 🤖', 'warning');
+                return recordSentenceCheck(btn, enc);
             }
-        });
-
-        item._ctl = ctl;
-        const r = await ctl.promise;
-        item._ctl = null;
-        cdu.hide();
-        setMicBtnState(btn, false, idleLabel);
-
-        if (r.reason === 'stopped') return;
-        live.textContent = '';
-
-        // Nếu trình duyệt/ROM điện thoại (VD: MIUI/WebView) chặn hoặc tự ngắt SpeechRecognition ngay lập tức -> TỰ ĐỘNG chuyển sang Thu âm sóng âm!
-        if (r.reason === 'error' || r.fastFail) {
-            if (r.err !== 'not-allowed' && r.err !== 'audio-capture') {
-                asrBrokenOnDevice = true;
-                item.dataset.forceRec = '1';
-                showToast('Trình duyệt chặn nhận chữ trực tiếp — tự chuyển sang Thu âm sóng âm 🎙️', 'warning');
-                return runRecorderFallbackMode(item, btn, sentence, maxMs, fb, live, badge, cdu, manual);
-            }
-            fb.innerHTML = `<div class="text-rose-600 font-bold">${MIC_HELP[r.err] || MIC_HELP['not-allowed']}</div>`;
+            applyPronunciationGrading(item, btn, sentence, [...r.alts, r.text], '');
             return;
         }
 
-        if (r.reason === 'silence') {
-            if (badge) {
-                badge.classList.remove('hidden');
-                badge.textContent = 'Chưa nghe thấy giọng (0%)';
-                badge.className = 'mic-pct-badge px-2 py-0.5 rounded-full text-[11px] font-black bg-rose-100 text-rose-700';
-            }
-            fb.innerHTML = `<span class="text-amber-700">🙉 Hết thời gian mà chưa nhận được tiếng nói (0%). Hãy đọc to hơn hoặc <button onclick="switchCardToRecorderFallback(this)" class="underline text-sky-700 font-black">chuyển sang Thu âm sóng âm</button>.</span>`;
-            return;
-        }
-
-        const sc = scoreSentenceMatch(sentence, [...r.alts, r.text]);
-        item.querySelectorAll('.sent-text span').forEach((sp, i) => {
-            sp.className = sc.marks[i] ? 'ok' : 'bad';
-        });
-        const missedWords = sentence.split(/\s+/).filter((_, i) => !sc.marks[i]).slice(0, 8).map(esc).join(', ');
-        const threshold = wordCount >= 10 ? 58 : 62;
-
-        if (badge) {
-            badge.classList.remove('hidden');
-            badge.textContent = `Khớp: ${sc.pct}% (${sc.matchedWords}/${sc.totalWords} từ)`;
-            badge.className = `mic-pct-badge px-2 py-0.5 rounded-full text-[11px] font-black ${sc.pct >= threshold ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
-        }
-
-        if (sc.pct >= threshold) {
-            fb.innerHTML = `<span class="text-emerald-700 font-black">🎉 Tuyệt vời! Khớp ${sc.pct}% (${sc.matchedWords}/${sc.totalWords} từ) • Máy nghe: "${esc(sc.heard)}" (+10đ)</span>`;
-            if (!item.dataset.done) {
-                item.dataset.done = '1';
-                sessionTracker.sentencesPassed++;
-                sessionTracker.scoreEarned += 10;
-                updateSessionUI();
-                burst(...ctr(), WIN, 12);
-                talk(`Phát âm chuẩn ${sc.pct}%! Cộng +10 điểm nhiệm vụ! 👏`);
-            }
-        } else {
-            fb.innerHTML = `<span class="text-amber-700">📊 Khớp <b>${sc.pct}%</b> (${sc.matchedWords}/${sc.totalWords} từ) — cần ≥ ${threshold}% để đạt.<br>👂 Máy nghe là: <i>"${esc(sc.heard)}"</i>${missedWords ? `<br>🔴 Từ chưa khớp: <b>${missedWords}</b>` : ''}</span>`;
-        }
-    }
-
-    async function runRecorderFallbackMode(item, btn, sentence, maxMs, fb, live, badge, cdu, manual) {
+        // Chế độ mặc định: Thu âm thực tế MediaRecorder + AI Whisper phân tích & chấm phát âm từng từ!
         abortActiveMic();
         try { stopAudio(); } catch (e) {}
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
             fb.innerHTML = `<span class="text-rose-600">${MIC_HELP.unsupported}</span>`;
             return;
         }
-        setMicBtnState(btn, true, '🎙️ Thu âm nói');
-        fb.innerHTML = '<span class="text-slate-600">⏳ Đang mở micro thu âm...</span>';
-        live.innerHTML = '<div class="mic-lv"><i></i></div><div class="text-[11px] text-sky-700">Nói to vào micro — thanh sóng âm xanh sẽ nhảy theo giọng nói!</div>';
+
+        const idleLabel = '🎙️ Thu âm chấm điểm';
+        setMicBtnState(btn, true, idleLabel);
+        fb.innerHTML = '<span class="text-slate-600">⏳ Đang mở micro...</span>';
+        live.innerHTML = '<div class="mic-lv"><i></i></div><div class="text-[11px] text-sky-700">Đọc to rõ cả câu, đọc xong bấm <b>⏹️ Xong rồi</b> để AI chấm điểm!</div>';
 
         const ctl = startAudioRecorder({
             maxMs,
@@ -2562,7 +2595,7 @@
                 if (!cdu.started) {
                     cdu.started = true;
                     cdu.show();
-                    fb.innerHTML = '<span class="text-emerald-700 font-black">🟢 Micro ĐANG THU ÂM — Hãy đọc to câu trên, đọc xong bấm ⏹️ Xong rồi!</span>';
+                    fb.innerHTML = '<span class="text-emerald-700 font-black">🟢 ĐANG THU ÂM — Hãy đọc câu trên, xong bấm ⏹️ Xong rồi!</span>';
                 }
                 cdu.tick(l, t, e);
             },
@@ -2578,59 +2611,47 @@
         cdu.started = false;
         cdu.hide();
         live.innerHTML = '';
-        setMicBtnState(btn, false, '🎙️ Thu âm nói');
+        setMicBtnState(btn, false, idleLabel);
 
         if (!r.ok) {
-            fb.innerHTML = `<span class="text-rose-600">${MIC_HELP[r.err] || MIC_HELP['audio-capture']}</span>`;
+            fb.innerHTML = `<span class="text-rose-600 font-bold">${MIC_HELP[r.err] || MIC_HELP['audio-capture']}</span>`;
             return;
         }
 
-        // Tính % khớp nhịp đọc & thời lượng phát âm thực tế so với độ dài câu mẫu
-        const words = sentence.split(/\s+/).filter(Boolean);
-        const expectedSec = Math.max(1.2, words.length * 0.34);
-        const actualSec = r.voicedMs / 1000;
-        const durScore = Math.min(1, actualSec / expectedSec);
-        const rhythmScore = Math.min(1, r.syllableBursts / Math.max(2, words.length * 0.65));
-        const matchPct = actualSec < 0.45 ? 0 : Math.min(98, Math.max(35, Math.round((durScore * 0.55 + rhythmScore * 0.45) * 100)));
-
-        if (badge) {
-            badge.classList.remove('hidden');
-            badge.textContent = `Nhịp & Âm lượng khớp: ${matchPct}% (${actualSec.toFixed(1)}s)`;
-            badge.className = `mic-pct-badge px-2 py-0.5 rounded-full text-[11px] font-black ${matchPct >= 60 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}`;
-        }
-
-        if (actualSec < 0.45) {
-            fb.innerHTML = `<span class="text-rose-600 font-bold">🙉 Micro hoạt động nhưng chưa thu được tiếng nói rõ (${actualSec.toFixed(1)}s). Hãy đưa máy gần miệng, đọc to rồi bấm 🎙️ Thu âm nói lại nhé!</span>`;
-            return;
-        }
-
-        // Tô xanh các từ theo tỷ lệ % khớp nhịp
-        const okCount = Math.round((matchPct / 100) * words.length);
-        item.querySelectorAll('.sent-text span').forEach((sp, i) => {
-            sp.className = i < okCount ? 'ok' : '';
-        });
-
-        fb.innerHTML = `
-            <div class="text-emerald-700 font-black mb-1">✅ Đã thu giọng nói (${actualSec.toFixed(1)}s • Khớp nhịp ${matchPct}%)! Nghe lại giọng bạn:</div>
-            ${r.url ? `<audio controls src="${r.url}" class="w-full h-9 my-1"></audio>` : ''}
-            <button class="self-ok-btn w-full py-2 mt-1 bg-emerald-500 hover:bg-emerald-600 text-white font-black rounded-xl text-xs shadow btn-bounce">
-                🌟 Xác nhận hoàn thành câu này (+10đ)
-            </button>
-        `;
-        fb.querySelector('.self-ok-btn').onclick = b => {
-            b.target.disabled = true;
-            b.target.textContent = '✅ Đã ghi nhận +10đ!';
-            if (!item.dataset.done) {
-                item.dataset.done = '1';
-                sessionTracker.sentencesPassed++;
-                sessionTracker.scoreEarned += 10;
-                updateSessionUI();
-                burst(...ctr(), WIN, 10);
+        if (r.voicedMs < 450 || !r.blob) {
+            if (badge) {
+                badge.classList.remove('hidden');
+                badge.textContent = 'Chưa nghe thấy tiếng (0%)';
+                badge.className = 'mic-pct-badge px-2 py-0.5 rounded-full text-[11px] font-black bg-rose-100 text-rose-700';
             }
-        };
+            fb.innerHTML = `<span class="text-rose-600 font-bold">🙉 Chưa thu được giọng nói rõ (${(r.voicedMs / 1000).toFixed(1)}s). Hãy đưa micro gần miệng, đọc to hơn rồi thử lại nhé!</span>`;
+            return;
+        }
+
+        // Bước phân tích & nhận diện chữ tiếng Anh từ bản thu âm bằng AI Whisper
+        btn.disabled = true;
+        fb.innerHTML = `<div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 font-black">
+            🤖 Đang dùng AI nghe và kiểm tra từng từ bạn vừa đọc... <span id="wspProgTxt"></span>
+        </div>`;
+
+        try {
+            const transcribedText = await transcribeBlobWithWhisper(r.blob, pct => {
+                const pEl = $('wspProgTxt');
+                if (pEl && pct < 100) pEl.textContent = `(Đang nạp AI lần đầu: ${pct}%)`;
+            });
+            btn.disabled = false;
+            applyPronunciationGrading(item, btn, sentence, [transcribedText], r.url);
+        } catch (err) {
+            btn.disabled = false;
+            console.warn('Whisper error:', err);
+            fb.innerHTML = `
+                <div class="text-amber-700 font-bold mb-1">⚠️ Không tải được bộ chấm AI trực tuyến (kiểm tra mạng Wi-Fi/4G). Bạn có thể nghe lại bản thu bên dưới và đối chiếu với nút <b>🔊 Nghe mẫu</b>:</div>
+                ${r.url ? `<audio controls src="${r.url}" class="w-full h-9 my-1"></audio>` : ''}
+            `;
+        }
     }
 
-    // Công cụ chẩn đoán Micro
+    // Công cụ chẩn đoán Micro & AI Whisper
     window.runMicDiagnosticTest = async function () {
         const box = $('micTestBox');
         if (!box) return;
@@ -2638,16 +2659,13 @@
         abortActiveMic();
         try { stopAudio(); } catch (e) {}
 
-        const srSupported = !!getSpeechRecClass() && !IS_INAPP;
         box.innerHTML = `
             <div class="p-3 rounded-2xl bg-sky-50 border-2 border-sky-300 text-xs font-bold space-y-2">
-                <div class="flex flex-wrap justify-between items-center gap-1">
-                    <span class="font-black text-sky-900">🧪 Kiểm Tra Micro & Sóng Âm</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800">
-                        ${srSupported ? '✅ Sẵn sàng (AI + Sóng âm)' : '🎙️ Sẵn sàng (Sóng âm)'}
-                    </span>
+                <div class="flex justify-between items-center">
+                    <span class="font-black text-sky-900">🧪 Kiểm Tra Micro & AI Nhận Diện Tiếng Anh</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-100 text-indigo-800">Whisper AI</span>
                 </div>
-                <div id="mtMsg" class="text-slate-700">⏳ Đang mở micro đo sóng âm trong 4 giây...</div>
+                <div id="mtMsg" class="text-slate-700">⏳ Đang mở micro trong 4 giây — Hãy nói thử một câu tiếng Anh...</div>
                 <div class="mic-lv"><i id="mtLv"></i></div>
                 <div id="mtOut"></div>
             </div>
@@ -2661,7 +2679,7 @@
         const ctl = startAudioRecorder({
             maxMs: 4500,
             onTick: l => {
-                if ($('mtMsg')) $('mtMsg').textContent = `🎙️ Hãy nói thử: "Hello, testing one two three" (${Math.ceil(l / 1000)}s)`;
+                if ($('mtMsg')) $('mtMsg').textContent = `🎙️ Hãy nói thử: "Hello, I am learning English" (${Math.ceil(l / 1000)}s)`;
             },
             onLevel: v => {
                 const bar = $('mtLv');
@@ -2673,13 +2691,24 @@
             $('mtMsg').innerHTML = `<span class="text-rose-600 font-black">${MIC_HELP[r.err] || MIC_HELP['audio-capture']}</span>`;
             return;
         }
-        if (r.voicedMs >= 400) {
-            $('mtMsg').innerHTML = `<span class="text-emerald-700 font-black">✅ MICRO HOẠT ĐỘNG TỐT! Thu được giọng nói ${(r.voicedMs / 1000).toFixed(1)}s (đỉnh sóng âm ${Math.round(r.peakLevel * 100)}%). Nghe lại:</span>`;
-        } else {
-            $('mtMsg').innerHTML = `<span class="text-amber-700 font-black">⚠️ Micro đã bật nhưng âm lượng rất nhỏ (${(r.voicedMs / 1000).toFixed(1)}s). Hãy nói gần micro hơn:</span>`;
+        if (r.voicedMs < 400 || !r.blob) {
+            $('mtMsg').innerHTML = `<span class="text-amber-700 font-black">⚠️ Micro đã mở nhưng chưa thu được giọng nói rõ. Hãy đưa máy gần miệng hơn!</span>`;
+            return;
         }
-        if ($('mtOut') && r.url) {
-            $('mtOut').innerHTML = `<audio controls src="${r.url}" class="w-full h-9 mt-1"></audio>`;
+
+        $('mtMsg').innerHTML = `<span class="text-indigo-700 font-black">🤖 Đã thu âm (${(r.voicedMs / 1000).toFixed(1)}s)! AI đang dịch giọng nói của bạn ra chữ... <span id="diagWspPct"></span></span>`;
+        try {
+            const text = await transcribeBlobWithWhisper(r.blob, pct => {
+                const el = $('diagWspPct');
+                if (el && pct < 100) el.textContent = `(${pct}%)`;
+            });
+            $('mtMsg').innerHTML = `<span class="text-emerald-700 font-black">✅ HOẠT ĐỘNG HOÀN HẢO! AI nghe bạn nói: <i>"${esc(text || '(không rõ từ)')}"</i></span>`;
+            if ($('mtOut') && r.url) {
+                $('mtOut').innerHTML = `<audio controls src="${r.url}" class="w-full h-9 mt-1"></audio>`;
+            }
+        } catch (e) {
+            $('mtMsg').innerHTML = `<span class="text-amber-700">✅ Micro thu âm tốt, nhưng cần mạng để tải bộ AI nhận chữ lần đầu.</span>`;
+            if ($('mtOut') && r.url) $('mtOut').innerHTML = `<audio controls src="${r.url}" class="w-full h-9 mt-1"></audio>`;
         }
     };
 
@@ -2692,7 +2721,6 @@
         const words = compCurSent.replace(/[^A-Za-z\s]/g, '').split(/\s+/).filter(w => w.length >= 4 && !STOP.has(w.toLowerCase()));
         compTargetWord = (words.length ? pick(words) : 'story').toLowerCase();
         const masked = compCurSent.replace(new RegExp(`\\b${compTargetWord}\\b`, 'i'), '______');
-        const hasSR = !!getSpeechRecClass() && !IS_INAPP && !asrBrokenOnDevice;
 
         $('cpArea').innerHTML = `
             <div class="flex items-center gap-2 mb-2">
@@ -2702,7 +2730,7 @@
             <p class="p-2.5 bg-cyan-50 rounded-xl border border-cyan-200 text-sm font-bold mb-2 italic">"${esc(masked)}"</p>
             <div class="flex gap-1.5">
                 <input id="cpAnsIn" type="text" placeholder="Từ tiếng Anh nghe được..." class="flex-1 min-w-0 border-2 border-cyan-300 rounded-xl px-3 py-1.5 text-sm font-bold outline-none">
-                ${hasSR ? `<button id="cpMicBtn" onclick="listenCompVoiceAnswer()" class="px-3 py-1.5 bg-pink-500 text-white font-black rounded-xl text-sm btn-bounce" title="Nói đáp án">🎤</button>` : ''}
+                <button id="cpMicBtn" onclick="listenCompVoiceAnswer()" class="px-3 py-1.5 bg-pink-500 text-white font-black rounded-xl text-sm btn-bounce" title="Nói đáp án">🎤</button>
                 <button onclick="checkCompAnswer()" class="px-3.5 py-1.5 bg-emerald-500 text-white font-black rounded-xl text-xs btn-bounce">Kiểm tra</button>
             </div>
             <div id="cpFeedback" class="mt-2 text-xs font-black"></div>
@@ -2716,22 +2744,22 @@
         if (activeMicCtl) { activeMicCtl.stop(); return; }
         btn.textContent = '⏹️';
         btn.classList.replace('bg-pink-500', 'bg-red-600');
-        $('cpFeedback').innerHTML = '<span class="text-pink-600 animate-pulse">🎤 Hãy đọc từ còn thiếu...</span>';
-        const ctl = startSpeechListener({
-            maxMs: 8000,
-            onText: t => { if ($('cpAnsIn')) $('cpAnsIn').value = t; }
-        });
+        $('cpFeedback').innerHTML = '<span class="text-pink-600 animate-pulse">🎤 Đang nghe... Hãy đọc từ còn thiếu (bấm ⏹️ khi xong)!</span>';
+        const ctl = startAudioRecorder({ maxMs: 4500 });
         const r = await ctl.promise;
         btn.textContent = '🎤';
         btn.classList.replace('bg-red-600', 'bg-pink-500');
-        if (r.reason === 'ok' && r.text) {
-            if ($('cpAnsIn')) $('cpAnsIn').value = r.text;
-            checkCompAnswer([r.text, ...r.alts]);
-        } else if (r.reason === 'error' || r.fastFail) {
-            asrBrokenOnDevice = true;
-            $('cpFeedback').innerHTML = `<span class="text-amber-700">Trình duyệt hạn chế nhận chữ bằng giọng nói — bạn hãy gõ đáp án vào ô bên trên nhé ⌨️</span>`;
-        } else {
+        if (!r.ok || !r.blob || r.voicedMs < 300) {
             $('cpFeedback').textContent = '🙉 Chưa nghe rõ, bạn bấm 🎤 nói lại hoặc gõ đáp án nhé.';
+            return;
+        }
+        $('cpFeedback').innerHTML = '<span class="text-indigo-700">🤖 AI đang kiểm tra từ bạn vừa đọc...</span>';
+        try {
+            const text = await transcribeBlobWithWhisper(r.blob);
+            if ($('cpAnsIn')) $('cpAnsIn').value = text;
+            checkCompAnswer([text]);
+        } catch (e) {
+            $('cpFeedback').textContent = '⚠️ Chưa kết nối được AI, bạn gõ đáp án vào ô bên trên nhé.';
         }
     }
 
@@ -2746,11 +2774,11 @@
             updateSessionUI();
             burst(...ctr(), WIN, 10);
         } else {
-            $('cpFeedback').innerHTML = `<span class="text-rose-500">Chưa đúng rồi! Gợi ý bắt đầu bằng chữ "${compTargetWord[0].toUpperCase()}..." (${compTargetWord.length} chữ cái).</span>`;
+            $('cpFeedback').innerHTML = `<span class="text-rose-500">Chưa đúng (AI nghe: "${esc(cands[0])}")! Gợi ý bắt đầu bằng chữ "${compTargetWord[0].toUpperCase()}..." (${compTargetWord.length} chữ cái).</span>`;
         }
     }
 
-    // ==================== 9. PHÒNG GAME TỪ VỰNG (BAO GỒM GAME TẬP PHÁT ÂM MICRO) ====================
+    // ==================== 9. PHÒNG GAME TỪ VỰNG (BAO GỒM GAME TẬP PHÁT ÂM AI) ====================
     const GM = [
         ['quiz', '❓', 'Đố vui', '#f97316'],
         ['listen', '🎧', 'Nghe đoán', '#0ea5e9'],
@@ -2785,7 +2813,6 @@
             const nextSpeak = () => {
                 if (idx >= vs.length) return finishGame();
                 const v = vs[idx];
-                const useRec = shouldUseRecorderDirectly();
                 let ctl = null;
                 area.innerHTML = `
                     <div class="text-center space-y-2">
@@ -2794,65 +2821,46 @@
                         <div class="text-xs text-slate-500 capitalize">${esc(v.meaning)}</div>
                         <div class="flex flex-wrap justify-center gap-2 pt-1">
                             <button data-word="${esc(v.word)}" onclick="speakOneShot(this.dataset.word, 0.85)" class="px-3.5 py-2 bg-cyan-500 text-white rounded-xl text-xs font-black btn-bounce">🔊 Nghe mẫu</button>
-                            <button id="gSpeakMic" class="px-4 py-2 bg-pink-500 text-white rounded-xl text-xs font-black btn-bounce">${useRec ? '🎙️ Thu âm đọc' : '🎤 Bé đọc từ'}</button>
+                            <button id="gSpeakMic" class="px-4 py-2 bg-pink-500 text-white rounded-xl text-xs font-black btn-bounce">🎙️ Đọc & Chấm AI</button>
                             <button id="gSpeakSkip" class="px-3 py-2 bg-slate-200 text-slate-700 rounded-xl text-xs font-black">⏭️ Bỏ qua</button>
                         </div>
                         <div id="gSpeakCd" class="mic-cd hid"></div>
                         <div id="gSpeakRes" class="text-xs font-black min-h-[20px]"></div>
                     </div>
                 `;
-                const goNext = pts => { score += pts; idx++; setTimeout(nextSpeak, 900); };
+                const goNext = pts => { score += pts; idx++; setTimeout(nextSpeak, 1100); };
                 $('gSpeakSkip').onclick = () => { abortActiveMic(); goNext(0); };
 
                 $('gSpeakMic').onclick = async () => {
                     const micBtn = $('gSpeakMic'), resEl = $('gSpeakRes'), cdu = makeCountdownUI($('gSpeakCd'));
                     if (ctl) { ctl.stop(); return; }
 
-                    if (shouldUseRecorderDirectly()) {
-                        micBtn.textContent = '⏹️ Xong';
-                        resEl.innerHTML = '<div class="mic-lv"><i></i></div>';
-                        ctl = startAudioRecorder({
-                            maxMs: 5000,
-                            onTick: (l, t) => { if (!cdu.started) { cdu.started = true; cdu.show(); } cdu.tick(l, t); },
-                            onLevel: lv => { const bar = resEl.querySelector('i'); if (bar) bar.style.width = Math.round(lv * 100) + '%'; }
-                        });
-                        const rr = await ctl.promise;
-                        ctl = null; cdu.hide(); micBtn.textContent = '🎙️ Thu âm đọc';
-                        if (!rr.ok) { resEl.innerHTML = `<span class="text-rose-500">${MIC_HELP[rr.err] || 'Lỗi micro.'}</span>`; return; }
-                        if (rr.voicedMs >= 300) {
-                            resEl.innerHTML = `<span class="text-emerald-600">🎉 Micro đã thu giọng nói (${(rr.voicedMs / 1000).toFixed(1)}s)! +10đ</span>`;
-                            burst(...ctr(), WIN, 10);
+                    micBtn.textContent = '⏹️ Xong';
+                    resEl.innerHTML = '<div class="mic-lv"><i></i></div>';
+                    ctl = startAudioRecorder({
+                        maxMs: 4000,
+                        onTick: (l, t) => { if (!cdu.started) { cdu.started = true; cdu.show(); } cdu.tick(l, t); },
+                        onLevel: lv => { const bar = resEl.querySelector('i'); if (bar) bar.style.width = Math.round(lv * 100) + '%'; }
+                    });
+                    const rr = await ctl.promise;
+                    ctl = null; cdu.hide(); micBtn.textContent = '🎙️ Đọc & Chấm AI';
+                    if (!rr.ok || !rr.blob || rr.voicedMs < 250) {
+                        resEl.innerHTML = '<span class="text-amber-600">🙉 Chưa nghe rõ tiếng nói, bấm 🎙️ thử lại nhé!</span>';
+                        return;
+                    }
+                    resEl.innerHTML = '<span class="text-indigo-700">🤖 AI đang kiểm tra phát âm...</span>';
+                    try {
+                        const heard = await transcribeBlobWithWhisper(rr.blob);
+                        const sc = scoreSentenceMatch(v.word, [heard]);
+                        if (sc.pct >= 72 || anyKeywordMatch([heard], [v.word])) {
+                            resEl.innerHTML = `<span class="text-emerald-600">🎉 Chuẩn ${Math.max(sc.pct, 90)}%! (AI nghe: "${esc(heard)}") +10đ</span>`;
+                            burst(...ctr(), WIN, 12);
                             goNext(10);
                         } else {
-                            resEl.innerHTML = '<span class="text-amber-600">🙉 Chưa nghe rõ tiếng nói, bấm 🎙️ thử lại nhé!</span>';
+                            resEl.innerHTML = `<span class="text-rose-600">🤔 Khớp ${sc.pct}% (AI nghe: "${esc(heard || '...')}"). Bấm 🔊 Nghe mẫu rồi thử lại nhé!</span>`;
                         }
-                        return;
-                    }
-
-                    micBtn.textContent = '⏹️ Xong';
-                    resEl.textContent = '⏳ Đang mở micro...';
-                    ctl = startSpeechListener({
-                        maxMs: 7000,
-                        onReady: () => { resEl.innerHTML = '<span class="text-pink-600 animate-pulse">🎤 Đọc to từ tiếng Anh ở trên nào!</span>'; cdu.show(); },
-                        onTick: (l, t) => cdu.tick(l, t),
-                        onText: t => { resEl.textContent = '👂 Đang nghe: ' + t; }
-                    });
-                    const r = await ctl.promise;
-                    ctl = null; cdu.hide(); micBtn.textContent = '🎤 Bé đọc từ';
-                    if (r.reason === 'stopped') return;
-                    if (r.reason === 'error' || r.fastFail) {
-                        asrBrokenOnDevice = true;
-                        micBtn.textContent = '🎙️ Thu âm đọc';
-                        resEl.innerHTML = '<span class="text-sky-700">Đã chuyển sang Thu âm sóng âm — bấm lại nút 🎙️ Thu âm đọc nhé!</span>';
-                        return;
-                    }
-                    const sc = scoreSentenceMatch(v.word, [...r.alts, r.text]);
-                    if (sc.pct >= 72 || anyKeywordMatch([...r.alts, r.text], [v.word])) {
-                        resEl.innerHTML = `<span class="text-emerald-600">🎉 Chuẩn ${Math.max(sc.pct, 90)}%! ("${esc(r.text)}") +10đ</span>`;
-                        burst(...ctr(), WIN, 12);
-                        goNext(10);
-                    } else {
-                        resEl.innerHTML = `<span class="text-amber-600">🤔 Khớp ${sc.pct}% (máy nghe: "${esc(r.text || '...')}"). Bấm 🎤 thử lại nhé!</span>`;
+                    } catch (e) {
+                        resEl.innerHTML = '<span class="text-amber-700">⚠️ Lỗi kết nối AI, hãy thử lại nhé.</span>';
                     }
                 };
             };
