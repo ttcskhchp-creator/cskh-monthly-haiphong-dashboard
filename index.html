@@ -114,10 +114,16 @@
             transition: transform 0.14s cubic-bezier(0.2, 1.4, 0.4, 1), background-color 0.14s, color 0.14s, box-shadow 0.14s;
             border-bottom: 2px dotted transparent;
         }
+        .r-word.phrase-selected {
+            background-color: #f3e8ff;
+            color: #6b21a8;
+            border-bottom-color: #a855f7;
+        }
         .r-word:hover, .r-word.word-selected {
             background-color: #e0e7ff;
             color: #3730a3;
             border-bottom-color: #6366f1;
+            font-weight: 800;
         }
         .r-word.has-phrase {
             border-bottom-color: #c084fc;
@@ -255,6 +261,10 @@
         .mic-lv i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #22c55e); transition: width 0.07s linear; }
         .sent-text .ok { color: #059669; font-weight: 900; background: #d1fae5; padding: 0 3px; border-radius: 4px; }
         .sent-text .bad { color: #dc2626; font-weight: 800; text-decoration: underline wavy #ef4444; background: #fee2e2; padding: 0 3px; border-radius: 4px; }
+        input, textarea, select, audio { -webkit-user-select: auto !important; user-select: auto !important; }
+        audio { width: 100%; min-height: 40px; border-radius: 12px; }
+        .mic-live-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #ef4444; animation: micPulseDot 0.9s infinite alternate; margin-right: 5px; }
+        @keyframes micPulseDot { from { transform: scale(0.85); opacity: 0.6; } to { transform: scale(1.25); opacity: 1; } }
 
     </style>
 </head>
@@ -384,12 +394,17 @@
                 <!-- CỘT TRÁI (PC: 4 cột): Chọn bài đọc mẫu, Tải File OCR/PDF/Word, Kho Cloud -->
                 <div class="lg:col-span-4 space-y-4">
                     <div class="bg-white p-3.5 rounded-3xl shadow-md border-4 border-pink-200">
-                        <div class="flex flex-wrap justify-between items-center gap-1 mb-2">
-                            <h2 class="text-sm md:text-base font-black text-pink-600">📚 1. Chọn Bài Đọc Đa Dạng</h2>
-                            <span class="text-[11px] font-bold text-slate-400">TOEIC & Truyện</span>
+                        <div class="flex flex-wrap justify-between items-center gap-1.5 mb-2">
+                            <h2 class="text-sm md:text-base font-black text-pink-600">📚 1. Kho Bài Đọc TOEIC</h2>
+                            <div class="flex gap-1">
+                                <button type="button" onclick="shuffleBuiltInStories()" class="px-2.5 py-1 bg-purple-100 hover:bg-purple-200 text-purple-800 rounded-xl text-[11px] font-black btn-bounce" title="Xáo trộn thứ tự danh sách bài đọc">🔀 Xáo trộn</button>
+                                <button type="button" onclick="pickRandomUnlockedStory()" class="px-2.5 py-1 bg-pink-500 hover:bg-pink-600 text-white rounded-xl text-[11px] font-black shadow-sm btn-bounce" title="Chọn ngẫu nhiên 1 bài chưa dùng trong tuần">🎲 Ngẫu nhiên</button>
+                            </div>
                         </div>
-                        <div id="builtInTopics" class="flex flex-wrap gap-1.5 mb-2.5"></div>
-                        <div id="builtInStoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 max-h-[260px] overflow-y-auto pr-1"></div>
+                        <div id="builtInLevels" class="flex flex-wrap gap-1 mb-1.5"></div>
+                        <div id="builtInTopics" class="flex flex-wrap gap-1 mb-2"></div>
+                        <div id="storyCooldownNotice" class="text-[11px] font-bold text-slate-500 mb-2 bg-pink-50/70 px-2.5 py-1.5 rounded-xl border border-pink-100"></div>
+                        <div id="builtInStoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 max-h-[300px] overflow-y-auto pr-1"></div>
                     </div>
 
                     <div class="bg-white p-3.5 rounded-3xl shadow-md border-4 border-indigo-200 space-y-3">
@@ -555,10 +570,13 @@
 
                         <div class="grid grid-cols-1 gap-2">
                             <button onclick="startToeicTest()" class="w-full py-2.5 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-black text-sm rounded-xl shadow btn-bounce">
-                                ▶️ Bắt Đầu Làm Bài Test
+                                ▶️ Bắt Đầu Đề Thi Xáo Trộn (10 Câu)
+                            </button>
+                            <button onclick="startShuffledPassageToeicQuiz()" class="w-full py-2 bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 rounded-xl text-xs font-black btn-bounce">
+                                🔀 Xáo Trộn Bài Đọc Mới Theo Level & Thi
                             </button>
                             <button onclick="startPassageToeicQuiz()" class="w-full py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 rounded-xl text-xs font-black btn-bounce">
-                                📖 Tạo Đề Từ Bài Đang Đọc
+                                📖 Tạo Đề Từ Bài Đang Mở
                             </button>
                         </div>
                     </div>
@@ -921,22 +939,17 @@
     const STOP = new Set('the and was were with that this they them then there their have has had for from but not are you his her she him its our out one all can will would could into over very just than when what where who why how which all any some many much more most very too also just only then than now up down out over under again once said went came back down upon each been also some more most such only your about after before again under'.split(' '));
     const posMap = { noun: 'Danh từ', verb: 'Động từ', adjective: 'Tính từ', adverb: 'Trạng từ', pronoun: 'Đại từ', preposition: 'Giới từ', conjunction: 'Liên từ' };
 
-    // ==================== 3. KHO BÀI ĐỌC ĐA DẠNG TÍCH HỢP SẴN ====================
+    // ==================== 3. KHO BÀI ĐỌC TOEIC ĐA LEVEL, XÁO TRỘN & KHÓA 1 TUẦN THEO NGƯỜI CHƠI ====================
+    const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+    let currentActiveStoryId = 'b_goose';
+    let currentActiveStoryTitle = 'The Farmer and the Golden Goose';
+
     const BUILTIN_STORIES = [
+        // --- LEVEL 1: 300–400 ĐIỂM (5 bài) ---
         {
             id: 'b_goose', topic: 'story', level: '300–400', icon: '🦢',
             title: 'The Farmer and the Golden Goose',
             text: `Once upon a time, a poor farmer and his wife lived in a small village. One morning, the farmer went to the nest of his favorite goose and found a shiny, heavy egg. At first, he thought someone had played a trick on him. When he took it to the market, he was amazed to learn it was pure gold! Every morning, the goose laid one golden egg, and the couple soon became very rich. However, greed began to grow in their hearts. Thinking the goose must have a huge treasure inside its stomach, they decided to cut it open to get all the gold all at once. When they opened the goose, they found nothing inside—it was just like any ordinary goose. Because of their foolish greed, they lost both their goose and their daily golden eggs.`
-        },
-        {
-            id: 'b_airport', topic: 'travel', level: '405–525', icon: '✈️',
-            title: 'A Delay at the Airport',
-            text: `Ms. Linh arrived at the international airport two hours before her morning flight to Tokyo. She went straight to the counter to check in her luggage and get her boarding pass. Everything seemed right on schedule until an announcement came over the speaker. Due to heavy fog, her flight would take off ninety minutes late. Instead of getting upset, Ms. Linh decided to make good use of the extra time. She called her hotel to confirm her late arrival and booked a shuttle bus online. Then she sat near the gate, ordered a light breakfast, and reviewed her presentation notes for tomorrow's meeting.`
-        },
-        {
-            id: 'b_office', topic: 'work', level: '530–650', icon: '💼',
-            title: 'Managing a Busy Office Project',
-            text: `David was recently put in charge of a major software project at his company. During the first team meeting, he noticed that several colleagues were worried about the tight deadline. To figure out the best solution, David asked everyone to share their ideas and break the project into smaller weekly tasks. The company agreed to cover the cost of new testing equipment and online training courses. Whenever a problem came up, the team worked together instead of giving up. Because they paid close attention to quality and communicated clearly, they finished the project on time and received high praise from the client.`
         },
         {
             id: 'b_spring', topic: 'daily', level: '300–400', icon: '🌸',
@@ -944,19 +957,210 @@
             text: `In spring, the weather becomes warm and fair, making it the best season for outdoor fun. Last Sunday, Minh and his family packed a basket of fresh fruit, sandwiches, and cold juice. They drove to a quiet park and spread a blanket on the grassy bank of a clear river. While his parents took a relaxing break under a big tree, Minh watched colorful butterflies fly over the flowers and played catch with his little sister. Before going home, they made sure to pick up all their trash to keep the park clean and beautiful.`
         },
         {
+            id: 'b_hotel_welcome', topic: 'travel', level: '300–400', icon: '🏨',
+            title: 'Welcome to Sunset Beach Hotel',
+            text: `Welcome to Sunset Beach Hotel! Check-in time starts at two o'clock in the afternoon, and check-out time is at noon. Free breakfast is served every morning from six-thirty to nine-thirty in the Ocean View Restaurant on the first floor. All guests can enjoy free Wi-Fi in their rooms and by the swimming pool. If you need extra towels or a taxi to the airport, please call the front desk at any time. We wish you a pleasant and relaxing stay with us.`
+        },
+        {
+            id: 'b_cafe_notice', topic: 'daily', level: '300–400', icon: '☕',
+            title: 'Morning Brew Café Notice',
+            text: `Morning Brew Café is open Monday through Saturday from seven in the morning until eight at night. On Sundays, we open at eight and close early at five in the afternoon. Every Tuesday morning, customers who bring their own reusable cup receive a twenty percent discount on any hot coffee or tea. We also offer fresh sandwiches, fruit juice, and homemade cakes for lunch. Please ask our friendly staff if you have any food allergies.`
+        },
+        {
+            id: 'b_office_rules', topic: 'work', level: '300–400', icon: '♻️',
+            title: 'Simple Office Energy & Recycling Rules',
+            text: `To keep our office clean and save electricity, please follow three simple rules every day. First, place all used paper and cardboard boxes in the blue recycling bin next to the printer. Second, turn off your computer monitor and desk lamp before going home in the evening. Finally, please wash your coffee cup in the kitchen sink after lunch. Thank you for helping make our workplace greener and cleaner.`
+        },
+
+        // --- LEVEL 2: 405–525 ĐIỂM (5 bài) ---
+        {
+            id: 'b_airport', topic: 'travel', level: '405–525', icon: '✈️',
+            title: 'A Delay at the Airport',
+            text: `Ms. Linh arrived at the international airport two hours before her morning flight to Tokyo. She went straight to the counter to check in her luggage and get her boarding pass. Everything seemed right on schedule until an announcement came over the speaker. Due to heavy fog, her flight would take off ninety minutes late. Instead of getting upset, Ms. Linh decided to make good use of the extra time. She called her hotel to confirm her late arrival and booked a shuttle bus online. Then she sat near the gate, ordered a light breakfast, and reviewed her presentation notes for tomorrow's meeting.`
+        },
+        {
             id: 'b_order', topic: 'work', level: '405–525', icon: '📦',
             title: 'Customer Service & Online Orders',
             text: `GreenLeaf Store is famous for its reliable delivery service and fair prices. Last week, a customer ordered a blue jacket from their website, but the package arrived with the wrong size. She contacted the support department right away and attached a photo of her receipt. The manager apologized for the mistake and promised to send the right item free of charge. He also offered her a twenty percent discount coupon for her next purchase. The customer was very satisfied with how quickly they took care of the issue.`
         },
         {
+            id: 'b_training_email', topic: 'work', level: '405–525', icon: '💻',
+            title: 'Staff Software Training Workshop',
+            text: `To all department members: Next Wednesday, our IT team will hold a practical training workshop on the new project scheduling software. The session will take place in Conference Room B from nine-thirty until noon. All employees who handle client orders or weekly reports are required to attend. Please fill out the online registration form before Friday afternoon so we can prepare enough laptops and training manuals. Light snacks and coffee will be provided during the break.`
+        },
+        {
+            id: 'b_train_tour', topic: 'travel', level: '405–525', icon: '🚆',
+            title: 'Scenic Coastal Express Train',
+            text: `Travelers looking for a comfortable trip along the coast can now book seats on the Coastal Express Train. The train departs from Central Station every morning at eight-fifteen and arrives at Harbor City in three hours. Passengers can choose between standard seats and quiet business cabins with power outlets and free refreshments. Tickets purchased online at least five days in advance include a fifteen percent discount and one free piece of checked luggage.`
+        },
+        {
+            id: 'b_sleep_science', topic: 'science', level: '405–525', icon: '🌙',
+            title: 'Healthy Habits for Better Sleep',
+            text: `Doctors recommend that adults and students get seven to eight hours of quality sleep every night. Going to bed and waking up at the same time each day helps your body keep a natural rhythm. Researchers also found that bright light from phones and tablets can delay sleep if used right before bedtime. Instead of checking messages late at night, try reading a printed book or listening to calm music in a cool, quiet bedroom.`
+        },
+
+        // --- LEVEL 3: 530–650 ĐIỂM (5 bài) ---
+        {
+            id: 'b_office', topic: 'work', level: '530–650', icon: '💼',
+            title: 'Managing a Busy Office Project',
+            text: `David was recently put in charge of a major software project at his company. During the first team meeting, he noticed that several colleagues were worried about the tight deadline. To figure out the best solution, David asked everyone to share their ideas and break the project into smaller weekly tasks. The company agreed to cover the cost of new testing equipment and online training courses. Whenever a problem came up, the team worked together instead of giving up. Because they paid close attention to quality and communicated clearly, they finished the project on time and received high praise from the client.`
+        },
+        {
             id: 'b_science', topic: 'science', level: '530–650', icon: '🔭',
             title: 'Why Team Communication Matters',
             text: `Modern research shows that successful organizations do not run on talent alone; they depend heavily on clear communication. When departments share updates regularly, employees can spot potential delays early and avoid running out of important resources. According to a recent workplace survey, teams that hold brief weekly check-ins complete tasks thirty percent faster than those working alone. Furthermore, managers who listen to feedback and give fair credit build stronger trust across the entire company.`
+        },
+        {
+            id: 'b_port_logistics', topic: 'work', level: '530–650', icon: '🚢',
+            title: 'Smart Terminal & Supply Chain Efficiency',
+            text: `To reduce truck waiting times at the container terminal, the operations department recently introduced an automated appointment system. Drivers now reserve specific arrival windows through a mobile application before heading to the gate. In addition, yard planners coordinate closely with crane operators to organize container blocks by departure schedule. Since the upgrade took place last quarter, average turnaround time has dropped by twenty-five percent while overall safety records have improved significantly.`
+        },
+        {
+            id: 'b_solar_warehouse', topic: 'science', level: '530–650', icon: '☀️',
+            title: 'Solar Energy in Modern Warehouses',
+            text: `Many logistics companies are installing rooftop solar panels on their distribution centers to lower electricity expenses and reduce carbon emissions. Although the initial equipment requires a substantial budget, government incentives and lower monthly utility bills help recover the investment within four years. Furthermore, excess power generated during sunny afternoons can be stored in industrial batteries to run cooling systems and automated sorting machines overnight.`
+        },
+        {
+            id: 'b_trade_fair', topic: 'travel', level: '530–650', icon: '🌐',
+            title: 'International Trade Fair in Singapore',
+            text: `More than three hundred exporters from across Asia will gather in Singapore next month for the Annual Maritime and Trade Exhibition. Our sales delegation plans to set up a booth in Hall A to demonstrate our latest digital tracking platform. Because hotel rooms near the convention center fill up rapidly, the administration office has already confirmed reservations and flight schedules for all team members attending the four-day conference.`
         }
     ];
 
     let activeTopicFilter = 'all';
+    let activeLevelFilter = 'all';
+    let builtInOrderIds = BUILTIN_STORIES.map(s => s.id);
+
+    // Quản lý lịch sử chọn bài đọc 7 ngày (1 tuần) theo từng học viên (currentKidId)
+    function getPlayerUsedStories(kidId = currentKidId) {
+        const key = 'magicUsedStories_' + kidId;
+        let map = {};
+        try { map = JSON.parse(store.get(key)) || {}; } catch (e) { map = {}; }
+        const now = Date.now();
+        let changed = false;
+        Object.keys(map).forEach(sid => {
+            if (!map[sid] || !map[sid].at || (now - map[sid].at) >= ONE_WEEK_MS) {
+                delete map[sid];
+                changed = true;
+            }
+        });
+        if (changed) store.set(key, JSON.stringify(map));
+        return map;
+    }
+
+    function getStoryLockRemainingMs(storyId, kidId = currentKidId) {
+        const map = getPlayerUsedStories(kidId);
+        const entry = map[storyId];
+        if (!entry || !entry.at) return 0;
+        const left = ONE_WEEK_MS - (Date.now() - entry.at);
+        return left > 0 ? left : 0;
+    }
+
+    function formatCooldownLabel(ms) {
+        if (ms <= 0) return '';
+        const totalMins = Math.ceil(ms / 60000);
+        const days = Math.floor(totalMins / (60 * 24));
+        const hours = Math.floor((totalMins % (60 * 24)) / 60);
+        const mins = totalMins % 60;
+        if (days >= 1) return `${days} ngày ${hours} giờ`;
+        if (hours >= 1) return `${hours} giờ ${mins} phút`;
+        return `${Math.max(1, mins)} phút`;
+    }
+
+    async function markStoryUsedByPlayer(storyId, title, kidId = currentKidId) {
+        if (!storyId) return;
+        const key = 'magicUsedStories_' + kidId;
+        const map = getPlayerUsedStories(kidId);
+        const now = Date.now();
+        map[storyId] = { at: now, title: String(title || '').slice(0, 80) };
+        store.set(key, JSON.stringify(map));
+
+        renderBuiltInLibrary();
+        if (typeof fetchStories === 'function') fetchStories();
+
+        if (db) {
+            try {
+                const recId = `${kidId}__${storyId}`.slice(0, 90);
+                await db.from('kid_read_history').upsert({
+                    id: recId,
+                    kid_id: kidId,
+                    story_id: storyId,
+                    story_title: String(title || 'Bài đọc').slice(0, 80),
+                    read_count: 1,
+                    last_read_at: new Date(now).toISOString()
+                });
+            } catch (e) {}
+        }
+    }
+
+    async function syncPlayerUsedStoriesFromCloud(kidId = currentKidId) {
+        if (!db) return;
+        try {
+            const sinceIso = new Date(Date.now() - ONE_WEEK_MS).toISOString();
+            const { data } = await db.from('kid_read_history')
+                .select('story_id,story_title,last_read_at')
+                .eq('kid_id', kidId)
+                .gte('last_read_at', sinceIso);
+            if (data && data.length) {
+                const key = 'magicUsedStories_' + kidId;
+                const map = getPlayerUsedStories(kidId);
+                let updated = false;
+                data.forEach(row => {
+                    if (!row.story_id) return;
+                    const ts = Date.parse(row.last_read_at);
+                    if (!isNaN(ts) && (Date.now() - ts) < ONE_WEEK_MS) {
+                        if (!map[row.story_id] || ts > map[row.story_id].at) {
+                            map[row.story_id] = { at: ts, title: row.story_title || '' };
+                            updated = true;
+                        }
+                    }
+                });
+                if (updated) store.set(key, JSON.stringify(map));
+            }
+        } catch (e) {}
+        renderBuiltInLibrary();
+        if (typeof fetchStories === 'function') fetchStories();
+    }
+
+    function shuffleBuiltInStories() {
+        builtInOrderIds = shuf(BUILTIN_STORIES.map(s => s.id));
+        renderBuiltInLibrary();
+        if (typeof fetchStories === 'function') fetchStories(true);
+        showToast('🔀 Đã xáo trộn thứ tự các bài đọc TOEIC!', 'success');
+    }
+
+    function pickRandomUnlockedStory() {
+        const ordered = builtInOrderIds.map(id => BUILTIN_STORIES.find(s => s.id === id)).filter(Boolean);
+        let candidates = ordered.filter(s =>
+            (activeTopicFilter === 'all' || s.topic === activeTopicFilter) &&
+            (activeLevelFilter === 'all' || s.level === activeLevelFilter) &&
+            getStoryLockRemainingMs(s.id) === 0
+        );
+        if (!candidates.length) {
+            candidates = ordered.filter(s => getStoryLockRemainingMs(s.id) === 0);
+        }
+        if (!candidates.length) {
+            return showToast('⏳ Bạn đã hoàn thành hết tất cả bài đọc trong tuần này! Hãy đợi hết 7 ngày hoặc tải thêm bài mới nhé.', 'warning');
+        }
+        const chosen = pick(candidates);
+        loadBuiltInStory(chosen.id, true);
+    }
+
     function renderBuiltInLibrary() {
+        const levels = [
+            { id: 'all', label: '🎯 Mọi Level' },
+            { id: '300–400', label: '🌱 300–400' },
+            { id: '405–525', label: '🚀 405–525' },
+            { id: '530–650', label: '👑 530–650' }
+        ];
+        if ($('builtInLevels')) {
+            $('builtInLevels').innerHTML = levels.map(lv => `
+                <button onclick="activeLevelFilter='${lv.id}';renderBuiltInLibrary()" class="px-2 py-0.5 rounded-full text-[11px] font-black btn-bounce ${activeLevelFilter === lv.id ? 'bg-indigo-600 text-white shadow-sm' : 'bg-indigo-50 text-indigo-700 border border-indigo-200'}">
+                    ${lv.label}
+                </button>
+            `).join('');
+        }
+
         const topics = [
             { id: 'all', label: '🌈 Tất cả' },
             { id: 'story', label: '📖 Truyện' },
@@ -966,32 +1170,83 @@
             { id: 'science', label: '🔭 Khoa học' }
         ];
         $('builtInTopics').innerHTML = topics.map(t => `
-            <button onclick="activeTopicFilter='${t.id}';renderBuiltInLibrary()" class="px-2.5 py-1 rounded-full text-xs font-black btn-bounce ${activeTopicFilter === t.id ? 'bg-pink-500 text-white shadow-sm' : 'bg-pink-50 text-pink-700 border border-pink-200'}">
+            <button onclick="activeTopicFilter='${t.id}';renderBuiltInLibrary()" class="px-2 py-0.5 rounded-full text-[11px] font-black btn-bounce ${activeTopicFilter === t.id ? 'bg-pink-500 text-white shadow-sm' : 'bg-pink-50 text-pink-700 border border-pink-200'}">
                 ${t.label}
             </button>
         `).join('');
 
-        const list = activeTopicFilter === 'all' ? BUILTIN_STORIES : BUILTIN_STORIES.filter(s => s.topic === activeTopicFilter);
-        $('builtInStoriesGrid').innerHTML = list.map(s => `
-            <button onclick="loadBuiltInStory('${s.id}')" class="p-2.5 rounded-2xl bg-gradient-to-br from-slate-50 to-pink-50/60 hover:from-pink-50 hover:to-purple-50 border-2 border-pink-200 text-left transition-all btn-bounce flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                    <span class="text-xl shrink-0">${s.icon}</span>
-                    <span class="font-black text-xs text-slate-800 truncate">${esc(s.title)}</span>
-                </div>
-                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 shrink-0">${s.level}</span>
-            </button>
-        `).join('');
+        const ordered = builtInOrderIds.map(id => BUILTIN_STORIES.find(s => s.id === id)).filter(Boolean);
+        const list = ordered.filter(s =>
+            (activeTopicFilter === 'all' || s.topic === activeTopicFilter) &&
+            (activeLevelFilter === 'all' || s.level === activeLevelFilter)
+        );
+
+        const lockedCount = BUILTIN_STORIES.filter(s => getStoryLockRemainingMs(s.id) > 0).length;
+        const availableCount = BUILTIN_STORIES.length - lockedCount;
+        if ($('storyCooldownNotice')) {
+            const kid = cachedKids.find(k => k.id === currentKidId);
+            const kidName = kid ? `${kid.icon} ${esc(kid.name)}` : 'Học viên';
+            $('storyCooldownNotice').innerHTML = `👤 <b>${kidName}</b>: Còn <b>${availableCount}/${BUILTIN_STORIES.length}</b> bài sẵn sàng • <span class="text-rose-600">${lockedCount} bài chờ mở sau 7 ngày</span>`;
+        }
+
+        $('builtInStoriesGrid').innerHTML = list.map(s => {
+            const remMs = getStoryLockRemainingMs(s.id);
+            const isLocked = remMs > 0;
+            const isActive = currentActiveStoryId === s.id;
+            const lockTxt = isLocked ? formatCooldownLabel(remMs) : '';
+            const lvlColor = s.level === '300–400' ? 'bg-emerald-100 text-emerald-800'
+                : s.level === '405–525' ? 'bg-blue-100 text-blue-800'
+                : 'bg-purple-100 text-purple-800';
+
+            return `
+                <button onclick="loadBuiltInStory('${s.id}', true)" class="p-2.5 rounded-2xl border-2 text-left transition-all flex items-center justify-between gap-2 ${
+                    isLocked
+                        ? 'bg-slate-100 border-slate-300 opacity-65 cursor-not-allowed'
+                        : isActive
+                        ? 'bg-gradient-to-r from-pink-50 to-purple-50 border-pink-500 shadow-sm btn-bounce'
+                        : 'bg-gradient-to-br from-slate-50 to-pink-50/60 hover:from-pink-50 hover:to-purple-50 border-pink-200 btn-bounce'
+                }">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-xl shrink-0">${isLocked ? '🔒' : s.icon}</span>
+                        <div class="min-w-0">
+                            <div class="font-black text-xs text-slate-800 truncate">${esc(s.title)}</div>
+                            ${isLocked ? `<div class="text-[10px] font-black text-rose-600">Mở lại sau ${lockTxt}</div>` : ''}
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${lvlColor} shrink-0">${s.level}</span>
+                </button>
+            `;
+        }).join('');
     }
 
-    function loadBuiltInStory(id) {
+    function loadBuiltInStory(id, recordUsage = true) {
         const s = BUILTIN_STORIES.find(x => x.id === id);
         if (!s) return;
+
+        if (recordUsage) {
+            const remMs = getStoryLockRemainingMs(s.id);
+            if (remMs > 0) {
+                const waitStr = formatCooldownLabel(remMs);
+                showToast(`🔒 Bài "${s.title}" đã dùng rồi! Mở lại sau ${waitStr}.`, 'warning');
+                talk(`Bài "${s.title}" đang tạm khóa 1 tuần cho bạn! Hãy chọn bài khác hoặc bấm "🎲 Ngẫu nhiên" nha! ⏳`);
+                return;
+            }
+        }
+
         stopAudio();
+        currentActiveStoryId = s.id;
+        currentActiveStoryTitle = s.title;
         $('storyText').value = s.text;
         renderInteractiveStage(s.text);
         prepareSentencesAndVocab(s.text);
-        showToast(`Đã mở bài: "${s.title}" 📖`, 'success');
-        talk(`Bài "${s.title}" đã sẵn sàng! Bấm "Đọc To" để xem hiệu ứng phụ đề hoặc chạm vào từ để học cụm từ nhé! ✨`);
+
+        if (recordUsage) {
+            markStoryUsedByPlayer(s.id, s.title);
+            showToast(`Đã mở bài (${s.level}đ): "${s.title}" — Khóa lặp lại trong 7 ngày 📖`, 'success');
+            talk(`Bài "${s.title}" (${s.level}đ) đã sẵn sàng! Bài này sẽ được đánh dấu đã học trong 1 tuần để bạn luyện bài mới mỗi ngày nhé! ✨`);
+        } else {
+            renderBuiltInLibrary();
+        }
     }
 
     // ==================== 4. SÂN KHẤU PHỤ ĐỀ KARAOKE & TRA CỤM TỪ VĂN CẢNH ====================
@@ -1129,8 +1384,18 @@
         });
     }
 
-    function highlightSelectedWord(regIdx) {
+    function highlightSelectedWord(regIdx, phraseStartSentIdx = -1, phraseEndSentIdx = -1) {
         document.querySelectorAll('.r-word.word-selected').forEach(el => el.classList.remove('word-selected'));
+        document.querySelectorAll('.r-word.phrase-selected').forEach(el => el.classList.remove('phrase-selected'));
+        const item = wordSpanRegistry[regIdx];
+        if (item && phraseStartSentIdx >= 0 && phraseEndSentIdx >= phraseStartSentIdx) {
+            wordSpanRegistry.forEach(w => {
+                if (w.sentIdx === item.sentIdx && w.wordIdxInSent >= phraseStartSentIdx && w.wordIdxInSent <= phraseEndSentIdx) {
+                    const pEl = document.querySelector(`.r-word[data-reg="${w.regIdx}"]`);
+                    if (pEl) pEl.classList.add('phrase-selected');
+                }
+            });
+        }
         const target = document.querySelector(`.r-word[data-reg="${regIdx}"]`);
         if (target) target.classList.add('word-selected');
     }
@@ -1165,6 +1430,7 @@
     async function openContextualPopover(anchorEl, item) {
         const pop = $('phrasePopover');
         const phraseInfo = detectContextualPhrase(item.sentenceWords, item.wordIdxInSent);
+        highlightSelectedWord(item.regIdx, phraseInfo.startIdx, phraseInfo.endIdx);
         const cleanW = item.cleanWord;
         const sentLower = item.sentence.toLowerCase();
 
@@ -1254,14 +1520,14 @@
         }
     });
 
-    // ==================== 5. BỘ MÁY ĐỌC GIỌNG NÓI + ĐỒNG BỘ PHỤ ĐỀ KARAOKE (FIXED MOBILE/PC) ====================
+    // ==================== 5. BỘ MÁY ĐỌC GIỌNG NÓI + ĐỒNG BỘ PHỤ ĐỀ KARAOKE (TỐI ƯU IPHONE / IPAD / PC) ====================
     const PERSONAS = [
-        { id: 'mia', k: 0, ic: '👧', name: 'Bé Mia', age: 'bé gái', g: 'f', pitch: 1.35, rate: 1.0 },
-        { id: 'emma', k: 1, ic: '👩', name: 'Cô Emma', age: 'giọng nữ Mỹ', g: 'f', pitch: 1.08, rate: 1.0 },
+        { id: 'mia', k: 0, ic: '👧', name: 'Bé Mia', age: 'bé gái', g: 'f', pitch: 1.32, rate: 1.0 },
+        { id: 'emma', k: 1, ic: '👩', name: 'Cô Emma', age: 'giọng nữ Mỹ', g: 'f', pitch: 1.06, rate: 1.0 },
         { id: 'jack', k: 2, ic: '👨', name: 'Thầy Jack', age: 'giọng nam Mỹ', g: 'm', pitch: 0.95, rate: 1.0 },
-        { id: 'leo', k: 3, ic: '👦', name: 'Bé Leo', age: 'bé trai', g: 'm', pitch: 1.3, rate: 1.0 },
-        { id: 'mar', k: 4, ic: '👵', name: 'Bà Margaret', age: 'giọng Anh', g: 'f', pitch: 0.88, rate: 0.9 },
-        { id: 'hen', k: 5, ic: '👴', name: 'Ông Henry', age: 'giọng Anh trầm', g: 'm', pitch: 0.82, rate: 0.9 }
+        { id: 'leo', k: 3, ic: '👦', name: 'Bé Leo', age: 'bé trai', g: 'm', pitch: 1.28, rate: 1.0 },
+        { id: 'mar', k: 4, ic: '👵', name: 'Bà Margaret', age: 'giọng Anh', g: 'f', pitch: 0.9, rate: 0.92 },
+        { id: 'hen', k: 5, ic: '👴', name: 'Ông Henry', age: 'giọng Anh trầm', g: 'm', pitch: 0.84, rate: 0.92 }
     ];
     let VOICES_EN = [];
     const loadVoices = () => {
@@ -1286,18 +1552,92 @@
 
     function getBestVoice(per) {
         if (!VOICES_EN.length) return null;
-        const fRe = /female|woman|girl|samantha|karen|victoria|zira|hazel|jenny|aria|emma|libby|sonia|natasha/i;
-        const mRe = /(^|[^fe])male\b|daniel|alex|david|mark|george|guy|ryan|james|oliver|thomas|arthur|brian/i;
+        const fRe = /female|woman|girl|samantha|karen|victoria|zira|hazel|jenny|aria|emma|libby|sonia|natasha|nicky|ava/i;
+        const mRe = /(^|[^fe])male\b|daniel|alex|david|mark|george|guy|ryan|james|oliver|thomas|arthur|brian|aaron/i;
         let pool = VOICES_EN.filter(v => per.g === 'f' ? fRe.test(v.name) : mRe.test(v.name));
         if (!pool.length) pool = VOICES_EN;
-        const google = pool.find(v => /google|natural|neural|online/i.test(v.name));
-        return google || pool[per.k % pool.length];
+        // Trên iOS/iPadOS ưu tiên giọng localService (Samantha, Daniel, Karen...) để phát âm tức thì không bị trễ mạng
+        const preferred = pool.find(v => /samantha|daniel|karen|google|natural|neural|online/i.test(v.name));
+        return preferred || pool[per.k % pool.length];
     }
+
+    // Hệ thống mở khóa âm thanh toàn cục cho iPhone & iPad (WebAudio + HTML5 Audio + SpeechSynthesis)
+    let sharedAudioCtx = null;
+    const sharedTTSAudio = new Audio();
+    sharedTTSAudio.setAttribute('playsinline', '');
+    sharedTTSAudio.setAttribute('webkit-playsinline', '');
+    sharedTTSAudio.preload = 'auto';
+
+    // Tạo một đoạn WAV im lặng 40ms để ép iOS chuyển AVAudioSession từ chế độ Micro (loa thoại nhỏ) về Loa ngoài (Speaker)
+    const SILENT_WAV_URL = (() => {
+        const sr = 8000, len = 320, buf = new ArrayBuffer(44 + len * 2), v = new DataView(buf);
+        const wStr = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+        wStr(0, 'RIFF'); v.setUint32(4, 36 + len * 2, true); wStr(8, 'WAVE'); wStr(12, 'fmt ');
+        v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+        v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+        wStr(36, 'data'); v.setUint32(40, len * 2, true);
+        return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+    })();
+
+    function unlockIOSAudioSession(playLoudspeakerPulse = false) {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) {
+                if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') sharedAudioCtx = new AC();
+                if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
+                const osc = sharedAudioCtx.createOscillator();
+                const gain = sharedAudioCtx.createGain();
+                gain.gain.value = 0.0001;
+                osc.connect(gain);
+                gain.connect(sharedAudioCtx.destination);
+                osc.start(0);
+                osc.stop(sharedAudioCtx.currentTime + 0.02);
+            }
+        } catch (e) {}
+        if (playLoudspeakerPulse) {
+            try {
+                sharedTTSAudio.src = SILENT_WAV_URL;
+                sharedTTSAudio.play().catch(() => {});
+            } catch (e) {}
+        }
+    }
+
+    function playMicChime(type = 'start') {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') sharedAudioCtx = new AC();
+            if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
+            const now = sharedAudioCtx.currentTime;
+            const notes = type === 'start' ? [587.33, 880] : [783.99, 523.25];
+            notes.forEach((freq, idx) => {
+                const osc = sharedAudioCtx.createOscillator();
+                const gain = sharedAudioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+                gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.09 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.14);
+                osc.connect(gain);
+                gain.connect(sharedAudioCtx.destination);
+                osc.start(now + idx * 0.09);
+                osc.stop(now + idx * 0.09 + 0.15);
+            });
+        } catch (e) {}
+    }
+
+    // Tự động mở khóa âm thanh ngay lần chạm đầu tiên trên iPhone / iPad
+    ['touchstart', 'pointerdown', 'click'].forEach(evt => {
+        document.addEventListener(evt, function firstUnlock() {
+            unlockIOSAudioSession(false);
+            document.removeEventListener(evt, firstUnlock, true);
+        }, { capture: true, passive: true });
+    });
 
     let isStoryPlaying = false;
     let playSessionToken = 0;
     let subtitleFallbackTimer = null;
-    let fallbackAudio = new Audio();
+    let ttsWatchdogTimer = null;
     let storyPlayedMs = 0;
     let isFullStoryMode = false;
 
@@ -1305,33 +1645,66 @@
         playSessionToken++;
         isStoryPlaying = false;
         clearInterval(subtitleFallbackTimer);
+        clearTimeout(ttsWatchdogTimer);
         try { speechSynthesis.cancel(); } catch (e) {}
-        fallbackAudio.pause();
-        fallbackAudio.currentTime = 0;
+        try {
+            sharedTTSAudio.onended = null;
+            sharedTTSAudio.onerror = null;
+            sharedTTSAudio.pause();
+            sharedTTSAudio.currentTime = 0;
+        } catch (e) {}
         highlightSpeakingWord(-1);
         if ($('playBtn')) $('playBtn').innerHTML = '▶️ Đọc To';
     }
 
+    function playGoogleTTSFallback(clean, rate, onEndCb) {
+        sharedTTSAudio.onended = () => { onEndCb && onEndCb(); };
+        sharedTTSAudio.onerror = () => { onEndCb && onEndCb(); };
+        sharedTTSAudio.src = `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=en&q=${encodeURIComponent(clean)}`;
+        sharedTTSAudio.playbackRate = Math.max(0.6, Math.min(1.4, rate));
+        sharedTTSAudio.play().catch(() => { onEndCb && onEndCb(); });
+    }
+
+    // Phát 1 cụm từ / câu đồng bộ trực tiếp trong sự kiện chạm (tương thích 100% iPhone & iPad)
     function speakOneShot(text, rateOverride) {
+        unlockIOSAudioSession(false);
         stopAudio();
         const clean = String(text || '').trim();
         if (!clean) return;
         const rate = rateOverride || parseFloat($('speedSlider').value) || 0.85;
         const per = pickPersona();
+
         if (window.speechSynthesis && VOICES_EN.length) {
-            const u = new SpeechSynthesisUtterance(clean);
-            const v = getBestVoice(per);
-            if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
-            u.pitch = per.pitch; u.rate = rate;
-            speechSynthesis.speak(u);
-        } else {
-            fallbackAudio.src = `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=en&q=${encodeURIComponent(clean)}`;
-            fallbackAudio.playbackRate = rate;
-            fallbackAudio.play().catch(() => {});
+            try {
+                if (speechSynthesis.paused) speechSynthesis.resume();
+                const u = new SpeechSynthesisUtterance(clean);
+                const v = getBestVoice(per);
+                if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+                u.pitch = per.pitch;
+                u.rate = rate;
+                let started = false;
+                u.onstart = () => { started = true; clearTimeout(ttsWatchdogTimer); };
+                u.onerror = () => {
+                    clearTimeout(ttsWatchdogTimer);
+                    if (!started) playGoogleTTSFallback(clean, rate);
+                };
+                // Gọi speak() TRỰC TIẾP không qua setTimeout để iOS Safari không chặn tiếng
+                speechSynthesis.speak(u);
+                // Nếu sau 650ms iOS Safari im lặng không phát -> tự động phát bằng Google TTS Audio
+                ttsWatchdogTimer = setTimeout(() => {
+                    if (!started) {
+                        try { speechSynthesis.cancel(); } catch (e) {}
+                        playGoogleTTSFallback(clean, rate);
+                    }
+                }, 650);
+                return;
+            } catch (e) {}
         }
+        playGoogleTTSFallback(clean, rate);
     }
 
     function startKaraokeReading(startRegIdx = 0, fullStory = true) {
+        unlockIOSAudioSession(false);
         if (readerEditMode) toggleReaderMode();
         const text = $('storyText').value.trim();
         if (!text) return showToast('Chưa có bài đọc nào!', 'warning');
@@ -1368,7 +1741,6 @@
             const t0 = Date.now();
             let lastNativeBoundaryAt = 0;
 
-            // Tính mốc thời gian theo độ dài từng từ để phụ đề chạy khớp tự nhiên trên mọi thiết bị
             const totalChars = Math.max(1, sentenceText.length);
             const totalEstMs = (totalChars * 66) / rate;
             let accChars = 0;
@@ -1382,7 +1754,6 @@
             clearInterval(subtitleFallbackTimer);
             subtitleFallbackTimer = setInterval(() => {
                 if (!isStoryPlaying || token !== playSessionToken) { clearInterval(subtitleFallbackTimer); return; }
-                // Nếu trình duyệt hỗ trợ native word boundary thực sự (có sự kiện trong 500ms gần đây), ưu tiên native
                 if (Date.now() - lastNativeBoundaryAt < 500) return;
                 const elapsed = Date.now() - t0;
                 let activeWord = wordTimings[0];
@@ -1393,66 +1764,72 @@
                 if (activeWord) highlightSpeakingWord(activeWord.regIdx);
             }, 75);
 
+            const finishSentence = () => {
+                if (token !== playSessionToken) return;
+                clearInterval(subtitleFallbackTimer);
+                clearTimeout(ttsWatchdogTimer);
+                storyPlayedMs += Date.now() - t0;
+                if (isFullStoryMode && storyPlayedMs >= 60000) markStoryAsRead(storyPlayedMs, false);
+                curSent++;
+                readNextSentence();
+            };
+
             if (window.speechSynthesis && VOICES_EN.length) {
-                const u = new SpeechSynthesisUtterance(sentenceText);
-                if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
-                u.pitch = per.pitch;
-                u.rate = rate;
+                try {
+                    if (speechSynthesis.paused) speechSynthesis.resume();
+                    const u = new SpeechSynthesisUtterance(sentenceText);
+                    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+                    u.pitch = per.pitch;
+                    u.rate = rate;
 
-                u.onboundary = e => {
-                    if (token !== playSessionToken) return;
-                    if (e.name === 'word' && typeof e.charIndex === 'number' && e.charIndex > 0) {
-                        lastNativeBoundaryAt = Date.now();
-                        let accLen = 0;
-                        for (let i = 0; i < sentWords.length; i++) {
-                            const wLen = sentWords[i].rawWord.length + 1;
-                            if (e.charIndex < accLen + wLen) {
-                                highlightSpeakingWord(sentWords[i].regIdx);
-                                break;
+                    let started = false;
+                    u.onstart = () => { started = true; clearTimeout(ttsWatchdogTimer); };
+                    u.onboundary = e => {
+                        if (token !== playSessionToken) return;
+                        if (e.name === 'word' && typeof e.charIndex === 'number' && e.charIndex > 0) {
+                            lastNativeBoundaryAt = Date.now();
+                            let accLen = 0;
+                            for (let i = 0; i < sentWords.length; i++) {
+                                const wLen = sentWords[i].rawWord.length + 1;
+                                if (e.charIndex < accLen + wLen) {
+                                    highlightSpeakingWord(sentWords[i].regIdx);
+                                    break;
+                                }
+                                accLen += wLen;
                             }
-                            accLen += wLen;
                         }
-                    }
-                };
+                    };
+                    u.onend = finishSentence;
+                    u.onerror = () => {
+                        clearTimeout(ttsWatchdogTimer);
+                        if (!started) playGoogleTTSFallback(sentenceText, rate, finishSentence);
+                        else finishSentence();
+                    };
 
-                u.onend = () => {
-                    if (token !== playSessionToken) return;
-                    clearInterval(subtitleFallbackTimer);
-                    storyPlayedMs += Date.now() - t0;
-                    if (isFullStoryMode && storyPlayedMs >= 60000) markStoryAsRead(storyPlayedMs, false);
-                    curSent++;
-                    readNextSentence();
-                };
-
-                u.onerror = () => {
-                    if (token !== playSessionToken) return;
-                    clearInterval(subtitleFallbackTimer);
-                    curSent++;
-                    readNextSentence();
-                };
-
-                try { speechSynthesis.cancel(); } catch (e) {}
-                setTimeout(() => { if (token === playSessionToken) speechSynthesis.speak(u); }, 30);
-            } else {
-                fallbackAudio.src = `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=en&q=${encodeURIComponent(sentenceText)}`;
-                fallbackAudio.playbackRate = rate;
-                fallbackAudio.onended = () => {
-                    if (token !== playSessionToken) return;
-                    clearInterval(subtitleFallbackTimer);
-                    storyPlayedMs += Date.now() - t0;
-                    if (isFullStoryMode && storyPlayedMs >= 60000) markStoryAsRead(storyPlayedMs, false);
-                    curSent++;
-                    readNextSentence();
-                };
-                fallbackAudio.onerror = () => { clearInterval(subtitleFallbackTimer); stopAudio(); };
-                fallbackAudio.play().catch(() => { clearInterval(subtitleFallbackTimer); stopAudio(); });
+                    // Gọi speak() đồng bộ trực tiếp không qua setTimeout để giữ user-gesture trên iOS
+                    speechSynthesis.speak(u);
+                    ttsWatchdogTimer = setTimeout(() => {
+                        if (!started && token === playSessionToken) {
+                            try { speechSynthesis.cancel(); } catch (e) {}
+                            playGoogleTTSFallback(sentenceText, rate, finishSentence);
+                        }
+                    }, 750);
+                    return;
+                } catch (e) {}
             }
+
+            playGoogleTTSFallback(sentenceText, rate, finishSentence);
         };
 
         readNextSentence();
     }
 
-    $('playBtn').addEventListener('click', () => startKaraokeReading(0, true));
+    $('playBtn').addEventListener('click', () => {
+        if (currentActiveStoryId && getStoryLockRemainingMs(currentActiveStoryId) === 0) {
+            markStoryUsedByPlayer(currentActiveStoryId, currentActiveStoryTitle);
+        }
+        startKaraokeReading(0, true);
+    });
     $('playCursorBtn').addEventListener('click', () => {
         const found = wordSpanRegistry.findIndex(w => w.charStart >= currentCursorCharIdx);
         startKaraokeReading(found >= 0 ? found : 0, false);
@@ -1471,6 +1848,7 @@
         talk('🎉 Tuyệt vời! Đã ghi nhận hoàn thành đọc bài vào Nhiệm Vụ 6 Tiếng!');
     }
 
+    
     // ==================== 6. HỆ THỐNG TEST TIẾNG ANH CHUẨN TOEIC (300 - 650 ĐIỂM) ====================
     let currentToeicLevel = +(store.get('magicToeicLevel') || 1);
     const TOEIC_LEVEL_META = {
@@ -1480,7 +1858,7 @@
     };
 
     const TOEIC_QUESTION_BANK = [
-        // --- LEVEL 1 (300 - 400 điểm) ---
+        // --- LEVEL 1 (300 - 400 điểm: Nền tảng giao tiếp & đọc hiểu cơ bản) ---
         { lvl: 1, topic: 'daily', part: 'Part 5 • Thì động từ', q: 'Every morning, the farmer went to the nest and ______ a shiny golden egg.', opts: ['found', 'find', 'finding', 'finds'], ans: 0, exp: 'Câu kể chuyện ở thì quá khứ đơn ("went"), nên động từ đi kèm phải là "found" (đã tìm thấy).' },
         { lvl: 1, topic: 'daily', part: 'Part 5 • Cụm động từ', q: 'Please ______ your shoes before entering the classroom.', opts: ['take off', 'take place', 'give up', 'look after'], ans: 0, exp: '"Take off" trong ngữ cảnh trang phục/giày dép có nghĩa là cởi bỏ ra.' },
         { lvl: 1, topic: 'daily', part: 'Part 2 • Nghe phản xạ', audio: 'Where can I buy a train ticket to the city center?', q: '🎧 Nghe câu hỏi và chọn câu trả lời phù hợp nhất:', opts: ['At the counter next to the main gate.', 'Yes, the train is very fast.', 'Yesterday morning at eight.'], ans: 0, exp: 'Câu hỏi bắt đầu bằng "Where" (Ở đâu) -> đáp án chỉ địa điểm "At the counter..." (Tại quầy vé cạnh cổng chính).' },
@@ -1490,8 +1868,14 @@
         { lvl: 1, topic: 'daily', part: 'Part 5 • Cụm động từ', q: 'My older sister helps ______ our baby brother when Mom is busy.', opts: ['look after', 'turn down', 'put off', 'fill out'], ans: 0, exp: '"Look after" = chăm sóc, trông nom.' },
         { lvl: 1, topic: 'work', part: 'Part 2 • Nghe phản xạ', audio: 'When does the store open on Saturdays?', q: '🎧 Nghe câu hỏi và chọn câu trả lời phù hợp nhất:', opts: ['At nine in the morning.', 'Across from the post office.', 'Ten dollars each.'], ans: 0, exp: 'Câu hỏi "When" (Khi nào) -> đáp án chỉ thời gian "At nine in the morning".' },
         { lvl: 1, topic: 'daily', part: 'Part 5 • Từ đa nghĩa', q: 'We had a picnic on the grassy ______ of the river last Sunday.', opts: ['bank', 'store', 'desk', 'clock'], ans: 0, exp: 'Trong ngữ cảnh "of the river", "bank" có nghĩa là "bờ sông".' },
+        { lvl: 1, topic: 'daily', part: 'Part 5 • Từ đa nghĩa', q: 'This feather is very ______, so a child can lift it easily.', opts: ['light', 'heavy', 'dark', 'loud'], ans: 0, exp: '"Light" đứng cạnh từ trái nghĩa "lift easily" mang nghĩa là "nhẹ (trọng lượng)".' },
+        { lvl: 1, topic: 'work', part: 'Part 5 • Collocation', q: 'Please ______ sure all windows are locked before leaving the office.', opts: ['make', 'do', 'take', 'have'], ans: 0, exp: 'Cụm cố định "make sure" = đảm bảo, kiểm tra chắc chắn.' },
+        { lvl: 1, topic: 'story', part: 'Part 7 • Đọc hiểu Tin nhắn', passage: 'Hi Nam, Our bus leaves at 7:30 AM from Gate 2. Please bring your student ID card and a bottle of water. See you tomorrow morning! - Linh', q: 'What does Linh ask Nam to bring?', opts: ['His student ID card and water', 'A printed train ticket', 'Lunch for the whole class', 'A heavy umbrella'], ans: 0, exp: 'Tin nhắn nêu rõ: "Please bring your student ID card and a bottle of water."' },
+        { lvl: 1, topic: 'daily', part: 'Part 7 • Đọc hiểu Khách sạn', passage: 'Welcome to Sunset Beach Hotel! Check-in time starts at 2:00 PM, and check-out time is at 12:00 noon. Free breakfast is served from 6:30 AM to 9:30 AM on the first floor.', q: 'When does free breakfast end at Sunset Beach Hotel?', opts: ['At 9:30 AM', 'At 6:30 AM', 'At 12:00 noon', 'At 2:00 PM'], ans: 0, exp: 'Thông báo ghi: "Free breakfast is served from 6:30 AM to 9:30 AM" (kết thúc lúc 9:30 sáng).' },
+        { lvl: 1, topic: 'work', part: 'Part 5 • Từ vựng văn phòng', q: 'Please put used paper in the blue recycling ______ next to the printer.', opts: ['bin', 'cup', 'bed', 'hat'], ans: 0, exp: '"Recycling bin" = thùng tái chế rác.' },
+        { lvl: 1, topic: 'daily', part: 'Part 2 • Nghe phản xạ', audio: 'How much is a cup of hot green tea?', q: '🎧 Nghe câu hỏi và chọn câu trả lời phù hợp nhất:', opts: ['It is three dollars.', 'On the second floor.', 'Yes, I like coffee.'], ans: 0, exp: 'Câu hỏi "How much" hỏi giá tiền -> đáp án "It is three dollars."' },
 
-        // --- LEVEL 2 (405 - 525 điểm) ---
+        // --- LEVEL 2 (405 - 525 điểm: Trung cấp công sở, du lịch & từ đa nghĩa) ---
         { lvl: 2, topic: 'work', part: 'Part 5 • Cụm động từ', q: 'Passengers should ______ at the airport at least two hours prior to departure.', opts: ['check in', 'give up', 'run out', 'turn down'], ans: 0, exp: '"Check in" tại sân bay nghĩa là làm thủ tục lên máy bay.' },
         { lvl: 2, topic: 'work', part: 'Part 5 • Từ đa nghĩa', q: 'The hotel will not ______ guests for using the swimming pool.', opts: ['charge', 'change', 'choose', 'check'], ans: 0, exp: '"Charge" trong ngữ cảnh khách sạn/dịch vụ nghĩa là "tính phí, thu tiền".' },
         { lvl: 2, topic: 'daily', part: 'Part 5 • Phân biệt cụm từ', q: 'Although the traffic was heavy, we arrived at the station just ______ to catch the train.', opts: ['in time', 'on time', 'at time', 'by time'], ans: 0, exp: '"In time" = vừa kịp lúc (trước khi tàu chạy). "On time" là đúng giờ theo lịch.' },
@@ -1500,8 +1884,15 @@
         { lvl: 2, topic: 'story', part: 'Part 7 • Đọc hiểu Email', passage: 'From: TechSupport@fastmail.com\nSubject: Office Printer Repair\nPlease note that the printer on the second floor has run out of ink and needs maintenance. While our technician fixes it this afternoon, staff may use the printer in Room 304.', q: 'What should staff do this afternoon if they need to print?', opts: ['Use the printer in Room 304', 'Buy new ink at the store', 'Wait until next week', 'Call the customer service desk'], ans: 0, exp: 'Đoạn văn nêu: "staff may use the printer in Room 304" (nhân viên có thể dùng máy in ở phòng 304).' },
         { lvl: 2, topic: 'daily', part: 'Part 5 • Cụm động từ', q: 'We need to ______ a solution before the project deadline tomorrow.', opts: ['figure out', 'take off', 'put off', 'pick up'], ans: 0, exp: '"Figure out a solution" = tìm ra giải pháp.' },
         { lvl: 2, topic: 'work', part: 'Part 5 • Collocation', q: 'All applicants are required to ______ this application form completely.', opts: ['fill out', 'look after', 'take place', 'run out of'], ans: 0, exp: '"Fill out a form" = điền đầy đủ thông tin vào mẫu đơn.' },
+        { lvl: 2, topic: 'work', part: 'Part 5 • Từ đa nghĩa', q: 'Ms. Hoa ______ a successful logistics company with over fifty employees.', opts: ['runs', 'walks', 'jumps', 'climbs'], ans: 0, exp: '"Run a company/business" có nghĩa là "điều hành, quản lý một công ty".' },
+        { lvl: 2, topic: 'daily', part: 'Part 5 • Từ đa nghĩa', q: 'Your blue tie ______ your white shirt and dark suit very well.', opts: ['matches', 'charges', 'books', 'covers'], ans: 0, exp: '"Match" trong ngữ cảnh trang phục nghĩa là "hợp với, xứng đôi với".' },
+        { lvl: 2, topic: 'work', part: 'Part 2 • Nghe phản xạ', audio: 'How long will the system maintenance take tonight?', q: '🎧 Nghe câu hỏi và chọn câu trả lời phù hợp nhất:', opts: ['About two hours, starting at midnight.', 'Yes, the technician is here.', 'In the server room.'], ans: 0, exp: 'Câu hỏi "How long" (Bao lâu) -> trả lời khoảng thời gian "About two hours...".' },
+        { lvl: 2, topic: 'story', part: 'Part 7 • Đọc hiểu Quảng cáo', passage: 'GreenLeaf Bakery is offering a 20% discount on all birthday cakes ordered online this week. Free delivery is included for orders over $30 within the city.', q: 'How can customers get free delivery?', opts: ['By ordering more than $30 worth of items', 'By visiting the store before noon', 'By paying with cash only', 'By calling on Sunday'], ans: 0, exp: 'Quảng cáo ghi rõ: "Free delivery is included for orders over $30".' },
+        { lvl: 2, topic: 'work', part: 'Part 7 • Đọc hiểu Đào tạo', passage: 'Next Wednesday, our IT team will hold a training workshop on the new scheduling software in Conference Room B. Please fill out the online registration form before Friday afternoon.', q: 'When is the deadline to register for the workshop?', opts: ['Friday afternoon', 'Next Wednesday morning', 'Monday at noon', 'Saturday evening'], ans: 0, exp: 'Đoạn văn nêu rõ: "Please fill out the online registration form before Friday afternoon."' },
+        { lvl: 2, topic: 'daily', part: 'Part 5 • Từ vựng du lịch', q: 'Tickets purchased at least five days in ______ include a fifteen percent discount.', opts: ['advance', 'delay', 'season', 'receipt'], ans: 0, exp: '"In advance" = đặt trước (thời hạn).' },
+        { lvl: 2, topic: 'work', part: 'Part 6 • Điền khuyết Thông báo', passage: 'Our customer service team works hard to resolve every issue ______ of charge within twenty-four hours.', q: 'Chọn từ chính xác điền vào chỗ trống:', opts: ['free', 'high', 'late', 'full'], ans: 0, exp: 'Cụm từ cố định "free of charge" = hoàn toàn miễn phí.' },
 
-        // --- LEVEL 3 (530 - 650 điểm) ---
+        // --- LEVEL 3 (530 - 650 điểm: Nâng cao thương mại, suy luận & ngữ pháp phức) ---
         { lvl: 3, topic: 'work', part: 'Part 5 • Từ đa nghĩa văn cảnh', q: 'The company agreed to ______ all travel and hotel expenses for the conference.', opts: ['cover', 'open', 'fold', 'carry'], ans: 0, exp: '"Cover expenses" là cụm chuẩn TOEIC 600+ có nghĩa là "chi trả, trang trải chi phí".' },
         { lvl: 3, topic: 'work', part: 'Part 5 • Ngữ pháp Email', q: 'We look forward to ______ your feedback on the new product proposal.', opts: ['receiving', 'receive', 'received', 'receives'], ans: 0, exp: 'Cấu trúc "look forward to + V-ing" (mong đợi điều gì) rất hay xuất hiện trong đề thi TOEIC.' },
         { lvl: 3, topic: 'work', part: 'Part 5 • Cụm động từ', q: 'Due to bad weather, the outdoor festival has been ______ until next Saturday.', opts: ['put off', 'carried out', 'set up', 'taken off'], ans: 0, exp: '"Put off" = trì hoãn, dời lịch (đồng nghĩa với postpone).' },
@@ -1509,7 +1900,14 @@
         { lvl: 3, topic: 'work', part: 'Part 2 • Nghe phản xạ', audio: 'Why was the afternoon flight to Singapore delayed?', q: '🎧 Nghe câu hỏi và chọn câu trả lời phù hợp nhất:', opts: ['Due to heavy fog at the airport.', 'At Gate B12.', 'Yes, I booked a window seat.'], ans: 0, exp: 'Câu hỏi "Why" (Tại sao) -> "Due to heavy fog..." (Do sương mù dày đặc).' },
         { lvl: 3, topic: 'work', part: 'Part 7 • Đọc hiểu Thông báo', passage: 'Memo to All Staff:\nStarting next month, Ms. Lan will be in charge of the Customer Relations Department. Under her leadership, the team will carry out a satisfaction survey to improve response times. Please submit any suggestions to her by Friday.', q: 'What will the Customer Relations Department do next month?', opts: ['Conduct a customer satisfaction survey', 'Move to a new office building', 'Hire ten new managers', 'Reduce product prices'], ans: 0, exp: '"Carry out a satisfaction survey" = tiến hành khảo sát mức độ hài lòng.' },
         { lvl: 3, topic: 'story', part: 'Part 7 • Đọc hiểu Suy luận', passage: 'In the fable of the Golden Goose, the farmer had a steady source of wealth. However, instead of being patient, he wanted all the gold at once. By cutting open the goose, he destroyed the very source of his fortune.', q: 'What is the main lesson of the passage?', opts: ['Greed can make people lose what they already have.', 'Farmers should sell geese at the market.', 'Gold is heavier than silver.', 'Patience is not useful in business.'], ans: 0, exp: 'Bài học rút ra: Lòng tham muốn có tất cả ngay lập tức khiến con người đánh mất cả những gì đang có.' },
-        { lvl: 3, topic: 'work', part: 'Part 5 • Liên từ', q: '______ the shipment arrived slightly late, all items were in perfect condition.', opts: ['Although', 'Because of', 'Due to', 'Therefore'], ans: 0, exp: '"Although" + Mệnh đề (S + V) dùng để nối hai vế tương phản ("Mặc dù...").' }
+        { lvl: 3, topic: 'work', part: 'Part 5 • Liên từ', q: '______ the shipment arrived slightly late, all items were in perfect condition.', opts: ['Although', 'Because of', 'Due to', 'Therefore'], ans: 0, exp: '"Although" + Mệnh đề (S + V) dùng để nối hai vế tương phản ("Mặc dù...").' },
+        { lvl: 3, topic: 'work', part: 'Part 5 • Cụm động từ công sở', q: 'Unfortunately, Mr. Tanaka had to ______ the job offer because he decided to stay in Tokyo.', opts: ['turn down', 'fill out', 'look after', 'pick up'], ans: 0, exp: '"Turn down an offer/invitation" = từ chối một lời đề nghị/mời.' },
+        { lvl: 3, topic: 'work', part: 'Part 6 • Hoàn thành đoạn văn', passage: 'To ensure all orders are shipped ______ time, please finalize your inventory report before 3:00 PM every Thursday.', q: 'Chọn giới từ chính xác điền vào chỗ trống:', opts: ['on', 'at', 'for', 'with'], ans: 0, exp: 'Cụm từ cố định "on time" = đúng giờ theo lịch trình quy định.' },
+        { lvl: 3, topic: 'work', part: 'Part 5 • Từ loại (Word Form)', q: 'Customer satisfaction is our highest ______ when designing new services.', opts: ['priority', 'prioritize', 'prior', 'priorly'], ans: 0, exp: 'Sau tính từ sở hữu và tính từ so sánh nhất ("our highest") cần một danh từ -> "priority" (sự ưu tiên).' },
+        { lvl: 3, topic: 'story', part: 'Part 7 • Đọc hiểu Phân tích', passage: 'According to a recent workplace survey, teams that hold brief weekly check-ins complete projects 30% faster than those working in isolation. Clear updates help staff spot delays early before running out of key resources.', q: 'What is one benefit of holding weekly team check-ins?', opts: ['Employees can identify potential delays early.', 'Companies no longer need written reports.', 'Projects require zero budget approval.', 'Staff work fewer days each week.'], ans: 0, exp: 'Đoạn văn nêu rõ: "Clear updates help staff spot delays early" (cập nhật rõ ràng giúp nhận diện sớm các sự chậm trễ).' },
+        { lvl: 3, topic: 'work', part: 'Part 7 • Đọc hiểu Cảng & Logistics', passage: 'To reduce truck waiting times at the container terminal, the operations department introduced an automated appointment system. Drivers reserve arrival windows via a mobile app, reducing average turnaround time by 25%.', q: 'How has the automated appointment system helped the terminal?', opts: ['It reduced average truck turnaround time by 25%.', 'It eliminated the need for crane operators.', 'It doubled the size of the container yard.', 'It allowed trucks to enter without registration.'], ans: 0, exp: 'Bài đọc nêu rõ: "reducing average turnaround time by 25%" (giảm 25% thời gian quay vòng của xe tải).' },
+        { lvl: 3, topic: 'work', part: 'Part 5 • Ngữ pháp Phân từ', q: 'All team members ______ the international trade fair in Singapore must confirm their flight details by Monday.', opts: ['attending', 'attended', 'attend', 'attendance'], ans: 0, exp: 'Rút gọn mệnh đề quan hệ chủ động ("who are attending...") dùng hiện tại phân từ "attending".' },
+        { lvl: 3, topic: 'work', part: 'Part 2 • Nghe phản xạ', audio: 'Could you let me know whether the new solar panels have been installed yet?', q: '🎧 Nghe câu hỏi và chọn câu trả lời phù hợp nhất:', opts: ['The technicians finished the installation yesterday afternoon.', 'On the warehouse roof.', 'Yes, the electricity bill is lower.'], ans: 0, exp: 'Câu hỏi xác nhận tiến độ lắp đặt -> đáp án "The technicians finished the installation yesterday afternoon."' }
     ];
 
     function selectToeicLevel(lvl) {
@@ -1545,6 +1943,7 @@
         if (!sents.length) return [];
 
         const dyn = [];
+        // 1. Câu hỏi điền từ ngữ cảnh từ các câu trong bài đang đọc (Part 5)
         const candSents = shuf(sents).slice(0, 3);
         candSents.forEach(sent => {
             const words = sent.replace(/[^A-Za-z\s]/g, '').split(/\s+/).filter(w => w.length >= 5 && !STOP.has(w.toLowerCase()));
@@ -1556,14 +1955,15 @@
             dyn.push({
                 lvl: currentToeicLevel,
                 topic: 'story',
-                part: 'Part 5 • Từ vựng từ bài đang đọc',
-                q: `Chọn từ đúng theo văn cảnh bài đọc: "${blankSent}"`,
+                part: 'Part 5 • Từ vựng theo văn cảnh bài đọc',
+                q: `Chọn từ phù hợp nhất với văn cảnh bài đọc: "${blankSent}"`,
                 opts,
                 ans: opts.indexOf(target),
                 exp: `Trong bài đọc gốc, từ đúng là "${target}" (câu đầy đủ: "${sent}").`
             });
         });
 
+        // 2. Câu hỏi Nghe hiểu chi tiết trích từ bài đọc (Part 3 Listening)
         const listenSent = pick(sents);
         const listenWords = listenSent.replace(/[^A-Za-z\s]/g, '').split(/\s+/).filter(w => w.length >= 4 && !STOP.has(w.toLowerCase()));
         if (listenWords.length >= 2) {
@@ -1581,6 +1981,30 @@
                 exp: `Câu được đọc là: "${listenSent}" — có chứa từ khóa "${kw}".`
             });
         }
+
+        // 3. Câu hỏi Đọc hiểu đoạn văn trực tiếp từ bài đang mở (Part 7 Reading Comprehension)
+        if (sents.length >= 2) {
+            const excerpt = sents.slice(0, 4).join(' ');
+            const factSent = pick(sents.slice(0, 4));
+            const cleanFact = factSent.replace(/[.!?]+$/, '');
+            const distractors = [
+                'The event was canceled due to lack of funding.',
+                'Nobody was allowed to enter the building on weekends.',
+                'All participants decided to return home immediately.'
+            ];
+            const opts = shuf([cleanFact + '.', ...distractors]);
+            dyn.push({
+                lvl: currentToeicLevel,
+                topic: 'story',
+                part: 'Part 7 • Đọc hiểu đoạn trích bài đang học',
+                passage: excerpt,
+                q: 'According to the passage above, which statement is TRUE?',
+                opts,
+                ans: opts.indexOf(cleanFact + '.'),
+                exp: `Thông tin này được nêu trực tiếp trong bài đọc: "${cleanFact}."`
+            });
+        }
+
         return dyn;
     }
 
@@ -1588,6 +2012,26 @@
     let userTestAnswers = {};
 
     function startPassageToeicQuiz() {
+        if (currentActiveStoryId && getStoryLockRemainingMs(currentActiveStoryId) === 0) {
+            markStoryUsedByPlayer(currentActiveStoryId, currentActiveStoryTitle);
+        }
+        setTab('toeic');
+        $('toeicTopicSelect').value = 'story';
+        startToeicTest(true);
+    }
+
+    function startShuffledPassageToeicQuiz() {
+        const lvlLabel = TOEIC_LEVEL_META[currentToeicLevel]?.label.replace('TOEIC ', '') || '300–400';
+        const ordered = shuf(BUILTIN_STORIES);
+        let pool = ordered.filter(s => s.level === lvlLabel && getStoryLockRemainingMs(s.id) === 0);
+        if (!pool.length) pool = ordered.filter(s => getStoryLockRemainingMs(s.id) === 0);
+        if (!pool.length) {
+            showToast('⏳ Bạn đã dùng hết các bài đọc trong tuần này! Hệ thống sẽ tạo đề từ ngân hàng câu hỏi.', 'warning');
+            startToeicTest(false);
+            return;
+        }
+        const chosen = pick(pool);
+        loadBuiltInStory(chosen.id, true);
         setTab('toeic');
         $('toeicTopicSelect').value = 'story';
         startToeicTest(true);
@@ -1873,50 +2317,87 @@
     $('kidWordSearch').addEventListener('click', lookupWordOrPhrase);
     $('kidWordInput').addEventListener('keydown', e => { if (e.key === 'Enter') lookupWordOrPhrase(); });
 
-    // ==================== 8. HỆ THỐNG THU ÂM & CHẤM ĐIỂM PHÁT ÂM AI CHUẨN XÁC (V14 WHISPER + ASR) ====================
+    // ==================== 8. HỆ THỐNG THU ÂM PCM TRỰC TIẾP & CHẤM AI CHUẨN IPHONE / IPAD / ANDROID (V15) ====================
     const UA = navigator.userAgent || '';
     const IS_IOS = /iP(hone|ad|od)/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const IS_INAPP = /FBAN|FBAV|FB_IAB|Instagram|Zalo|Line\/|MicroMessenger|Messenger|; wv\)/i.test(UA);
     const getSpeechRecClass = () => window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    // 'whisper' (Thu âm + AI Whisper chấm từng từ - chạy mọi điện thoại), 'asr' (Nhận giọng trình duyệt), 'auto' (Tự động)
     let preferredMicEngine = store.get('magicMicEngine') || 'whisper';
     let whisperTranscriber = null;
     let whisperLoadingPromise = null;
 
     const MIC_HELP = {
         'not-allowed': IS_IOS
-            ? '🔒 Micro đang bị chặn. Vào Cài đặt > Safari > Micrô chọn Cho phép (hoặc chạm "aA" trên thanh địa chỉ > Cài đặt trang web), rồi tải lại trang.'
+            ? '🔒 Micro đang bị chặn trên iPhone/iPad. Hãy chạm chữ <b>"aA"</b> (hoặc biểu tượng cài đặt) trên thanh địa chỉ Safari → <b>Cài đặt trang web</b> → <b>Micrô: Cho phép</b>, rồi tải lại trang.'
             : '🔒 Micro đang bị chặn quyền. Chạm biểu tượng ổ khóa 🔒 cạnh thanh địa chỉ trình duyệt, bật Cho phép Micrô rồi thử lại.',
-        'service-not-allowed': '⚙️ Trình duyệt này chặn dịch vụ nhận chữ của Google. Hãy dùng chế độ "🤖 AI Whisper (Chấm từng từ)" để chấm phát âm chuẩn xác.',
-        'audio-capture': '🎤 Không tìm thấy micro hoặc micro đang bận (cuộc gọi/Zalo/ghi âm khác). Hãy tắt ứng dụng khác rồi thử lại.',
+        'service-not-allowed': '⚙️ Trình duyệt này chặn dịch vụ nhận chữ trực tuyến. Hệ thống dùng AI Whisper thu âm trực tiếp để chấm điểm chuẩn xác.',
+        'audio-capture': '🎤 Không tìm thấy micro hoặc micro đang bị ứng dụng khác (cuộc gọi, Zalo, ghi âm) chiếm dụng. Hãy đóng ứng dụng khác rồi thử lại.',
         'network': '📶 Cần kết nối mạng để tải bộ AI chấm phát âm (chỉ tải 1 lần đầu, sau đó lưu vĩnh viễn trên máy).',
         'language-not-supported': '🌐 Máy chưa bật gói giọng tiếng Anh hệ thống — đang dùng AI Whisper.',
         'no-start': '⏳ Bộ nhận giọng trình duyệt không phản hồi — đang dùng AI Whisper.',
-        'unsupported': '📵 Trình duyệt không hỗ trợ WebAudio/Micro.'
+        'inapp-ios': '📱 Bạn đang mở trang bên trong ứng dụng (Zalo / Facebook / Messenger). Trên iPhone/iPad, các ứng dụng này khóa Micro của web — hãy bấm nút <b>📋 Copy link mở Safari</b> bên dưới và dán vào trình duyệt <b>Safari</b> để thu âm nhé!',
+        'unsupported': '📵 Trình duyệt chưa hỗ trợ thu âm tại giao diện này. Nếu dùng iPhone/iPad, hãy mở bằng trình duyệt <b>Safari</b> qua địa chỉ <b>HTTPS</b>.'
     };
 
-    // Chuyển đổi Blob ghi âm (webm/mp4/ogg) sang Float32Array 16kHz chuẩn đầu vào cho AI Whisper
-    async function audioBlobTo16kFloat32(blob) {
-        const arrayBuf = await blob.arrayBuffer();
-        const AC = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AC();
-        const decoded = await ctx.decodeAudioData(arrayBuf);
-        let float32;
-        if (decoded.sampleRate === 16000) {
-            float32 = decoded.getChannelData(0);
-        } else {
-            const targetLen = Math.max(1, Math.ceil(decoded.duration * 16000));
-            const offline = new OfflineAudioContext(1, targetLen, 16000);
-            const src = offline.createBufferSource();
-            src.buffer = decoded;
-            src.connect(offline.destination);
-            src.start(0);
-            const rendered = await offline.startRendering();
-            float32 = rendered.getChannelData(0);
+    window.copyPageLinkForSafari = async function () {
+        const url = window.location.href;
+        try {
+            await navigator.clipboard.writeText(url);
+            showToast('Đã sao chép link! Hãy mở Safari và dán vào thanh địa chỉ 📋', 'success');
+        } catch (e) {
+            prompt('Sao chép đường dẫn này và mở bằng trình duyệt Safari:', url);
         }
-        try { await ctx.close(); } catch (e) {}
-        return float32;
+    };
+
+    // Mã hóa mảng mẫu âm thanh Float32Array thành tệp WAV 16-bit PCM chuẩn (phát được 100% trên mọi iPhone / iPad)
+    function encodeFloat32ToWavBlob(samples, sampleRate) {
+        const numSamples = samples.length;
+        const buffer = new ArrayBuffer(44 + numSamples * 2);
+        const view = new DataView(buffer);
+        const writeStr = (offset, str) => {
+            for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + numSamples * 2, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true); // PCM
+        view.setUint16(22, 1, true); // Mono
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, numSamples * 2, true);
+
+        let offset = 44;
+        for (let i = 0; i < numSamples; i++) {
+            const s = Math.max(-1, Math.min(1, samples[i]));
+            view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+            offset += 2;
+        }
+        return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    // Lấy mẫu lại (Resample) thuần JavaScript từ sampleRate gốc (44.1kHz/48kHz trên iPhone) về 16000Hz cho AI Whisper
+    // Tránh hoàn toàn OfflineAudioContext & decodeAudioData vốn hay lỗi NotSupportedError trên iOS Safari
+    function resampleLinearTo16k(samples, srcRate) {
+        if (!samples || !samples.length) return new Float32Array(0);
+        if (srcRate === 16000) return samples;
+        const ratio = srcRate / 16000;
+        const outLen = Math.max(1, Math.floor(samples.length / ratio));
+        const out = new Float32Array(outLen);
+        for (let i = 0; i < outLen; i++) {
+            const pos = i * ratio;
+            const idx = Math.floor(pos);
+            const frac = pos - idx;
+            const s0 = samples[idx] || 0;
+            const s1 = samples[idx + 1] !== undefined ? samples[idx + 1] : s0;
+            out[i] = s0 + frac * (s1 - s0);
+        }
+        return out;
     }
 
     // Nạp mô hình AI Whisper tiếng Anh (tự lưu cache trình duyệt sau lần tải đầu tiên)
@@ -1956,13 +2437,36 @@
         }
     }
 
-    async function transcribeBlobWithWhisper(blob, onProgress) {
-        const pipe = await getWhisperTranscriber(onProgress);
-        const audio16k = await audioBlobTo16kFloat32(blob);
-        const out = await pipe(audio16k, { chunk_length_s: 30, stride_length_s: 5, return_timestamps: false });
-        const raw = (out && out.text ? out.text : '').replace(/\[.*?\]|\(.*?\)/g, ' ').replace(/\s+/g, ' ').trim();
-        return raw;
+    async function transcribeAudioWithWhisper(pcm16kFloat32, onProgress) {
+        const timeoutPromise = new Promise((_, rej) => setTimeout(() => rej(new Error('Whisper timeout')), 25000));
+        const workPromise = (async () => {
+            const pipe = await getWhisperTranscriber(onProgress);
+            const out = await pipe(pcm16kFloat32, { chunk_length_s: 30, stride_length_s: 5, return_timestamps: false });
+            return (out && out.text ? out.text : '').replace(/\[.*?\]|\(.*?\)/g, ' ').replace(/\s+/g, ' ').trim();
+        })();
+        return await Promise.race([workPromise, timeoutPromise]);
     }
+
+    window.preloadWhisperModel = async function () {
+        unlockIOSAudioSession(false);
+        const statusEl = $('whisperPreloadStatus');
+        const barEl = $('whisperPreloadBar');
+        if (whisperTranscriber) {
+            if (statusEl) statusEl.innerHTML = '<span class="text-emerald-700 font-black">✅ AI Whisper đã sẵn sàng trên máy!</span>';
+            return;
+        }
+        if (statusEl) statusEl.innerHTML = '<span class="text-indigo-700 font-black">⏳ Đang tải gói AI chấm phát âm (~40MB, chỉ tải 1 lần đầu): <b id="wspPrePct">0%</b></span>';
+        try {
+            await getWhisperTranscriber(pct => {
+                if ($('wspPrePct')) $('wspPrePct').textContent = pct + '%';
+                if (barEl) barEl.style.width = pct + '%';
+            });
+            if (statusEl) statusEl.innerHTML = '<span class="text-emerald-700 font-black">✅ Đã nạp xong AI Whisper! Từ giờ chấm phát âm siêu nhanh kể cả khi mạng yếu.</span>';
+            showToast('Đã nạp xong bộ AI chấm phát âm! 🤖✨', 'success');
+        } catch (e) {
+            if (statusEl) statusEl.innerHTML = '<span class="text-rose-600 font-bold">⚠️ Chưa tải được gói AI (kiểm tra mạng Wi-Fi/4G rồi thử lại).</span>';
+        }
+    };
 
     // Bảng từ đồng âm & biến thể phát âm tiếng Anh
     const HOMO_GROUPS = 'to,too,two|no,know|write,right,rite|see,sea|be,bee|by,buy,bye|for,four,fore|hear,here|new,knew|one,won|son,sun|their,there,theyre|your,youre|whole,hole|wood,would|meet,meat|mail,male|tail,tale|sail,sale|pair,pear,pare|bear,bare|dear,deer|flower,flour|hair,hare|read,red,reed|road,rode|sight,site|steal,steel|wait,weight|way,weigh|weak,week|wear,where,were|which,witch|break,brake|blue,blew|eight,ate|night,knight|nose,knows|not,knot|plain,plane|peace,piece|rain,reign|ring,wring|some,sum|stair,stare|toe,tow|waist,waste|aunt,ant|aloud,allowed|berry,bury|cell,sell|fair,fare|feet,feat|fur,fir|flea,flee|great,grate|hi,high|hour,our|need,knead|made,maid|main,mane|pain,pane|peak,peek|role,roll|root,route|scene,seen|seem,seam|so,sew,sow|sole,soul|steak,stake|tea,tee|tide,tied|vain,vein|whale,wail|wine,whine|eye,i|sent,scent,cent|pour,pore,poor|bored,board|die,dye|heard,herd|him,hymn|horse,hoarse|pray,prey|real,reel|rap,wrap|sauce,source|shore,sure|soar,sore|story,storey|sweet,suite|team,teem|tear,tier|throne,thrown|time,thyme|weather,whether|then,than|cant,cannot|dont,donot|its,itis|thats,thatis|lets,letus|im,iam|ill,iwill|youre,youare|were,weare|theyre,theyare|hes,heis|shes,sheis|whats,whatis|gonna,goingto|wanna,wantto|gotta,gottato|goose,goods|market,markit|golden,goldin';
@@ -2168,6 +2672,7 @@
             if (ready) return;
             ready = true;
             tStart = Date.now();
+            playMicChime('start');
             o.onReady && o.onReady();
             iv = setInterval(() => {
                 const el = Date.now() - tStart, left = maxMs - el;
@@ -2194,7 +2699,7 @@
             rec = new SRClass();
             rec.lang = 'en-US';
             rec.interimResults = true;
-            rec.continuous = true;
+            rec.continuous = !IS_IOS;
             rec.maxAlternatives = 5;
 
             rec.onstart = () => markReady();
@@ -2254,40 +2759,90 @@
         return ctl;
     }
 
-    // Engine 2: Thu âm thực tế MediaRecorder (Trả về cả Audio Blob + URL + thời lượng giọng nói)
+    // Engine 2: Thu âm PCM thuần WebAudio (Tương thích 100% iPhone / iPad Safari, không phụ thuộc MediaRecorder MP4)
+    // Ghi trực tiếp Float32 PCM -> tạo file WAV phát lại mượt mà + chuyển 16kHz trực tiếp cho AI Whisper
     function startAudioRecorder(o) {
         const AC = window.AudioContext || window.webkitAudioContext;
-        const ac = AC ? new AC() : null;
-        if (ac && ac.resume) ac.resume();
+        if (!AC) {
+            return { promise: Promise.resolve({ ok: false, err: 'unsupported' }), stop() {}, kill() {} };
+        }
+        // Tạo & mở khóa AudioContext ĐỒNG BỘ ngay trong thao tác chạm của người dùng (bắt buộc trên iOS/iPadOS)
+        if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
+            sharedAudioCtx = new AC();
+        }
+        const ac = sharedAudioCtx;
+        if (ac.state === 'suspended') {
+            ac.resume().catch(() => {});
+        }
+
         let stopFn = null, stopped = false, lastVoice = Date.now();
         let maxMs = o.manual ? 120000 : o.maxMs;
         const hardCap = o.manual ? 120000 : 60000;
 
         const pr = (async () => {
+            if (IS_INAPP && IS_IOS && (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)) {
+                return { ok: false, err: 'inapp-ios' };
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                return { ok: false, err: IS_INAPP ? 'inapp-ios' : 'unsupported' };
+            }
+
             let stream;
             try {
-                stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-            } catch (e) {
-                return { ok: false, err: /NotAllowed|Security/.test(e.name) ? 'not-allowed' : 'audio-capture' };
+                stream = await navigator.mediaDevices.getUserMedia({
+                    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+                });
+            } catch (e1) {
+                if (e1 && (e1.name === 'OverconstrainedError' || e1.name === 'ConstraintNotSatisfiedError')) {
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    } catch (e2) {
+                        return { ok: false, err: /NotAllowed|Security/.test(e2.name) ? 'not-allowed' : 'audio-capture' };
+                    }
+                } else {
+                    return { ok: false, err: /NotAllowed|Security/.test(e1?.name) ? 'not-allowed' : 'audio-capture' };
+                }
             }
-            const an = ac ? ac.createAnalyser() : null;
-            if (an) {
-                an.fftSize = 1024;
-                ac.createMediaStreamSource(stream).connect(an);
-            }
-            let mime = '';
-            for (const m of ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm']) {
-                if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) { mime = m; break; }
-            }
-            const chunks = [];
-            let mr = null;
-            try {
-                mr = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
-                mr.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
-                mr.start(250);
-            } catch (e) { mr = null; }
 
-            const buf = an ? new Uint8Array(an.fftSize) : null;
+            // Đảm bảo AudioContext hoạt động sau khi iOS mở AVAudioSession
+            if (ac.state === 'suspended') {
+                try { await ac.resume(); } catch (e) {}
+            }
+
+            const sampleRate = ac.sampleRate || 48000;
+            const sourceNode = ac.createMediaStreamSource(stream);
+            const pcmChunks = [];
+            let totalSamples = 0;
+            let latestRms = 0;
+
+            // Nút ScriptProcessorNode thu dữ liệu PCM trực tiếp & nối qua Gain=0 để không bị dội tiếng (feedback loop)
+            const bufferSize = 4096;
+            const procNode = ac.createScriptProcessor(bufferSize, 1, 1);
+            const muteGain = ac.createGain();
+            muteGain.gain.value = 0;
+
+            procNode.onaudioprocess = ev => {
+                if (stopped) return;
+                const input = ev.inputBuffer.getChannelData(0);
+                const copy = new Float32Array(input.length);
+                let sumSq = 0;
+                for (let i = 0; i < input.length; i++) {
+                    const v = input[i];
+                    copy[i] = v;
+                    sumSq += v * v;
+                }
+                pcmChunks.push(copy);
+                totalSamples += copy.length;
+                latestRms = Math.sqrt(sumSq / input.length);
+            };
+
+            sourceNode.connect(procNode);
+            procNode.connect(muteGain);
+            muteGain.connect(ac.destination);
+
+            // Phát tiếng "ting" báo hiệu cho người dùng iPhone/iPad biết micro đã mở thành công
+            playMicChime('start');
+
             const t0 = Date.now();
             let voiced = 0, last = t0, floor = 0, n = 0, peakLevel = 0;
 
@@ -2296,35 +2851,52 @@
                     if (stopped) return;
                     stopped = true;
                     clearInterval(iv);
-                    let url = '', blob = null;
-                    if (mr && mr.state !== 'inactive') {
-                        await new Promise(r => { mr.onstop = r; try { mr.stop(); } catch (e) { r(); } });
+
+                    try { procNode.onaudioprocess = null; } catch (e) {}
+                    try { sourceNode.disconnect(); } catch (e) {}
+                    try { procNode.disconnect(); } catch (e) {}
+                    try { muteGain.disconnect(); } catch (e) {}
+                    try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+
+                    // Phát âm báo kết thúc & ép iOS trả tuyến âm thanh từ tai nghe thoại về loa ngoài
+                    playMicChime('stop');
+                    setTimeout(() => unlockIOSAudioSession(true), 180);
+
+                    // Gộp toàn bộ các khung PCM đã thu
+                    const merged = new Float32Array(totalSamples);
+                    let offset = 0;
+                    for (const ch of pcmChunks) {
+                        merged.set(ch, offset);
+                        offset += ch.length;
                     }
-                    if (chunks.length) {
-                        blob = new Blob(chunks, { type: mime || 'audio/webm' });
-                        url = URL.createObjectURL(blob);
-                    }
-                    stream.getTracks().forEach(t => t.stop());
-                    try { ac && ac.close(); } catch (e) {}
-                    res({ ok: true, url, blob, voicedMs: voiced, totalMs: Date.now() - t0, peakLevel });
+
+                    const wavBlob = totalSamples > 0 ? encodeFloat32ToWavBlob(merged, sampleRate) : null;
+                    const wavUrl = wavBlob ? URL.createObjectURL(wavBlob) : '';
+                    const pcm16k = totalSamples > 0 ? resampleLinearTo16k(merged, sampleRate) : new Float32Array(0);
+
+                    res({
+                        ok: true,
+                        url: wavUrl,
+                        blob: wavBlob,
+                        pcm16k,
+                        voicedMs: voiced,
+                        totalMs: Date.now() - t0,
+                        peakLevel
+                    });
                 };
+
                 stopFn = fin;
                 const iv = setInterval(() => {
                     const now = Date.now();
-                    let rms = 0;
-                    if (an) {
-                        an.getByteTimeDomainData(buf);
-                        let s = 0;
-                        for (const v of buf) { const x = (v - 128) / 128; s += x * x; }
-                        rms = Math.sqrt(s / buf.length);
-                    }
-                    const lv = Math.min(1, rms * 6.5);
+                    const rms = latestRms;
+                    const lv = Math.min(1, rms * 7.5);
                     if (lv > peakLevel) peakLevel = lv;
+
                     if (now - t0 < 350) {
                         floor = n ? Math.min(floor, rms) : rms;
                         n++;
                     } else {
-                        const thresh = Math.min(0.065, Math.max(0.018, floor * 2.2));
+                        const thresh = Math.min(0.055, Math.max(0.012, floor * 2.0));
                         if (rms > thresh) {
                             voiced += now - last;
                             lastVoice = now;
@@ -2401,22 +2973,39 @@
         document.querySelectorAll('.sentence-item').forEach(it => it._ctl && it._ctl.kill());
         const chosen = shuf(allStorySentences).slice(0, Math.min(3, allStorySentences.length));
 
+        const inAppBanner = (IS_IOS && IS_INAPP) ? `
+            <div class="p-3 rounded-2xl bg-amber-50 border-2 border-amber-400 text-amber-950 text-xs space-y-2">
+                <div>⚠️ Bạn đang mở trang bên trong ứng dụng (Zalo / Facebook / Messenger). Hệ điều hành iPhone/iPad chặn Micro trong trình duyệt phụ này.</div>
+                <button type="button" onclick="copyPageLinkForSafari()" class="w-full py-2 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl shadow-sm btn-bounce">
+                    📋 Sao chép link để mở bằng Safari
+                </button>
+            </div>` : '';
+
         const toolbar = `
+            ${inAppBanner}
             <div class="bg-white/95 p-3 rounded-2xl border border-emerald-200 text-xs font-bold text-slate-700 space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5">
-                        <span class="text-emerald-800 font-black">Bộ chấm phát âm:</span>
+                        <span class="text-emerald-800 font-black">Bộ chấm:</span>
                         <select onchange="setMicEngineMode(this.value)" class="border-2 border-emerald-300 rounded-xl px-2 py-1 text-xs font-black bg-emerald-50 text-emerald-900">
-                            <option value="whisper" ${preferredMicEngine === 'whisper' ? 'selected' : ''}>🤖 AI Whisper (Thu âm & Chấm từng từ)</option>
+                            <option value="whisper" ${preferredMicEngine === 'whisper' ? 'selected' : ''}>🤖 AI Whisper (iPhone / iPad / Mọi máy)</option>
                             <option value="asr" ${preferredMicEngine === 'asr' ? 'selected' : ''}>🎤 Trình duyệt nhận giọng trực tiếp</option>
                         </select>
                     </div>
-                    <button type="button" onclick="runMicDiagnosticTest()" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl font-black text-xs shadow-sm btn-bounce">
-                        🧪 Kiểm tra Micro & AI
-                    </button>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="preloadWhisperModel()" class="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-black text-xs shadow-sm btn-bounce">
+                            ⚡ Nạp sẵn AI
+                        </button>
+                        <button type="button" onclick="runMicDiagnosticTest()" class="px-2.5 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl font-black text-xs shadow-sm btn-bounce">
+                            🧪 Thử Micro
+                        </button>
+                    </div>
                 </div>
-                <div class="text-[11px] text-slate-500">
-                    💡 Sau khi chấm điểm, <b>chạm vào từ màu đỏ</b> trong câu để nghe phát âm chuẩn của riêng từ đó!
+                <div id="whisperPreloadStatus" class="text-[11px] text-slate-600">
+                    ${whisperTranscriber ? '<span class="text-emerald-700 font-black">✅ AI Whisper đã sẵn sàng trên máy!</span>' : '💡 Bấm thu âm sẽ có tiếng <b>"ting"</b> báo hiệu micro mở. Chạm vào từng từ trong câu để nghe phát âm chuẩn!'}
+                </div>
+                <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden ${whisperTranscriber ? 'hidden' : ''}">
+                    <div id="whisperPreloadBar" class="bg-indigo-600 h-full transition-all duration-200" style="width:${whisperTranscriber ? 100 : 0}%"></div>
                 </div>
                 <label class="flex items-center gap-1.5 cursor-pointer text-[11px] text-slate-600">
                     <input type="checkbox" ${isManualMic() ? 'checked' : ''} onchange="store.set('magicMicManual', this.checked ? '1' : '0')" class="w-4 h-4 accent-emerald-600">
@@ -2431,7 +3020,6 @@
 
     function buildSentenceCardHTML(s, idx) {
         const enc = encodeURIComponent(s);
-        // Mỗi từ trong câu đều bấm được để nghe phát âm chuẩn của riêng từ đó
         const wordSpans = s.split(/\s+/).map(w => {
             const cleanW = w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, '');
             return `<span data-w="${esc(cleanW)}" onclick="event.stopPropagation();if(this.dataset.w)speakOneShot(this.dataset.w,0.75)" title="Chạm để nghe từ này" class="cursor-pointer hover:underline">${esc(w)}</span>`;
@@ -2471,7 +3059,6 @@
         item.replaceWith(tmp.firstElementChild);
     }
 
-    // Hiển thị kết quả chấm điểm từ bất kỳ engine nào (Whisper AI hoặc Web Speech)
     function applyPronunciationGrading(item, btn, sentence, heardTexts, audioUrl = '') {
         const fb = item.querySelector('.sent-fb');
         const badge = item.querySelector('.mic-pct-badge');
@@ -2491,7 +3078,15 @@
             badge.className = `mic-pct-badge px-2.5 py-0.5 rounded-full text-[11px] font-black ${sc.pct >= threshold ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
         }
 
-        const audioPlayerHTML = audioUrl ? `<audio controls src="${audioUrl}" class="w-full h-9 my-1.5"></audio>` : '';
+        const encSent = encodeURIComponent(sentence);
+        const audioPlayerHTML = audioUrl ? `
+            <div class="mt-2 p-2 rounded-xl bg-sky-50/80 border border-sky-200 space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-black text-sky-900">
+                    <span>🎧 So sánh giọng của bạn với giọng chuẩn:</span>
+                    <button onclick="speakOneShot(decodeURIComponent('${encSent}'), 0.82)" class="px-2.5 py-0.5 bg-emerald-600 text-white rounded-lg text-[11px] btn-bounce">🔊 Nghe giọng chuẩn</button>
+                </div>
+                <audio controls playsinline webkit-playsinline preload="auto" src="${audioUrl}" class="w-full"></audio>
+            </div>` : '';
         const heardLine = `<div class="p-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 my-1">👂 <b>AI nghe bạn đọc là:</b> <i>"${esc(sc.heard || '(Không rõ chữ tiếng Anh)')}"</i></div>`;
 
         if (sc.pct >= threshold) {
@@ -2520,6 +3115,7 @@
     }
 
     async function recordSentenceCheck(btn, enc) {
+        unlockIOSAudioSession(false);
         const item = btn.closest('.sentence-item');
         if (!item) return;
         if (item._ctl) { item._ctl.stop(); return; }
@@ -2537,7 +3133,6 @@
         live.textContent = '';
         item.querySelectorAll('.sent-text span').forEach(sp => { sp.className = 'cursor-pointer hover:underline'; });
 
-        // Chế độ Web Speech trực tiếp (chỉ dùng khi người dùng chủ động chọn 'asr')
         if (preferredMicEngine === 'asr' && getSpeechRecClass() && !IS_INAPP) {
             const idleLabel = '🎤 Bé nói';
             setMicBtnState(btn, true, idleLabel);
@@ -2549,7 +3144,7 @@
                 extend: !manual,
                 done: manual ? null : t => scoreSentenceMatch(sentence, [t]).pct >= 94,
                 onReady: () => {
-                    fb.innerHTML = '<span class="text-emerald-700 font-black">🟢 Micro ĐÃ BẬT! Mời bạn đọc to cả câu!</span>';
+                    fb.innerHTML = '<span class="text-emerald-700 font-black"><i class="mic-live-dot"></i>Micro ĐÃ BẬT! Mời bạn đọc to cả câu!</span>';
                     cdu.show();
                 },
                 onTick: (l, t, e) => cdu.tick(l, t, e),
@@ -2566,25 +3161,21 @@
             if (r.reason === 'error' || r.fastFail) {
                 preferredMicEngine = 'whisper';
                 store.set('magicMicEngine', 'whisper');
-                showToast('Trình duyệt hạn chế nhận giọng trực tiếp — đang dùng AI Whisper! 🤖', 'warning');
+                showToast('Chuyển sang bộ thu âm AI Whisper cho iPhone/iPad! 🤖', 'warning');
                 return recordSentenceCheck(btn, enc);
             }
             applyPronunciationGrading(item, btn, sentence, [...r.alts, r.text], '');
             return;
         }
 
-        // Chế độ mặc định: Thu âm thực tế MediaRecorder + AI Whisper phân tích & chấm phát âm từng từ!
+        // Chế độ mặc định: Thu âm PCM thuần WebAudio (Tương thích 100% iPhone & iPad) + AI Whisper
         abortActiveMic();
         try { stopAudio(); } catch (e) {}
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            fb.innerHTML = `<span class="text-rose-600">${MIC_HELP.unsupported}</span>`;
-            return;
-        }
 
         const idleLabel = '🎙️ Thu âm chấm điểm';
         setMicBtnState(btn, true, idleLabel);
-        fb.innerHTML = '<span class="text-slate-600">⏳ Đang mở micro...</span>';
-        live.innerHTML = '<div class="mic-lv"><i></i></div><div class="text-[11px] text-sky-700">Đọc to rõ cả câu, đọc xong bấm <b>⏹️ Xong rồi</b> để AI chấm điểm!</div>';
+        fb.innerHTML = '<span class="text-slate-600">⏳ Đang mở micro trên thiết bị...</span>';
+        live.innerHTML = '<div class="mic-lv"><i></i></div><div class="text-[11px] text-sky-700">Nghe tiếng <b>"ting"</b> rồi đọc to rõ cả câu, xong bấm <b>⏹️ Xong rồi</b>!</div>';
 
         const ctl = startAudioRecorder({
             maxMs,
@@ -2595,7 +3186,7 @@
                 if (!cdu.started) {
                     cdu.started = true;
                     cdu.show();
-                    fb.innerHTML = '<span class="text-emerald-700 font-black">🟢 ĐANG THU ÂM — Hãy đọc câu trên, xong bấm ⏹️ Xong rồi!</span>';
+                    fb.innerHTML = '<span class="text-emerald-700 font-black"><i class="mic-live-dot"></i>ĐANG THU ÂM — Hãy đọc câu trên, xong bấm ⏹️ Xong rồi!</span>';
                 }
                 cdu.tick(l, t, e);
             },
@@ -2614,28 +3205,30 @@
         setMicBtnState(btn, false, idleLabel);
 
         if (!r.ok) {
-            fb.innerHTML = `<span class="text-rose-600 font-bold">${MIC_HELP[r.err] || MIC_HELP['audio-capture']}</span>`;
+            const extraBtn = r.err === 'inapp-ios'
+                ? `<button type="button" onclick="copyPageLinkForSafari()" class="mt-1.5 w-full py-2 bg-amber-500 text-white font-black rounded-xl text-xs shadow">📋 Sao chép link mở Safari</button>`
+                : '';
+            fb.innerHTML = `<div class="text-rose-600 font-bold">${MIC_HELP[r.err] || MIC_HELP['audio-capture']}</div>${extraBtn}`;
             return;
         }
 
-        if (r.voicedMs < 450 || !r.blob) {
+        if (r.voicedMs < 400 || !r.pcm16k || !r.pcm16k.length) {
             if (badge) {
                 badge.classList.remove('hidden');
                 badge.textContent = 'Chưa nghe thấy tiếng (0%)';
                 badge.className = 'mic-pct-badge px-2 py-0.5 rounded-full text-[11px] font-black bg-rose-100 text-rose-700';
             }
-            fb.innerHTML = `<span class="text-rose-600 font-bold">🙉 Chưa thu được giọng nói rõ (${(r.voicedMs / 1000).toFixed(1)}s). Hãy đưa micro gần miệng, đọc to hơn rồi thử lại nhé!</span>`;
+            fb.innerHTML = `<span class="text-rose-600 font-bold">🙉 Micro đã bật nhưng chưa thu được giọng nói rõ (${(r.voicedMs / 1000).toFixed(1)}s). Hãy đưa micro gần miệng, đọc to hơn rồi thử lại nhé!</span>`;
             return;
         }
 
-        // Bước phân tích & nhận diện chữ tiếng Anh từ bản thu âm bằng AI Whisper
         btn.disabled = true;
         fb.innerHTML = `<div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 font-black">
-            🤖 Đang dùng AI nghe và kiểm tra từng từ bạn vừa đọc... <span id="wspProgTxt"></span>
+            🤖 AI đang nghe và kiểm tra từng từ bạn vừa đọc... <span id="wspProgTxt"></span>
         </div>`;
 
         try {
-            const transcribedText = await transcribeBlobWithWhisper(r.blob, pct => {
+            const transcribedText = await transcribeAudioWithWhisper(r.pcm16k, pct => {
                 const pEl = $('wspProgTxt');
                 if (pEl && pct < 100) pEl.textContent = `(Đang nạp AI lần đầu: ${pct}%)`;
             });
@@ -2644,15 +3237,18 @@
         } catch (err) {
             btn.disabled = false;
             console.warn('Whisper error:', err);
+            const encSent = encodeURIComponent(sentence);
             fb.innerHTML = `
-                <div class="text-amber-700 font-bold mb-1">⚠️ Không tải được bộ chấm AI trực tuyến (kiểm tra mạng Wi-Fi/4G). Bạn có thể nghe lại bản thu bên dưới và đối chiếu với nút <b>🔊 Nghe mẫu</b>:</div>
-                ${r.url ? `<audio controls src="${r.url}" class="w-full h-9 my-1"></audio>` : ''}
+                <div class="text-amber-700 font-bold mb-1">⚠️ Không tải được bộ chấm AI trực tuyến (kiểm tra mạng Wi-Fi/4G). Bạn có thể nghe lại bản thu WAV bên dưới và đối chiếu với giọng chuẩn:</div>
+                <div class="flex justify-end mb-1"><button onclick="speakOneShot(decodeURIComponent('${encSent}'), 0.82)" class="px-2.5 py-1 bg-emerald-600 text-white rounded-lg text-[11px] font-black">🔊 Nghe giọng chuẩn</button></div>
+                ${r.url ? `<audio controls playsinline webkit-playsinline preload="auto" src="${r.url}" class="w-full"></audio>` : ''}
             `;
         }
     }
 
     // Công cụ chẩn đoán Micro & AI Whisper
     window.runMicDiagnosticTest = async function () {
+        unlockIOSAudioSession(false);
         const box = $('micTestBox');
         if (!box) return;
         box.classList.remove('hid');
@@ -2662,8 +3258,8 @@
         box.innerHTML = `
             <div class="p-3 rounded-2xl bg-sky-50 border-2 border-sky-300 text-xs font-bold space-y-2">
                 <div class="flex justify-between items-center">
-                    <span class="font-black text-sky-900">🧪 Kiểm Tra Micro & AI Nhận Diện Tiếng Anh</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-100 text-indigo-800">Whisper AI</span>
+                    <span class="font-black text-sky-900">🧪 Kiểm Tra Micro & AI (iPhone / iPad / Android / PC)</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-100 text-indigo-800">PCM WAV + Whisper</span>
                 </div>
                 <div id="mtMsg" class="text-slate-700">⏳ Đang mở micro trong 4 giây — Hãy nói thử một câu tiếng Anh...</div>
                 <div class="mic-lv"><i id="mtLv"></i></div>
@@ -2671,15 +3267,10 @@
             </div>
         `;
 
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            $('mtMsg').innerHTML = `<span class="text-rose-600">${MIC_HELP.unsupported}</span>`;
-            return;
-        }
-
         const ctl = startAudioRecorder({
             maxMs: 4500,
             onTick: l => {
-                if ($('mtMsg')) $('mtMsg').textContent = `🎙️ Hãy nói thử: "Hello, I am learning English" (${Math.ceil(l / 1000)}s)`;
+                if ($('mtMsg')) $('mtMsg').innerHTML = `<i class="mic-live-dot"></i>Hãy nói thử: "Hello, I am learning English" (${Math.ceil(l / 1000)}s)`;
             },
             onLevel: v => {
                 const bar = $('mtLv');
@@ -2691,24 +3282,24 @@
             $('mtMsg').innerHTML = `<span class="text-rose-600 font-black">${MIC_HELP[r.err] || MIC_HELP['audio-capture']}</span>`;
             return;
         }
-        if (r.voicedMs < 400 || !r.blob) {
+        if (r.voicedMs < 350 || !r.pcm16k || !r.pcm16k.length) {
             $('mtMsg').innerHTML = `<span class="text-amber-700 font-black">⚠️ Micro đã mở nhưng chưa thu được giọng nói rõ. Hãy đưa máy gần miệng hơn!</span>`;
             return;
         }
 
         $('mtMsg').innerHTML = `<span class="text-indigo-700 font-black">🤖 Đã thu âm (${(r.voicedMs / 1000).toFixed(1)}s)! AI đang dịch giọng nói của bạn ra chữ... <span id="diagWspPct"></span></span>`;
         try {
-            const text = await transcribeBlobWithWhisper(r.blob, pct => {
+            const text = await transcribeAudioWithWhisper(r.pcm16k, pct => {
                 const el = $('diagWspPct');
                 if (el && pct < 100) el.textContent = `(${pct}%)`;
             });
             $('mtMsg').innerHTML = `<span class="text-emerald-700 font-black">✅ HOẠT ĐỘNG HOÀN HẢO! AI nghe bạn nói: <i>"${esc(text || '(không rõ từ)')}"</i></span>`;
             if ($('mtOut') && r.url) {
-                $('mtOut').innerHTML = `<audio controls src="${r.url}" class="w-full h-9 mt-1"></audio>`;
+                $('mtOut').innerHTML = `<audio controls playsinline webkit-playsinline preload="auto" src="${r.url}" class="w-full mt-1"></audio>`;
             }
         } catch (e) {
-            $('mtMsg').innerHTML = `<span class="text-amber-700">✅ Micro thu âm tốt, nhưng cần mạng để tải bộ AI nhận chữ lần đầu.</span>`;
-            if ($('mtOut') && r.url) $('mtOut').innerHTML = `<audio controls src="${r.url}" class="w-full h-9 mt-1"></audio>`;
+            $('mtMsg').innerHTML = `<span class="text-amber-700">✅ Micro thu âm tốt, nhưng cần mạng để tải bộ AI nhận chữ lần đầu. Nghe lại bản thu:</span>`;
+            if ($('mtOut') && r.url) $('mtOut').innerHTML = `<audio controls playsinline webkit-playsinline preload="auto" src="${r.url}" class="w-full mt-1"></audio>`;
         }
     };
 
@@ -2739,23 +3330,24 @@
     }
 
     async function listenCompVoiceAnswer() {
+        unlockIOSAudioSession(false);
         const btn = $('cpMicBtn');
         if (!btn) return;
         if (activeMicCtl) { activeMicCtl.stop(); return; }
         btn.textContent = '⏹️';
         btn.classList.replace('bg-pink-500', 'bg-red-600');
-        $('cpFeedback').innerHTML = '<span class="text-pink-600 animate-pulse">🎤 Đang nghe... Hãy đọc từ còn thiếu (bấm ⏹️ khi xong)!</span>';
+        $('cpFeedback').innerHTML = '<span class="text-pink-600 font-black"><i class="mic-live-dot"></i>Đang nghe... Hãy đọc từ còn thiếu (bấm ⏹️ khi xong)!</span>';
         const ctl = startAudioRecorder({ maxMs: 4500 });
         const r = await ctl.promise;
         btn.textContent = '🎤';
         btn.classList.replace('bg-red-600', 'bg-pink-500');
-        if (!r.ok || !r.blob || r.voicedMs < 300) {
-            $('cpFeedback').textContent = '🙉 Chưa nghe rõ, bạn bấm 🎤 nói lại hoặc gõ đáp án nhé.';
+        if (!r.ok || !r.pcm16k || r.voicedMs < 280) {
+            $('cpFeedback').innerHTML = !r.ok ? `<span class="text-rose-600">${MIC_HELP[r.err] || 'Lỗi micro.'}</span>` : '🙉 Chưa nghe rõ, bạn bấm 🎤 nói lại hoặc gõ đáp án nhé.';
             return;
         }
         $('cpFeedback').innerHTML = '<span class="text-indigo-700">🤖 AI đang kiểm tra từ bạn vừa đọc...</span>';
         try {
-            const text = await transcribeBlobWithWhisper(r.blob);
+            const text = await transcribeAudioWithWhisper(r.pcm16k);
             if ($('cpAnsIn')) $('cpAnsIn').value = text;
             checkCompAnswer([text]);
         } catch (e) {
@@ -2795,6 +3387,7 @@
     }
 
     function startMiniGame(kind) {
+        unlockIOSAudioSession(false);
         abortActiveMic();
         const pool = getGamePool();
         const area = $('gameArea');
@@ -2832,6 +3425,7 @@
                 $('gSpeakSkip').onclick = () => { abortActiveMic(); goNext(0); };
 
                 $('gSpeakMic').onclick = async () => {
+                    unlockIOSAudioSession(false);
                     const micBtn = $('gSpeakMic'), resEl = $('gSpeakRes'), cdu = makeCountdownUI($('gSpeakCd'));
                     if (ctl) { ctl.stop(); return; }
 
@@ -2844,13 +3438,15 @@
                     });
                     const rr = await ctl.promise;
                     ctl = null; cdu.hide(); micBtn.textContent = '🎙️ Đọc & Chấm AI';
-                    if (!rr.ok || !rr.blob || rr.voicedMs < 250) {
-                        resEl.innerHTML = '<span class="text-amber-600">🙉 Chưa nghe rõ tiếng nói, bấm 🎙️ thử lại nhé!</span>';
+                    if (!rr.ok || !rr.pcm16k || rr.voicedMs < 250) {
+                        resEl.innerHTML = !rr.ok
+                            ? `<span class="text-rose-600">${MIC_HELP[rr.err] || 'Lỗi micro.'}</span>`
+                            : '<span class="text-amber-600">🙉 Chưa nghe rõ tiếng nói, bấm 🎙️ thử lại nhé!</span>';
                         return;
                     }
                     resEl.innerHTML = '<span class="text-indigo-700">🤖 AI đang kiểm tra phát âm...</span>';
                     try {
-                        const heard = await transcribeBlobWithWhisper(rr.blob);
+                        const heard = await transcribeAudioWithWhisper(rr.pcm16k);
                         const sc = scoreSentenceMatch(v.word, [heard]);
                         if (sc.pct >= 72 || anyKeywordMatch([heard], [v.word])) {
                             resEl.innerHTML = `<span class="text-emerald-600">🎉 Chuẩn ${Math.max(sc.pct, 90)}%! (AI nghe: "${esc(heard)}") +10đ</span>`;
@@ -2948,6 +3544,7 @@
         }
     }
 
+    
     // ==================== 10. OCR & XỬ LÝ FILE (ẢNH, PDF, DOCX, TXT) ====================
     let uploadedFiles = [];
     $('fileInput').addEventListener('change', e => {
@@ -3028,8 +3625,9 @@
         window.open(`https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=en&q=${encodeURIComponent(text.slice(0, 180))}`, '_blank');
     }
 
-    // ==================== 11. ĐỒNG BỘ SUPABASE (THÀNH VIÊN, KHO TRUYỆN, NHIỆM VỤ 6H, QUÀ) ====================
+    // ==================== 11. ĐỒNG BỘ SUPABASE (THÀNH VIÊN, STORAGE TRUYỆN, NHIỆM VỤ 6H, QUÀ) ====================
     const SIX_HOURS = 6 * 60 * 60 * 1000;
+    const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
     const CFG_DEF = {
         ranks: [
             { min: 0, title: '🌱 Mầm Nhú Tiếng Tây', score: 120 },
@@ -3148,11 +3746,30 @@
         if (db) {
             try {
                 const { data } = await db.from('magic_kids').select('*').order('score', { ascending: false });
-                if (data && data.length) cachedKids = data;
+                if (data && data.length) {
+                    const now = Date.now();
+                    for (const k of data) {
+                        const start = new Date(k.week_start || k.updated_at || now).getTime();
+                        if (now - start > SEVEN_DAYS) {
+                            k.weekly_done = 0;
+                            k.score = 0;
+                            k.week_start = new Date(now).toISOString();
+                            db.from('magic_kids').update({ weekly_done: 0, score: 0, week_start: k.week_start }).eq('id', k.id).then(() => {}, () => {});
+                        }
+                    }
+                    cachedKids = data;
+                }
             } catch (e) {}
             try {
                 const { data: rw } = await db.from('kid_rewards').select('*').order('created_at', { ascending: false }).limit(6);
                 if (rw && rw.length) recentPrizes = rw;
+            } catch (e) {}
+            try {
+                const { data: cfgRow } = await db.from('magic_settings').select('data').eq('id', 'cfg').maybeSingle();
+                if (cfgRow?.data?.ranks?.length) {
+                    CFG = { ...CFG_DEF, ...cfgRow.data, q: { ...CFG_DEF.q, ...(cfgRow.data.q || {}) } };
+                    store.set('magicCfg', JSON.stringify(CFG));
+                }
             } catch (e) {}
         }
         renderKidSelector();
@@ -3179,13 +3796,21 @@
         renderToeicHistory();
     }
 
-    function onSelectKidChanged(id) {
+    async function onSelectKidChanged(id) {
         currentKidId = id;
         store.set('magicCurrentKid', id);
         loadSess();
         renderKidSelector();
         renderLeaderboard();
         updateSessionUI();
+        await syncPlayerUsedStoriesFromCloud(id);
+        // Nếu bài đang mở trên màn hình đã bị người chơi này dùng trong 7 ngày qua -> tự chuyển sang bài chưa dùng
+        if (currentActiveStoryId && getStoryLockRemainingMs(currentActiveStoryId, id) > 0) {
+            const unlocked = BUILTIN_STORIES.find(s => getStoryLockRemainingMs(s.id, id) === 0);
+            if (unlocked) loadBuiltInStory(unlocked.id, false);
+        } else {
+            renderBuiltInLibrary();
+        }
         showToast('Đã chuyển học viên! 👋', 'success');
     }
 
@@ -3271,6 +3896,10 @@
             try {
                 await db.from('shared_quests').update({ completed_kids: q.completed_kids }).eq('id', q.id);
                 await db.from('magic_kids').update({ score: kid.score, weekly_done: kid.weekly_done, updated_at: new Date().toISOString() }).eq('id', kid.id);
+                for (const sTitle of sessionTracker.readStories) {
+                    const recId = `${currentKidId}_${encodeURIComponent(sTitle.slice(0, 30)).slice(0, 40)}`;
+                    await db.from('kid_read_history').upsert({ id: recId, kid_id: currentKidId, story_id: recId, story_title: sTitle.slice(0, 60), read_count: 1, last_read_at: new Date().toISOString() });
+                }
             } catch (e) {}
         }
         store.set('magicCurrentQuest', JSON.stringify(q));
@@ -3305,25 +3934,46 @@
         }
     }
 
-    async function fetchStories() {
+    async function computeSha256(str) {
+        if (window.crypto && crypto.subtle) {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+            return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        return 'h_' + str.length + '_' + str.charCodeAt(0);
+    }
+
+    async function fetchStories(shuffleOrder = false) {
         const listEl = $('storyList');
         if (!db) { listEl.innerHTML = '<p class="text-amber-600 text-xs">Chưa kết nối Supabase.</p>'; return; }
         try {
             const { data, error } = await db.from('saved_stories').select('id,title,storage_path,created_at').order('created_at', { ascending: false }).limit(40);
             if (error) throw error;
             if (!data?.length) { listEl.innerHTML = '<p class="text-indigo-400 italic text-center py-2">Kho truyện trống.</p>'; return; }
-            $('storyListCount').textContent = `(${data.length})`;
-            listEl.innerHTML = data.map(s => `
-                <div class="bg-white px-2.5 py-1.5 rounded-xl border border-indigo-100 flex justify-between items-center gap-2">
-                    <button onclick="loadCloudStory('${esc(s.id)}')" class="truncate flex-1 text-left font-bold text-indigo-800 hover:underline">📄 ${esc(s.title || 'Truyện')}</button>
-                    <button onclick="openDeleteModal('${esc(s.id)}')" class="text-red-500 font-black text-[11px] px-1">✕</button>
-                </div>
-            `).join('');
+            const rows = shuffleOrder ? shuf(data) : data;
+            $('storyListCount').textContent = `(${rows.length})`;
+            listEl.innerHTML = rows.map(s => {
+                const cid = 'cloud_' + s.id;
+                const remMs = getStoryLockRemainingMs(cid);
+                const isLocked = remMs > 0;
+                return `
+                    <div class="px-2.5 py-1.5 rounded-xl border flex justify-between items-center gap-2 ${isLocked ? 'bg-slate-100 border-slate-300 opacity-65' : 'bg-white border-indigo-100'}">
+                        <button onclick="loadCloudStory('${esc(s.id)}')" class="truncate flex-1 text-left font-bold ${isLocked ? 'text-slate-500 cursor-not-allowed' : 'text-indigo-800 hover:underline'}">
+                            ${isLocked ? '🔒' : '📄'} ${esc(s.title || 'Truyện')} ${isLocked ? `<span class="text-[10px] text-rose-600">(${formatCooldownLabel(remMs)})</span>` : ''}
+                        </button>
+                        <button onclick="openDeleteModal('${esc(s.id)}')" class="text-red-500 font-black text-[11px] px-1">✕</button>
+                    </div>
+                `;
+            }).join('');
         } catch (e) { listEl.innerHTML = '<p class="text-red-500 text-xs">Không tải được danh sách.</p>'; }
     }
 
     async function loadCloudStory(id) {
         if (!db) return;
+        const cid = 'cloud_' + id;
+        const remMs = getStoryLockRemainingMs(cid);
+        if (remMs > 0) {
+            return showToast(`🔒 Bạn đã dùng bài này rồi! Mở lại sau ${formatCooldownLabel(remMs)}.`, 'warning');
+        }
         try {
             const { data, error } = await db.from('saved_stories').select('content,storage_path,title').eq('id', id).single();
             if (error) throw error;
@@ -3333,21 +3983,45 @@
                 if (blob) text = await blob.text();
             }
             if (!text) return showToast('Bài đọc rỗng!', 'warning');
+            currentActiveStoryId = cid;
+            currentActiveStoryTitle = data.title || 'Truyện Cloud';
             $('storyText').value = text;
             if (readerEditMode) toggleReaderMode(); else renderInteractiveStage(text);
             prepareSentencesAndVocab(text);
-            showToast(`Đã tải: "${data.title}" ☁️`, 'success');
+            markStoryUsedByPlayer(cid, currentActiveStoryTitle);
+            showToast(`Đã tải: "${data.title}" — Khóa lặp lại 7 ngày ☁️`, 'success');
         } catch (e) { showToast('Lỗi tải truyện!', 'error'); }
     }
 
     async function saveToCloud() {
-        const text = $('storyText').value.trim();
+        const text = $('storyText').value.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
         if (!text) return showToast('Chưa có nội dung để lưu!', 'warning');
         if (!db) return showToast('Chưa kết nối Cloud!', 'warning');
-        const title = text.slice(0, 48).replace(/\n/g, ' ') + (text.length > 48 ? '...' : '');
+        const title = text.slice(0, 52).replace(/\n/g, ' ') + (text.length > 52 ? '...' : '');
         try {
-            const { error } = await db.from('saved_stories').insert([{ title, content: text }]);
-            if (error) throw error;
+            showToast('Đang lưu bài lên Cloud... ⏳', 'warning');
+            const hash = await computeSha256(text);
+            const { data: dup } = await db.from('saved_stories').select('id').eq('content_hash', hash).limit(1);
+            if (dup && dup.length) return showToast('Bài này đã có trong kho truyện rồi! 📚', 'warning');
+
+            const id = (crypto.randomUUID ? crypto.randomUUID() : 'story_' + Date.now());
+            const path = `${id}.txt`;
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const { error: upErr } = await db.storage.from('stories').upload(path, blob, { upsert: false, contentType: 'text/plain; charset=utf-8' });
+
+            if (!upErr) {
+                const { error: insErr } = await db.from('saved_stories').insert([{
+                    id, title, content: null, storage_path: path, content_type: 'text/plain', file_size: blob.size, content_hash: hash
+                }]);
+                if (insErr) {
+                    await db.storage.from('stories').remove([path]);
+                    throw insErr;
+                }
+            } else {
+                // Tương thích ngược nếu bucket 'stories' chưa được tạo
+                const { error: fallbackErr } = await db.from('saved_stories').insert([{ title, content: text }]);
+                if (fallbackErr) throw fallbackErr;
+            }
             showToast('Đã lưu bài lên Cloud thành công! ☁️', 'success');
             fetchStories();
         } catch (e) { showToast('Lỗi lưu Cloud: ' + e.message, 'error'); }
@@ -3361,7 +4035,7 @@
         showToast(error ? 'Lỗi nạp từ điển: ' + error.message : 'Đã nạp kho từ điển lên Cloud ✅', error ? 'error' : 'success');
     }
 
-    // ==================== 12. MODALS, VÒNG QUAY & ĐIỀU HƯỚNG TAB ====================
+    // ==================== 12. MODALS, CÀI ĐẶT BỐ MẸ, VÒNG QUAY SVG & ĐIỀU HƯỚNG TAB ====================
     let pendingDeleteStoryId = null;
     function openDeleteModal(id) { pendingDeleteStoryId = id; $('deletePinInput').value = ''; $('deleteModal').classList.remove('hidden'); }
     function closeDeleteModal() { pendingDeleteStoryId = null; $('deleteModal').classList.add('hidden'); }
@@ -3419,53 +4093,174 @@
         showToast('Đã xóa học viên!', 'success');
     }
 
+    // Bảng cài đặt toàn diện cho Bố Mẹ / Giáo Viên (PIN 6868)
     function openCfgModal() {
-        if (prompt('Mã PIN Phụ Huynh (6868):') !== '6868') return showToast('Sai mã PIN!', 'error');
-        const prizes = prompt('Danh sách quà vòng quay (cách nhau bởi dấu phẩy):', CFG.prizes.join(', '));
-        if (prizes) {
-            CFG.prizes = prizes.split(',').map(x => x.trim()).filter(Boolean);
-            store.set('magicCfg', JSON.stringify(CFG));
-            if (db) db.from('magic_settings').upsert({ id: 'cfg', data: CFG, updated_at: new Date().toISOString() }).then(() => {}, () => {});
-            showToast('Đã lưu danh sách quà! 🎁', 'success');
-        }
+        if (prompt('Nhập mã PIN Phụ Huynh / Giáo Viên (6868):') !== '6868') return showToast('Sai mã PIN!', 'error');
+        const draft = JSON.parse(JSON.stringify(CFG));
+        const renderModal = () => {
+            let ov = $('cfgFullModal');
+            if (!ov) {
+                ov = document.createElement('div');
+                ov.id = 'cfgFullModal';
+                ov.className = 'fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto';
+                document.body.appendChild(ov);
+            }
+            ov.innerHTML = `
+                <div class="bg-white rounded-3xl border-4 border-purple-300 p-4 md:p-5 w-full max-w-lg max-h-[90vh] overflow-y-auto text-xs font-bold text-slate-700 space-y-3 shadow-2xl">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-base font-black text-purple-800">⚙️ Cài Đặt Nhiệm Vụ, Hạng & Quà Thưởng</h3>
+                        <button onclick="$('cfgFullModal').remove()" class="text-slate-400 hover:text-slate-700 font-black text-lg">✕</button>
+                    </div>
+                    <div class="bg-purple-50 p-3 rounded-2xl border border-purple-200 space-y-1.5">
+                        <div class="font-black text-purple-800">🏅 Danh hiệu & Điểm chuẩn mỗi nhiệm vụ:</div>
+                        ${draft.ranks.map((r, i) => `
+                            <div class="flex gap-1.5 items-center">
+                                <input type="number" min="0" value="${r.min}" ${i === 0 ? 'disabled' : ''} onchange="window.__cfgDraft.ranks[${i}].min=+this.value" class="w-14 border border-purple-300 rounded-lg px-2 py-1 bg-white text-center font-black">
+                                <input type="text" value="${esc(r.title)}" onchange="window.__cfgDraft.ranks[${i}].title=this.value" class="flex-1 border border-purple-300 rounded-lg px-2 py-1 bg-white font-bold">
+                                <input type="number" min="10" value="${r.score}" onchange="window.__cfgDraft.ranks[${i}].score=+this.value" class="w-16 border border-purple-300 rounded-lg px-2 py-1 bg-white text-center font-black">
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200">
+                        <div class="font-black text-amber-900 mb-1.5">📋 Chỉ tiêu mỗi Nhiệm vụ 6 tiếng:</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <label>📖 Bài đọc:<input type="number" min="0" max="10" value="${draft.q.stories}" onchange="window.__cfgDraft.q.stories=+this.value" class="w-full border border-amber-300 rounded-lg px-2 py-1 bg-white mt-0.5"></label>
+                            <label>🎓 Test TOEIC:<input type="number" min="0" max="10" value="${draft.q.toeic}" onchange="window.__cfgDraft.q.toeic=+this.value" class="w-full border border-amber-300 rounded-lg px-2 py-1 bg-white mt-0.5"></label>
+                            <label>🗣️ Đọc câu:<input type="number" min="0" max="15" value="${draft.q.sentences}" onchange="window.__cfgDraft.q.sentences=+this.value" class="w-full border border-amber-300 rounded-lg px-2 py-1 bg-white mt-0.5"></label>
+                            <label>👂 Nghe hiểu:<input type="number" min="0" max="15" value="${draft.q.comp}" onchange="window.__cfgDraft.q.comp=+this.value" class="w-full border border-amber-300 rounded-lg px-2 py-1 bg-white mt-0.5"></label>
+                            <label>🎮 Chơi game:<input type="number" min="0" max="15" value="${draft.q.games}" onchange="window.__cfgDraft.q.games=+this.value" class="w-full border border-amber-300 rounded-lg px-2 py-1 bg-white mt-0.5"></label>
+                        </div>
+                    </div>
+                    <div class="bg-pink-50 p-3 rounded-2xl border border-pink-200">
+                        <div class="font-black text-pink-800 mb-1">🎁 Quà trên vòng quay (mỗi dòng 1 phần quà):</div>
+                        <textarea id="cfgPrizesTa" rows="4" class="w-full border border-pink-300 rounded-xl p-2 bg-white font-bold">${draft.prizes.map(esc).join('\n')}</textarea>
+                    </div>
+                    <div class="bg-sky-50 p-3 rounded-2xl border border-sky-200 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-black text-sky-900">🔓 Khóa bài đọc 1 tuần:</div>
+                            <div class="text-[11px] text-slate-600">Mở khóa lại các bài đọc đang chờ 7 ngày cho học viên hiện tại.</div>
+                        </div>
+                        <button type="button" id="resetKidStoryLocksBtn" class="px-3 py-2 bg-sky-600 hover:bg-sky-700 text-white font-black rounded-xl text-xs shrink-0 btn-bounce">Mở khóa bài đọc</button>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="saveFullCfgBtn" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl shadow btn-bounce">💾 Lưu & Đồng Bộ Cloud</button>
+                        <button onclick="$('cfgFullModal').remove()" class="px-4 py-2.5 bg-slate-200 text-slate-700 font-black rounded-xl">Đóng</button>
+                    </div>
+                </div>
+            `;
+            window.__cfgDraft = draft;
+            $('resetKidStoryLocksBtn').onclick = async () => {
+                store.del('magicUsedStories_' + currentKidId);
+                if (db) {
+                    try { await db.from('kid_read_history').delete().eq('kid_id', currentKidId); } catch (e) {}
+                }
+                renderBuiltInLibrary();
+                fetchStories();
+                showToast('🔓 Đã mở khóa lại toàn bộ bài đọc cho học viên hiện tại!', 'success');
+            };
+            $('saveFullCfgBtn').onclick = async () => {
+                draft.prizes = $('cfgPrizesTa').value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 12);
+                if (draft.prizes.length < 2) return showToast('Cần ít nhất 2 phần quà!', 'warning');
+                draft.ranks.sort((a, b) => a.min - b.min);
+                draft.ranks[0].min = 0;
+                CFG = draft;
+                store.set('magicCfg', JSON.stringify(CFG));
+                if (db) {
+                    try { await db.from('magic_settings').upsert({ id: 'cfg', data: CFG, updated_at: new Date().toISOString() }); } catch (e) {}
+                }
+                ov.remove();
+                renderKidSelector();
+                updateSessionUI();
+                showToast('Đã lưu cài đặt & đồng bộ lên Cloud! ✅', 'success');
+            };
+        };
+        renderModal();
     }
 
+    // Vòng quay phần thưởng SVG hoạt hình sinh động
     function openRewardWheel() {
         const spinKey = currentSharedQuest ? `magicSpin_${currentKidId}_${currentSharedQuest.id}` : '';
         const hasReal = !!(spinKey && store.get(spinKey));
-        const prize = pick(CFG.prizes);
+        const items = CFG.prizes.length >= 2 ? CFG.prizes : CFG_DEF.prizes;
+        const n = items.length;
+        const sl = 360 / n;
+        const cols = ['#fb7185', '#fbbf24', '#34d399', '#60a5fa', '#a78bfa', '#f472b6', '#fb923c', '#2dd4bf', '#818cf8', '#a3e635', '#f87171', '#38bdf8'];
+
+        let slicesSvg = `<svg viewBox="-115 -120 230 230" class="w-60 h-60 mx-auto block"><g id="svgWheelRotor" style="transform-origin:0 0">`;
+        items.forEach((txt, i) => {
+            const a0 = (i * sl - 90) * Math.PI / 180;
+            const a1 = ((i + 1) * sl - 90) * Math.PI / 180;
+            const am = ((i + 0.5) * sl - 90) * Math.PI / 180;
+            const firstChar = Array.from(txt)[0];
+            const icon = /[A-Za-z0-9]/.test(firstChar) ? '🎁' : firstChar;
+            const x = 66 * Math.cos(am), y = 66 * Math.sin(am);
+            slicesSvg += `<path d="M0 0L${100 * Math.cos(a0)} ${100 * Math.sin(a0)}A100 100 0 0 1 ${100 * Math.cos(a1)} ${100 * Math.sin(a1)}Z" fill="${cols[i % cols.length]}" stroke="#fff" stroke-width="2.5"/>`;
+            slicesSvg += `<text x="${x}" y="${y}" font-size="${n > 8 ? 18 : 24}" text-anchor="middle" dominant-baseline="central" transform="rotate(${(i + 0.5) * sl} ${x} ${y})">${icon}</text>`;
+        });
+        slicesSvg += `</g><circle r="15" fill="#fff" stroke="#f59e0b" stroke-width="5"/><path d="M-11 -116 L11 -116 L0 -90Z" fill="#ef4444" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`;
+
         const ov = document.createElement('div');
-        ov.className = 'fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4';
+        ov.className = 'fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4';
         ov.innerHTML = `
-            <div class="bg-gradient-to-b from-amber-50 to-orange-100 border-4 border-amber-400 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl">
-                <div class="text-5xl mb-2 animate-bounce">🎡🎁</div>
-                <h3 class="text-xl font-black text-orange-700 mb-1">Vòng Quay Phần Thưởng</h3>
-                <p class="text-xs font-bold text-slate-600 mb-3">${hasReal ? 'Lượt quay THẬT sau khi hoàn thành nhiệm vụ!' : 'Chế độ quay thử cho vui!'}</p>
-                <div id="wheelResultBox" class="p-4 bg-white rounded-2xl border-2 border-amber-300 font-black text-base text-rose-600 mb-4">Bấm nút bên dưới để quay nào!</div>
+            <div class="bg-gradient-to-b from-amber-50 to-orange-100 border-4 border-amber-400 rounded-3xl p-5 max-w-sm w-full text-center shadow-2xl">
+                <h3 class="text-xl font-black text-orange-700 mb-1">🎡 Vòng Quay Phần Thưởng</h3>
+                <p class="text-xs font-bold text-slate-600 mb-2">${hasReal ? '🎁 Bé có 1 lượt quay THẬT sau khi hoàn thành nhiệm vụ!' : '🎡 Chế độ quay thử giải trí!'}</p>
+                ${slicesSvg}
+                <div id="wheelResultBox" class="p-3 bg-white rounded-2xl border-2 border-amber-300 font-black text-sm text-rose-600 my-3">Bấm nút bên dưới để quay nào!</div>
                 <button id="doSpinBtn" class="w-full py-3 bg-gradient-to-r from-orange-500 to-pink-500 text-white font-black rounded-2xl shadow-lg btn-bounce mb-2">
                     ${hasReal ? '🎁 QUAY NHẬN QUÀ THẬT' : '🎡 QUAY THỬ'}
                 </button>
+                <div class="text-[11px] font-bold text-amber-900/80 mb-2">${items.map(esc).join(' • ')}</div>
                 <button onclick="this.closest('.fixed').remove()" class="text-xs font-bold text-slate-500 underline">Đóng</button>
             </div>
         `;
         document.body.appendChild(ov);
+
+        let curDeg = 0, spinning = false;
         $('doSpinBtn').onclick = () => {
+            if (spinning) return;
+            spinning = true;
             $('doSpinBtn').disabled = true;
+            const winIdx = Math.floor(Math.random() * n);
+            const prize = items[winIdx];
+            curDeg = curDeg + 360 * 5 + ((((-(winIdx + 0.5) * sl - curDeg) % 360) + 360) % 360);
+            const rotor = $('svgWheelRotor');
+            rotor.style.transition = 'transform 3.8s cubic-bezier(0.12, 0.72, 0.12, 1)';
+            rotor.style.transform = `rotate(${curDeg}deg)`;
             $('wheelResultBox').textContent = '⏳ Đang quay...';
+
+            let delay = 85, elapsed = 0;
+            const tickSfx = () => {
+                sfx(520 + Math.random() * 180, 0.04);
+                elapsed += delay;
+                delay *= 1.13;
+                if (elapsed < 3600) setTimeout(tickSfx, delay);
+            };
+            tickSfx();
+
             setTimeout(() => {
+                spinning = false;
                 $('wheelResultBox').innerHTML = `🎉 Trúng thưởng: <b>${esc(prize)}</b>!`;
-                burst(...ctr(), WIN, 25);
+                burst(...ctr(), WIN, 28);
                 if (hasReal) {
                     store.del(spinKey);
                     const kid = cachedKids.find(k => k.id === currentKidId);
+                    const bonusMatch = /\+(\d+)\s*điểm/i.exec(prize);
                     if (kid) {
+                        if (bonusMatch) {
+                            kid.score = (kid.score || 0) + (+bonusMatch[1]);
+                            if (db) db.from('magic_kids').update({ score: kid.score }).eq('id', kid.id).then(() => {}, () => {});
+                        }
                         recentPrizes.unshift({ kid_name: kid.name, prize });
+                        renderKidSelector();
                         renderLeaderboard();
                     }
                     if (db && kid) db.from('kid_rewards').insert([{ kid_id: kid.id, kid_name: kid.name, prize }]).then(() => {}, () => {});
                     updateSessionUI();
+                } else {
+                    $('doSpinBtn').disabled = false;
                 }
-            }, 900);
+            }, 3900);
         };
     }
 
@@ -3495,17 +4290,23 @@
     $('me').addEventListener('click', () => { burst(innerWidth - 45, innerHeight - 90, WIN, 8); talk('Chạm vào từ trong bài đọc để xem nghĩa cụm từ hoặc vào tab 🎓 TOEIC để thi thử ngay nhé! 🚀'); });
 
     // ==================== KHỞI TẠO BAN ĐẦU ====================
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
         const today = new Date().toDateString();
         let st = { d: today, n: 1 };
         try { st = JSON.parse(store.get('magicStreak')) || st; } catch (e) {}
         if (st.d !== today) { st = { d: today, n: (st.n || 0) + 1 }; store.set('magicStreak', JSON.stringify(st)); }
         $('streakBadge').textContent = `🔥 ${st.n} ngày`;
 
-        renderBuiltInLibrary();
+        // Xáo trộn sẵn danh sách bài đọc mỗi lần mở trang & chọn bài chưa dùng trong tuần để hiển thị ban đầu
+        builtInOrderIds = shuf(BUILTIN_STORIES.map(s => s.id));
         updateToeicLevelUI();
-        loadBuiltInStory('b_goose');
-        syncKidsFromCloud();
+        await syncKidsFromCloud();
+        await syncPlayerUsedStoriesFromCloud(currentKidId);
+
+        const initialUnlocked = builtInOrderIds
+            .map(id => BUILTIN_STORIES.find(s => s.id === id))
+            .find(s => s && getStoryLockRemainingMs(s.id) === 0) || BUILTIN_STORIES[0];
+        loadBuiltInStory(initialUnlocked.id, false);
         fetchStories();
     });
     </script>
