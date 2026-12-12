@@ -102,9 +102,9 @@
             bottom: 0;
             transform: translateX(-50%);
             z-index: 50;
-            width: min(100%, 860px);
+            width: min(100%, 920px);
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
+            grid-template-columns: repeat(7, 1fr);
             gap: 3px;
             padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
             background: rgba(255, 255, 255, 0.97);
@@ -256,6 +256,160 @@
         .cw-cell input.cw-ok { background: #d1fae5 !important; border-color: #059669 !important; color: #065f46 !important; }
         .cw-cell input.cw-bad { background: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
         .cw-num { position: absolute; top: 1px; left: 3px; font-size: 9px; font-weight: 900; color: #991b1b; pointer-events: none; line-height: 1; }
+
+        /* ==================== ĐẤU TRƯỜNG ĐỌ ĐIỂM (ARENA ANIMATIONS) ==================== */
+        .arena-ring {
+            background: radial-gradient(circle at 50% 20%, #fef3c7 0%, #fde68a 45%, #f59e0b 100%);
+            border: 4px solid #b45309;
+            position: relative;
+            overflow: hidden;
+        }
+        .arena-ring::before {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; top: 38%;
+            height: 4px;
+            background: repeating-linear-gradient(90deg, #dc2626 0 18px, #ffffff 18px 36px);
+            opacity: 0.45;
+            pointer-events: none;
+        }
+        .arena-track {
+            background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 50%, #86efac 100%);
+            border: 4px solid #15803d;
+            position: relative;
+            overflow: hidden;
+        }
+        .race-lane {
+            position: relative;
+            height: 76px;
+            border-bottom: 2px dashed rgba(21, 128, 61, 0.35);
+            display: flex;
+            align-items: center;
+        }
+        .race-lane:last-child { border-bottom: none; }
+        .finish-line {
+            position: absolute;
+            right: 12px;
+            top: 0;
+            bottom: 0;
+            width: 18px;
+            background: repeating-conic-gradient(#1e293b 0% 25%, #ffffff 0% 50%) 50% / 12px 12px;
+            border-left: 2px solid #dc2626;
+            border-right: 2px solid #dc2626;
+            opacity: 0.85;
+            z-index: 2;
+        }
+        .animal-avatar-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 78px;
+            height: 78px;
+            border-radius: 999px;
+            background: #fff;
+            border: 4px solid #f59e0b;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.16);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .animal-emoji { font-size: 46px; line-height: 1; user-select: none; }
+        /* Vết tím mắt + sao quay đầu */
+        .black-eye-mark {
+            position: absolute;
+            top: 22px;
+            right: 17px;
+            width: 21px;
+            height: 16px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #581c87 20%, #7e22ce 55%, #a855f7 85%, transparent 100%);
+            box-shadow: 0 0 6px rgba(88, 28, 135, 0.85);
+            transform: rotate(-12deg);
+            z-index: 6;
+            pointer-events: none;
+        }
+        .bandaid-mark {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-size: 18px;
+            transform: rotate(-25deg);
+            z-index: 7;
+        }
+        .dizzy-stars {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            white-space: nowrap;
+            animation: arenaOrbit 0.9s linear infinite;
+            z-index: 8;
+        }
+        .impact-pow {
+            position: absolute;
+            top: -12px;
+            right: -18px;
+            background: #ef4444;
+            color: #fef08a;
+            font-weight: 900;
+            font-size: 12px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            border: 2px solid #fff;
+            transform: rotate(10deg);
+            box-shadow: 0 4px 10px rgba(239,68,68,0.45);
+            animation: powPop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) forwards;
+            z-index: 10;
+        }
+        .arena-bubble {
+            background: #ffffff;
+            border: 3px solid #ec4899;
+            border-radius: 16px;
+            padding: 6px 10px;
+            font-size: 11.5px;
+            font-weight: 900;
+            color: #831843;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            position: relative;
+            max-width: 210px;
+            line-height: 1.3;
+        }
+        .arena-lunge { animation: arenaLunge 0.65s ease-in-out 2; }
+        .arena-hit-shake { animation: arenaHitShake 0.55s ease-in-out 2; }
+        .arena-trip-fall { animation: arenaTripFall 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .arena-sprint { animation: arenaSprint 0.45s ease-in-out infinite alternate; }
+        @keyframes arenaLunge {
+            0%, 100% { transform: translateX(0) scale(1); }
+            45% { transform: translateX(28px) scale(1.16) rotate(8deg); }
+        }
+        @keyframes arenaHitShake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            20% { transform: translateX(-14px) rotate(-14deg); }
+            45% { transform: translateX(12px) rotate(12deg); }
+            70% { transform: translateX(-8px) rotate(-8deg); }
+        }
+        @keyframes arenaTripFall {
+            0% { transform: translateY(0) rotate(0deg); }
+            40% { transform: translateY(-16px) rotate(-25deg); }
+            100% { transform: translateY(10px) rotate(-82deg); }
+        }
+        @keyframes arenaSprint {
+            from { transform: translateY(0) rotate(-4deg); }
+            to { transform: translateY(-6px) rotate(6deg); }
+        }
+        @keyframes arenaOrbit {
+            0% { transform: translateX(-50%) scale(1) rotate(-6deg); }
+            50% { transform: translateX(-50%) scale(1.18) rotate(6deg); }
+            100% { transform: translateX(-50%) scale(1) rotate(-6deg); }
+        }
+        @keyframes powPop {
+            0% { transform: scale(0.2) rotate(-15deg); opacity: 0; }
+            70% { transform: scale(1.2) rotate(12deg); opacity: 1; }
+            100% { transform: scale(1) rotate(8deg); opacity: 1; }
+        }
+        .arena-timer-ring {
+            transition: width 0.2s linear, background-color 0.25s;
+        }
     </style>
 </head>
 <body class="px-2.5 pt-2 md:px-6 md:pt-4 flex flex-col items-center">
@@ -293,6 +447,7 @@
         <button data-t="test">📝<span>3. Thi</span></button>
         <button data-t="speak">🗣️<span>4. Nói</span></button>
         <button data-t="play">🎮<span>5. Game</span></button>
+        <button data-t="arena">⚔️<span>Đấu trường</span></button>
     </nav>
 
     <!-- MAIN CONTAINER -->
@@ -389,6 +544,18 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Thẻ nổi bật vào Đấu Trường Đọ Điểm 2-3 Bạn -->
+            <button onclick="setTab('arena')" class="w-full p-4 rounded-3xl bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 text-white shadow-lg border-4 border-amber-200 flex flex-wrap items-center justify-between gap-3 text-left btn-bounce">
+                <div class="flex items-center gap-3">
+                    <span class="text-4xl">🥊🦁🏁</span>
+                    <div>
+                        <div class="text-base md:text-lg font-black">⚔️ ĐẤU TRƯỜNG ĐỌ ĐIỂM THÚ CƯNG (2–3 BẠN)</div>
+                        <div class="text-xs font-bold text-amber-100">Vào cùng 1 phòng • Chọn Animal Đấu Võ 🥊 hoặc Chạy Thi 🏃 • Quay câu hỏi 15s • Hoạt họa đấm tím mắt & vấp ngã cực hài!</div>
+                    </div>
+                </div>
+                <span class="px-4 py-2 bg-white text-rose-600 font-black text-xs md:text-sm rounded-2xl shadow">Vào Phòng Ngay ➡️</span>
+            </button>
 
             <!-- Bảng vàng & Lịch sử quà -->
             <div class="bg-teal-50 p-4 rounded-3xl shadow-md border-4 border-teal-300">
@@ -684,6 +851,116 @@
                 </div>
             </div>
         </section>
+
+        <!-- ==================== TAB 6: ĐẤU TRƯỜNG ĐỌ ĐIỂM (2-3 BẠN CÙNG PHÒNG) ==================== -->
+        <section data-tab-panel="arena" class="hid space-y-4">
+            <div class="bg-gradient-to-r from-rose-600 via-orange-500 to-amber-500 text-white px-4 py-3 rounded-2xl shadow flex flex-wrap justify-between items-center gap-2 text-xs md:text-sm font-black">
+                <span>⚔️ ĐẤU TRƯỜNG ĐỌ ĐIỂM ANIMAL — 2 hoặc 3 Bạn Cùng Vào Phòng • Đấu Võ 🥊 / Chạy Thi 🏃</span>
+                <span id="arenaMyAgeBadge" class="bg-white/20 px-2.5 py-0.5 rounded-full text-xs"></span>
+            </div>
+
+            <!-- VÙNG 1: SẢNH TẠO PHÒNG & VÀO PHÒNG (LOBBY GATE) -->
+            <div id="arenaSetupView" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <!-- Cột trái: Tạo Phòng Mới -->
+                <div class="lg:col-span-7 bg-white p-4 md:p-5 rounded-3xl shadow-md border-4 border-rose-300 space-y-3">
+                    <h2 class="text-base md:text-lg font-black text-rose-700">🏟️ Tạo Phòng Đấu Mới</h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-rose-50/70 p-3 rounded-2xl border border-rose-200">
+                            <div class="text-xs font-black text-rose-800 mb-1.5">👥 Số bạn vào phòng:</div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="setArenaDraft('maxPlayers', 2)" id="draftMax2" class="py-2 rounded-xl border-2 font-black text-xs btn-bounce">2 Bạn (1v1)</button>
+                                <button type="button" onclick="setArenaDraft('maxPlayers', 3)" id="draftMax3" class="py-2 rounded-xl border-2 font-black text-xs btn-bounce">3 Bạn (Tam Hùng)</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50/70 p-3 rounded-2xl border border-amber-200">
+                            <div class="text-xs font-black text-amber-900 mb-1.5">🎭 Kiểu thi đấu hoạt họa:</div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="setArenaDraft('mode', 'fight')" id="draftModeFight" class="py-2 rounded-xl border-2 font-black text-xs btn-bounce">🥊 Đấu Võ</button>
+                                <button type="button" onclick="setArenaDraft('mode', 'race')" id="draftModeRace" class="py-2 rounded-xl border-2 font-black text-xs btn-bounce">🏃 Chạy Thi</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-sky-50/70 p-3 rounded-2xl border border-sky-200">
+                            <div class="text-xs font-black text-sky-900 mb-1.5">🎯 Số câu hỏi / Đích đến:</div>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <button type="button" onclick="setArenaDraft('totalRounds', 5)" id="draftRnd5" class="py-1.5 rounded-xl border-2 font-black text-xs btn-bounce">5 câu</button>
+                                <button type="button" onclick="setArenaDraft('totalRounds', 8)" id="draftRnd8" class="py-1.5 rounded-xl border-2 font-black text-xs btn-bounce">8 câu</button>
+                                <button type="button" onclick="setArenaDraft('totalRounds', 10)" id="draftRnd10" class="py-1.5 rounded-xl border-2 font-black text-xs btn-bounce">10 câu</button>
+                            </div>
+                        </div>
+                        <div class="bg-purple-50/70 p-3 rounded-2xl border border-purple-200">
+                            <div class="text-xs font-black text-purple-900 mb-1.5">📱 Cách kết nối bạn bè:</div>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button type="button" onclick="setArenaDraft('localMode', false)" id="draftConnOnline" class="py-1.5 rounded-xl border-2 font-black text-[11px] btn-bounce">☁️ Online nhiều máy</button>
+                                <button type="button" onclick="setArenaDraft('localMode', true)" id="draftConnLocal" class="py-1.5 rounded-xl border-2 font-black text-[11px] btn-bounce">📱 Chung 1 máy</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50/70 p-3 rounded-2xl border border-emerald-200">
+                        <div class="text-xs font-black text-emerald-900 mb-2">🐾 Chọn Nhân Vật Animal Của Bạn:</div>
+                        <div id="arenaAnimalPickerCreate" class="grid grid-cols-5 gap-1.5"></div>
+                    </div>
+
+                    <button type="button" onclick="createArenaRoom()" class="w-full py-3.5 bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white font-black text-sm md:text-base rounded-2xl shadow-lg btn-bounce">
+                        🚀 Tạo Phòng & Lấy Mã Mời Bạn!
+                    </button>
+                </div>
+
+                <!-- Cột phải: Vào Phòng Đang Mở -->
+                <div class="lg:col-span-5 bg-white p-4 md:p-5 rounded-3xl shadow-md border-4 border-indigo-300 space-y-3">
+                    <h2 class="text-base md:text-lg font-black text-indigo-700">🔑 Vào Phòng Cùng Bạn</h2>
+                    <p class="text-xs font-bold text-slate-500">Chọn nhân vật Animal ở bên trái rồi nhập Mã Phòng 4 số (hoặc bấm trực tiếp vào phòng đang chờ bên dưới):</p>
+
+                    <div class="flex gap-2">
+                        <input id="joinRoomCodeInput" type="text" maxlength="6" inputmode="numeric" placeholder="Nhập mã phòng (VD: 4829)" class="flex-1 min-w-0 text-center text-lg tracking-widest font-black py-2 px-3 border-2 border-indigo-300 rounded-xl bg-indigo-50 outline-none uppercase">
+                        <button type="button" onclick="joinArenaRoomByCode($('joinRoomCodeInput').value)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce shrink-0">Vào Phòng</button>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-black text-slate-700">🔥 Phòng Đang Chờ Người Chơi (Cloud):</span>
+                            <button type="button" onclick="refreshOpenArenaRooms()" class="text-[11px] font-black text-indigo-600 hover:underline">🔄 Làm mới</button>
+                        </div>
+                        <div id="openArenaRoomsList" class="space-y-2 text-xs font-bold text-slate-600">
+                            <p class="italic text-slate-400 text-center py-2">Đang tìm phòng đang mở...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VÙNG 2: PHÒNG CHỜ & SÀN ĐẤU TRỰC TIẾP -->
+            <div id="arenaActiveView" class="hid space-y-4">
+                <!-- Thanh tiêu đề phòng & Bảng Tỷ Số Live -->
+                <div class="bg-white p-3.5 md:p-4 rounded-3xl shadow-md border-4 border-amber-300">
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="arenaRoomCodePill" class="px-3 py-1 bg-indigo-600 text-white font-black text-xs md:text-sm rounded-full shadow">🔑 Mã Phòng: ----</span>
+                            <span id="arenaModePill" class="px-2.5 py-1 bg-amber-100 text-amber-900 font-black text-xs rounded-full">🥊 Đấu Võ</span>
+                            <span id="arenaRoundPill" class="px-2.5 py-1 bg-pink-100 text-pink-800 font-black text-xs rounded-full">Phòng chờ</span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="copyArenaRoomCode()" class="px-2.5 py-1 bg-sky-100 hover:bg-sky-200 text-sky-800 font-black text-xs rounded-xl btn-bounce">📋 Copy Mã</button>
+                            <button type="button" onclick="leaveArenaRoom()" class="px-2.5 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 font-black text-xs rounded-xl btn-bounce">🚪 Rời phòng</button>
+                        </div>
+                    </div>
+
+                    <!-- Bảng Tỷ Số Cập Nhật Tức Thì Sau Mỗi Câu -->
+                    <div id="arenaScoreboard" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+                </div>
+
+                <!-- Sân Khấu Hoạt Họa (Võ Đài hoặc Đường Đua Chạy Thi) -->
+                <div id="arenaStageContainer"></div>
+
+                <!-- Khu vực Tương Tác: Nút Start Phòng Chờ / Vòng Quay Câu Hỏi / Trả Lời 15s / Bục Vinh Quang -->
+                <div id="arenaControlContainer" class="bg-white p-4 md:p-5 rounded-3xl shadow-lg border-4 border-pink-300"></div>
+            </div>
+        </section>
+
     </main>
 
     <!-- FLOATING CONTEXTUAL PHRASE POPOVER -->
@@ -4692,7 +4969,7 @@
 
         if (db) {
             try {
-                const { data } = await db.from('shared_quests').select('*').order('created_at', { ascending: false }).limit(1);
+                const { data } = await db.from('shared_quests').select('*').not('id', 'like', 'arena_%').order('created_at', { ascending: false }).limit(1);
                 if (data?.[0] && now - Date.parse(data[0].created_at) < SIX_HOURS) activeQ = data[0];
             } catch (e) {}
         }
@@ -5176,6 +5453,7 @@
         });
         if (tabName === 'write' && !writeWordsQueue.length) initWritingPractice('story');
         if (tabName === 'play') renderGameTopicsGrid();
+        if (tabName === 'arena') initArenaTab();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     document.querySelectorAll('#nav button').forEach(b => b.onclick = () => setTab(b.dataset.t));
@@ -5192,6 +5470,1109 @@
     });
     document.addEventListener('click', e => { if (!e.target.closest('#themePanel,#themeBtn')) $('themePanel').classList.add('hidden'); });
     $('me').addEventListener('click', () => { burst(innerWidth - 45, innerHeight - 90, WIN, 8); talk('Học theo lộ trình 5 bước: 1. Nghe ➡️ 2. Viết ➡️ 3. Thi ➡️ 4. Nói ➡️ 5. Game để đạt điểm cao nhất nha! 🚀'); });
+
+
+    // ==================== 13. ĐẤU TRƯỜNG ĐỌ ĐIỂM ANIMAL (2–3 BẠN, VÒNG QUAY 15S, ĐẤM TÍM MẮT & VẤP NGÃ) ====================
+    const ARENA_ANIMALS = [
+        { ic: '🦁', name: 'Sư Tử' },
+        { ic: '🐯', name: 'Hổ Vằn' },
+        { ic: '🐼', name: 'Gấu Trúc' },
+        { ic: '🐰', name: 'Thỏ Ngọc' },
+        { ic: '🦊', name: 'Cáo Đỏ' },
+        { ic: '🦖', name: 'Khủng Long' },
+        { ic: '🐶', name: 'Cún Con' },
+        { ic: '🐱', name: 'Mèo Mướp' },
+        { ic: '🐸', name: 'Ếch Xanh' },
+        { ic: '🦄', name: 'Kỳ Lân' }
+    ];
+
+    const ARENA_WHEEL_SLICES = [
+        { id: 'vocab', icon: '🐾', label: 'Từ Vựng Hình Ảnh', pts: 10, color: '#fb7185' },
+        { id: 'listen', icon: '🎧', label: 'Nghe Phản Xạ', pts: 15, color: '#38bdf8' },
+        { id: 'speed', icon: '⚡', label: 'Siêu Tốc Độ', pts: 15, color: '#fbbf24' },
+        { id: 'grammar', icon: '🧠', label: 'Ngữ Pháp Chuẩn', pts: 10, color: '#a78bfa' },
+        { id: 'gold', icon: '💎', label: 'Câu Hỏi Vàng x2', pts: 20, color: '#34d399' },
+        { id: 'lucky', icon: '🍀', label: 'Bất Ngờ Thú Vị', pts: 15, color: '#fb923c' }
+    ];
+
+    const ARENA_QUOTES = {
+        winFight: [
+            'Đỡ nè! Cú đấm tiếng Anh 100 công lực! 💥🥊',
+            'Bí kíp từ vựng vô địch thiên hạ! 🥋🔥',
+            'Nhanh như chớp! Bạn hiền thấy sao quay chưa? ⚡😎',
+            'Cú móc từ điển siêu cấp vũ trụ! 🚀💪',
+            'Thắng câu này đẹp như mơ luôn! 🏆✨'
+        ],
+        winRace: [
+            'Tốc độ ánh sáng! Đuổi kịp tớ không nè? ⚡💨',
+            'Vèo một cái bỏ xa đối thủ luôn! 🏁😎',
+            'Chân có gắn tên lửa tiếng Anh đấy nha! 🚀🔥',
+            'Hẹn gặp bạn ở vạch đích nhé! 🏆💨'
+        ],
+        hitBlackEye: [
+            'Ái chà! Tím một bên mắt rồi, câu sau tớ phục thù! 🤕💜',
+            'Ủa sao thấy toàn sao với trăng quay vòng vòng thế này?! 💫😵',
+            'Mắt gấu trúc phiên bản đặc biệt luôn rồi! 😂🐼',
+            'Đừng vội đắc ý, tớ đang nạp năng lượng trả đũa đây! 💢🥊',
+            'Ôi đau quá! Bù lại câu sau tớ đấm lại gấp đôi! 🩹😤'
+        ],
+        tripFall: [
+            'Ối giời ơi, ai vứt vỏ chuối giữa đường đua thế này! 🍌💥',
+            'Té nhẹ lấy đà thôi nha, đừng cười tớ! 😅💫',
+            'Chân ngắn mà đòi chạy nhanh, vấp cục đá cái rầm! 🪨🤕',
+            'Nằm nghỉ 1 giây cho bạn chạy trước chút xíu đấy! 😜🌿',
+            'Té sấp mặt nhưng vẫn rất thần thái! 😂✨'
+        ],
+        tie: [
+            'Ngài tài ngang sức! Không ai chịu nhường ai! 🤝🔥',
+            'Cùng trả lời đúng rồi, lên tinh thần chiến tiếp! 💪⚡',
+            'Trận này căng thẳng như chung kết World Cup! 🏆😆'
+        ],
+        allMiss: [
+            'Ối, cả đội cùng trượt vỏ chuối rồi! 😂🍌',
+            'Câu này xoắn não quá, làm lại câu sau nha! 🤯💫',
+            'Cùng gãi đầu ngơ ngác luôn! 😅❓'
+        ]
+    };
+
+    let arenaDraft = { maxPlayers: 2, mode: 'fight', totalRounds: 8, localMode: false, animalIdx: 0 };
+    let arenaRoom = null;
+    let arenaChannel = null;
+    let arenaPollIv = null;
+    let arenaQuestionTimerIv = null;
+    let arenaWheelSpinning = false;
+    let arenaLastRenderedSignature = '';
+
+    function sfxPunch() {
+        sfx(150, 0.08);
+        setTimeout(() => sfx(95, 0.16), 70);
+        setTimeout(() => sfx(520, 0.09), 140);
+    }
+    function sfxTrip() {
+        sfx(480, 0.08);
+        setTimeout(() => sfx(320, 0.1), 80);
+        setTimeout(() => sfx(160, 0.18), 160);
+    }
+    function sfxFanfare() {
+        [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => sfx(f, 0.14), i * 110));
+    }
+
+    function initArenaTab() {
+        const age = getKidAge(currentKidId);
+        const g = getActiveAgeGroup();
+        if ($('arenaMyAgeBadge')) {
+            $('arenaMyAgeBadge').textContent = `${g.icon} ${age ? age + ' tuổi • ' : ''}${g.short}`;
+        }
+        renderArenaDraftUI();
+        if (!arenaRoom) {
+            $('arenaSetupView').classList.remove('hid');
+            $('arenaActiveView').classList.add('hid');
+            refreshOpenArenaRooms();
+        } else {
+            $('arenaSetupView').classList.add('hid');
+            $('arenaActiveView').classList.remove('hid');
+            renderArenaActiveView(true);
+        }
+    }
+
+    function setArenaDraft(key, val) {
+        arenaDraft[key] = val;
+        renderArenaDraftUI();
+    }
+
+    function renderArenaDraftUI() {
+        const markBtn = (id, active, activeCls) => {
+            const el = $(id);
+            if (!el) return;
+            el.className = active
+                ? `py-2 rounded-xl border-2 font-black text-xs btn-bounce shadow-sm ${activeCls}`
+                : 'py-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-bold text-xs btn-bounce';
+        };
+        markBtn('draftMax2', arenaDraft.maxPlayers === 2, 'border-rose-500 bg-rose-500 text-white');
+        markBtn('draftMax3', arenaDraft.maxPlayers === 3, 'border-rose-500 bg-rose-500 text-white');
+        markBtn('draftModeFight', arenaDraft.mode === 'fight', 'border-amber-500 bg-amber-500 text-white');
+        markBtn('draftModeRace', arenaDraft.mode === 'race', 'border-emerald-500 bg-emerald-500 text-white');
+        markBtn('draftRnd5', arenaDraft.totalRounds === 5, 'border-sky-600 bg-sky-600 text-white');
+        markBtn('draftRnd8', arenaDraft.totalRounds === 8, 'border-sky-600 bg-sky-600 text-white');
+        markBtn('draftRnd10', arenaDraft.totalRounds === 10, 'border-sky-600 bg-sky-600 text-white');
+        markBtn('draftConnOnline', !arenaDraft.localMode, 'border-purple-600 bg-purple-600 text-white');
+        markBtn('draftConnLocal', !!arenaDraft.localMode, 'border-purple-600 bg-purple-600 text-white');
+
+        const picker = $('arenaAnimalPickerCreate');
+        if (picker) {
+            picker.innerHTML = ARENA_ANIMALS.map((a, i) => `
+                <button type="button" onclick="setArenaDraft('animalIdx', ${i})" class="p-1.5 rounded-2xl border-2 flex flex-col items-center justify-center btn-bounce ${
+                    arenaDraft.animalIdx === i ? 'border-emerald-600 bg-emerald-100 scale-105 shadow-sm' : 'border-slate-200 bg-white'
+                }">
+                    <span class="text-2xl leading-none">${a.ic}</span>
+                    <span class="text-[10px] font-black text-slate-700 mt-0.5 truncate w-full text-center">${a.name}</span>
+                </button>
+            `).join('');
+        }
+    }
+
+    function getMyArenaPlayerObj(animalIdxOverride = null) {
+        const kid = cachedKids.find(k => k.id === currentKidId) || cachedKids[0];
+        const age = getKidAge(kid.id) || 9;
+        const grp = getAgeGroupByAge(age);
+        const a = ARENA_ANIMALS[animalIdxOverride !== null ? animalIdxOverride : arenaDraft.animalIdx] || ARENA_ANIMALS[0];
+        return {
+            id: kid.id,
+            name: kid.name,
+            age,
+            ageGroup: grp.id,
+            levelShort: grp.short,
+            animal: a.ic,
+            animalName: a.name,
+            score: 0,
+            streak: 0,
+            roundDelta: 0,
+            visualState: 'normal', // 'normal' | 'attack' | 'sprint' | 'blackeye' | 'trip' | 'win'
+            quote: ''
+        };
+    }
+
+    // Sinh 1 câu hỏi chuẩn trình độ độ tuổi (từ EXAM_BANK: MCQ + Game Topics + Listening)
+    function generateAgeMatchedArenaQuestion(ageGroupId, category) {
+        const bank = getBank();
+        const ageForWords = ageGroupId === 'kids' ? 6 : ageGroupId === 'junior' ? 9 : ageGroupId === 'teen' ? 13 : 18;
+
+        const buildVocabQ = (isAudio) => {
+            const topic = pick(bank.GAME_TOPICS);
+            let ws = topic.words.filter(x => ageForWords >= (x.minAge || 4) && ageForWords <= (x.maxAge || 99));
+            if (ws.length < 4) ws = topic.words.slice(0, Math.min(8, topic.words.length));
+            const target = pick(ws);
+            const others = shuf(ws.filter(x => x.w !== target.w)).slice(0, 3);
+            if (isAudio) {
+                const opts = shuf([`${target.ic} ${target.vi}`, ...others.map(o => `${o.ic} ${o.vi}`)]);
+                return {
+                    part: `${category.icon} ${category.label}`,
+                    audio: target.w,
+                    q: `🎧 Nghe phát âm tiếng Anh và chọn đúng nghĩa tiếng Việt:`,
+                    opts,
+                    ans: opts.indexOf(`${target.ic} ${target.vi}`),
+                    exp: `Từ được đọc là "${target.w}" = ${target.vi} ${target.ic}.`
+                };
+            } else {
+                const opts = shuf([target.w, ...others.map(o => o.w)]);
+                return {
+                    part: `${category.icon} ${category.label}`,
+                    iconBig: target.ic,
+                    q: `Từ tiếng Anh nào có nghĩa là "${target.vi}" (${topic.vi})?`,
+                    opts,
+                    ans: opts.indexOf(target.w),
+                    exp: `"${target.vi}" ${target.ic} trong tiếng Anh là "${target.w}".`
+                };
+            }
+        };
+
+        if (category.id === 'vocab') return buildVocabQ(false);
+        if (category.id === 'listen') {
+            const audioMcqs = bank.MCQ_BANK.filter(q => q.ageGroup === ageGroupId && q.audio);
+            if (audioMcqs.length && Math.random() < 0.5) {
+                const raw = pick(audioMcqs);
+                const correctText = raw.opts[raw.ans];
+                const mixed = shuf(raw.opts);
+                return { ...raw, part: `${category.icon} ${category.label}`, opts: mixed, ans: mixed.indexOf(correctText) };
+            }
+            return buildVocabQ(true);
+        }
+
+        // grammar, speed, gold, lucky -> ưu tiên MCQ_BANK + listeningQuestions theo đúng ageGroup
+        const mcqs = bank.MCQ_BANK.filter(q => q.ageGroup === ageGroupId);
+        const storyQs = bank.STORIES.filter(s => s.ageGroup === ageGroupId).flatMap(s => (s.listeningQuestions || []).map(lq => ({
+            ...lq,
+            part: `${category.icon} Đọc hiểu • ${s.title}`,
+            passage: s.text
+        })));
+        if (Math.random() < 0.35) return buildVocabQ(Math.random() < 0.4);
+        const pool = mcqs.length ? mcqs : storyQs;
+        if (!pool.length) return buildVocabQ(false);
+        const raw = pick(pool);
+        const correctText = raw.opts[raw.ans];
+        const mixed = shuf(raw.opts);
+        return { ...raw, part: `${category.icon} ${category.label}`, opts: mixed, ans: mixed.indexOf(correctText) };
+    }
+
+    async function saveArenaRoomToCloud(roomObj) {
+        roomObj.updatedAt = Date.now();
+        arenaRoom = roomObj;
+        store.set('magicArenaRoom_' + roomObj.code, JSON.stringify(roomObj));
+
+        if (db && !roomObj.localMode) {
+            const payload = {
+                id: 'arena_' + roomObj.code,
+                created_at: new Date(roomObj.createdAt || Date.now()).toISOString(),
+                story_id: 'ARENA_ROOM',
+                story_title: `${roomObj.mode === 'fight' ? '🥊 Đấu Võ' : '🏃 Chạy Thi'} (${roomObj.players.length}/${roomObj.maxPlayers})`,
+                target_stories: roomObj.maxPlayers,
+                target_games: roomObj.totalRounds,
+                target_sentences: roomObj.round,
+                target_score: roomObj.targetScore,
+                completed_kids: roomObj.players.map(p => p.id),
+                attempts: roomObj
+            };
+            try { await db.from('shared_quests').upsert(payload); } catch (e) {}
+            if (arenaChannel) {
+                try { arenaChannel.send({ type: 'broadcast', event: 'room_sync', payload: roomObj }); } catch (e) {}
+            }
+        }
+    }
+
+    function subscribeArenaRoomRealtime(code) {
+        cleanupArenaSubscriptions();
+        if (!db || (arenaRoom && arenaRoom.localMode)) return;
+
+        try {
+            arenaChannel = db.channel('arena_live_' + code, { config: { broadcast: { self: false } } });
+            arenaChannel.on('broadcast', { event: 'room_sync' }, msg => {
+                const incoming = msg && msg.payload;
+                if (incoming && incoming.code === code && (!arenaRoom || incoming.updatedAt > (arenaRoom.updatedAt || 0))) {
+                    handleIncomingArenaState(incoming);
+                }
+            }).subscribe();
+        } catch (e) {}
+
+        arenaPollIv = setInterval(async () => {
+            if (!arenaRoom || arenaRoom.localMode || !db) return;
+            try {
+                const { data } = await db.from('shared_quests').select('attempts').eq('id', 'arena_' + code).maybeSingle();
+                const incoming = data?.attempts;
+                if (incoming && incoming.code === code && incoming.updatedAt > (arenaRoom.updatedAt || 0)) {
+                    handleIncomingArenaState(incoming);
+                }
+            } catch (e) {}
+        }, 1400);
+    }
+
+    function cleanupArenaSubscriptions() {
+        clearInterval(arenaPollIv); arenaPollIv = null;
+        clearInterval(arenaQuestionTimerIv); arenaQuestionTimerIv = null;
+        if (arenaChannel && db) {
+            try { db.removeChannel(arenaChannel); } catch (e) {}
+            arenaChannel = null;
+        }
+    }
+
+    function handleIncomingArenaState(incoming) {
+        const prevStatus = arenaRoom?.status;
+        const prevRound = arenaRoom?.round;
+        arenaRoom = incoming;
+        if (incoming.status === 'round_result' && (prevStatus !== 'round_result' || prevRound !== incoming.round)) {
+            playArenaResultSound(incoming);
+        } else if (incoming.status === 'finished' && prevStatus !== 'finished') {
+            sfxFanfare();
+            burst(...ctr(), WIN, 28);
+        }
+        renderArenaActiveView(true);
+    }
+
+    async function refreshOpenArenaRooms() {
+        const box = $('openArenaRoomsList');
+        if (!box) return;
+        if (!db) {
+            box.innerHTML = '<p class="text-amber-600 text-center py-2">Đang ngoại tuyến — hãy tạo phòng ở chế độ "📱 Chung 1 máy"!</p>';
+            return;
+        }
+        try {
+            const sinceIso = new Date(Date.now() - 20 * 60 * 1000).toISOString();
+            const { data } = await db.from('shared_quests')
+                .select('id,attempts,created_at')
+                .eq('story_id', 'ARENA_ROOM')
+                .gte('created_at', sinceIso)
+                .order('created_at', { ascending: false })
+                .limit(10);
+            const openRooms = (data || []).map(r => r.attempts).filter(r => r && r.status === 'lobby' && r.players && r.players.length < r.maxPlayers);
+            if (!openRooms.length) {
+                box.innerHTML = '<p class="italic text-slate-400 text-center py-2">Chưa có phòng nào đang chờ. Bạn hãy bấm "🚀 Tạo Phòng" ở bên trái nhé!</p>';
+                return;
+            }
+            box.innerHTML = openRooms.map(r => `
+                <div class="bg-white p-2.5 rounded-xl border-2 border-indigo-200 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="font-black text-indigo-800">🔑 Mã ${esc(r.code)} • ${r.mode === 'fight' ? '🥊 Đấu Võ' : '🏃 Chạy Thi'}</div>
+                        <div class="text-[11px] text-slate-500 truncate">Chủ phòng: ${esc(r.players[0]?.animal || '🦁')} ${esc(r.players[0]?.name || '')} • ${r.players.length}/${r.maxPlayers} bạn</div>
+                    </div>
+                    <button type="button" onclick="joinArenaRoomByCode('${esc(r.code)}')" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white font-black rounded-xl text-xs btn-bounce shrink-0">Vào ngay</button>
+                </div>
+            `).join('');
+        } catch (e) {
+            box.innerHTML = '<p class="text-rose-500 text-center py-2">Không tải được danh sách phòng.</p>';
+        }
+    }
+
+    async function createArenaRoom() {
+        unlockIOSAudioSession(false);
+        const code = String(Math.floor(1000 + Math.random() * 9000));
+        const me = getMyArenaPlayerObj();
+        const targetScore = arenaDraft.totalRounds * 14;
+        const room = {
+            code,
+            createdAt: Date.now(),
+            updatedAt: Date.now(),
+            hostId: me.id,
+            maxPlayers: arenaDraft.maxPlayers,
+            mode: arenaDraft.mode,
+            totalRounds: arenaDraft.totalRounds,
+            targetScore,
+            localMode: arenaDraft.localMode,
+            status: 'lobby',
+            round: 1,
+            turnIdx: 0,
+            wheelCategory: null,
+            wheelDeg: 0,
+            questionStartedAt: 0,
+            roundQuestions: {},
+            roundAnswers: {},
+            roundEvent: null,
+            players: [me]
+        };
+        await saveArenaRoomToCloud(room);
+        subscribeArenaRoomRealtime(code);
+        $('arenaSetupView').classList.add('hid');
+        $('arenaActiveView').classList.remove('hid');
+        renderArenaActiveView(true);
+        showToast(`Đã tạo phòng ${code}! Chờ đủ ${room.maxPlayers} bạn vào phòng để bấm Start! 🏟️`, 'success');
+    }
+
+    async function joinArenaRoomByCode(rawCode) {
+        unlockIOSAudioSession(false);
+        const code = String(rawCode || '').replace(/\D/g, '').trim();
+        if (code.length < 4) return showToast('Vui lòng nhập đúng Mã Phòng 4 số!', 'warning');
+        if (!db) return showToast('Cần kết nối mạng để vào phòng Online!', 'error');
+
+        try {
+            const { data } = await db.from('shared_quests').select('attempts').eq('id', 'arena_' + code).maybeSingle();
+            const room = data?.attempts;
+            if (!room || !room.code) return showToast(`Không tìm thấy phòng mã ${code}!`, 'error');
+            if (room.status !== 'lobby') {
+                const alreadyIn = room.players.some(p => p.id === currentKidId);
+                if (!alreadyIn) return showToast('Phòng này đã bắt đầu thi đấu rồi!', 'warning');
+            }
+
+            const me = getMyArenaPlayerObj();
+            const existingIdx = room.players.findIndex(p => p.id === me.id);
+            if (existingIdx >= 0) {
+                room.players[existingIdx] = { ...room.players[existingIdx], animal: me.animal, animalName: me.animalName, age: me.age, ageGroup: me.ageGroup };
+            } else {
+                if (room.players.length >= room.maxPlayers) return showToast(`Phòng ${code} đã đủ ${room.maxPlayers}/${room.maxPlayers} bạn rồi!`, 'warning');
+                // Tránh trùng nhân vật Animal nếu đã có bạn chọn
+                if (room.players.some(p => p.animal === me.animal)) {
+                    const freeA = ARENA_ANIMALS.find(a => !room.players.some(p => p.animal === a.ic)) || ARENA_ANIMALS[1];
+                    me.animal = freeA.ic;
+                    me.animalName = freeA.name;
+                }
+                room.players.push(me);
+            }
+
+            await saveArenaRoomToCloud(room);
+            subscribeArenaRoomRealtime(code);
+            $('arenaSetupView').classList.add('hid');
+            $('arenaActiveView').classList.remove('hid');
+            renderArenaActiveView(true);
+            showToast(`Đã vào phòng ${code}! (${room.players.length}/${room.maxPlayers} bạn) 🎉`, 'success');
+        } catch (e) {
+            showToast('Lỗi khi vào phòng: ' + e.message, 'error');
+        }
+    }
+
+    // Thêm bạn thứ 2 hoặc thứ 3 vào ngay phòng hiện tại (khi chơi chung 1 iPad/PC hoặc bổ sung thành viên trong nhà)
+    async function addLocalFriendToArenaRoom() {
+        if (!arenaRoom || arenaRoom.status !== 'lobby') return;
+        if (arenaRoom.players.length >= arenaRoom.maxPlayers) return;
+        const nameEl = $('localFriendNameIn');
+        const ageEl = $('localFriendAgeIn');
+        const animEl = $('localFriendAnimalSel');
+        const name = (nameEl?.value || '').trim();
+        const age = parseInt(ageEl?.value, 10);
+        if (!name) return showToast('Nhập tên bạn tham gia phòng!', 'warning');
+        if (isNaN(age) || age < 4 || age > 80) return showToast('Bắt buộc nhập tuổi (4–80) để phân câu hỏi đúng trình độ!', 'error');
+        const aIdx = parseInt(animEl?.value || '0', 10);
+        const a = ARENA_ANIMALS[aIdx] || ARENA_ANIMALS[1];
+        const grp = getAgeGroupByAge(age);
+        arenaRoom.players.push({
+            id: 'local_' + Date.now() + '_' + arenaRoom.players.length,
+            name,
+            age,
+            ageGroup: grp.id,
+            levelShort: grp.short,
+            animal: a.ic,
+            animalName: a.name,
+            score: 0,
+            streak: 0,
+            roundDelta: 0,
+            visualState: 'normal',
+            quote: ''
+        });
+        arenaRoom.localMode = true;
+        await saveArenaRoomToCloud(arenaRoom);
+        renderArenaActiveView(true);
+        showToast(`${a.ic} ${name} (${age} tuổi) đã vào phòng! (${arenaRoom.players.length}/${arenaRoom.maxPlayers}) 🎉`, 'success');
+    }
+
+    async function quickAddExistingKidToRoom(kidId) {
+        if (!arenaRoom || arenaRoom.status !== 'lobby' || arenaRoom.players.length >= arenaRoom.maxPlayers) return;
+        const kid = cachedKids.find(k => k.id === kidId);
+        if (!kid || arenaRoom.players.some(p => p.id === kid.id)) return;
+        const age = getKidAge(kid.id) || 9;
+        const grp = getAgeGroupByAge(age);
+        const freeA = ARENA_ANIMALS.find(a => !arenaRoom.players.some(p => p.animal === a.ic)) || ARENA_ANIMALS[arenaRoom.players.length % ARENA_ANIMALS.length];
+        arenaRoom.players.push({
+            id: kid.id,
+            name: kid.name,
+            age,
+            ageGroup: grp.id,
+            levelShort: grp.short,
+            animal: freeA.ic,
+            animalName: freeA.name,
+            score: 0,
+            streak: 0,
+            roundDelta: 0,
+            visualState: 'normal',
+            quote: ''
+        });
+        arenaRoom.localMode = true;
+        await saveArenaRoomToCloud(arenaRoom);
+        renderArenaActiveView(true);
+        showToast(`${freeA.ic} ${kid.name} (${age} tuổi) đã vào phòng!`, 'success');
+    }
+
+    function copyArenaRoomCode() {
+        if (!arenaRoom) return;
+        navigator.clipboard?.writeText(arenaRoom.code).catch(() => {});
+        showToast(`Đã sao chép Mã Phòng: ${arenaRoom.code} 📋`, 'success');
+    }
+
+    function leaveArenaRoom() {
+        cleanupArenaSubscriptions();
+        arenaRoom = null;
+        arenaLastRenderedSignature = '';
+        $('arenaActiveView').classList.add('hid');
+        $('arenaSetupView').classList.remove('hid');
+        refreshOpenArenaRooms();
+    }
+
+    // CHỈ KHI ĐỦ 2 HOẶC 3 BẠN TRONG PHÒNG MỚI ẤN START ĐƯỢC
+    async function startArenaMatch() {
+        if (!arenaRoom || arenaRoom.status !== 'lobby') return;
+        if (arenaRoom.players.length < arenaRoom.maxPlayers) {
+            return showToast(`Cần đủ ${arenaRoom.maxPlayers}/${arenaRoom.maxPlayers} bạn vào phòng mới bắt đầu ấn Start được!`, 'warning');
+        }
+        arenaRoom.status = 'spin';
+        arenaRoom.round = 1;
+        arenaRoom.turnIdx = 0;
+        arenaRoom.roundAnswers = {};
+        arenaRoom.roundQuestions = {};
+        arenaRoom.roundEvent = null;
+        arenaRoom.players.forEach(p => {
+            p.score = 0; p.streak = 0; p.roundDelta = 0; p.visualState = 'normal'; p.quote = '';
+        });
+        await saveArenaRoomToCloud(arenaRoom);
+        sfxFanfare();
+        renderArenaActiveView(true);
+        talk('🔥 Trận đấu bắt đầu! Hãy bấm Ô Quay Lấy Câu Hỏi để thử tài 15 giây nào! 🎡');
+    }
+
+    // Bấm Ô Quay Lấy Câu Hỏi (Chạy vòng quay hoạt hình rồi mở câu hỏi 15 giây đúng trình độ từng bạn)
+    async function spinArenaQuestionWheel() {
+        if (!arenaRoom || arenaRoom.status !== 'spin' || arenaWheelSpinning) return;
+        unlockIOSAudioSession(false);
+        arenaWheelSpinning = true;
+
+        const n = ARENA_WHEEL_SLICES.length;
+        const sl = 360 / n;
+        const winIdx = Math.floor(Math.random() * n);
+        const cat = ARENA_WHEEL_SLICES[winIdx];
+        const prevDeg = arenaRoom.wheelDeg || 0;
+        const newDeg = prevDeg + 360 * 4 + ((((-(winIdx + 0.5) * sl - prevDeg) % 360) + 360) % 360);
+
+        const rotor = $('arenaWheelRotor');
+        if (rotor) {
+            rotor.style.transition = 'transform 2.2s cubic-bezier(0.12, 0.75, 0.14, 1)';
+            rotor.style.transform = `rotate(${newDeg}deg)`;
+        }
+        const spinBtn = $('arenaSpinBtn');
+        if (spinBtn) { spinBtn.disabled = true; spinBtn.textContent = '⏳ Đang quay ô câu hỏi...'; }
+
+        let d = 70, el = 0;
+        const tick = () => {
+            sfx(520 + Math.random() * 200, 0.04);
+            el += d; d *= 1.14;
+            if (el < 2000) setTimeout(tick, d);
+        };
+        tick();
+
+        setTimeout(async () => {
+            arenaWheelSpinning = false;
+            if (!arenaRoom) return;
+            const roundQuestions = {};
+            arenaRoom.players.forEach(p => {
+                roundQuestions[p.id] = generateAgeMatchedArenaQuestion(p.ageGroup, cat);
+            });
+            arenaRoom.wheelCategory = cat;
+            arenaRoom.wheelDeg = newDeg;
+            arenaRoom.roundQuestions = roundQuestions;
+            arenaRoom.roundAnswers = {};
+            arenaRoom.turnIdx = 0;
+            arenaRoom.status = 'question';
+            arenaRoom.questionStartedAt = Date.now();
+            arenaRoom.players.forEach(p => { p.visualState = 'normal'; p.quote = ''; p.roundDelta = 0; });
+
+            await saveArenaRoomToCloud(arenaRoom);
+            renderArenaActiveView(true);
+        }, 2300);
+    }
+
+    function getActiveQuestionPlayer() {
+        if (!arenaRoom) return null;
+        if (arenaRoom.localMode) {
+            return arenaRoom.players[arenaRoom.turnIdx] || arenaRoom.players[0];
+        }
+        return arenaRoom.players.find(p => p.id === currentKidId) || arenaRoom.players[0];
+    }
+
+    async function submitArenaAnswer(playerId, optIdx, timedOut = false) {
+        if (!arenaRoom || arenaRoom.status !== 'question') return;
+        clearInterval(arenaQuestionTimerIv); arenaQuestionTimerIv = null;
+
+        // Đồng bộ bản mới nhất từ Cloud trước khi ghi câu trả lời để tránh ghi đè lẫn nhau ở chế độ Online
+        if (db && !arenaRoom.localMode) {
+            try {
+                const { data } = await db.from('shared_quests').select('attempts').eq('id', 'arena_' + arenaRoom.code).maybeSingle();
+                if (data?.attempts && data.attempts.round === arenaRoom.round && data.attempts.status === 'question') {
+                    arenaRoom = data.attempts;
+                }
+            } catch (e) {}
+        }
+
+        if (arenaRoom.roundAnswers[playerId]) return;
+
+        const q = arenaRoom.roundQuestions[playerId];
+        const cat = arenaRoom.wheelCategory || ARENA_WHEEL_SLICES[0];
+        const elapsedSec = Math.min(15, Math.max(0, (Date.now() - (arenaRoom.questionStartedAt || Date.now())) / 1000));
+        const timeLeftSec = Math.max(0, Math.ceil(15 - elapsedSec));
+        const correct = !timedOut && q && optIdx === q.ans;
+        const speedBonus = correct ? Math.min(5, Math.ceil(timeLeftSec / 3)) : 0;
+        const ptsEarned = correct ? (cat.pts + speedBonus) : 0;
+
+        arenaRoom.roundAnswers[playerId] = { optIdx, correct, ptsEarned, timeLeftSec, timedOut, answeredAt: Date.now() };
+        const pObj = arenaRoom.players.find(p => p.id === playerId);
+        if (pObj) {
+            pObj.score = (pObj.score || 0) + ptsEarned;
+            pObj.roundDelta = ptsEarned;
+            pObj.streak = correct ? (pObj.streak || 0) + 1 : 0;
+        }
+
+        if (correct) { sfx(780, 0.12); showToast(`✅ Chính xác! +${ptsEarned} điểm cập nhật lên bảng tỷ số!`, 'success'); }
+        else { sfx(210, 0.2); showToast(timedOut ? '⏰ Hết 15 giây rồi! (0 điểm)' : '❌ Chưa đúng rồi! (0 điểm)', 'warning'); }
+
+        // Kiểm tra xem tất cả người chơi đã trả lời xong vòng này chưa
+        const allAnswered = arenaRoom.players.every(p => !!arenaRoom.roundAnswers[p.id]);
+        if (arenaRoom.localMode && !allAnswered) {
+            // Chuyển sang lượt bạn tiếp theo trên cùng 1 máy với đồng hồ 15s mới!
+            arenaRoom.turnIdx = arenaRoom.players.findIndex(p => !arenaRoom.roundAnswers[p.id]);
+            arenaRoom.questionStartedAt = Date.now();
+            await saveArenaRoomToCloud(arenaRoom);
+            renderArenaActiveView(true);
+            return;
+        }
+
+        if (allAnswered) {
+            resolveArenaRoundShowdown();
+        }
+        await saveArenaRoomToCloud(arenaRoom);
+        renderArenaActiveView(true);
+    }
+
+    // Tổng kết vòng: kích hoạt hoạt họa Đấm Tím Mắt / Vấp Ngã + Câu Nói Hài Hước + Kiểm tra Về Đích
+    function resolveArenaRoundShowdown() {
+        const ps = arenaRoom.players;
+        const deltas = ps.map(p => arenaRoom.roundAnswers[p.id]?.ptsEarned || 0);
+        const maxDelta = Math.max(...deltas);
+        const minDelta = Math.min(...deltas);
+        const isFight = arenaRoom.mode === 'fight';
+
+        const winners = ps.filter(p => (arenaRoom.roundAnswers[p.id]?.ptsEarned || 0) === maxDelta && maxDelta > 0);
+        const losers = ps.filter(p => (arenaRoom.roundAnswers[p.id]?.ptsEarned || 0) < maxDelta);
+
+        let actionType = 'tie';
+        let headline = '';
+
+        if (maxDelta === 0) {
+            actionType = 'all_miss';
+            headline = '🍌 Cả phòng cùng hụt bước rồi! Làm lại câu sau cực gắt nha!';
+            ps.forEach(p => {
+                p.visualState = isFight ? 'blackeye' : 'trip';
+                p.quote = pick(ARENA_QUOTES.allMiss);
+            });
+        } else if (losers.length === 0) {
+            actionType = 'tie';
+            headline = `🔥 Tuyệt đỉnh! Cả ${ps.length} bạn cùng trả lời xuất sắc (+${maxDelta}đ)!`;
+            ps.forEach(p => {
+                p.visualState = isFight ? 'attack' : 'sprint';
+                p.quote = pick(ARENA_QUOTES.tie);
+            });
+        } else {
+            actionType = isFight ? 'punch' : 'trip';
+            const wNames = winners.map(w => `${w.animal} ${w.name}`).join(' & ');
+            const lNames = losers.map(l => `${l.animal} ${l.name}`).join(', ');
+            headline = isFight
+                ? `🥊 BỐP!! ${wNames} tung cú đấm làm ${lNames} TÍM MẮT quay vòng vòng! 💥`
+                : `🏃💨 VÙ!! ${wNames} bứt tốc bỏ xa khiến ${lNames} VẤP VỎ CHUỐI TÉ NGÃ! 🍌💥`;
+
+            winners.forEach(w => {
+                w.visualState = isFight ? 'attack' : 'sprint';
+                w.quote = pick(isFight ? ARENA_QUOTES.winFight : ARENA_QUOTES.winRace);
+            });
+            losers.forEach(l => {
+                l.visualState = isFight ? 'blackeye' : 'trip';
+                l.quote = pick(isFight ? ARENA_QUOTES.hitBlackEye : ARENA_QUOTES.tripFall);
+            });
+        }
+
+        arenaRoom.roundEvent = { actionType, headline, winners: winners.map(x => x.id), losers: losers.map(x => x.id) };
+
+        // Kiểm tra điều kiện về đích: có bạn chạm đích (score >= targetScore) HOẶC hết tổng số vòng
+        const reachedFinish = ps.some(p => p.score >= arenaRoom.targetScore);
+        if (reachedFinish || arenaRoom.round >= arenaRoom.totalRounds) {
+            arenaRoom.status = 'finished';
+            const topScore = Math.max(...ps.map(p => p.score));
+            ps.forEach(p => {
+                if (p.score === topScore) {
+                    p.visualState = 'win';
+                    p.quote = '🏆 VỀ ĐÍCH SỐ 1! Ai muốn tái đấu nào?! 👑';
+                } else {
+                    p.visualState = isFight ? 'blackeye' : 'trip';
+                    p.quote = pick(isFight ? ARENA_QUOTES.hitBlackEye : ARENA_QUOTES.tripFall);
+                }
+            });
+            // Cộng thưởng vào nhiệm vụ 6 tiếng cho học viên hiện tại
+            const myP = ps.find(p => p.id === currentKidId);
+            if (myP) {
+                sessionTracker.gamesPlayed = (sessionTracker.gamesPlayed || 0) + 1;
+                sessionTracker.scoreEarned = (sessionTracker.scoreEarned || 0) + Math.max(15, Math.round(myP.score / 2));
+                updateSessionUI();
+            }
+            sfxFanfare();
+            burst(...ctr(), WIN, 30);
+        } else {
+            arenaRoom.status = 'round_result';
+            playArenaResultSound(arenaRoom);
+        }
+    }
+
+    function playArenaResultSound(room) {
+        if (!room || !room.roundEvent) return;
+        if (room.roundEvent.actionType === 'punch') sfxPunch();
+        else if (room.roundEvent.actionType === 'trip' || room.roundEvent.actionType === 'all_miss') sfxTrip();
+        else sfxFanfare();
+    }
+
+    async function nextArenaRound() {
+        if (!arenaRoom || arenaRoom.status !== 'round_result') return;
+        arenaRoom.round += 1;
+        arenaRoom.status = 'spin';
+        arenaRoom.wheelCategory = null;
+        arenaRoom.roundQuestions = {};
+        arenaRoom.roundAnswers = {};
+        arenaRoom.roundEvent = null;
+        arenaRoom.turnIdx = 0;
+        arenaRoom.players.forEach(p => { p.visualState = 'normal'; p.quote = ''; p.roundDelta = 0; });
+        await saveArenaRoomToCloud(arenaRoom);
+        renderArenaActiveView(true);
+    }
+
+    async function rematchArenaRoom() {
+        if (!arenaRoom) return;
+        arenaRoom.status = 'spin';
+        arenaRoom.round = 1;
+        arenaRoom.turnIdx = 0;
+        arenaRoom.wheelCategory = null;
+        arenaRoom.roundQuestions = {};
+        arenaRoom.roundAnswers = {};
+        arenaRoom.roundEvent = null;
+        arenaRoom.players.forEach(p => { p.score = 0; p.streak = 0; p.roundDelta = 0; p.visualState = 'normal'; p.quote = ''; });
+        await saveArenaRoomToCloud(arenaRoom);
+        sfxFanfare();
+        renderArenaActiveView(true);
+    }
+
+    // Dựng Sân Khấu Đấu Võ / Chạy Thi + Bảng Tỷ Số + Khu Điều Khiển
+    function renderArenaActiveView(force = false) {
+        if (!arenaRoom) return;
+        const r = arenaRoom;
+        const sig = JSON.stringify([r.status, r.round, r.turnIdx, r.players.map(p => [p.id, p.score, p.visualState]), Object.keys(r.roundAnswers || {}).length]);
+        if (!force && sig === arenaLastRenderedSignature) return;
+        arenaLastRenderedSignature = sig;
+
+        $('arenaRoomCodePill').textContent = `🔑 Mã Phòng: ${r.code}`;
+        $('arenaModePill').textContent = r.mode === 'fight' ? '🥊 Đấu Võ Thú Cưng' : '🏃 Chạy Thi Về Đích';
+        $('arenaRoundPill').textContent = r.status === 'lobby'
+            ? `Phòng chờ (${r.players.length}/${r.maxPlayers} bạn)`
+            : r.status === 'finished'
+            ? '🏁 ĐÃ VỀ ĐÍCH!'
+            : `Vòng ${r.round} / ${r.totalRounds} • Đích: ${r.targetScore}đ`;
+
+        // 1. LIVE SCOREBOARD (Xếp hạng tức thời sau mỗi câu)
+        const ranked = [...r.players].sort((a, b) => b.score - a.score);
+        $('arenaScoreboard').innerHTML = ranked.map((p, rankIdx) => {
+            const pct = Math.min(100, Math.round((p.score / Math.max(1, r.targetScore)) * 100));
+            const ans = r.roundAnswers?.[p.id];
+            const ansPill = r.status === 'question'
+                ? (ans ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black ${ans.correct ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">${ans.correct ? `✅ +${ans.ptsEarned}đ` : '❌ 0đ'}</span>` : '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 animate-pulse">⏳ Đang trả lời...</span>')
+                : (p.roundDelta > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-700">+${p.roundDelta}đ</span>` : '');
+            return `
+                <div class="p-2.5 rounded-2xl border-2 ${rankIdx === 0 && p.score > 0 ? 'border-amber-400 bg-amber-50/70 shadow-sm' : 'border-slate-200 bg-slate-50'}">
+                    <div class="flex items-center justify-between gap-1.5 mb-1">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-base">${['🥇', '🥈', '🥉'][rankIdx] || '🐾'}</span>
+                            <span class="text-2xl">${p.animal}</span>
+                            <div class="min-w-0">
+                                <div class="font-black text-xs text-slate-800 truncate">${esc(p.name)} <span class="text-[10px] text-slate-400">(${p.age}t)</span></div>
+                                <div class="text-[10px] font-bold text-indigo-600 truncate">${esc(p.levelShort)}</div>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="text-base font-black text-rose-600">${p.score}đ</div>
+                            ${ansPill}
+                        </div>
+                    </div>
+                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-pink-500 to-amber-500 transition-all duration-500" style="width:${pct}%"></div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // 2. ARENA VISUAL STAGE (Đấu Võ Ring hoặc Đường Đua Chạy Thi)
+        renderArenaStageVisuals(r);
+
+        // 3. INTERACTIVE CONTROL AREA
+        renderArenaControlPanel(r);
+    }
+
+    function renderAnimalSpriteHTML(p, isFight) {
+        const isBlackEye = p.visualState === 'blackeye';
+        const isTrip = p.visualState === 'trip';
+        const isAttack = p.visualState === 'attack';
+        const isSprint = p.visualState === 'sprint';
+        const isWin = p.visualState === 'win';
+        const animCls = isAttack ? 'arena-lunge' : isBlackEye ? 'arena-hit-shake' : isTrip ? 'arena-trip-fall' : isSprint ? 'arena-sprint' : '';
+        return `
+            <div class="flex flex-col items-center relative">
+                ${p.quote ? `<div class="arena-bubble mb-2 text-center">${esc(p.quote)}</div>` : ''}
+                <div class="animal-avatar-wrap ${animCls} ${isWin ? '!border-yellow-400 ring-4 ring-yellow-300 scale-110' : isBlackEye ? '!border-purple-600 bg-purple-50' : isTrip ? '!border-rose-500 bg-rose-50' : ''}">
+                    <span class="animal-emoji">${p.animal}</span>
+                    ${isBlackEye ? `<span class="black-eye-mark"></span><span class="bandaid-mark">🩹</span><span class="dizzy-stars">💫 ⭐ 💫</span><span class="impact-pow">BỐP! 💥</span>` : ''}
+                    ${isTrip ? `<span class="dizzy-stars">💫 😵 💫</span><span class="impact-pow">Ối! 🍌</span>` : ''}
+                    ${isAttack ? `<span class="impact-pow !bg-amber-400 !text-amber-950">🥊 POW!</span>` : ''}
+                    ${isWin ? `<span class="dizzy-stars">👑 🏆 ✨</span>` : ''}
+                </div>
+                <div class="mt-1 px-2.5 py-0.5 rounded-full bg-white/95 border border-slate-300 text-[11px] font-black text-slate-800 shadow-sm">
+                    ${esc(p.name)} • ${p.score}đ
+                </div>
+            </div>
+        `;
+    }
+
+    function renderArenaStageVisuals(r) {
+        const box = $('arenaStageContainer');
+        if (!box) return;
+
+        if (r.mode === 'fight') {
+            box.innerHTML = `
+                <div class="arena-ring rounded-3xl p-4 md:p-5 shadow-md">
+                    <div class="flex justify-between items-center text-xs font-black text-amber-950 mb-3 relative z-10">
+                        <span>🥊 SÀN VÕ ĐÀI ANIMAL</span>
+                        <span>${r.roundEvent ? esc(r.roundEvent.headline) : 'Ai trả lời nhanh & đúng sẽ tung cú đấm sang đối thủ! 💥'}</span>
+                    </div>
+                    <div class="flex flex-wrap justify-around items-end gap-4 min-h-[165px] py-2 relative z-10">
+                        ${r.players.map((p, idx) => `
+                            ${idx > 0 ? '<div class="text-2xl md:text-3xl font-black text-rose-600 drop-shadow self-center">VS</div>' : ''}
+                            ${renderAnimalSpriteHTML(p, true)}
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        } else {
+            box.innerHTML = `
+                <div class="arena-track rounded-3xl p-4 shadow-md">
+                    <div class="flex justify-between items-center text-xs font-black text-emerald-950 mb-2">
+                        <span>🏃 ĐƯỜNG ĐUA CHẠY THI VỀ ĐÍCH (Đích: ${r.targetScore}đ 🏁)</span>
+                        <span class="text-rose-700">${r.roundEvent ? esc(r.roundEvent.headline) : 'Trả lời đúng bứt tốc, trả lời sai vấp vỏ chuối! 🍌'}</span>
+                    </div>
+                    <div class="relative rounded-2xl bg-emerald-50/70 border-2 border-emerald-300 px-3 py-1 overflow-hidden">
+                        <div class="finish-line" title="Vạch Đích"></div>
+                        ${r.players.map(p => {
+                            const pct = Math.min(82, Math.round((p.score / Math.max(1, r.targetScore)) * 82));
+                            const isTrip = p.visualState === 'trip';
+                            const isSprint = p.visualState === 'sprint' || p.visualState === 'win';
+                            return `
+                                <div class="race-lane">
+                                    <div style="left: ${pct}%; transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);" class="absolute flex items-center gap-1.5 z-10">
+                                        <div class="relative ${isTrip ? 'arena-trip-fall' : isSprint ? 'arena-sprint' : ''}">
+                                            <span class="text-4xl drop-shadow">${p.animal}</span>
+                                            ${isTrip ? '<span class="absolute -bottom-1 -right-2 text-lg">🍌</span><span class="absolute -top-3 left-1 text-sm">💫</span>' : ''}
+                                            ${isSprint ? '<span class="absolute top-2 -left-5 text-lg">💨</span>' : ''}
+                                        </div>
+                                        <div class="bg-white/95 px-2 py-0.5 rounded-xl border border-emerald-300 shadow-sm text-[10px] font-black text-slate-800 whitespace-nowrap">
+                                            ${esc(p.name)} (${p.score}đ)
+                                            ${p.quote ? `<div class="text-[9.5px] text-rose-600 max-w-[155px] truncate">${esc(p.quote)}</div>` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    function renderArenaControlPanel(r) {
+        const box = $('arenaControlContainer');
+        if (!box) return;
+        clearInterval(arenaQuestionTimerIv); arenaQuestionTimerIv = null;
+
+        // TRẠNG THÁI 1: PHÒNG CHỜ (CHỈ ĐỦ 2 HOẶC 3 BẠN MỚI ĐƯỢC ẤN START)
+        if (r.status === 'lobby') {
+            const enough = r.players.length >= r.maxPlayers;
+            const missing = r.maxPlayers - r.players.length;
+            const freeKids = cachedKids.filter(k => !r.players.some(p => p.id === k.id));
+
+            box.innerHTML = `
+                <div class="space-y-4">
+                    <div class="text-center">
+                        <div class="text-xs font-black uppercase text-indigo-600">Phòng Chờ Ghép Đội (${r.players.length} / ${r.maxPlayers} bạn)</div>
+                        <div class="text-3xl font-black text-rose-600 tracking-widest my-1">Mã Phòng: ${esc(r.code)}</div>
+                        <p class="text-xs font-bold text-slate-500">
+                            ${enough
+                                ? '✅ Đã đủ thành viên trong phòng! Bấm nút START bên dưới để khai cuộc ngay!'
+                                : `⏳ Cần thêm <b>${missing} bạn</b> nữa vào phòng ${r.code} (từ máy khác hoặc thêm bạn chơi chung máy bên dưới) mới mở khóa nút START!`}
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-${r.maxPlayers} gap-2.5">
+                        ${Array.from({ length: r.maxPlayers }, (_, i) => {
+                            const p = r.players[i];
+                            if (p) {
+                                return `
+                                    <div class="p-3 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-center">
+                                        <div class="text-4xl mb-1">${p.animal}</div>
+                                        <div class="font-black text-sm text-emerald-900">${esc(p.name)}</div>
+                                        <div class="text-[11px] font-bold text-emerald-700">🎂 ${p.age} tuổi • ${esc(p.levelShort)}</div>
+                                        <span class="inline-block mt-1 px-2 py-0.5 bg-emerald-600 text-white rounded-full text-[10px] font-black">✅ Sẵn sàng</span>
+                                    </div>`;
+                            }
+                            return `
+                                <div class="p-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 text-center flex flex-col items-center justify-center min-h-[125px]">
+                                    <div class="text-3xl opacity-40 mb-1">🐾</div>
+                                    <div class="text-xs font-black text-slate-400">Đang chờ bạn thứ ${i + 1}...</div>
+                                </div>`;
+                        }).join('')}
+                    </div>
+
+                    ${!enough ? `
+                        <div class="bg-sky-50 p-3.5 rounded-2xl border-2 border-sky-200 space-y-2.5">
+                            <div class="text-xs font-black text-sky-900">📱 Hoặc thêm bạn vào phòng chơi chung trên máy này:</div>
+                            ${freeKids.length ? `
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${freeKids.map(k => `<button type="button" onclick="quickAddExistingKidToRoom('${esc(k.id)}')" class="px-3 py-1.5 bg-white hover:bg-sky-100 border-2 border-sky-300 rounded-xl text-xs font-black text-sky-900 btn-bounce">+ Mời ${k.icon} ${esc(k.name)} (${getKidAge(k.id) || 9}t)</button>`).join('')}
+                                </div>` : ''}
+                            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                                <input id="localFriendNameIn" type="text" placeholder="Tên bạn mới..." class="border-2 border-sky-300 rounded-xl px-2.5 py-1.5 text-xs font-bold bg-white">
+                                <input id="localFriendAgeIn" type="number" min="4" max="80" placeholder="Tuổi (bắt buộc)" class="border-2 border-sky-300 rounded-xl px-2.5 py-1.5 text-xs font-bold bg-white">
+                                <select id="localFriendAnimalSel" class="border-2 border-sky-300 rounded-xl px-2 py-1.5 text-xs font-bold bg-white">
+                                    ${ARENA_ANIMALS.map((a, idx) => `<option value="${idx}" ${idx === r.players.length ? 'selected' : ''}>${a.ic} ${a.name}</option>`).join('')}
+                                </select>
+                                <button type="button" onclick="addLocalFriendToArenaRoom()" class="py-1.5 px-3 bg-sky-600 hover:bg-sky-700 text-white font-black rounded-xl text-xs btn-bounce">+ Thêm vào phòng</button>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <button type="button" onclick="startArenaMatch()" ${enough ? '' : 'disabled'} class="w-full py-4 rounded-2xl font-black text-base md:text-lg shadow-lg transition-all ${
+                        enough
+                            ? 'bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white btn-bounce animate-pulse'
+                            : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                    }">
+                        ${enough ? '🚀 START — BẮT ĐẦU ĐẤU NGAY!' : `🔒 Đang chờ đủ ${r.players.length}/${r.maxPlayers} bạn vào phòng để ấn START`}
+                    </button>
+                </div>
+            `;
+            return;
+        }
+
+        // TRẠNG THÁI 2: Ô QUAY LẤY CÂU HỎI (SPIN WHEEL)
+        if (r.status === 'spin') {
+            const n = ARENA_WHEEL_SLICES.length;
+            const sl = 360 / n;
+            let slicesSvg = `<svg viewBox="-115 -120 230 230" class="w-56 h-56 mx-auto block"><g id="arenaWheelRotor" style="transform-origin:0 0; transform:rotate(${r.wheelDeg || 0}deg)">`;
+            ARENA_WHEEL_SLICES.forEach((s, i) => {
+                const a0 = (i * sl - 90) * Math.PI / 180;
+                const a1 = ((i + 1) * sl - 90) * Math.PI / 180;
+                const am = ((i + 0.5) * sl - 90) * Math.PI / 180;
+                const x = 66 * Math.cos(am), y = 66 * Math.sin(am);
+                slicesSvg += `<path d="M0 0L${100 * Math.cos(a0)} ${100 * Math.sin(a0)}A100 100 0 0 1 ${100 * Math.cos(a1)} ${100 * Math.sin(a1)}Z" fill="${s.color}" stroke="#fff" stroke-width="2.5"/>`;
+                slicesSvg += `<text x="${x}" y="${y}" font-size="24" text-anchor="middle" dominant-baseline="central" transform="rotate(${(i + 0.5) * sl} ${x} ${y})">${s.icon}</text>`;
+            });
+            slicesSvg += `</g><circle r="16" fill="#fff" stroke="#f59e0b" stroke-width="5"/><path d="M-11 -116 L11 -116 L0 -90Z" fill="#ef4444" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`;
+
+            box.innerHTML = `
+                <div class="text-center space-y-3">
+                    <div class="inline-block px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-800 font-black text-xs">
+                        🎡 VÒNG ${r.round} / ${r.totalRounds} — Bấm Ô Quay Để Lấy Câu Hỏi (15 Giây / Câu)
+                    </div>
+                    ${slicesSvg}
+                    <div class="flex flex-wrap justify-center gap-1.5 text-[11px] font-black text-slate-600">
+                        ${ARENA_WHEEL_SLICES.map(s => `<span class="px-2 py-0.5 rounded-full bg-slate-100">${s.icon} ${s.label} (+${s.pts}đ)</span>`).join('')}
+                    </div>
+                    <button id="arenaSpinBtn" type="button" onclick="spinArenaQuestionWheel()" class="w-full max-w-md mx-auto py-3.5 bg-gradient-to-r from-pink-500 via-rose-500 to-orange-500 text-white font-black text-base rounded-2xl shadow-lg btn-bounce">
+                        🎡 BẤM QUAY LẤY CÂU HỎI NGAY!
+                    </button>
+                </div>
+            `;
+            return;
+        }
+
+        // TRẠNG THÁI 3: TRẢ LỜI CÂU HỎI TRONG 15 GIÂY (ĐÚNG TRÌNH ĐỘ LỨA TUỔI TỪNG BẠN)
+        if (r.status === 'question') {
+            const activeP = getActiveQuestionPlayer();
+            if (!activeP) return;
+            const myAns = r.roundAnswers?.[activeP.id];
+            const q = r.roundQuestions?.[activeP.id];
+            const cat = r.wheelCategory || ARENA_WHEEL_SLICES[0];
+
+            if (myAns && !r.localMode) {
+                box.innerHTML = `
+                    <div class="text-center py-6 space-y-2">
+                        <div class="text-5xl">${myAns.correct ? '🎉⚡' : '😅⏳'}</div>
+                        <div class="text-lg font-black ${myAns.correct ? 'text-emerald-700' : 'text-rose-600'}">
+                            ${myAns.correct ? `Xuất sắc! Bạn ghi +${myAns.ptsEarned} điểm!` : 'Chưa đúng rồi! (0 điểm)'}
+                        </div>
+                        <p class="text-xs font-bold text-slate-600">${esc(q?.exp || '')}</p>
+                        <div class="inline-block px-4 py-2 rounded-2xl bg-amber-100 text-amber-900 font-black text-xs animate-pulse">
+                            ⏳ Đang chờ các bạn còn lại trong phòng hoàn thành trong 15 giây...
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (q?.audio) setTimeout(() => speakOneShot(q.audio, 0.85), 250);
+
+            box.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap justify-between items-center gap-2 bg-indigo-900 text-white px-3.5 py-2 rounded-2xl text-xs font-black">
+                        <span>${activeP.animal} Lượt của: <b class="text-yellow-300">${esc(activeP.name)}</b> (${activeP.age}t • ${esc(activeP.levelShort)})</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-white/20">${cat.icon} ${esc(cat.label)} (+${cat.pts}đ)</span>
+                    </div>
+
+                    <!-- Thanh đếm ngược 15 giây -->
+                    <div class="flex items-center gap-2">
+                        <div class="flex-1 h-4 bg-slate-200 rounded-full overflow-hidden border border-slate-300">
+                            <div id="arenaTimerBar" class="arena-timer-ring h-full bg-emerald-500" style="width:100%"></div>
+                        </div>
+                        <span id="arenaTimerTxt" class="font-black text-sm text-rose-600 min-w-[66px] text-right">⏱️ 15s</span>
+                    </div>
+
+                    ${q?.iconBig ? `<div class="text-center text-6xl py-1">${q.iconBig}</div>` : ''}
+                    ${q?.audio ? `<div class="text-center"><button type="button" data-a="${esc(q.audio)}" onclick="speakOneShot(this.dataset.a, 0.85)" class="px-4 py-2 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black rounded-xl text-xs shadow btn-bounce">🔊 Nghe lại Audio</button></div>` : ''}
+                    ${q?.passage ? `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">${esc(q.passage)}</div>` : ''}
+
+                    <div class="text-base md:text-lg font-black text-slate-800 text-center">${esc(q?.q || '')}</div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${(q?.opts || []).map((opt, oi) => `
+                            <button type="button" onclick="submitArenaAnswer('${esc(activeP.id)}', ${oi}, false)" class="p-3.5 rounded-2xl border-3 border-indigo-200 bg-indigo-50/50 hover:bg-indigo-100 hover:border-indigo-500 text-left text-sm md:text-base font-black text-slate-800 shadow-sm btn-bounce">
+                                <span class="inline-block w-7 h-7 rounded-full bg-indigo-600 text-white text-center leading-7 font-black mr-2 text-xs">${['A', 'B', 'C', 'D'][oi]}</span>
+                                ${esc(opt)}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            // Khởi chạy đồng hồ 15 giây
+            const startAt = r.questionStartedAt || Date.now();
+            arenaQuestionTimerIv = setInterval(() => {
+                if (!arenaRoom || arenaRoom.status !== 'question') { clearInterval(arenaQuestionTimerIv); return; }
+                const leftMs = Math.max(0, 15000 - (Date.now() - startAt));
+                const leftSec = Math.ceil(leftMs / 1000);
+                const pct = Math.max(0, (leftMs / 15000) * 100);
+                const bar = $('arenaTimerBar'), txt = $('arenaTimerTxt');
+                if (bar) {
+                    bar.style.width = pct + '%';
+                    bar.style.backgroundColor = leftSec <= 5 ? '#ef4444' : leftSec <= 9 ? '#f59e0b' : '#10b981';
+                }
+                if (txt) txt.textContent = `⏱️ ${leftSec}s`;
+                if (leftSec <= 5 && leftSec > 0 && Math.abs(leftMs - leftSec * 1000) < 160) sfx(880, 0.04);
+                if (leftMs <= 0) {
+                    clearInterval(arenaQuestionTimerIv);
+                    submitArenaAnswer(activeP.id, -1, true);
+                }
+            }, 150);
+            return;
+        }
+
+        // TRẠNG THÁI 4: KẾT QUẢ VÒNG (HIỆN HOẠT HỌA ĐẤM TÍM MẮT / VẤP NGÃ + CÂU NÓI HÀI HƯỚC)
+        if (r.status === 'round_result') {
+            box.innerHTML = `
+                <div class="text-center space-y-3">
+                    <div class="text-base md:text-lg font-black text-rose-600">${esc(r.roundEvent?.headline || 'Kết quả vòng đấu!')}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-${r.players.length} gap-2 text-xs">
+                        ${r.players.map(p => {
+                            const ans = r.roundAnswers?.[p.id];
+                            const q = r.roundQuestions?.[p.id];
+                            return `
+                                <div class="p-2.5 rounded-2xl border-2 ${ans?.correct ? 'border-emerald-300 bg-emerald-50' : 'border-rose-300 bg-rose-50'} text-left">
+                                    <div class="font-black ${ans?.correct ? 'text-emerald-800' : 'text-rose-700'}">
+                                        ${p.animal} ${esc(p.name)}: ${ans?.correct ? `✅ Đúng (+${ans.ptsEarned}đ)` : '❌ Sai / Hết giờ (+0đ)'}
+                                    </div>
+                                    <div class="text-[11px] text-slate-600 mt-0.5">💡 ${esc(q?.exp || '')}</div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    <button type="button" onclick="nextArenaRound()" class="w-full max-w-md mx-auto py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-black text-base rounded-2xl shadow-lg btn-bounce">
+                        ➡️ Sang Vòng ${r.round + 1} / ${r.totalRounds} (Bấm Quay Tiếp!)
+                    </button>
+                </div>
+            `;
+            return;
+        }
+
+        // TRẠNG THÁI 5: CHUNG CUỘC — VINH DANH NGƯỜI VỀ ĐÍCH CAO ĐIỂM NHẤT
+        if (r.status === 'finished') {
+            const ranked = [...r.players].sort((a, b) => b.score - a.score);
+            const champ = ranked[0];
+            box.innerHTML = `
+                <div class="text-center space-y-4">
+                    <div class="p-5 rounded-3xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 text-white shadow-xl">
+                        <div class="text-xs font-black uppercase tracking-widest">🏁 CHUNG CUỘC ĐẤU TRƯỜNG ANIMAL 🏁</div>
+                        <div class="text-6xl my-2">${champ.animal}👑</div>
+                        <div class="text-2xl md:text-3xl font-black text-yellow-200 drop-shadow">QUÁN QUÂN: ${esc(champ.name)} (${champ.score} điểm)!</div>
+                        <div class="text-xs md:text-sm font-bold mt-1">Về đích đầu tiên với số điểm cao nhất! 🎉🏆</div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-${ranked.length} gap-2.5">
+                        ${ranked.map((p, i) => `
+                            <div class="p-3 rounded-2xl border-2 ${i === 0 ? 'border-amber-400 bg-amber-50' : 'border-purple-200 bg-purple-50/50'} text-center">
+                                <div class="text-2xl font-black">${['🥇 Hạng 1', '🥈 Hạng 2', '🥉 Hạng 3'][i]}</div>
+                                <div class="text-4xl my-1">${p.animal}${i > 0 ? (r.mode === 'fight' ? '🤕' : '🍌') : '🏆'}</div>
+                                <div class="font-black text-sm text-slate-800">${esc(p.name)} — <span class="text-rose-600">${p.score}đ</span></div>
+                                <div class="text-[11px] font-bold text-purple-800 italic mt-1">"${esc(p.quote)}"</div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-2.5">
+                        <button type="button" onclick="rematchArenaRoom()" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm rounded-2xl shadow btn-bounce">🔥 Tái Đấu Ngay!</button>
+                        <button type="button" onclick="leaveArenaRoom()" class="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-sm rounded-2xl btn-bounce">🏟️ Tạo / Vào Phòng Khác</button>
+                    </div>
+                </div>
+            `;
+        }
+    }
 
     // ==================== KHỞI TẠO BAN ĐẦU ====================
     document.addEventListener('DOMContentLoaded', async () => {
