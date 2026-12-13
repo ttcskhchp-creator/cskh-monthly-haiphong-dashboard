@@ -8492,6 +8492,27 @@
         };
     }
 
+    function sfxMagicSpell3D(kind) { return sfxMagicCast3D(kind); }
+
+    function submitInGameSpeakingTyped(ctxTag) {
+        const inp = $('inGameSpeakType_' + ctxTag);
+        const stEl = $('inGameSpeakStatus_' + ctxTag);
+        const target = window.__inGameSpeakingTarget || '';
+        const cbExpr = window.__inGameSpeakingCbExpr || '';
+        if (!inp || !target || !cbExpr) return;
+        const val = inp.value.trim();
+        if (!val) return showToast('Hãy gõ lại câu tiếng Anh ở trên hoặc bấm nút 🎙️ Nói nhé!', 'warning');
+        const sc = scoreSentenceMatch(target, [val]);
+        const passed = sc.pct >= 62;
+        if (stEl) {
+            stEl.innerHTML = passed
+                ? `<span class="text-emerald-700 font-black">✅ GÕ CHUẨN ${sc.pct}%! Xuất chiêu ngay! 🎉</span>`
+                : `<span class="text-rose-600 font-black">❌ Mới khớp ${sc.pct}% — kiểm tra lại chính tả nhé!</span>`;
+        }
+        const execCode = cbExpr.replace(/__OK__/g, passed ? '1' : '0');
+        setTimeout(() => { try { (new Function(execCode))(); } catch (e) { console.error(e); } }, 450);
+    }
+
     function renderGameSpeakingPanel(q, ctxTag, callbackExprWithToken) {
         window.__inGameSpeakingTarget = q.targetText || '';
         window.__inGameSpeakingCbExpr = callbackExprWithToken;
@@ -8504,7 +8525,11 @@
                     <button type="button" data-sp="${esc(q.targetText)}" onclick="speakOneShot(this.dataset.sp, 0.8)" class="px-4 py-2 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black text-xs rounded-xl shadow btn-bounce">🔊 Nghe Mẫu (Tắt nhạc)</button>
                     <button type="button" id="inGameSpeakBtn_${ctxTag}" onclick="runInGameSpeakingMic('${ctxTag}')" class="px-5 py-2.5 bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white font-black text-xs md:text-sm rounded-xl shadow-lg btn-bounce">🎙️ BẤM NÓI NGAY</button>
                 </div>
-                <div id="inGameSpeakStatus_${ctxTag}" class="text-xs font-bold text-indigo-700 min-h-[18px]">Bấm 🎙️ để nói to câu tiếng Anh trên (nhạc nền sẽ tự tắt hoàn toàn khi nói)!</div>
+                <div class="flex max-w-md mx-auto gap-1.5 pt-1">
+                    <input id="inGameSpeakType_${ctxTag}" type="text" autocomplete="off" placeholder="Hoặc gõ lại câu trên (nếu máy không có Micro)..." onkeydown="if(event.key==='Enter')submitInGameSpeakingTyped('${ctxTag}')" class="flex-1 min-w-0 bg-white border border-indigo-300 rounded-xl px-2.5 py-1.5 text-xs font-bold outline-none">
+                    <button type="button" onclick="submitInGameSpeakingTyped('${ctxTag}')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl btn-bounce shrink-0">⌨️ Gửi</button>
+                </div>
+                <div id="inGameSpeakStatus_${ctxTag}" class="text-xs font-bold text-indigo-700 min-h-[18px]">Bấm 🎙️ để nói to câu tiếng Anh trên (hoặc gõ lại nếu chưa bật Micro)!</div>
                 <div class="mic-lv max-w-xs mx-auto hid" id="inGameSpeakLvWrap_${ctxTag}"><i id="inGameSpeakLv_${ctxTag}"></i></div>
             </div>
         `;
@@ -14212,7 +14237,7 @@
 
 
     // =================================================================================================
-    //  GAME 3D #5: 🌋🐊🐉🦍🛸🇻🇳 PHIÊU LƯU TẬN THẾ 3D — 6 CHẶNG & RỒNG THẦN VIỆT NAM XIN ĐIỀU ƯỚC (ONLINE / 1–4 NGƯỜI)
+    //  GAME 3D #5: 🌋🐊🐉🦍🛸🇻🇳 PHIÊU LƯU TẬN THẾ 3D — 6 CHẶNG & RỒNG THẦN VIỆT NAM (6 HÌNH DẠNG NHÂN VẬT 3D!)
     // =================================================================================================
     const APOC_STAGES = [
         { id: 'swamp', icon: '🐊', name: 'Chặng 1: Đầm Lầy Cá Sấu', sky: 0x134e4a, fog: 0x0f766e, ground: 0x064e3b, actionTxt: 'Nhảy lộn nhào qua bệ đá né cá sấu đớp!' },
@@ -14223,11 +14248,14 @@
         { id: 'vn_dragon', icon: '🇻🇳🐉', name: 'Chặng 6: Gặp Rồng Thần Việt Nam Xin Điều Ước', sky: 0xfde047, fog: 0xfef08a, ground: 0x16a34a, actionTxt: 'Chọn Điều Ước & Rồng Thần Việt Nam hồi sinh Trái Đất xanh tươi!' }
     ];
 
+    // 6 NHÂN VẬT 3D VỚI 6 HÌNH DẠNG KHÁC BIỆT HOÀN TOÀN!
     const APOC_HERO_SKINS = [
-        { name: 'Chiến Binh Lửa', icon: '🔴', suit: 0xef4444, cape: 0xfacc15 },
-        { name: 'Hiệp Sĩ Băng', icon: '🔵', suit: 0x0ea5e9, cape: 0xe0f2fe },
-        { name: 'Thợ Săn Ngọc', icon: '🟢', suit: 0x10b981, cape: 0xfef08a },
-        { name: 'Pháp Sư Tinh Vân', icon: '🟣', suit: 0x8b5cf6, cape: 0xf472b6 }
+        { id: 'mecha', name: 'Siêu Robot Mecha', icon: '🤖', suit: 0xef4444, cape: 0xfacc15, accent: 0x38bdf8, desc: 'Giáp vai lớn, lò phản ứng ngực & mũ ăng-ten' },
+        { id: 'ninja', name: 'Ninja Bóng Đêm', icon: '🥷', suit: 0x1e293b, cape: 0xf43f5e, accent: 0x38bdf8, desc: 'Dáng nhanh nhẹn, băng đô bay & song kiếm sau lưng' },
+        { id: 'wizard', name: 'Pháp Sư Tinh Vân', icon: '🧙‍♂️', suit: 0x7c3aed, cape: 0xe879f9, accent: 0xfde047, desc: 'Mũ phù thủy chóp nhọn, áo choàng dài & trượng pha lê' },
+        { id: 'knight', name: 'Hiệp Sĩ Rồng Vàng', icon: '🛡️', suit: 0x2563eb, cape: 0xdc2626, accent: 0xfacc15, desc: 'Mũ giáp lông vũ, khiên rồng & đại kiếm hoàng gia' },
+        { id: 'angel', name: 'Thiên Sứ Cánh Vàng', icon: '🦸‍♀️', suit: 0xf8fafc, cape: 0xfbbf24, accent: 0xf472b6, desc: 'Đôi cánh thiên thần vỗ nhịp, vòng hào quang & thương ánh sáng' },
+        { id: 'dino', name: 'Chiến Binh Khủng Long', icon: '🦖', suit: 0x16a34a, cape: 0xf97316, accent: 0xfef08a, desc: 'Thân khủng long có đuôi gai, mõm dài & búa sấm' }
     ];
 
     const APOC_VN_WISHES = [
@@ -14237,7 +14265,7 @@
         { id: 'hero', icon: '🚀🏆', label: 'Trở thành nhà khoa học & anh hùng bảo vệ nhân loại!' }
     ];
 
-    let apocDraft = { playerCount: 1, online: false };
+    let apocDraft = { playerCount: 1, online: false, myCharIdx: 0 };
     let apoc3D = null;
 
     function startApocalypse3D() {
@@ -14272,12 +14300,12 @@
                     <div class="grid grid-cols-2 sm:grid-cols-${oRoom.maxPlayers} gap-2">
                         ${Array.from({ length: oRoom.maxPlayers }, (_, idx) => {
                             const pl = oRoom.players[idx];
-                            const sk = APOC_HERO_SKINS[idx % APOC_HERO_SKINS.length];
+                            const sk = APOC_HERO_SKINS[(pl?.charIdx ?? idx) % APOC_HERO_SKINS.length];
                             return pl ? `
                                 <div class="p-3 rounded-xl border-2 border-amber-400 bg-purple-900/60 text-center">
-                                    <div class="text-2xl">${sk.icon} ${pl.icon}</div>
+                                    <div class="text-3xl">${sk.icon}</div>
                                     <div class="font-black text-xs mt-1">${esc(pl.name)} (${pl.age}t)</div>
-                                    <div class="text-[10px] text-emerald-300 font-bold">✅ Sẵn sàng vượt tận thế!</div>
+                                    <div class="text-[10px] text-amber-200 font-bold">${esc(sk.name)}</div>
                                 </div>` : `
                                 <div class="p-3 rounded-xl border-2 border-dashed border-white/25 bg-white/5 text-center text-xs text-amber-200 flex items-center justify-center">⏳ Chờ đồng đội...</div>`;
                         }).join('')}
@@ -14296,8 +14324,8 @@
                     <div>
                         <h4 class="text-lg md:text-xl font-black text-yellow-300">🌋🐊🐉🦍🛸 PHIÊU LƯU TẬN THẾ 3D & RỒNG THẦN VIỆT NAM 🇻🇳!</h4>
                         <p class="text-xs font-bold text-amber-100 leading-relaxed">
-                            Hành trình <b>6 chặng 3D mãn nhãn</b> với hiệu ứng & hành động nhân vật khác nhau cho từng chặng (có cả <b>🗣️ Speaking</b> & chơi <b>☁️ Online nhiều máy</b>):<br>
-                            1️⃣ 🐊 Đầm Lầy Cá Sấu ➡️ 2️⃣ 🌋 Sông Dung Nham ➡️ 3️⃣ 🐉 Đại Chiến Rồng Thần ➡️ 4️⃣ 🦍 Leo Núi Khỉ Đột ➡️ 5️⃣ 🛸 Diệt UFO Ngoài Hành Tinh ➡️ 6️⃣ 🇻🇳🐉 Gặp Rồng Thần Việt Nam Xin Điều Ước!
+                            Chọn <b>6 nhân vật 3D có hình dạng khác nhau</b> (Robot • Ninja • Pháp Sư • Hiệp Sĩ • Thiên Sứ • Khủng Long) vượt đủ <b>6 chặng 3D mãn nhãn</b>:<br>
+                            1️⃣ 🐊 Đầm Lầy Cá Sấu ➡️ 2️⃣ 🌋 Sông Dung Nham ➡️ 3️⃣ 🐉 Rồng Thần ➡️ 4️⃣ 🦍 Leo Núi Khỉ Đột ➡️ 5️⃣ 🛸 Diệt UFO ➡️ 6️⃣ 🇻🇳🐉 Rồng Thần Việt Nam Xin Điều Ước!
                         </p>
                     </div>
                     <div class="flex gap-1.5">
@@ -14316,6 +14344,17 @@
                 </div>
 
                 ${apocDraft.online ? `
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/20 space-y-2">
+                        <div class="text-xs font-black text-yellow-200">🦸 Chọn Hình Dạng Nhân Vật 3D Của Bạn:</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                            ${APOC_HERO_SKINS.map((sk, si) => `
+                                <button type="button" onclick="apocDraft.myCharIdx=${si};renderApocalypseLobby()" class="p-2 rounded-xl border-2 text-left text-xs font-black btn-bounce ${apocDraft.myCharIdx === si ? 'bg-amber-400 text-slate-950 border-white shadow' : 'bg-slate-900/70 text-amber-100 border-white/20'}">
+                                    <div>${sk.icon} ${esc(sk.name)}</div>
+                                    <div class="text-[10px] font-bold opacity-80 truncate">${esc(sk.desc)}</div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-900">
                         <div class="bg-white p-3.5 rounded-2xl space-y-2">
                             <div class="font-black text-sm text-rose-900">🏟️ Tạo Phòng Online Tận Thế (${apocDraft.playerCount} bạn)</div>
@@ -14332,19 +14371,21 @@
                     </div>
                 ` : `
                     <div class="bg-white/10 p-3.5 rounded-2xl border border-white/20 space-y-2.5">
+                        <div class="text-xs font-black text-yellow-200">🦸 Chọn Nhân Vật 3D (6 hình dạng khác nhau) & Độ Tuổi:</div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 ${apocDraft.playerCount >= 3 ? 'lg:grid-cols-' + apocDraft.playerCount : ''} gap-2">
                             ${Array.from({ length: apocDraft.playerCount }, (_, idx) => {
                                 const defKid = idx === 0 ? me : (others[idx - 1] || null);
                                 const defName = defKid ? defKid.name : `Anh Hùng ${idx + 1}`;
                                 const defAge = defKid ? (getKidAge(defKid.id) || 9) : 9;
-                                const sk = APOC_HERO_SKINS[idx % APOC_HERO_SKINS.length];
                                 return `
                                     <div class="bg-slate-900/75 p-2.5 rounded-xl border border-amber-400/50 space-y-1.5">
-                                        <div class="font-black text-xs text-amber-200">${sk.icon} ${sk.name}</div>
+                                        <div class="font-black text-xs text-amber-200">Anh Hùng ${idx + 1}</div>
                                         <input id="apName_${idx}" type="text" value="${esc(defName)}" placeholder="Tên..." class="w-full rounded-lg px-2.5 py-1.5 text-xs font-black text-slate-900 bg-white">
-                                        <div class="flex items-center gap-1.5">
-                                            <span class="text-[11px] font-bold text-amber-200 shrink-0">🎂 Tuổi:</span>
-                                            <input id="apAge_${idx}" type="number" min="4" max="80" value="${defAge}" class="w-full rounded-lg px-2 py-1 text-xs font-black text-slate-900 bg-white text-center">
+                                        <div class="grid grid-cols-3 gap-1.5">
+                                            <input id="apAge_${idx}" type="number" min="4" max="80" value="${defAge}" class="rounded-lg px-2 py-1 text-xs font-black text-slate-900 bg-white text-center" title="Tuổi">
+                                            <select id="apChar_${idx}" class="col-span-2 rounded-lg px-1.5 py-1 text-[11px] font-black text-slate-900 bg-white">
+                                                ${APOC_HERO_SKINS.map((sk, si) => `<option value="${si}" ${si === idx % APOC_HERO_SKINS.length ? 'selected' : ''}>${sk.icon} ${esc(sk.name)}</option>`).join('')}
+                                            </select>
                                         </div>
                                     </div>`;
                             }).join('')}
@@ -14371,12 +14412,12 @@
     }
 
     async function createApocOnlineRoom() {
-        const rm = await window.Online3D.createRoom('apoc3d', Math.max(2, apocDraft.playerCount || 2), getMyOnlinePlayerProfile(), {}, onApocOnlineSync);
+        const rm = await window.Online3D.createRoom('apoc3d', Math.max(2, apocDraft.playerCount || 2), getMyOnlinePlayerProfile({ charIdx: apocDraft.myCharIdx || 0 }), {}, onApocOnlineSync);
         if (rm) { showToast(`☁️ Đã tạo phòng Tận Thế Online #${rm.code}!`, 'success'); renderApocalypseLobby(); }
     }
 
     async function joinApocOnlineRoom(code) {
-        const rm = await window.Online3D.joinRoom('apoc3d', code, getMyOnlinePlayerProfile(), onApocOnlineSync);
+        const rm = await window.Online3D.joinRoom('apoc3d', code, getMyOnlinePlayerProfile({ charIdx: apocDraft.myCharIdx || 0 }), onApocOnlineSync);
         if (rm) { showToast(`✅ Đã vào phòng Tận Thế Online #${rm.code}!`, 'success'); renderApocalypseLobby(); }
     }
 
@@ -14407,52 +14448,121 @@
         }
     }
 
-    // Dựng Nhân Vật Anh Hùng Tận Thế 3D (có đủ trang bị đổi theo từng chặng: Ván lướt, Kiếm Sáng, Móc Leo, Giáp Phản Lực!)
+    // Dựng 6 Hình Dạng Nhân Vật 3D Khác Biệt Hoàn Toàn Cho Phiêu Lưu Tận Thế (Mecha / Ninja / Wizard / Knight / Angel / Dino!)
     function buildApocHero3D(THREE, skin) {
         const root = new THREE.Group();
         const rig = new THREE.Group();
         root.add(rig);
 
-        const suitMat = new THREE.MeshStandardMaterial({ color: skin.suit, roughness: 0.4, metalness: 0.2 });
-        const capeMat = new THREE.MeshStandardMaterial({ color: skin.cape, roughness: 0.5, side: THREE.DoubleSide });
+        const id = skin.id || 'mecha';
+        const suitMat = new THREE.MeshStandardMaterial({ color: skin.suit, roughness: 0.35, metalness: id === 'mecha' || id === 'knight' ? 0.55 : 0.15 });
+        const capeMat = new THREE.MeshStandardMaterial({ color: skin.cape, roughness: 0.45, side: THREE.DoubleSide });
+        const accMat = new THREE.MeshStandardMaterial({ color: skin.accent || 0x38bdf8, emissive: skin.accent || 0x38bdf8, emissiveIntensity: 0.45, metalness: 0.4 });
         const skinMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.55 });
 
-        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.92, 0.46), suitMat); torso.position.y = 1.02; torso.castShadow = true; rig.add(torso);
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 12), skinMat); head.position.y = 1.78; rig.add(head);
-        const visor = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.46), new THREE.MeshBasicMaterial({ color: 0x38bdf8 })); visor.position.set(0.22, 1.82, 0); rig.add(visor);
-        const cape = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 1.05), capeMat); cape.position.set(-0.42, 1.05, 0); cape.rotation.y = Math.PI / 2; cape.rotation.x = 0.25; rig.add(cape);
+        let cape = new THREE.Group();
+        let wingL = null, wingR = null;
 
-        const armL = new THREE.Group(); armL.position.set(0, 1.32, 0.42);
-        armL.add(new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.65, 0.22), suitMat)); rig.add(armL);
-        const armR = new THREE.Group(); armR.position.set(0, 1.32, -0.42);
-        armR.add(new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.65, 0.22), suitMat)); rig.add(armR);
+        if (id === 'mecha') {
+            // 1. SIÊU ROBOT MECHA: thân vuông cơ khí, lò phản ứng ngực phát sáng, vai vuông lớn & ăng-ten V-fin!
+            const torso = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.05, 0.72), suitMat); torso.position.y = 1.12; torso.castShadow = true; rig.add(torso);
+            const core = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.14, 12), accMat); core.rotation.z = Math.PI / 2; core.position.set(0.45, 1.18, 0); rig.add(core);
+            [-0.56, 0.56].forEach(sz => {
+                const pad = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.42, 0.42), accMat); pad.position.set(0, 1.54, sz); rig.add(pad);
+            });
+            const head = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.52, 0.56), suitMat); head.position.y = 1.94; rig.add(head);
+            const visor = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.16, 0.46), new THREE.MeshBasicMaterial({ color: 0x38bdf8 })); visor.position.set(0.28, 1.96, 0); rig.add(visor);
+            [-0.22, 0.22].forEach(az => {
+                const ant = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.52, 4), capeMat); ant.position.set(0.05, 2.34, az); ant.rotation.x = az * 1.4; rig.add(ant);
+            });
+        } else if (id === 'ninja') {
+            // 2. NINJA BÓNG ĐÊM: thân thon gọn, băng đô 2 dải đỏ phấp phới & song kiếm bắt chéo sau lưng!
+            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.92, 8), suitMat); torso.position.y = 1.02; torso.castShadow = true; rig.add(torso);
+            const sash = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.08, 6, 12), capeMat); sash.rotation.x = Math.PI / 2; sash.position.y = 0.75; rig.add(sash);
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.31, 12, 12), suitMat); head.position.y = 1.76; rig.add(head);
+            const eyeBand = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.44), skinMat); eyeBand.position.set(0.2, 1.78, 0); rig.add(eyeBand);
+            const band = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.05, 6, 14), capeMat); band.rotation.x = Math.PI / 2; band.position.y = 1.9; rig.add(band);
+            const rib1 = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.16), capeMat); rib1.position.set(-0.55, 1.85, 0.12); rib1.rotation.y = Math.PI / 2; cape.add(rib1);
+            const rib2 = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.14), capeMat); rib2.position.set(-0.55, 1.72, -0.12); rib2.rotation.y = Math.PI / 2; cape.add(rib2);
+            rig.add(cape);
+            // Song kiếm bắt chéo sau lưng
+            [-0.4, 0.4].forEach(ang => {
+                const kat = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.35, 0.1), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85 }));
+                kat.position.set(-0.34, 1.28, 0); kat.rotation.x = ang; rig.add(kat);
+            });
+        } else if (id === 'wizard') {
+            // 3. PHÁP SƯ TINH VÂN: áo choàng chóp dài, mũ phù thủy nhọn có vành sao vàng!
+            const robe = new THREE.Mesh(new THREE.ConeGeometry(0.58, 1.45, 10), suitMat); robe.position.y = 0.75; robe.castShadow = true; rig.add(robe);
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 12), skinMat); head.position.y = 1.7; rig.add(head);
+            const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.08, 14), suitMat); brim.position.y = 1.98; rig.add(brim);
+            const hatCone = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.95, 10), suitMat); hatCone.position.set(-0.08, 2.45, 0); hatCone.rotation.z = 0.22; rig.add(hatCone);
+            const hatBand = new THREE.Mesh(new THREE.TorusGeometry(0.41, 0.06, 6, 14), accMat); hatBand.rotation.x = Math.PI / 2; hatBand.position.y = 2.04; rig.add(hatBand);
+            const cp = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 1.1), capeMat); cp.position.set(-0.48, 1.0, 0); cp.rotation.y = Math.PI / 2; cape.add(cp); rig.add(cape);
+        } else if (id === 'knight') {
+            // 4. HIỆP SĨ RỒNG VÀNG: giáp trụ vai tròn, mũ sắt có mào lông đỏ & khiên rồng!
+            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.42, 0.98, 8), suitMat); torso.position.y = 1.05; torso.castShadow = true; rig.add(torso);
+            const chestPlate = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.56, 0.62), accMat); chestPlate.position.set(0.28, 1.15, 0); rig.add(chestPlate);
+            const helm = new THREE.Mesh(new THREE.SphereGeometry(0.36, 12, 10), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.75, roughness: 0.25 })); helm.position.y = 1.82; rig.add(helm);
+            const plume = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.65, 6), capeMat); plume.position.set(-0.18, 2.24, 0); plume.rotation.z = 0.55; rig.add(plume);
+            const shield = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.9, 0.72), accMat); shield.position.set(0.32, 1.08, 0.58); rig.add(shield);
+            const cp = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 1.18), capeMat); cp.position.set(-0.46, 1.02, 0); cp.rotation.y = Math.PI / 2; cape.add(cp); rig.add(cape);
+        } else if (id === 'angel') {
+            // 5. THIÊN SỨ CÁNH VÀNG: giáp trắng-vàng thanh thoát, vòng hào quang & đôi cánh thiên thần vỗ nhịp!
+            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.48, 1.02, 10), suitMat); torso.position.y = 1.02; torso.castShadow = true; rig.add(torso);
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.31, 12, 12), skinMat); head.position.y = 1.76; rig.add(head);
+            const halo = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.05, 8, 18), capeMat); halo.rotation.x = Math.PI / 2; halo.position.y = 2.25; rig.add(halo);
+            wingL = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.75, 4), capeMat); wingL.position.set(-0.38, 1.38, 0.68); wingL.rotation.x = 0.75; wingL.rotation.z = 0.4; rig.add(wingL);
+            wingR = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.75, 4), capeMat); wingR.position.set(-0.38, 1.38, -0.68); wingR.rotation.x = -0.75; wingR.rotation.z = 0.4; rig.add(wingR);
+        } else {
+            // 6. CHIẾN BINH KHỦNG LONG: thân mập dễ thương, mõm khủng long, gai lưng & đuôi vẫy!
+            const torso = new THREE.Mesh(new THREE.SphereGeometry(0.58, 12, 10), suitMat); torso.scale.set(1.1, 1.15, 0.95); torso.position.y = 1.02; torso.castShadow = true; rig.add(torso);
+            const belly = new THREE.Mesh(new THREE.SphereGeometry(0.44, 10, 8), accMat); belly.position.set(0.24, 0.95, 0); rig.add(belly);
+            const head = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.56, 0.56), suitMat); head.position.set(0.22, 1.82, 0); rig.add(head);
+            [-0.18, 0.18].forEach(ez => {
+                const eye = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 6), new THREE.MeshBasicMaterial({ color: 0xfacc15 })); eye.position.set(0.52, 1.96, ez); rig.add(eye);
+            });
+            const tail = new THREE.Mesh(new THREE.ConeGeometry(0.28, 1.25, 6), suitMat); tail.rotation.z = Math.PI / 2 + 0.25; tail.position.set(-0.92, 0.72, 0); cape.add(tail); rig.add(cape);
+            for (let s = 0; s < 3; s++) {
+                const sp = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.28, 4), capeMat); sp.position.set(-0.38, 1.1 + s * 0.35, 0); sp.rotation.z = 0.7; rig.add(sp);
+            }
+        }
 
-        // Kiếm Ánh Sáng 3D (Chặng 3: Rồng Thần)
-        const lightSword = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.14, 0.18), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.95 }));
+        const armL = new THREE.Group(); armL.position.set(0, 1.34, 0.48);
+        armL.add(new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.65, 0.24), suitMat)); rig.add(armL);
+        const armR = new THREE.Group(); armR.position.set(0, 1.34, -0.48);
+        armR.add(new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.65, 0.24), suitMat)); rig.add(armR);
+
+        // Vũ khí đặc trưng phát sáng (Kiếm Ánh Sáng / Trượng / Búa Sấm)
+        const lightSword = new THREE.Mesh(
+            id === 'wizard' ? new THREE.CylinderGeometry(0.06, 0.06, 2.2, 6)
+                : id === 'dino' ? new THREE.BoxGeometry(1.75, 0.38, 0.38)
+                : new THREE.BoxGeometry(2.2, 0.14, 0.18),
+            new THREE.MeshStandardMaterial({ color: skin.accent || 0x38bdf8, emissive: skin.accent || 0x38bdf8, emissiveIntensity: 0.9 })
+        );
+        if (id === 'wizard') lightSword.rotation.z = Math.PI / 2;
         lightSword.position.set(1.05, -0.05, 0); lightSword.visible = false; armR.add(lightSword);
 
-        const legL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.6, 0.22), suitMat); legL.position.set(0, 0.3, 0.16); rig.add(legL);
-        const legR = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.6, 0.22), suitMat); legR.position.set(0, 0.3, -0.16); rig.add(legR);
+        const legL = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.62, 0.24), suitMat); legL.position.set(0, 0.31, 0.18); rig.add(legL);
+        const legR = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.62, 0.24), suitMat); legR.position.set(0, 0.31, -0.18); rig.add(legR);
 
         // Ván Lướt Plasma + Khiên Lửa (Chặng 2: Sông Dung Nham)
         const hoverBoard = new THREE.Group();
-        const hbMesh = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.14, 0.85), new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x38bdf8, emissiveIntensity: 0.85 }));
-        hoverBoard.add(hbMesh);
-        const fireShield = new THREE.Mesh(new THREE.SphereGeometry(1.45, 14, 12), new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.45 }));
+        hoverBoard.add(new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.14, 0.92), new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x38bdf8, emissiveIntensity: 0.85 })));
+        const fireShield = new THREE.Mesh(new THREE.SphereGeometry(1.5, 14, 12), new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.45 }));
         fireShield.position.y = 1.05; hoverBoard.add(fireShield);
         hoverBoard.visible = false; rig.add(hoverBoard);
 
         // Giáp Phản Lực Jetpack (Chặng 5: Người Ngoài Hành Tinh)
         const jetpack = new THREE.Group();
         const jpBox = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.72, 0.56), new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.7 }));
-        jpBox.position.set(-0.46, 1.1, 0); jetpack.add(jpBox);
+        jpBox.position.set(-0.52, 1.1, 0); jetpack.add(jpBox);
         [-0.16, 0.16].forEach(jz => {
             const fl = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.95, 8), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
-            fl.rotation.x = Math.PI; fl.position.set(-0.46, 0.35, jz); jetpack.add(fl);
+            fl.rotation.x = Math.PI; fl.position.set(-0.52, 0.35, jz); jetpack.add(fl);
         });
         jetpack.visible = false; rig.add(jetpack);
 
-        return { root, rig, cape, armL, armR, legL, legR, lightSword, hoverBoard, jetpack };
+        return { root, rig, cape, wingL, wingR, armL, armR, legL, legR, lightSword, hoverBoard, jetpack };
     }
 
     // Dựng Cá Sấu 3D Đầm Lầy (có gai lưng, đuôi vẫy & hàm răng đớp!)
@@ -14525,12 +14635,10 @@
             const sp = new THREE.Mesh(new THREE.SphereGeometry(rad, 12, 10), goldMat);
             sp.scale.set(1.25, 0.95, 0.95);
             seg.add(sp);
-            // Bờm đỏ & vây rồng uốn lượn dọc sống lưng
             const fin = new THREE.Mesh(new THREE.ConeGeometry(rad * 0.48, rad * 1.45, 5), redMat);
             fin.position.set(0, rad * 1.05, 0); fin.rotation.z = 0.35; seg.add(fin);
 
             if (i === 0) {
-                // Đầu Rồng Thần Việt Nam: mõm dài, sừng hươu vàng, râu rồng uốn & mắt sáng rực!
                 const snout = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.58, 0.78), goldMat);
                 snout.position.set(-0.95, -0.05, 0); seg.add(snout);
                 [-0.36, 0.36].forEach(side => {
@@ -14546,7 +14654,6 @@
             segments.push(seg);
         }
 
-        // Ngọc Châu Rồng Thần phát sáng rực rỡ trước miệng Rồng!
         const pearl = new THREE.Mesh(
             new THREE.SphereGeometry(0.55, 16, 16),
             new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 1.0 })
@@ -14567,15 +14674,17 @@
         const heroes = [];
         if (keepOnline) {
             onlineRoomObj.players.forEach((rp, i) => {
-                heroes.push({ idx: i, id: rp.id, name: rp.name, age: rp.age, ageGroup: rp.ageGroup, levelShort: rp.levelShort, skin: APOC_HERO_SKINS[i % APOC_HERO_SKINS.length], score: 0 });
+                heroes.push({ idx: i, id: rp.id, name: rp.name, age: rp.age, ageGroup: rp.ageGroup, levelShort: rp.levelShort, skin: APOC_HERO_SKINS[(rp.charIdx ?? i) % APOC_HERO_SKINS.length], score: 0 });
             });
         } else {
             const cnt = apocDraft.playerCount || 1;
             for (let i = 0; i < cnt; i++) {
                 const name = ($('apName_' + i)?.value || `Anh Hùng ${i + 1}`).trim();
                 const age = parseInt($('apAge_' + i)?.value, 10) || 9;
+                const charIdx = parseInt($('apChar_' + i)?.value, 10);
+                const sk = APOC_HERO_SKINS[(!isNaN(charIdx) ? charIdx : i) % APOC_HERO_SKINS.length];
                 const grp = getAgeGroupByAge(age);
-                heroes.push({ idx: i, id: 'loc_' + i, name, age, ageGroup: grp.id, levelShort: grp.short, skin: APOC_HERO_SKINS[i % APOC_HERO_SKINS.length], score: 0 });
+                heroes.push({ idx: i, id: 'loc_' + i, name, age, ageGroup: grp.id, levelShort: grp.short, skin: sk, score: 0 });
             }
         }
 
@@ -14612,20 +14721,18 @@
         if (!vp) return;
         const THREE = window.THREE;
 
-        // Nền địa hình chung đổi màu theo từng chặng (Đầm lầy -> Dung nham -> Đỉnh rồng -> Núi đá -> Vũ trụ -> Thiên đường xanh!)
         const terrainMat = new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.55, metalness: 0.15 });
         const terrain = new THREE.Mesh(new THREE.BoxGeometry(66, 1.4, 42), terrainMat);
         terrain.position.y = -0.7; terrain.receiveShadow = true; vp.scene.add(terrain);
 
-        // 6 CỤM CẢNH QUAN 3D RIÊNG BIỆT CHO 6 CHẶNG (Bật/tắt mượt theo chặng!)
         const stageGroups = {};
 
         // --- CHẶNG 1: ĐẦM LẦY CÁ SẤU ---
         const gSwamp = new THREE.Group();
         const rockMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.9 });
-        const swampRocks = [-9, -4.5, 0, 4.5, 9].map(rx => {
+        [-9, -4.5, 0, 4.5, 9].forEach(rx => {
             const rk = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.85, 0.75, 8), rockMat);
-            rk.position.set(rx, 0.25, 0); rk.receiveShadow = true; gSwamp.add(rk); return rk;
+            rk.position.set(rx, 0.25, 0); rk.receiveShadow = true; gSwamp.add(rk);
         });
         const crocs = [[-3.5, 3.2], [2.2, -3.0], [6.5, 2.8]].map(([cx, cz]) => {
             const cr = buildCrocodile3D(THREE); cr.root.position.set(cx, 0.05, cz); cr.root.rotation.y = Math.PI;
@@ -14686,7 +14793,6 @@
         const gVnDragon = new THREE.Group();
         const vnDragon = buildVietnameseSacredDragon3D(THREE);
         gVnDragon.add(vnDragon.root);
-        // Hoa sen phát sáng 3D & Đèn lồng đỏ vàng bay lơ lửng!
         const lotuses = [];
         for (let i = 0; i < 8; i++) {
             const ang = (i / 8) * Math.PI * 2;
@@ -14697,7 +14803,6 @@
         }
         gVnDragon.visible = false; vp.scene.add(gVnDragon); stageGroups.vn_dragon = gVnDragon;
 
-        // Dựng các Anh Hùng 3D của đội
         const heroMeshes = heroes.map((h, i) => {
             const hm = buildApocHero3D(THREE, h.skin);
             hm.root.position.set(-9.0, 0.6, (i - (heroes.length - 1) / 2) * 2.2);
@@ -14712,7 +14817,6 @@
             const stIdx = apoc3D ? apoc3D.stageIdx : 0;
             const stId = APOC_STAGES[stIdx]?.id || 'swamp';
 
-            // Hoạt ảnh môi trường sống động từng chặng!
             if (stId === 'swamp') {
                 crocs.forEach((cr, i) => {
                     cr.root.position.x += Math.sin(t * 1.4 + i * 2) * dt * 1.2;
@@ -14737,7 +14841,6 @@
                 ufo.root.position.y = 7.2 + Math.sin(t * 2.5) * 0.5;
                 ufo.beam.material.opacity = 0.16 + Math.abs(Math.sin(t * 4)) * 0.16;
             } else if (stId === 'vn_dragon') {
-                // Rồng Thần Việt Nam uốn lượn uyển chuyển hình sin 3D trên bầu trời rực vàng!
                 vnDragon.segments.forEach((seg, i) => {
                     const phase = t * 2.6 - i * 0.42;
                     const sx = 2.0 + i * 0.72;
@@ -14751,9 +14854,12 @@
                 lotuses.forEach((lt, i) => { lt.rotation.y += dt * 1.2; lt.position.y = 0.8 + Math.sin(t * 2.5 + i) * 0.35; });
             }
 
-            // Hoạt ảnh cơ bản nhân vật
             heroMeshes.forEach((hm, i) => {
-                hm.cape.rotation.z = Math.sin(t * 6 + i) * 0.22;
+                if (hm.cape) hm.cape.rotation.z = Math.sin(t * 6 + i) * 0.18;
+                if (hm.wingL && hm.wingR) {
+                    hm.wingL.rotation.x = 0.65 + Math.sin(t * 9 + i) * 0.35;
+                    hm.wingR.rotation.x = -0.65 - Math.sin(t * 9 + i) * 0.35;
+                }
                 if (!activeAnim) {
                     hm.rig.position.y = Math.abs(Math.sin(t * 4 + i)) * 0.12;
                 }
@@ -14778,11 +14884,12 @@
             terrainMat.color.setHex(st.ground);
             Object.entries(stageGroups).forEach(([k, grp]) => { grp.visible = (k === st.id); });
 
-            // Trang bị riêng của nhân vật cho từng chặng!
             heroMeshes.forEach((hm, i) => {
                 hm.root.position.set(-9.0, st.id === 'swamp' ? 0.6 : 0.15, (i - (heroes.length - 1) / 2) * 2.2);
                 hm.rig.position.set(0, 0, 0);
                 hm.rig.rotation.set(0, 0, 0);
+                hm.armL.rotation.set(0, 0, 0);
+                hm.armR.rotation.set(0, 0, 0);
                 hm.hoverBoard.visible = (st.id === 'lava');
                 hm.lightSword.visible = (st.id === 'dragon');
                 hm.jetpack.visible = (st.id === 'alien');
@@ -14852,14 +14959,13 @@
             return;
         }
 
-        // Chặng 3 (Rồng Thần) & Chặng 6 (Rồng Thần Việt Nam Xin Điều Ước) ưu tiên câu Speaking đầy khí thế!
         const forceSp = (st.id === 'vn_dragon' || st.id === 'dragon');
         const q = generate3DBattleQuestion(hero.ageGroup, g.usedQuestions, { allowSpeaking: true, forceSpeaking: forceSp });
         g.curQuestion = q;
         if (q?.audio) setTimeout(() => speakOneShot(q.audio, 0.85), 250);
 
         const isWishStage = st.id === 'vn_dragon';
-        const durSec = q?.isSpeaking ? 26 : 16;
+        const durSec = q?.isSpeaking ? 28 : 16;
 
         $('apocControlBox').innerHTML = `
             <div class="space-y-3">
@@ -14959,17 +15065,19 @@
             return;
         }
 
-        // THẮNG CHẶNG -> CHẠY HOẠT ẢNH 3D ĐẶC SẮC RIÊNG BIỆT CHO TỪNG CHẶNG!
         runApocalypseStageAction3D(st.id);
     }
 
     function runApocalypseStageAction3D(stId) {
         const g = apoc3D;
+        if (!g) return;
         const THREE = g.THREE;
         const vp = g.vp;
 
+        let stageFinished = false;
         const finishStage = () => {
-            if (!apoc3D) return;
+            if (stageFinished || !apoc3D) return;
+            stageFinished = true;
             g.turnIdx = (g.turnIdx + 1) % g.heroes.length;
             if (g.stageIdx >= APOC_STAGES.length - 1) {
                 g.phase = 'won';
@@ -14983,151 +15091,151 @@
             vp.addTimer(() => openNextApocQuestion(), 650);
         };
 
-        if (stId === 'swamp') {
-            // CHẶNG 1: Nhảy lộn nhào 3D qua 5 bệ đá né cá sấu đớp!
-            sfxSplash3D(); sfx(740, 0.12);
-            if ($('apBanner3D')) $('apBanner3D').textContent = '🐊🤸 NHẢY LỘN NHÀO 3D QUA ĐẦM LẦY CÁ SẤU NGOẠN MỤC!!';
-            g.setAnim({
-                age: 0, dur: 1.9,
-                onTick(u) {
-                    const x = -9 + u * 18.5;
-                    const hopY = Math.abs(Math.sin(u * Math.PI * 4)) * 3.1;
-                    g.heroMeshes.forEach((hm, i) => {
-                        hm.root.position.x = x - i * 1.1;
-                        hm.rig.position.y = hopY;
-                        hm.rig.rotation.z = -u * Math.PI * 8;
-                    });
-                    if (Math.random() < 0.5) {
-                        vp.spawnBurst(new THREE.Vector3(x, 0.6 + hopY, 0), { count: 2, colors: [0x34d399, 0xfef08a, 0x38bdf8], size: 0.18, speed: 3.5, gravity: -9, shape: 'sphere', emissive: true, life: 0.45, bounce: 0 });
-                    }
-                    g.crocs.forEach(cr => { cr.jaw.rotation.z = -0.75 * Math.abs(Math.sin(u * 18)); });
-                },
-                onDone: finishStage
-            });
-        } else if (stId === 'lava') {
-            // CHẶNG 2: Lướt ván plasma + Khiên lửa băng vèo qua Sông Dung Nham!
-            sfxEngineRev3D();
-            if ($('apBanner3D')) $('apBanner3D').textContent = '🌋🏄 BẬT VÁN LƯỚT PLASMA & KHIÊN LỬA BĂNG SÔNG DUNG NHAM!!';
-            g.setAnim({
-                age: 0, dur: 1.85,
-                onTick(u) {
-                    const x = -9 + u * 19.5;
-                    g.heroMeshes.forEach((hm, i) => {
-                        hm.root.position.set(x - i * 1.3, 0.75 + Math.sin(u * Math.PI * 5) * 0.4, (i - (g.heroes.length - 1) / 2) * 2.1);
-                        hm.rig.rotation.z = -0.22;
-                    });
-                    vp.spawnBurst(new THREE.Vector3(x - 1.2, 0.7, 0), { count: 3, colors: [0x38bdf8, 0xfacc15, 0xf97316], size: 0.24, speed: 5, gravity: -6, shape: 'octa', emissive: true, life: 0.5, bounce: 0 });
-                },
-                onDone: finishStage
-            });
-        } else if (stId === 'dragon') {
-            // CHẶNG 3: Bay lên vung Kiếm Ánh Sáng bắn tia sấm sét đánh bại Rồng Thần!
-            sfxMagicSpell3D('lightning');
-            if ($('apBanner3D')) $('apBanner3D').textContent = '🐉⚡ VUNG KIẾM ÁNH SÁNG TUNG SẤM SÉT HẠ GỤC RỒNG THẦN!!';
-            let blasted = false;
-            g.setAnim({
-                age: 0, dur: 2.0,
-                onTick(u) {
-                    const lead = g.heroMeshes[0];
-                    lead.root.position.set(-8 + Math.min(1, u * 1.4) * 8.5, 0.4 + Math.sin(u * Math.PI) * 3.8, 0);
-                    lead.armR.rotation.z = Math.sin(u * 24) * 1.2;
-                    if (u > 0.35 && u < 0.78) {
-                        const p1 = lead.root.position.clone().add(new THREE.Vector3(1.2, 1.5, 0));
-                        const p2 = g.bossDragon.group.position.clone();
-                        g.dragonBeam.visible = true;
-                        g.dragonBeam.scale.set(1.2, Math.max(0.5, p1.distanceTo(p2)), 1.2);
-                        g.dragonBeam.position.copy(p1).lerp(p2, 0.5);
-                        g.dragonBeam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p2.clone().sub(p1).normalize());
-                    } else { g.dragonBeam.visible = false; }
-                    if (u > 0.65 && !blasted) {
-                        blasted = true;
-                        sfxExplosion3D(); vp.shake(1.15, 0.5);
-                        g.bossDragon.group.visible = false;
-                        vp.spawnBurst(g.bossDragon.group.position.clone(), { count: 44, colors: [0x38bdf8, 0xfacc15, 0xf97316, 0xe879f9], size: 0.4, speed: 10, gravity: -6, shape: 'octa', emissive: true, life: 1.3, bounce: 0 });
-                    }
-                },
-                onDone: finishStage
-            });
-        } else if (stId === 'gorilla') {
-            // CHẶNG 4: Bắn móc leo vách núi & tung cước xoay chém vỡ tảng đá Khỉ Đột ném!
-            sfxHarpoonFire3D();
-            if ($('apBanner3D')) $('apBanner3D').textContent = '🦍⛰️ BẮN MÓC LEO NÚI & TUNG CƯỚC CHÉM VỠ ĐÁ KHỈ ĐỘT!!';
-            g.boulder.visible = true;
-            let smashed = false;
-            g.setAnim({
-                age: 0, dur: 2.0,
-                onTick(u) {
-                    const lead = g.heroMeshes[0];
-                    const hx = -8 + u * 13.0, hy = 0.4 + u * 8.6;
-                    lead.root.position.set(hx, hy, 0);
-                    if (u < 0.55) {
-                        const p1 = lead.root.position.clone().add(new THREE.Vector3(0, 1.5, 0));
-                        const p2 = new THREE.Vector3(5.2, 10.5, 0);
-                        g.grappleLine.visible = true;
-                        g.grappleLine.scale.set(1, Math.max(0.5, p1.distanceTo(p2)), 1);
-                        g.grappleLine.position.copy(p1).lerp(p2, 0.5);
-                        g.grappleLine.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p2.clone().sub(p1).normalize());
-                        g.boulder.position.set(4.5 - u * 8, 8.8 - u * 7, 0);
-                    } else {
-                        g.grappleLine.visible = false;
-                        lead.rig.rotation.z = -(u - 0.55) * Math.PI * 10;
-                        if (!smashed) {
-                            smashed = true;
-                            sfxPunch(); sfxExplosion3D(); vp.shake(1.0, 0.45);
-                            g.boulder.visible = false;
-                            vp.spawnBurst(g.boulder.position.clone(), { count: 36, colors: [0x78716c, 0xfacc15, 0xffffff], size: 0.34, speed: 9.5, gravity: -15, shape: 'box', emissive: false, life: 1.2, bounce: 0.4 });
+        try {
+            if (stId === 'swamp') {
+                sfxSplash3D(); sfx(740, 0.12);
+                if ($('apBanner3D')) $('apBanner3D').textContent = '🐊🤸 NHẢY LỘN NHÀO 3D QUA ĐẦM LẦY CÁ SẤU NGOẠN MỤC!!';
+                g.setAnim({
+                    age: 0, dur: 1.9,
+                    onTick(u) {
+                        const x = -9 + u * 18.5;
+                        const hopY = Math.abs(Math.sin(u * Math.PI * 4)) * 3.1;
+                        g.heroMeshes.forEach((hm, i) => {
+                            hm.root.position.x = x - i * 1.1;
+                            hm.rig.position.y = hopY;
+                            hm.rig.rotation.z = -u * Math.PI * 8;
+                        });
+                        if (Math.random() < 0.5) {
+                            vp.spawnBurst(new THREE.Vector3(x, 0.6 + hopY, 0), { count: 2, colors: [0x34d399, 0xfef08a, 0x38bdf8], size: 0.18, speed: 3.5, gravity: -9, shape: 'sphere', emissive: true, life: 0.45, bounce: 0 });
                         }
-                    }
-                },
-                onDone: finishStage
-            });
-        } else if (stId === 'alien') {
-            // CHẶNG 5: Bật Giáp Phản Lực Jetpack bay vút lên bắn Đại Bác Plasma phá nổ UFO!
-            sfxMagicSpell3D('holy');
-            if ($('apBanner3D')) $('apBanner3D').textContent = '🛸🚀 BẬT GIÁP PHẢN LỰC BAY LÊN BẮN PLASMA PHÁ NỔ ĐĨA BAY UFO!!';
-            let exploded = false;
-            g.setAnim({
-                age: 0, dur: 2.1,
-                onTick(u) {
-                    const lead = g.heroMeshes[0];
-                    lead.root.position.set(-8 + u * 8.5, 0.8 + Math.sin(u * Math.PI) * 6.5, 0);
-                    vp.spawnBurst(lead.root.position.clone().add(new THREE.Vector3(-0.6, 0.2, 0)), { count: 2, colors: [0x38bdf8, 0xe879f9], size: 0.18, speed: 3, gravity: -3, shape: 'sphere', emissive: true, life: 0.35, bounce: 0 });
-                    if (u > 0.35 && u < 0.72) {
-                        const p1 = lead.root.position.clone().add(new THREE.Vector3(0.9, 1.3, 0));
-                        const p2 = g.ufo.root.position.clone();
-                        g.plasmaBeam.visible = true;
-                        g.plasmaBeam.scale.set(1.4, Math.max(0.5, p1.distanceTo(p2)), 1.4);
-                        g.plasmaBeam.position.copy(p1).lerp(p2, 0.5);
-                        g.plasmaBeam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p2.clone().sub(p1).normalize());
-                    } else { g.plasmaBeam.visible = false; }
-                    if (u > 0.68 && !exploded) {
-                        exploded = true;
-                        sfxExplosion3D(); vp.shake(1.3, 0.55);
-                        g.ufo.root.visible = false;
-                        vp.spawnBurst(g.ufo.root.position.clone(), { count: 54, colors: [0x4ade80, 0x38bdf8, 0xe879f9, 0xfacc15, 0xef4444], size: 0.44, speed: 12, gravity: -5, shape: 'octa', emissive: true, life: 1.5, bounce: 0 });
-                    }
-                },
-                onDone: finishStage
-            });
-        } else {
-            // CHẶNG 6: RỒNG THẦN VIỆT NAM BAN ĐIỀU ƯỚC — ÁNH SÁNG VÀNG HOA SEN HỒI SINH THẾ GIỚI + PHÁO HOA 3D!
-            const wish = APOC_VN_WISHES.find(w => w.id === g.chosenWishId) || APOC_VN_WISHES[0];
-            sfxFanfare();
-            if ($('apBanner3D')) $('apBanner3D').textContent = `🇻🇳🐉 RỒNG THẦN VIỆT NAM ĐÃ BAN ĐIỀU ƯỚC: "${wish.label}" ✨🎆`;
-            vp.launchFireworks(0, 9.5, 0, 12);
-            vp.focusOn(1.5, 4.8, 0, 20, 0.18);
-            g.setAnim({
-                age: 0, dur: 2.6,
-                onTick(u) {
-                    if (Math.random() < 0.75) {
-                        vp.spawnBurst(g.vnDragon.pearl.position.clone(), { count: 4, colors: [0xfacc15, 0xef4444, 0xf472b6, 0x4ade80, 0x38bdf8], size: 0.3, speed: 9, gravity: -3, shape: 'octa', emissive: true, life: 1.2, bounce: 0 });
-                    }
-                    g.heroMeshes.forEach((hm, i) => {
-                        hm.rig.position.y = Math.abs(Math.sin(u * Math.PI * 6 + i)) * 0.85;
-                    });
-                },
-                onDone: finishStage
-            });
+                        g.crocs.forEach(cr => { cr.jaw.rotation.z = -0.75 * Math.abs(Math.sin(u * 18)); });
+                    },
+                    onDone: finishStage
+                });
+            } else if (stId === 'lava') {
+                sfxEngineRev3D();
+                if ($('apBanner3D')) $('apBanner3D').textContent = '🌋🏄 BẬT VÁN LƯỚT PLASMA & KHIÊN LỬA BĂNG SÔNG DUNG NHAM!!';
+                g.setAnim({
+                    age: 0, dur: 1.85,
+                    onTick(u) {
+                        const x = -9 + u * 19.5;
+                        g.heroMeshes.forEach((hm, i) => {
+                            hm.root.position.set(x - i * 1.3, 0.75 + Math.sin(u * Math.PI * 5) * 0.4, (i - (g.heroes.length - 1) / 2) * 2.1);
+                            hm.rig.rotation.z = -0.22;
+                        });
+                        vp.spawnBurst(new THREE.Vector3(x - 1.2, 0.7, 0), { count: 3, colors: [0x38bdf8, 0xfacc15, 0xf97316], size: 0.24, speed: 5, gravity: -6, shape: 'octa', emissive: true, life: 0.5, bounce: 0 });
+                    },
+                    onDone: finishStage
+                });
+            } else if (stId === 'dragon') {
+                // ĐÃ SỬA LỖI: dùng sfxMagicCast3D (trước đó ghi nhầm sfxMagicSpell3D gây đứng ở Map 3!)
+                sfxMagicCast3D('lightning');
+                if ($('apBanner3D')) $('apBanner3D').textContent = '🐉⚡ VUNG KIẾM ÁNH SÁNG TUNG SẤM SÉT HẠ GỤC RỒNG THẦN!!';
+                let blasted = false;
+                g.setAnim({
+                    age: 0, dur: 2.0,
+                    onTick(u) {
+                        const lead = g.heroMeshes[0];
+                        lead.root.position.set(-8 + Math.min(1, u * 1.4) * 8.5, 0.4 + Math.sin(u * Math.PI) * 3.8, 0);
+                        lead.armR.rotation.z = Math.sin(u * 24) * 1.2;
+                        if (u > 0.35 && u < 0.78) {
+                            const p1 = lead.root.position.clone().add(new THREE.Vector3(1.2, 1.5, 0));
+                            const p2 = g.bossDragon.group.position.clone();
+                            g.dragonBeam.visible = true;
+                            g.dragonBeam.scale.set(1.2, Math.max(0.5, p1.distanceTo(p2)), 1.2);
+                            g.dragonBeam.position.copy(p1).lerp(p2, 0.5);
+                            g.dragonBeam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p2.clone().sub(p1).normalize());
+                        } else { g.dragonBeam.visible = false; }
+                        if (u > 0.65 && !blasted) {
+                            blasted = true;
+                            sfxExplosion3D(); vp.shake(1.15, 0.5);
+                            g.bossDragon.group.visible = false;
+                            vp.spawnBurst(g.bossDragon.group.position.clone(), { count: 44, colors: [0x38bdf8, 0xfacc15, 0xf97316, 0xe879f9], size: 0.4, speed: 10, gravity: -6, shape: 'octa', emissive: true, life: 1.3, bounce: 0 });
+                        }
+                    },
+                    onDone: finishStage
+                });
+            } else if (stId === 'gorilla') {
+                sfxHarpoonFire3D();
+                if ($('apBanner3D')) $('apBanner3D').textContent = '🦍⛰️ BẮN MÓC LEO NÚI & TUNG CƯỚC CHÉM VỠ ĐÁ KHỈ ĐỘT!!';
+                g.boulder.visible = true;
+                let smashed = false;
+                g.setAnim({
+                    age: 0, dur: 2.0,
+                    onTick(u) {
+                        const lead = g.heroMeshes[0];
+                        const hx = -8 + u * 13.0, hy = 0.4 + u * 8.6;
+                        lead.root.position.set(hx, hy, 0);
+                        if (u < 0.55) {
+                            const p1 = lead.root.position.clone().add(new THREE.Vector3(0, 1.5, 0));
+                            const p2 = new THREE.Vector3(5.2, 10.5, 0);
+                            g.grappleLine.visible = true;
+                            g.grappleLine.scale.set(1, Math.max(0.5, p1.distanceTo(p2)), 1);
+                            g.grappleLine.position.copy(p1).lerp(p2, 0.5);
+                            g.grappleLine.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p2.clone().sub(p1).normalize());
+                            g.boulder.position.set(4.5 - u * 8, 8.8 - u * 7, 0);
+                        } else {
+                            g.grappleLine.visible = false;
+                            lead.rig.rotation.z = -(u - 0.55) * Math.PI * 10;
+                            if (!smashed) {
+                                smashed = true;
+                                sfxPunch(); sfxExplosion3D(); vp.shake(1.0, 0.45);
+                                g.boulder.visible = false;
+                                vp.spawnBurst(g.boulder.position.clone(), { count: 36, colors: [0x78716c, 0xfacc15, 0xffffff], size: 0.34, speed: 9.5, gravity: -15, shape: 'box', emissive: false, life: 1.2, bounce: 0.4 });
+                            }
+                        }
+                    },
+                    onDone: finishStage
+                });
+            } else if (stId === 'alien') {
+                sfxMagicCast3D('holy');
+                if ($('apBanner3D')) $('apBanner3D').textContent = '🛸🚀 BẬT GIÁP PHẢN LỰC BAY LÊN BẮN PLASMA PHÁ NỔ ĐĨA BAY UFO!!';
+                let exploded = false;
+                g.setAnim({
+                    age: 0, dur: 2.1,
+                    onTick(u) {
+                        const lead = g.heroMeshes[0];
+                        lead.root.position.set(-8 + u * 8.5, 0.8 + Math.sin(u * Math.PI) * 6.5, 0);
+                        vp.spawnBurst(lead.root.position.clone().add(new THREE.Vector3(-0.6, 0.2, 0)), { count: 2, colors: [0x38bdf8, 0xe879f9], size: 0.18, speed: 3, gravity: -3, shape: 'sphere', emissive: true, life: 0.35, bounce: 0 });
+                        if (u > 0.35 && u < 0.72) {
+                            const p1 = lead.root.position.clone().add(new THREE.Vector3(0.9, 1.3, 0));
+                            const p2 = g.ufo.root.position.clone();
+                            g.plasmaBeam.visible = true;
+                            g.plasmaBeam.scale.set(1.4, Math.max(0.5, p1.distanceTo(p2)), 1.4);
+                            g.plasmaBeam.position.copy(p1).lerp(p2, 0.5);
+                            g.plasmaBeam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p2.clone().sub(p1).normalize());
+                        } else { g.plasmaBeam.visible = false; }
+                        if (u > 0.68 && !exploded) {
+                            exploded = true;
+                            sfxExplosion3D(); vp.shake(1.3, 0.55);
+                            g.ufo.root.visible = false;
+                            vp.spawnBurst(g.ufo.root.position.clone(), { count: 54, colors: [0x4ade80, 0x38bdf8, 0xe879f9, 0xfacc15, 0xef4444], size: 0.44, speed: 12, gravity: -5, shape: 'octa', emissive: true, life: 1.5, bounce: 0 });
+                        }
+                    },
+                    onDone: finishStage
+                });
+            } else {
+                const wish = APOC_VN_WISHES.find(w => w.id === g.chosenWishId) || APOC_VN_WISHES[0];
+                sfxFanfare();
+                if ($('apBanner3D')) $('apBanner3D').textContent = `🇻🇳🐉 RỒNG THẦN VIỆT NAM ĐÃ BAN ĐIỀU ƯỚC: "${wish.label}" ✨🎆`;
+                vp.launchFireworks(0, 9.5, 0, 12);
+                vp.focusOn(1.5, 4.8, 0, 20, 0.18);
+                g.setAnim({
+                    age: 0, dur: 2.6,
+                    onTick(u) {
+                        if (Math.random() < 0.75) {
+                            vp.spawnBurst(g.vnDragon.pearl.position.clone(), { count: 4, colors: [0xfacc15, 0xef4444, 0xf472b6, 0x4ade80, 0x38bdf8], size: 0.3, speed: 9, gravity: -3, shape: 'octa', emissive: true, life: 1.2, bounce: 0 });
+                        }
+                        g.heroMeshes.forEach((hm, i) => {
+                            hm.rig.position.y = Math.abs(Math.sin(u * Math.PI * 6 + i)) * 0.85;
+                        });
+                    },
+                    onDone: finishStage
+                });
+            }
+        } catch (err) {
+            console.error('Apoc stage action fallback:', err);
+            vp.addTimer(finishStage, 900);
         }
     }
 
@@ -15156,8 +15264,6 @@
             </div>
         `;
     }
-
-
 
     // =================================================================================================
     //  BỘ 4 GAME CỔ TÍCH VIỆT NAM — CƠ CHẾ "CỔNG TIẾNG ANH" 3D (1–5 NGƯỜI • ONLINE • SỔ TỪ QUÊN • SONG NGỮ)
@@ -15641,7 +15747,17 @@
     };
 
     // ==================== SẢNH CHỌN GAME CỔ TÍCH (1–5 NGƯỜI • 3 LEVEL • ONLINE • SỐ CÂU) ====================
-    let folkDraft = { gameId: 'sontinh', playerCount: 1, level: 'auto', totalGates: 6, online: false, teamMode: 'role' };
+    // 6 NHÂN VẬT 3D CỔ TÍCH CÓ HÌNH DẠNG HOÀN TOÀN KHÁC NHAU!
+    const FOLK_HERO_ARCHETYPES = [
+        { id: 'warrior', icon: '🪓', name: 'Tráng Sĩ Rìu Thần', color: 0xea580c, accent: 0xfacc15, desc: 'Khăn đóng, giáp vai đồng & Rìu Thần 2 lưỡi' },
+        { id: 'musician', icon: '🪕', name: 'Nhạc Sĩ Đàn Thần', color: 0x0ea5e9, accent: 0xfde047, desc: 'Áo dài cổ truyền, khăn xếp & Đàn Thần phát sáng' },
+        { id: 'archer', icon: '🏹', name: 'Cung Thủ Thiên Ưng', color: 0x16a34a, accent: 0xf59e0b, desc: 'Áo choàng thợ săn, mũ lông chim & Cung Vàng' },
+        { id: 'sage', icon: '🧙‍♂️', name: 'Tiên Ông Kim Quy', color: 0x7c3aed, accent: 0x4ade80, desc: 'Râu trắng dài, hào quang tiên & Trượng Ngọc Châu' },
+        { id: 'tiger_hero', icon: '🐯', name: 'Chiến Binh Linh Hổ', color: 0xd97706, accent: 0x1e293b, desc: 'Đầu hổ có tai vằn, đuôi dài & Vuốt Lửa' },
+        { id: 'princess', icon: '👸', name: 'Công Chúa Hoa Sen', color: 0xec4899, accent: 0xfef08a, desc: 'Váy cánh sen xếp tầng, trâm vàng & Đèn Hoa Sen' }
+    ];
+
+    let folkDraft = { gameId: 'sontinh', playerCount: 1, level: 'auto', totalGates: 6, online: false, teamMode: 'role', myCharIdx: 0 };
     let folkGame = null;
 
     function startFolkloreGame(gameId) {
@@ -15680,17 +15796,19 @@
                         ${Array.from({ length: oRoom.maxPlayers }, (_, idx) => {
                             const pl = oRoom.players[idx];
                             const roleName = gMeta.roles[idx % gMeta.roles.length];
+                            const arch = FOLK_HERO_ARCHETYPES[(pl?.charIdx ?? idx) % FOLK_HERO_ARCHETYPES.length];
                             return pl ? `
                                 <div class="p-3 rounded-xl border-2 border-yellow-300 bg-white/15 text-center">
-                                    <div class="text-2xl">${pl.icon}</div>
+                                    <div class="text-3xl">${arch.icon}</div>
                                     <div class="font-black text-xs mt-1">${esc(pl.name)} (${pl.age}t)</div>
-                                    <div class="text-[10px] text-amber-200 font-bold">${esc(roleName)}</div>
+                                    <div class="text-[10px] text-amber-200 font-bold">${esc(arch.name)}</div>
+                                    <div class="text-[9.5px] text-emerald-300 font-bold">${esc(roleName)}</div>
                                 </div>` : `
                                 <div class="p-3 rounded-xl border-2 border-dashed border-white/25 bg-white/5 text-center text-xs text-amber-200 flex items-center justify-center">⏳ Chờ bạn...</div>`;
                         }).join('')}
                     </div>
                     ${canStart ? (isHost
-                        ? `<button type="button" onclick="startFolkloreOnlineNow()" class="w-full py-3.5 bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 font-black text-base rounded-2xl shadow-xl btn-bounce">🚀 BẮT ĐẦU MỞ CỔNG TIẾNG ANH ONLINE (${oRoom.players.length} BẠN)!</button>`
+                        ? `<button type="button" onclick="startFolkloreOnlineNow()" class="w-full py-3.5 bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 font-black text-base rounded-2xl shadow-xl btn-bounce">🚀 BẮT ĐẦU MỞ CỔNG TIẾNG ANH 3D ONLINE (${oRoom.players.length} BẠN)!</button>`
                         : `<div class="text-center py-3 bg-white/10 rounded-2xl font-black text-amber-300 animate-pulse">✅ Đã vào phòng! Chờ chủ phòng bấm Bắt Đầu...</div>`)
                         : `<div class="text-center text-xs font-bold text-amber-200">Gửi mã <b>${esc(oRoom.code)}</b> cho bạn ở máy khác để vào cùng chơi!</div>`}
                 </div>`;
@@ -15707,9 +15825,9 @@
             <div class="bg-gradient-to-br ${gMeta.themeBg} text-white rounded-2xl p-4 md:p-5 border-2 border-yellow-300 space-y-3.5">
                 <div class="flex flex-wrap justify-between items-center gap-2">
                     <div>
-                        <h4 class="text-lg md:text-xl font-black text-yellow-300">${gMeta.icon} ${esc(gMeta.title)}</h4>
+                        <h4 class="text-lg md:text-xl font-black text-yellow-300">${gMeta.icon} ${esc(gMeta.title)} (Hành Động 3D Đầy Đủ!)</h4>
                         <p class="text-xs font-bold text-amber-100 leading-relaxed">
-                            Cơ chế <b>Cổng Tiếng Anh 5 Dạng</b> (Chọn nghĩa • Điền từ • Nghe chọn • Sắp xếp câu • Đọc hiểu mini). Sai lần 1 có Gợi ý; sai lần 2 lưu vào <b>📓 Sổ Từ Quên</b> (${forgottenCount} từ). Kết ván nghe <b>📖 Truyện Song Ngữ</b>!
+                            Chọn <b>6 hình dạng nhân vật 3D khác nhau</b> • <b>Cổng Tiếng Anh 5 Dạng</b> chuẩn lứa tuổi • Sai lưu vào <b>📓 Sổ Từ Quên</b> (${forgottenCount} từ) • Mỗi bước có hoạt ảnh 3D riêng & kết ván nghe <b>📖 Truyện Song Ngữ</b>!
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
@@ -15751,11 +15869,22 @@
                                 <button type="button" onclick="folkDraft.totalGates=${cnt};renderFolkloreLobby()" class="py-1.5 rounded-lg font-black border btn-bounce ${folkDraft.totalGates === cnt ? 'bg-emerald-400 text-slate-950 border-white' : 'bg-white/10 border-white/20 text-white'}">${lbl}</button>
                             `).join('')}
                         </div>
-                        <div class="text-[10.5px] text-amber-100 mt-1.5 font-bold">Chọn nhiều cổng để luyện từ vựng đã hơn!</div>
+                        <div class="text-[10.5px] text-amber-100 mt-1.5 font-bold">Mỗi cổng mở ra 1 pha hành động 3D đẹp mắt!</div>
                     </div>
                 </div>
 
                 ${folkDraft.online ? `
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/20 space-y-2">
+                        <div class="text-xs font-black text-yellow-200">🎭 Chọn Hình Dạng Nhân Vật 3D Của Bạn:</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                            ${FOLK_HERO_ARCHETYPES.map((ar, ai) => `
+                                <button type="button" onclick="folkDraft.myCharIdx=${ai};renderFolkloreLobby()" class="p-2 rounded-xl border-2 text-left text-xs font-black btn-bounce ${folkDraft.myCharIdx === ai ? 'bg-yellow-300 text-slate-950 border-white shadow' : 'bg-slate-900/70 text-amber-100 border-white/20'}">
+                                    <div>${ar.icon} ${esc(ar.name)}</div>
+                                    <div class="text-[10px] font-bold opacity-80 truncate">${esc(ar.desc)}</div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-900">
                         <div class="bg-white p-3.5 rounded-2xl space-y-2">
                             <div class="font-black text-sm text-amber-900">🏟️ Tạo Phòng Online (${folkDraft.playerCount} người)</div>
@@ -15772,7 +15901,7 @@
                     </div>
                 ` : `
                     <div class="bg-white/10 p-3 rounded-2xl border border-white/20 space-y-2.5">
-                        <div class="text-xs font-black text-yellow-200">🎭 Thiết lập ${folkDraft.playerCount} thành viên (Tự khớp tuổi từng người):</div>
+                        <div class="text-xs font-black text-yellow-200">🎭 Chọn Hình Dạng Nhân Vật 3D & Độ Tuổi Cho ${folkDraft.playerCount} Thành Viên:</div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-${Math.min(5, Math.max(2, folkDraft.playerCount))} gap-2">
                             ${Array.from({ length: folkDraft.playerCount }, (_, idx) => {
                                 const defKid = idx === 0 ? me : (others[idx - 1] || null);
@@ -15781,17 +15910,19 @@
                                 const roleLbl = gMeta.roles[idx % gMeta.roles.length];
                                 return `
                                     <div class="bg-slate-900/75 p-2 rounded-xl border border-amber-400/50 space-y-1">
-                                        <div class="font-black text-[11px] text-amber-200 truncate">${esc(roleLbl)}</div>
+                                        <div class="font-black text-[10.5px] text-amber-200 truncate">${esc(roleLbl)}</div>
                                         <input id="fkName_${idx}" type="text" value="${esc(defName)}" class="w-full rounded-lg px-2 py-1 text-xs font-black text-slate-900 bg-white">
-                                        <div class="flex items-center gap-1">
-                                            <span class="text-[10px] font-bold text-amber-200 shrink-0">🎂 Tuổi:</span>
-                                            <input id="fkAge_${idx}" type="number" min="4" max="80" value="${defAge}" class="w-full rounded-lg px-1.5 py-0.5 text-xs font-black text-slate-900 bg-white text-center">
+                                        <div class="grid grid-cols-3 gap-1">
+                                            <input id="fkAge_${idx}" type="number" min="4" max="80" value="${defAge}" class="rounded-lg px-1 py-0.5 text-xs font-black text-slate-900 bg-white text-center" title="Tuổi">
+                                            <select id="fkChar_${idx}" class="col-span-2 rounded-lg px-1 py-0.5 text-[10.5px] font-black text-slate-900 bg-white">
+                                                ${FOLK_HERO_ARCHETYPES.map((ar, ai) => `<option value="${ai}" ${ai === idx % FOLK_HERO_ARCHETYPES.length ? 'selected' : ''}>${ar.icon} ${esc(ar.name)}</option>`).join('')}
+                                            </select>
                                         </div>
                                     </div>`;
                             }).join('')}
                         </div>
                         <button type="button" onclick="launchFolkloreMatch()" class="w-full py-3.5 bg-gradient-to-r from-yellow-400 via-amber-400 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-slate-950 font-black text-base rounded-2xl shadow-xl btn-bounce">
-                            🚪 MỞ CỔNG TIẾNG ANH — BẮT ĐẦU ${gMeta.icon} ${esc(gMeta.title.toUpperCase())}!
+                            🚪 MỞ CỔNG TIẾNG ANH 3D — BẮT ĐẦU ${gMeta.icon} ${esc(gMeta.title.toUpperCase())}!
                         </button>
                     </div>
                 `}
@@ -15813,7 +15944,7 @@
 
     async function createFolkloreOnlineRoom() {
         const key = 'folk_' + folkDraft.gameId;
-        const rm = await window.Online3D.createRoom(key, Math.max(2, folkDraft.playerCount || 2), getMyOnlinePlayerProfile(), {
+        const rm = await window.Online3D.createRoom(key, Math.max(2, folkDraft.playerCount || 2), getMyOnlinePlayerProfile({ charIdx: folkDraft.myCharIdx || 0 }), {
             gameId: folkDraft.gameId, level: folkDraft.level, totalGates: folkDraft.totalGates
         }, onFolkloreOnlineSync);
         if (rm) { showToast(`☁️ Đã tạo phòng Cổ Tích Online #${rm.code}!`, 'success'); renderFolkloreLobby(); }
@@ -15821,7 +15952,7 @@
 
     async function joinFolkloreOnlineRoom(code) {
         const key = 'folk_' + folkDraft.gameId;
-        const rm = await window.Online3D.joinRoom(key, code, getMyOnlinePlayerProfile(), onFolkloreOnlineSync);
+        const rm = await window.Online3D.joinRoom(key, code, getMyOnlinePlayerProfile({ charIdx: folkDraft.myCharIdx || 0 }), onFolkloreOnlineSync);
         if (rm) { showToast(`✅ Đã vào phòng Cổ Tích Online #${rm.code}!`, 'success'); renderFolkloreLobby(); }
     }
 
@@ -15850,7 +15981,99 @@
         }
     }
 
-    // ==================== DỰNG MÔ HÌNH 3D ĐẶC SẮC CHO BỘ 4 GAME CỔ TÍCH (ĐẶC BIỆT SƠN TINH ⚔️ THỦY TINH!) ====================
+    // ==================== BỘ MÔ HÌNH 3D CHI TIẾT CHO 6 NHÂN VẬT CỔ TÍCH & CÁC QUÁI VẬT / CẢNH VẬT ====================
+    function buildFolkloreHero3D(THREE, arch, faceLeft = false) {
+        const root = new THREE.Group();
+        const rig = new THREE.Group();
+        root.add(rig);
+
+        const id = arch?.id || 'warrior';
+        const mainMat = new THREE.MeshStandardMaterial({ color: arch?.color || 0xea580c, roughness: 0.4, metalness: 0.18 });
+        const accMat = new THREE.MeshStandardMaterial({ color: arch?.accent || 0xfacc15, emissive: arch?.accent || 0xfacc15, emissiveIntensity: 0.35, metalness: 0.45 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.55 });
+        const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
+
+        const weaponPivot = new THREE.Group();
+        weaponPivot.position.set(0.55, 1.25, -0.45);
+        rig.add(weaponPivot);
+        let tailOrRibbon = null;
+
+        if (id === 'warrior') {
+            // 1. TRÁNG SĨ RÌU THẦN: thân vạm vỡ, khăn đóng đỏ, giáp vai đồng & đại Rìu Thần 2 lưỡi!
+            const torso = new THREE.Mesh(new THREE.BoxGeometry(0.86, 1.02, 0.62), mainMat); torso.position.y = 1.06; torso.castShadow = true; rig.add(torso);
+            const belt = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.2, 0.68), accMat); belt.position.y = 0.68; rig.add(belt);
+            [-0.48, 0.48].forEach(sz => {
+                const pad = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), accMat); pad.position.set(0, 1.48, sz); rig.add(pad);
+            });
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 12), skinMat); head.position.y = 1.88; rig.add(head);
+            const turban = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.13, 8, 16), new THREE.MeshStandardMaterial({ color: 0xb91c1c })); turban.rotation.x = Math.PI / 2; turban.position.y = 2.12; rig.add(turban);
+            // Rìu Thần 2 lưỡi phát sáng!
+            const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.3, 6), new THREE.MeshStandardMaterial({ color: 0x78350f })); handle.position.y = 0.45; weaponPivot.add(handle);
+            const blade = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.75, 1.25), new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.65, metalness: 0.8 })); blade.position.set(0, 1.35, 0); weaponPivot.add(blade);
+        } else if (id === 'musician') {
+            // 2. NHẠC SĨ ĐÀN THẦN: tà áo dài thướt tha, khăn xếp & cây Đàn Nguyệt/Đàn Thần 3D!
+            const gown = new THREE.Mesh(new THREE.ConeGeometry(0.58, 1.48, 10), mainMat); gown.position.y = 0.78; gown.castShadow = true; rig.add(gown);
+            const collar = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.06, 6, 12), accMat); collar.rotation.x = Math.PI / 2; collar.position.y = 1.5; rig.add(collar);
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 12, 12), skinMat); head.position.y = 1.84; rig.add(head);
+            const khanXep = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.36, 0.24, 14), accMat); khanXep.position.y = 2.12; rig.add(khanXep);
+            // Đàn Thần 3D phát sáng vàng!
+            const luteBody = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.16, 14), accMat); luteBody.rotation.z = Math.PI / 2; luteBody.position.set(0.15, 0.1, 0.35); weaponPivot.add(luteBody);
+            const luteNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 1.25, 6), new THREE.MeshStandardMaterial({ color: 0x78350f })); luteNeck.rotation.x = -0.7; luteNeck.position.set(0.15, 0.55, 0.75); weaponPivot.add(luteNeck);
+        } else if (id === 'archer') {
+            // 3. CUNG THỦ THIÊN ƯNG: áo choàng xanh, mũ lông chim, ống tên sau lưng & Cung Vàng cong!
+            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.44, 0.96, 8), mainMat); torso.position.y = 1.02; torso.castShadow = true; rig.add(torso);
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 12, 12), skinMat); head.position.y = 1.8; rig.add(head);
+            const hat = new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.55, 7), mainMat); hat.position.set(-0.08, 2.22, 0); hat.rotation.z = 0.25; rig.add(hat);
+            const feather = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.65, 4), new THREE.MeshStandardMaterial({ color: 0xf43f5e })); feather.position.set(-0.22, 2.48, 0.22); feather.rotation.z = 0.5; rig.add(feather);
+            const quiver = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.12, 0.95, 6), new THREE.MeshStandardMaterial({ color: 0x78350f })); quiver.position.set(-0.38, 1.22, 0.15); quiver.rotation.x = 0.28; rig.add(quiver);
+            const bow = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.07, 6, 14, Math.PI), accMat); bow.rotation.z = -Math.PI / 2; bow.position.set(0.35, 0.2, 0.2); weaponPivot.add(bow);
+        } else if (id === 'sage') {
+            // 4. TIÊN ÔNG KIM QUY: áo tiên dài, râu bạc phơ, vòng hào quang & Trượng Ngọc Châu!
+            const robe = new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.55, 12), mainMat); robe.position.y = 0.8; robe.castShadow = true; rig.add(robe);
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.36, 12, 12), skinMat); head.position.y = 1.86; rig.add(head);
+            const beard = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.72, 6), new THREE.MeshStandardMaterial({ color: 0xf8fafc })); beard.rotation.x = Math.PI; beard.position.set(0.28, 1.46, 0); rig.add(beard);
+            const halo = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.05, 8, 20), new THREE.MeshBasicMaterial({ color: 0xfef08a })); halo.rotation.y = Math.PI / 2; halo.position.set(-0.28, 1.98, 0); rig.add(halo);
+            const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 2.35, 6), accMat); staff.position.y = 0.45; weaponPivot.add(staff);
+            const orb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 12), new THREE.MeshStandardMaterial({ color: 0x4ade80, emissive: 0x22c55e, emissiveIntensity: 0.9 })); orb.position.y = 1.72; weaponPivot.add(orb);
+        } else if (id === 'tiger_hero') {
+            // 5. CHIẾN BINH LINH HỔ: đầu hổ tai nhọn, thân vằn, đuôi dài uốn & Vuốt Lửa vàng!
+            const torso = new THREE.Mesh(new THREE.BoxGeometry(0.84, 1.0, 0.66), mainMat); torso.position.y = 1.06; torso.castShadow = true; rig.add(torso);
+            for (let s = 0; s < 3; s++) {
+                const st = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.12, 0.68), darkMat); st.position.y = 0.8 + s * 0.28; rig.add(st);
+            }
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.44, 12, 12), mainMat); head.position.y = 1.9; rig.add(head);
+            const snout = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.24, 0.34), new THREE.MeshStandardMaterial({ color: 0xfef3c7 })); snout.position.set(0.35, 1.82, 0); rig.add(snout);
+            [-0.26, 0.26].forEach(ez => {
+                const ear = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.28, 5), mainMat); ear.position.set(0.02, 2.34, ez); rig.add(ear);
+            });
+            tailOrRibbon = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 1.45, 6), mainMat); tailOrRibbon.rotation.z = 1.1; tailOrRibbon.position.set(-0.75, 0.72, 0); rig.add(tailOrRibbon);
+            const claw = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.85, 4), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf97316, emissiveIntensity: 0.85 })); claw.rotation.z = -Math.PI / 2; claw.position.set(0.4, 0.1, 0); weaponPivot.add(claw);
+        } else {
+            // 6. CÔNG CHÚA HOA SEN: váy cánh sen xếp tầng hồng-vàng, trâm cài đầu & Đèn Hoa Sen bay!
+            const skirt1 = new THREE.Mesh(new THREE.ConeGeometry(0.76, 1.05, 8), mainMat); skirt1.position.y = 0.56; skirt1.castShadow = true; rig.add(skirt1);
+            const skirt2 = new THREE.Mesh(new THREE.ConeGeometry(0.52, 0.82, 8), accMat); skirt2.position.y = 1.12; rig.add(skirt2);
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 12, 12), skinMat); head.position.y = 1.84; rig.add(head);
+            const crown = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.42, 6), accMat); crown.position.y = 2.26; rig.add(crown);
+            tailOrRibbon = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.06, 6, 18, Math.PI), new THREE.MeshBasicMaterial({ color: 0xf9a8d4 })); tailOrRibbon.position.set(-0.2, 1.55, 0); rig.add(tailOrRibbon);
+            const lotusLantern = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), new THREE.MeshStandardMaterial({ color: 0xf472b6, emissive: 0xec4899, emissiveIntensity: 0.9 })); lotusLantern.position.set(0.35, 0.35, 0); weaponPivot.add(lotusLantern);
+        }
+
+        // Đôi mắt sáng rõ nét
+        [-0.14, 0.14].forEach(ez => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.065, 6, 6), darkMat);
+            eye.position.set(0.34, 1.9, ez); rig.add(eye);
+        });
+
+        // Chân & vòng hào quang Combo 3D
+        const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.52, 6), darkMat); legL.position.set(0, 0.26, 0.18); rig.add(legL);
+        const legR = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.52, 6), darkMat); legR.position.set(0, 0.26, -0.18); rig.add(legR);
+        const aura = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.08, 8, 24), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+        aura.rotation.x = Math.PI / 2; aura.position.y = 0.12; aura.visible = false; rig.add(aura);
+
+        if (faceLeft) root.rotation.y = Math.PI;
+        return { root, rig, weaponPivot, aura, tailOrRibbon };
+    }
+
     function buildWingedTigerGod3D(THREE) {
         const root = new THREE.Group();
         const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.45, metalness: 0.35, roughness: 0.35 });
@@ -15867,7 +16090,6 @@
             const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.18, 1.1, 7), goldMat);
             leg.position.set(lx, ly, lz); root.add(leg);
         });
-        // Đôi cánh thần xanh-vàng rực rỡ giống ảnh Hổ Thần Giáng Thế!
         const wingL = new THREE.Mesh(new THREE.ConeGeometry(1.5, 3.6, 4), wingMat);
         wingL.position.set(-0.1, 2.55, 1.35); wingL.rotation.x = 0.75; wingL.rotation.z = 0.35; root.add(wingL);
         const wingR = new THREE.Mesh(new THREE.ConeGeometry(1.5, 3.6, 4), wingMat);
@@ -15884,14 +16106,11 @@
 
         const body = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.72, 1.35, 10), bodyMat); body.position.y = 0.85; body.castShadow = true; g.add(body);
         const head = new THREE.Mesh(new THREE.SphereGeometry(0.68, 14, 12), skinMat); head.position.y = 2.05; head.castShadow = true; g.add(head);
-        // Vương miện / Mũ lá thần
         const crown = new THREE.Mesh(new THREE.ConeGeometry(0.75, 0.85, 6), accMat); crown.position.y = 2.85; g.add(crown);
-        // Mắt chibi to sáng
         [-0.26, 0.26].forEach(ez => {
             const eye = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
             eye.position.set(isWaterGod ? -0.58 : 0.58, 2.1, ez); g.add(eye);
         });
-        // Khiên / Quyền trượng
         const weapon = new THREE.Mesh(
             isWaterGod ? new THREE.CylinderGeometry(0.08, 0.08, 2.8, 6) : new THREE.CylinderGeometry(0.72, 0.72, 0.16, 14),
             accMat
@@ -15900,10 +16119,73 @@
         weapon.position.set(isWaterGod ? -0.95 : 0.95, 1.25, 0.45);
         g.add(weapon);
 
-        // Vòng hào quang Combo 3D
         const aura = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.08, 8, 24), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
         aura.rotation.x = Math.PI / 2; aura.position.y = 0.15; aura.visible = false; g.add(aura);
         return { root: g, weapon, aura };
+    }
+
+    // Dựng Chằn Tinh 3D (Trăn khổng lồ cuộn nhiều đốt, nanh nhọn & mắt đỏ rực!)
+    function buildChanTinhPython3D(THREE) {
+        const g = new THREE.Group();
+        const scaleMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.45, metalness: 0.2 });
+        const ridgeMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x7e22ce, emissiveIntensity: 0.45 });
+        const segs = [];
+        for (let i = 0; i < 9; i++) {
+            const rad = i === 0 ? 0.95 : Math.max(0.32, 0.82 - i * 0.06);
+            const s = new THREE.Mesh(new THREE.SphereGeometry(rad, 10, 10), scaleMat);
+            const sp = new THREE.Mesh(new THREE.ConeGeometry(rad * 0.42, rad * 1.2, 4), ridgeMat);
+            sp.position.y = rad * 0.95; s.add(sp);
+            s.position.set(i * 0.65, 1.1 + Math.sin(i * 0.8) * 0.7, Math.cos(i * 0.7) * 0.9);
+            if (i === 0) {
+                [-0.34, 0.34].forEach(ez => {
+                    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 6), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+                    eye.position.set(-0.75, 0.25, ez); s.add(eye);
+                    const fang = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.45, 4), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+                    fang.rotation.x = Math.PI; fang.position.set(-0.82, -0.35, ez * 0.7); s.add(fang);
+                });
+            }
+            g.add(s); segs.push(s);
+        }
+        return { root: g, segs };
+    }
+
+    // Dựng Đại Bàng Khổng Lồ 3D (đôi cánh rộng vỗ mạnh, mỏ vàng quặp!)
+    function buildGiantEagle3D(THREE) {
+        const g = new THREE.Group();
+        const featherMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.6 });
+        const beakMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.35 });
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.95, 10, 8), featherMat); body.scale.set(1.3, 0.9, 0.95); g.add(body);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.52, 10, 8), new THREE.MeshStandardMaterial({ color: 0xf8fafc })); head.position.set(-1.15, 0.45, 0); g.add(head);
+        const beak = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.65, 5), beakMat); beak.rotation.z = Math.PI / 2 + 0.3; beak.position.set(-1.68, 0.35, 0); g.add(beak);
+        const wL = new THREE.Group(); wL.position.set(0, 0.2, 0.75);
+        const wlM = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.14, 3.2), featherMat); wlM.position.z = 1.5; wL.add(wlM); g.add(wL);
+        const wR = new THREE.Group(); wR.position.set(0, 0.2, -0.75);
+        const wrM = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.14, 3.2), featherMat); wrM.position.z = -1.5; wR.add(wrM); g.add(wR);
+        return { root: g, wL, wR };
+    }
+
+    // Dựng Thương Thuyền Gỗ 3D (Mai An Tiêm)
+    function buildMerchantJunkShip3D(THREE) {
+        const g = new THREE.Group();
+        const woodMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.8 });
+        const sailMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.6, side: THREE.DoubleSide });
+        const hull = new THREE.Mesh(new THREE.BoxGeometry(5.2, 1.35, 2.3), woodMat); hull.position.y = 0.65; g.add(hull);
+        const bow = new THREE.Mesh(new THREE.ConeGeometry(1.2, 1.9, 4), woodMat); bow.rotation.z = Math.PI / 2; bow.position.set(-3.3, 0.75, 0); g.add(bow);
+        const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 4.6, 6), woodMat); mast.position.y = 3.1; g.add(mast);
+        const sail = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3.1), sailMat); sail.position.set(0, 3.3, 0.18); g.add(sail);
+        return g;
+    }
+
+    // Dựng Thần Kim Quy 3D (Cổ Loa)
+    function buildGoldenTurtle3D(THREE) {
+        const g = new THREE.Group();
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.55, metalness: 0.55, roughness: 0.25 });
+        const shell = new THREE.Mesh(new THREE.SphereGeometry(1.35, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), goldMat); shell.scale.set(1.2, 0.85, 1.0); g.add(shell);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.45, 10, 8), goldMat); head.position.set(-1.6, 0.35, 0); g.add(head);
+        [[-0.8, 0.8], [-0.8, -0.8], [0.8, 0.8], [0.8, -0.8]].forEach(([fx, fz]) => {
+            const flipper = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.22, 0.5), goldMat); flipper.position.set(fx, 0.08, fz * 1.15); g.add(flipper);
+        });
+        return g;
     }
 
     function launchFolkloreMatch(onlineRoomObj = null) {
@@ -15920,8 +16202,9 @@
         const players = [];
         if (keepOnline) {
             onlineRoomObj.players.forEach((rp, i) => {
+                const arch = FOLK_HERO_ARCHETYPES[(rp.charIdx ?? i) % FOLK_HERO_ARCHETYPES.length];
                 players.push({
-                    idx: i, id: rp.id, name: rp.name, icon: rp.icon || '🌟', age: rp.age,
+                    idx: i, id: rp.id, name: rp.name, icon: arch.icon, arch, age: rp.age,
                     role: gMeta.roles[i % gMeta.roles.length],
                     side: (gameId === 'sontinh' && i % 2 === 1) ? 'thuy' : 'son',
                     score: 0, correct: 0, wrong: 0, combo: 0
@@ -15932,8 +16215,10 @@
             for (let i = 0; i < cnt; i++) {
                 const name = ($('fkName_' + i)?.value || `Bạn ${i + 1}`).trim();
                 const age = parseInt($('fkAge_' + i)?.value, 10) || 9;
+                const charIdx = parseInt($('fkChar_' + i)?.value, 10);
+                const arch = FOLK_HERO_ARCHETYPES[(!isNaN(charIdx) ? charIdx : i) % FOLK_HERO_ARCHETYPES.length];
                 players.push({
-                    idx: i, id: 'loc_' + i, name, icon: ['🦊', '🐼', '🦁', '🐰', '🦄'][i % 5], age,
+                    idx: i, id: 'loc_' + i, name, icon: arch.icon, arch, age,
                     role: gMeta.roles[i % gMeta.roles.length],
                     side: (gameId === 'sontinh' && i % 2 === 1) ? 'thuy' : 'son',
                     score: 0, correct: 0, wrong: 0, combo: 0
@@ -15945,10 +16230,8 @@
         const area = $('gameArea');
 
         if (isSTTT) {
-            // GIAO DIỆN ĐẶC BIỆT CHO SƠN TINH ⚔️ THỦY TINH (GIỐNG 2 ẢNH THAM KHẢO!)
             area.innerHTML = `
                 <div class="sttt-arena-shell p-3 md:p-4 text-white space-y-3">
-                    <!-- Top Header + HP & Shield Bars -->
                     <div class="flex flex-wrap justify-between items-center gap-2">
                         <div class="text-base md:text-xl font-black text-yellow-300 tracking-wide">⛰️ SƠN TINH ⚔️ THỦY TINH 🌊</div>
                         <div class="flex flex-wrap items-center gap-1.5">
@@ -15975,7 +16258,6 @@
                         </div>
                     </div>
 
-                    <!-- 3-Column Stage: Phe Sơn Tinh Skills | 3D Waterfall Arena | Phe Thủy Tinh Skills -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
                         <div class="lg:col-span-3 bg-emerald-950/60 p-2 rounded-2xl border border-emerald-400/40 space-y-1">
                             <div class="text-center text-[11px] font-black text-emerald-300 pb-1 border-b border-emerald-400/30">⛰️ PHE SƠN TINH</div>
@@ -15998,13 +16280,11 @@
                         </div>
                     </div>
 
-                    <!-- Top Phe Sơn Tinh / Top Phe Thủy Tinh -->
                     <div class="grid grid-cols-2 gap-2 text-[11px] font-bold">
                         <div id="topPheSonBox" class="bg-emerald-950/70 border border-emerald-400/50 rounded-xl p-2 text-emerald-200"></div>
                         <div id="topPheThuyBox" class="bg-blue-950/70 border border-sky-400/50 rounded-xl p-2 text-sky-200"></div>
                     </div>
 
-                    <!-- Khung Cổng Tiếng Anh -->
                     <div id="folkControlBox" class="bg-white text-slate-800 p-3.5 md:p-4 rounded-2xl border-2 border-yellow-300"></div>
                 </div>
             `;
@@ -16026,7 +16306,7 @@
                             <div id="fkHudGate" class="hud-3d-pill text-yellow-300">${gMeta.icon} Cổng 1/${totalGates}</div>
                             <div id="fkHudCombo" class="hud-3d-pill text-emerald-300">🔥 Combo x0 • 🧿 Bùa: 3</div>
                         </div>
-                        <div id="fkBanner3D" class="hud-3d-banner">${gMeta.icon} ${esc(gMeta.title)} — Vượt Cổng Tiếng Anh!</div>
+                        <div id="fkBanner3D" class="hud-3d-banner">${gMeta.icon} ${esc(gMeta.title)} — Vượt Cổng Tiếng Anh 3D!</div>
                     </div>
 
                     <div id="folkControlBox" class="bg-amber-50/75 p-3.5 md:p-4 rounded-2xl border-2 border-amber-300"></div>
@@ -16035,98 +16315,187 @@
         }
 
         const skyCfg = gameId === 'sontinh' ? { sky: 0xfb923c, fog: 0xfdba74, ground: 0x0369a1 }
-            : gameId === 'thachsanh' ? { sky: 0x1e1b4b, fog: 0x312e81, ground: 0x44403c }
-            : gameId === 'antiem' ? { sky: 0x38bdf8, fog: 0x7dd3fc, ground: 0x06b6d4 }
+            : gameId === 'thachsanh' ? { sky: 0x1e1b4b, fog: 0x312e81, ground: 0x3f6212 }
+            : gameId === 'antiem' ? { sky: 0x38bdf8, fog: 0x7dd3fc, ground: 0x0284c7 }
             : { sky: 0x0f172a, fog: 0x1e1b4b, ground: 0x334155 };
 
         const vp = create3DViewport($('folk3DStage'), {
-            skyColor: skyCfg.sky, fogColor: skyCfg.fog, fogNear: 32, fogFar: 86,
-            dist: 20.5, pitch: 0.34, yaw: 0.06, lookY: 2.0
+            skyColor: skyCfg.sky, fogColor: skyCfg.fog, fogNear: 32, fogFar: 88,
+            dist: 21.5, pitch: 0.35, yaw: 0.08, lookY: 2.1
         });
         if (!vp) return;
         const THREE = window.THREE;
 
-        // Nền địa hình chung
-        const ground = new THREE.Mesh(new THREE.BoxGeometry(58, 1.2, 38), new THREE.MeshStandardMaterial({ color: skyCfg.ground, roughness: 0.7 }));
+        const ground = new THREE.Mesh(new THREE.BoxGeometry(62, 1.2, 42), new THREE.MeshStandardMaterial({ color: skyCfg.ground, roughness: 0.72 }));
         ground.position.y = -0.6; ground.receiveShadow = true; vp.scene.add(ground);
 
-        // Dựng sân khấu 3D riêng cho từng câu chuyện Cổ Tích!
         const sceneObjs = {};
 
+        // Dựng ĐỘI HÌNH 3D CÁC NHÂN VẬT NGƯỜI CHƠI CHỌN (hình dạng khác nhau hoàn toàn!)
+        const teamMeshes = players.map((pl, idx) => {
+            const isRight = (gameId === 'sontinh' && pl.side === 'thuy');
+            const hm = buildFolkloreHero3D(THREE, pl.arch, isRight);
+            const zOff = (idx - (players.length - 1) / 2) * 2.1;
+            const startX = gameId === 'sontinh' ? (isRight ? 6.2 : -6.2) : (gameId === 'antiem' ? -3.4 : -6.8);
+            const startY = gameId === 'antiem' ? 0.85 : (gameId === 'sontinh' ? 0.45 : 0.08);
+            hm.root.position.set(startX, startY, zOff);
+            vp.scene.add(hm.root);
+            return hm;
+        });
+        sceneObjs.teamMeshes = teamMeshes;
+
         if (gameId === 'sontinh') {
-            // Sân khấu tròn Sơn Tinh ⚔️ Thủy Tinh giữa núi Tản Viên & thác nước!
-            const ring = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 9.2, 0.5, 28), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.7 }));
+            // Sân khấu Trống Đồng Sơn Tinh ⚔️ Thủy Tinh giữa núi Tản Viên & thác nước!
+            const ring = new THREE.Mesh(new THREE.CylinderGeometry(8.8, 9.5, 0.5, 28), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.65, metalness: 0.25 }));
             ring.position.y = 0.15; vp.scene.add(ring);
-            const innerRing = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.2, 0.54, 28), new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.8 }));
+            const innerRing = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.5, 0.54, 28), new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.8 }));
             innerRing.position.y = 0.15; vp.scene.add(innerRing);
 
-            // Núi Tản Viên xanh phía sau + Thác nước trắng
-            const bgMt = new THREE.Mesh(new THREE.ConeGeometry(8.5, 13, 8), new THREE.MeshStandardMaterial({ color: 0x15803d }));
-            bgMt.position.set(-7.5, 6, -11); vp.scene.add(bgMt);
-            const waterfall = new THREE.Mesh(new THREE.BoxGeometry(1.8, 10, 0.5), new THREE.MeshBasicMaterial({ color: 0xbae6fd }));
-            waterfall.position.set(-5.8, 4.8, -8.5); vp.scene.add(waterfall);
+            // Núi Tản Viên nhiều tầng & Thác nước
+            const bgMt = new THREE.Mesh(new THREE.ConeGeometry(8.5, 13.5, 8), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+            bgMt.position.set(-7.5, 6.2, -11.5); vp.scene.add(bgMt);
+            const bgMt2 = new THREE.Mesh(new THREE.ConeGeometry(6.0, 9.5, 7), new THREE.MeshStandardMaterial({ color: 0x166534 }));
+            bgMt2.position.set(2.5, 4.5, -13); vp.scene.add(bgMt2);
+            const waterfall = new THREE.Mesh(new THREE.BoxGeometry(2.0, 10.5, 0.5), new THREE.MeshBasicMaterial({ color: 0xbae6fd }));
+            waterfall.position.set(-5.8, 5.0, -8.6); vp.scene.add(waterfall);
 
             const sonGod = buildChibiGod3D(THREE, 0x16a34a, 0x84cc16, false);
-            sonGod.root.position.set(-4.5, 0.45, 0); vp.scene.add(sonGod.root);
+            sonGod.root.position.set(-4.2, 0.45, 0); vp.scene.add(sonGod.root);
             const thuyGod = buildChibiGod3D(THREE, 0x0284c7, 0x38bdf8, true);
-            thuyGod.root.position.set(4.5, 0.45, 0); vp.scene.add(thuyGod.root);
+            thuyGod.root.position.set(4.2, 0.45, 0); vp.scene.add(thuyGod.root);
 
-            // Sóng Thần Hải Triều 3D & Hổ Thần Giáng Thế 3D (có cánh vàng!)
-            const giantWave = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3.2, 5.2, 14, 1, false, 0, Math.PI), new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.5, transparent: true, opacity: 0.85 }));
+            // Hổ Thần có cánh vàng 3D, Sóng Hải Triều 3D, Đá Lũy, Rừng Cây, Băng Phong & Thủy Long!
+            const giantWave = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3.4, 5.6, 14, 1, false, 0, Math.PI), new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.55, transparent: true, opacity: 0.86 }));
             giantWave.rotation.x = Math.PI / 2; giantWave.position.set(2.0, 2.2, 0); giantWave.visible = false; vp.scene.add(giantWave);
 
             const tigerGod = buildWingedTigerGod3D(THREE);
             tigerGod.root.position.set(-1.5, 0.5, 0); vp.scene.add(tigerGod.root);
 
-            // Núi đá & Rừng cây mọc lên khi Sơn Tinh dựng đê/trồng rừng
-            const raisedMountain = new THREE.Mesh(new THREE.ConeGeometry(2.4, 4.5, 6), new THREE.MeshStandardMaterial({ color: 0x57534e }));
-            raisedMountain.position.set(-1.8, 2.2, -2.8); raisedMountain.visible = false; vp.scene.add(raisedMountain);
+            const raisedMountain = new THREE.Mesh(new THREE.ConeGeometry(2.6, 5.2, 6), new THREE.MeshStandardMaterial({ color: 0x57534e }));
+            raisedMountain.position.set(-1.5, 2.5, -2.6); raisedMountain.visible = false; vp.scene.add(raisedMountain);
+
+            const forestGrp = new THREE.Group();
+            [[-2.8, 3.2], [-0.8, 3.6], [-2.5, -3.5], [-0.5, -3.2]].forEach(([tx, tz]) => {
+                const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 1.1, 6), new THREE.MeshStandardMaterial({ color: 0x78350f })); tr.position.set(tx, 0.9, tz); forestGrp.add(tr);
+                const lf = new THREE.Mesh(new THREE.ConeGeometry(0.95, 2.4, 7), new THREE.MeshStandardMaterial({ color: 0x22c55e })); lf.position.set(tx, 2.3, tz); forestGrp.add(lf);
+            });
+            forestGrp.visible = false; vp.scene.add(forestGrp);
+
+            const iceSpikes = new THREE.Group();
+            for (let k = 0; k < 5; k++) {
+                const ic = new THREE.Mesh(new THREE.ConeGeometry(0.45, 2.8, 5), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.7, transparent: true, opacity: 0.85 }));
+                ic.position.set(2.5 - k * 1.4, 1.5, (k % 2 ? 0.8 : -0.8)); iceSpikes.add(ic);
+            }
+            iceSpikes.visible = false; vp.scene.add(iceSpikes);
 
             sceneObjs.sonGod = sonGod; sceneObjs.thuyGod = thuyGod;
-            sceneObjs.giantWave = giantWave; sceneObjs.tigerGod = tigerGod; sceneObjs.raisedMountain = raisedMountain;
+            sceneObjs.giantWave = giantWave; sceneObjs.tigerGod = tigerGod;
+            sceneObjs.raisedMountain = raisedMountain; sceneObjs.forestGrp = forestGrp; sceneObjs.iceSpikes = iceSpikes;
         } else if (gameId === 'thachsanh') {
-            const hero = buildChibiGod3D(THREE, 0xea580c, 0xfacc15, false);
-            hero.root.position.set(-5.8, 0.1, 0); vp.scene.add(hero.root);
-            const boss = buildDragon3D(THREE);
-            boss.group.position.set(6.2, 3.5, 0); vp.scene.add(boss.group);
-            const ricePot = new THREE.Mesh(new THREE.SphereGeometry(0.95, 12, 10), new THREE.MeshStandardMaterial({ color: 0xd97706, emissive: 0xf59e0b, emissiveIntensity: 0.45 }));
-            ricePot.position.set(-2.5, 0.7, 2.8); vp.scene.add(ricePot);
-            sceneObjs.hero = hero; sceneObjs.boss = boss; sceneObjs.ricePot = ricePot;
+            // THẠCH SANH 3D: Cây Đa Cổ Thụ, Hang Chằn Tinh, Trăn Chằn Tinh 3D, Đại Bàng 3D, Niêu Cơm Thần & Lồng Lý Thông!
+            const banyanTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 1.05, 5.2, 8), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+            banyanTrunk.position.set(-10.5, 2.6, -5.5); vp.scene.add(banyanTrunk);
+            const banyanTop = new THREE.Mesh(new THREE.DodecahedronGeometry(3.4), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+            banyanTop.position.set(-10.5, 6.0, -5.5); vp.scene.add(banyanTop);
+
+            const caveArch = new THREE.Mesh(new THREE.TorusGeometry(3.8, 1.25, 8, 14, Math.PI), new THREE.MeshStandardMaterial({ color: 0x44403c, roughness: 0.95 }));
+            caveArch.position.set(7.5, 0.3, -4.5); vp.scene.add(caveArch);
+
+            const python = buildChanTinhPython3D(THREE);
+            python.root.position.set(4.5, 0.2, 0.2); vp.scene.add(python.root);
+
+            const eagle = buildGiantEagle3D(THREE);
+            eagle.root.position.set(5.5, 6.8, -1.5); vp.scene.add(eagle.root);
+
+            const ricePot = new THREE.Mesh(new THREE.SphereGeometry(0.95, 12, 10), new THREE.MeshStandardMaterial({ color: 0xd97706, emissive: 0xf59e0b, emissiveIntensity: 0.55 }));
+            ricePot.position.set(-2.5, 0.75, 3.6); vp.scene.add(ricePot);
+
+            const musicWave = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.14, 8, 24), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+            musicWave.rotation.y = Math.PI / 2; musicWave.visible = false; vp.scene.add(musicWave);
+
+            const goldenArrow = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.2, 6), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+            goldenArrow.visible = false; vp.scene.add(goldenArrow);
+
+            const lyThongCage = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 3.2, 8, 1, true), new THREE.MeshBasicMaterial({ color: 0xfacc15, wireframe: true }));
+            lyThongCage.position.set(5.5, 1.8, 3.0); lyThongCage.visible = false; vp.scene.add(lyThongCage);
+
+            sceneObjs.python = python; sceneObjs.eagle = eagle; sceneObjs.ricePot = ricePot;
+            sceneObjs.musicWave = musicWave; sceneObjs.goldenArrow = goldenArrow; sceneObjs.lyThongCage = lyThongCage;
         } else if (gameId === 'antiem') {
-            const sand = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 10.5, 1.5, 18), new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.9 }));
-            sand.position.set(0, 0.1, 0); vp.scene.add(sand);
-            const hero = buildChibiGod3D(THREE, 0x16a34a, 0xfacc15, false);
-            hero.root.position.set(-3.2, 0.85, 0.6); vp.scene.add(hero.root);
-            // Nhà gỗ & 6 quả dưa hấu mọc dần lên theo tiến độ!
+            // MAI AN TIÊM 3D: Đảo cát vàng, Cây dừa, Nhà gỗ 3D, Vườn Dưa Hấu, Lợn Rừng 3D, Lửa Trại & Thương Thuyền 3D!
+            const sand = new THREE.Mesh(new THREE.CylinderGeometry(9.2, 11.2, 1.5, 22), new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.9 }));
+            sand.position.set(-0.5, 0.1, 0); vp.scene.add(sand);
+            [[-6.5, -4.5], [4.5, -5.8], [-7.0, 4.2]].forEach(([px, pz]) => {
+                const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, 4.4, 6), new THREE.MeshStandardMaterial({ color: 0x92400e })); tr.position.set(px, 2.5, pz); vp.scene.add(tr);
+                for (let k = 0; k < 5; k++) {
+                    const f = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 0.55), new THREE.MeshStandardMaterial({ color: 0x16a34a }));
+                    f.position.set(px, 4.8, pz); f.rotation.y = (k / 5) * Math.PI * 2; f.rotation.z = -0.35; vp.scene.add(f);
+                }
+            });
+
             const hut = new THREE.Group();
-            const hWall = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.2, 2.6), new THREE.MeshStandardMaterial({ color: 0x92400e })); hWall.position.y = 1.9; hut.add(hWall);
-            const hRoof = new THREE.Mesh(new THREE.ConeGeometry(2.8, 1.8, 4), new THREE.MeshStandardMaterial({ color: 0xd97706 })); hRoof.rotation.y = Math.PI / 4; hRoof.position.y = 3.8; hut.add(hRoof);
-            hut.position.set(2.5, 0, -2.5); hut.visible = false; vp.scene.add(hut);
+            const hWall = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.3, 2.8), new THREE.MeshStandardMaterial({ color: 0x92400e })); hWall.position.y = 1.95; hut.add(hWall);
+            const hRoof = new THREE.Mesh(new THREE.ConeGeometry(3.0, 1.9, 4), new THREE.MeshStandardMaterial({ color: 0xd97706 })); hRoof.rotation.y = Math.PI / 4; hRoof.position.y = 3.9; hut.add(hRoof);
+            hut.position.set(1.8, 0.0, -2.6); hut.visible = false; vp.scene.add(hut);
+
             const melons = Array.from({ length: 6 }, (_, i) => {
-                const m = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 10), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.4 }));
-                m.scale.set(1.25, 0.95, 0.95); m.position.set(-1.5 + (i % 3) * 1.8, 1.15, 2.2 + Math.floor(i / 3) * 1.6);
+                const m = new THREE.Mesh(new THREE.SphereGeometry(0.62, 12, 10), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.35 }));
+                m.scale.set(1.28, 0.95, 0.95); m.position.set(-1.5 + (i % 3) * 1.9, 1.2, 2.2 + Math.floor(i / 3) * 1.7);
                 m.visible = false; vp.scene.add(m); return m;
             });
-            sceneObjs.hero = hero; sceneObjs.hut = hut; sceneObjs.melons = melons;
+
+            const boar = new THREE.Group();
+            const bBody = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.0, 0.95), new THREE.MeshStandardMaterial({ color: 0x451a03 })); bBody.position.y = 0.7; boar.add(bBody);
+            const bTusk = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.55, 5), new THREE.MeshBasicMaterial({ color: 0xffffff })); bTusk.rotation.z = Math.PI / 2; bTusk.position.set(-1.1, 0.55, 0); boar.add(bTusk);
+            boar.position.set(5.5, 0.85, 0.5); boar.visible = false; vp.scene.add(boar);
+
+            const campfire = new THREE.Mesh(new THREE.ConeGeometry(0.75, 1.8, 7), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+            campfire.position.set(0.5, 1.5, 0.6); campfire.visible = false; vp.scene.add(campfire);
+
+            const ship = buildMerchantJunkShip3D(THREE);
+            ship.position.set(16.5, 0.1, 2.5); vp.scene.add(ship);
+
+            sceneObjs.hut = hut; sceneObjs.melons = melons; sceneObjs.boar = boar; sceneObjs.campfire = campfire; sceneObjs.ship = ship;
         } else {
-            // Cổ Loa 3D: Thành xoáy ốc + Nỏ Thần Kim Quy vàng phát sáng!
-            [8.5, 5.8].forEach((rad, i) => {
+            // NỎ THẦN CỔ LOA 3D: 3 Vòng Thành Xoáy Ốc, Nỏ Thần Vàng 3D, Thần Kim Quy 3D, Rương Mật Mã, Đèn Quét & Gián Điệp 3D!
+            [9.5, 6.8, 4.2].forEach((rad, i) => {
                 const wall = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.45, 8, 28, Math.PI * 1.75), new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 }));
-                wall.rotation.x = Math.PI / 2; wall.position.y = 0.6 + i * 0.2; vp.scene.add(wall);
+                wall.rotation.x = Math.PI / 2; wall.position.y = 0.5 + i * 0.25; vp.scene.add(wall);
             });
             const crossbow = new THREE.Group();
-            const cbBody = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.3, 0.45), new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.7, metalness: 0.6 }));
-            crossbow.add(cbBody);
-            const cbArc = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.14, 8, 16, Math.PI), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.8 }));
-            cbArc.rotation.z = -Math.PI / 2; cbArc.position.x = 0.8; crossbow.add(cbArc);
-            crossbow.position.set(0, 2.4, 0); vp.scene.add(crossbow);
-            const hero = buildChibiGod3D(THREE, 0x7c3aed, 0xfacc15, false);
-            hero.root.position.set(-4.0, 0.1, 1.5); vp.scene.add(hero.root);
-            sceneObjs.hero = hero; sceneObjs.crossbow = crossbow;
+            crossbow.add(new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.34, 0.5), new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.75, metalness: 0.65 })));
+            const cbArc = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.15, 8, 16, Math.PI), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.85 }));
+            cbArc.rotation.z = -Math.PI / 2; cbArc.position.x = 0.85; crossbow.add(cbArc);
+            crossbow.position.set(0, 2.8, 0); vp.scene.add(crossbow);
+
+            const turtle = buildGoldenTurtle3D(THREE);
+            turtle.position.set(-4.5, 0.45, -5.2); vp.scene.add(turtle);
+
+            const chest = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.2, 1.3), new THREE.MeshStandardMaterial({ color: 0xb45309, emissive: 0x78350f, emissiveIntensity: 0.3, metalness: 0.45 }));
+            chest.position.set(3.2, 0.85, 3.2); vp.scene.add(chest);
+
+            const spy = buildChibiGod3D(THREE, 0x0f172a, 0xef4444, true);
+            spy.root.position.set(6.5, 0.15, -2.0); vp.scene.add(spy.root);
+
+            const spotlightCone = new THREE.Mesh(new THREE.ConeGeometry(2.2, 7.5, 14), new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.28 }));
+            spotlightCone.position.set(6.5, 3.8, -2.0); spotlightCone.visible = false; vp.scene.add(spotlightCone);
+
+            sceneObjs.crossbow = crossbow; sceneObjs.turtle = turtle; sceneObjs.chest = chest;
+            sceneObjs.spy = spy; sceneObjs.spotlightCone = spotlightCone;
         }
 
         let fxAnim = null;
         vp.setUpdate((dt, t) => {
+            // Hoạt ảnh liên tục của đội nhân vật người chơi!
+            teamMeshes.forEach((hm, i) => {
+                if (!fxAnim) {
+                    const baseY = gameId === 'antiem' ? 0.85 : (gameId === 'sontinh' ? 0.45 : 0.08);
+                    hm.root.position.y = baseY + Math.abs(Math.sin(t * 4.2 + i)) * 0.14;
+                }
+                if (hm.tailOrRibbon) hm.tailOrRibbon.rotation.y = Math.sin(t * 6 + i) * 0.35;
+                hm.weaponPivot.rotation.z = Math.sin(t * 3 + i) * 0.14;
+            });
+
             if (sceneObjs.sonGod) {
                 sceneObjs.sonGod.root.position.y = 0.45 + Math.abs(Math.sin(t * 4)) * 0.14;
                 sceneObjs.thuyGod.root.position.y = 0.45 + Math.abs(Math.sin(t * 4 + 1.5)) * 0.14;
@@ -16135,19 +16504,25 @@
                     sceneObjs.tigerGod.wingR.rotation.x = -0.5 - Math.sin(t * 14) * 0.45;
                 }
             }
-            if (sceneObjs.boss) {
-                sceneObjs.boss.group.position.y = 3.5 + Math.sin(t * 3) * 0.45;
-                const fl = Math.sin(t * 6) * 0.65;
-                sceneObjs.boss.leftWingPivot.rotation.x = fl;
-                sceneObjs.boss.rightWingPivot.rotation.x = -fl;
+            if (sceneObjs.python) {
+                sceneObjs.python.segs.forEach((sg, i) => { sg.position.y = 1.1 + Math.sin(t * 4.2 - i * 0.6) * 0.45; });
+            }
+            if (sceneObjs.eagle) {
+                const fl = Math.sin(t * 7.5) * 0.65;
+                sceneObjs.eagle.wL.rotation.x = fl; sceneObjs.eagle.wR.rotation.x = -fl;
+                if (!fxAnim) sceneObjs.eagle.root.position.y = 6.8 + Math.sin(t * 2.5) * 0.5;
             }
             if (sceneObjs.crossbow) {
                 sceneObjs.crossbow.rotation.y += dt * 1.1;
-                sceneObjs.crossbow.position.y = 2.4 + Math.sin(t * 3) * 0.25;
+                sceneObjs.crossbow.position.y = 2.8 + Math.sin(t * 3) * 0.25;
             }
-            if (sceneObjs.hero) {
-                sceneObjs.hero.root.position.y = (gameId === 'antiem' ? 0.85 : 0.1) + Math.abs(Math.sin(t * 4)) * 0.12;
+            if (sceneObjs.turtle) {
+                sceneObjs.turtle.position.y = 0.45 + Math.sin(t * 2.4) * 0.16;
             }
+            if (sceneObjs.campfire && sceneObjs.campfire.visible) {
+                sceneObjs.campfire.scale.set(1 + Math.sin(t * 16) * 0.15, 1 + Math.cos(t * 18) * 0.22, 1);
+            }
+
             if (fxAnim) {
                 fxAnim.age += dt;
                 const u = Math.min(1, fxAnim.age / fxAnim.dur);
@@ -16167,8 +16542,8 @@
             players, levelPref, totalGates,
             gateIdx: 0, turnIdx: 0,
             wrongOnCurrent: 0,
-            charmsLeft: 3, // 3 Lá bùa gợi ý!
-            passLeft: 2,   // 2 lần chuyền câu khó cho đồng đội!
+            charmsLeft: 3,
+            passLeft: 2,
             combo: 0, maxCombo: 0,
             learnedWords: new Set(),
             sessionMistakes: [],
@@ -16177,9 +16552,8 @@
             curQuestion: null,
             reorderPicked: [],
             phase: 'question',
-            // Dành riêng cho Sơn Tinh ⚔️ Thủy Tinh:
             stHp: 3000, stShield: 0, ttHp: 3000, ttShield: 0, stScore: 0, ttScore: 0,
-            selectedSkillId: STTT_SON_SKILLS[6].id, // Mặc định chọn Hổ Thần Giáng Thế!
+            selectedSkillId: STTT_SON_SKILLS[6].id,
             setFx(a) { fxAnim = a; }
         };
 
@@ -16200,16 +16574,15 @@
     function renderStttSkillColumns() {
         if (!folkGame || folkGame.gameId !== 'sontinh') return;
         const g = folkGame;
-        const p = g.players[g.turnIdx % g.players.length];
-        const renderList = (arr, side) => arr.map(sk => `
+        const renderList = (arr) => arr.map(sk => `
             <button type="button" onclick="folkGame.selectedSkillId='${sk.id}';renderStttSkillColumns()" class="sttt-skill-btn text-white ${g.selectedSkillId === sk.id ? 'selected' : ''}" style="background:${sk.bg}">
                 <span class="text-base leading-none shrink-0">${sk.icon}</span>
                 <span class="truncate flex-1">${esc(sk.name)}</span>
                 ${sk.vip ? '<span class="px-1 bg-yellow-300 text-red-900 rounded text-[9px] font-black">VIP</span>' : ''}
             </button>
         `).join('');
-        if ($('stSkillCol')) $('stSkillCol').innerHTML = renderList(STTT_SON_SKILLS, 'son');
-        if ($('ttSkillCol')) $('ttSkillCol').innerHTML = renderList(STTT_THUY_SKILLS, 'thuy');
+        if ($('stSkillCol')) $('stSkillCol').innerHTML = renderList(STTT_SON_SKILLS);
+        if ($('ttSkillCol')) $('ttSkillCol').innerHTML = renderList(STTT_THUY_SKILLS);
     }
 
     function updateFolkHud() {
@@ -16297,7 +16670,7 @@
         $('folkControlBox').innerHTML = `
             <div class="space-y-3">
                 <div class="flex flex-wrap justify-between items-center gap-2 bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-black">
-                    <span>${p.icon} ${esc(p.name)} (${p.age}t • L${q.lv}) — ${esc(p.role)}</span>
+                    <span>${p.icon} ${esc(p.name)} (${p.age}t • L${q.lv}) — ${esc(p.arch?.name || p.role)}</span>
                     <div class="flex flex-wrap items-center gap-1.5">
                         <span class="px-2 py-0.5 rounded-full bg-indigo-500 text-white">${typeNames[q.type] || '🚪 Cổng Tiếng Anh'}</span>
                         ${q.isRecycledMistake ? '<span class="px-2 py-0.5 rounded-full bg-rose-500 text-white">📓 Ôn lại từ Sổ Từ Quên!</span>' : ''}
@@ -16305,7 +16678,6 @@
                     </div>
                 </div>
 
-                <!-- Thanh trợ giúp (Lá bùa gợi ý / Chuyền đồng đội / Hỏi lại) -->
                 <div class="flex flex-wrap justify-between items-center gap-1.5 text-[11px] font-black">
                     <span class="text-amber-800">${stepObj.icon} <b>${esc(stepObj.title)}:</b> ${esc(stepObj.action)}</span>
                     <div class="flex flex-wrap gap-1.5">
@@ -16325,7 +16697,7 @@
 
                 ${q.type === 'reorder' ? `
                     <div class="space-y-2.5">
-                        ${isGroupPuzzle ? '<div class="text-center text-[11px] font-black text-purple-700">🧩 CHẾ ĐỘ GHÉP MẢNH 4–5 NGƯỜI: Mỗi mảnh gắn tên người giữ — Cả đội lần lượt chạm ghép thành câu chuẩn làm choáng Boss!</div>' : ''}
+                        ${isGroupPuzzle ? '<div class="text-center text-[11px] font-black text-purple-700">🧩 CHẾ ĐỘ GHÉP MẢNH 4–5 NGƯỜI: Cả đội lần lượt chạm ghép thành câu chuẩn làm choáng Boss!</div>' : ''}
                         <div id="fkReorderSlots" class="min-h-[52px] p-2.5 rounded-2xl bg-slate-100 border-2 border-dashed border-indigo-400 flex flex-wrap justify-center items-center gap-1.5">
                             ${g.reorderPicked.length
                                 ? g.reorderPicked.map((item, pos) => `<button type="button" onclick="folkReorderUnpick(${pos})" class="reorder-chip !bg-indigo-600 !text-white !border-indigo-700">${esc(item.text)} ✕</button>`).join('')
@@ -16381,7 +16753,6 @@
         if ($('fkHintBox')) $('fkHintBox').classList.remove('hid');
 
         if (q.type === 'reorder') {
-            // Tự động đặt sẵn mảnh từ đúng tiếp theo!
             const targetWords = q.words;
             const nextPos = g.reorderPicked.length;
             if (nextPos < targetWords.length) {
@@ -16391,7 +16762,6 @@
                 renderFolkloreGateCard();
             }
         } else {
-            // Loại bỏ 2 đáp án sai!
             const wrongs = shuf(q.opts.map((_, i) => i).filter(i => i !== q.ans)).slice(0, 2);
             wrongs.forEach(wi => {
                 const btn = $('fkOpt_' + wi);
@@ -16448,7 +16818,6 @@
             return;
         }
 
-        // TRẢ LỜI SAI: Lần 1 -> Gợi ý + thử lại; Lần 2 -> Hiện đáp án & giải thích + Lưu Sổ Từ Quên + qua Cổng điểm thấp hơn!
         g.wrongOnCurrent++;
         g.combo = 0;
         const p = g.players[g.turnIdx % g.players.length];
@@ -16463,7 +16832,6 @@
             return;
         }
 
-        // Sai lần 2 -> Đưa vào Sổ Từ Quên + Tái xuất hiện ở các Cổng sau!
         addToForgottenBook(q, g.gameId);
         g.sessionMistakes.push({ q: q.q, ans: q.answer || q.opts?.[q.ans] || '', exp: q.exp || '' });
         g.sessionMissedQueue.push(q);
@@ -16477,12 +16845,15 @@
         applyFolkloreGateOutcome(false, 5, false, false);
     }
 
+    // ==================== HOẠT ẢNH 3D HÀNH ĐỘNG ĐẶC SẮC CHO TỪNG BƯỚC CỦA CẢ 4 GAME CỔ TÍCH! ====================
     function applyFolkloreGateOutcome(passed, ptsEarned, firstTry, fromRemote) {
         if (!folkGame) return;
         const g = folkGame;
         const THREE = g.THREE;
         const vp = g.vp;
         const p = g.players[g.turnIdx % g.players.length];
+        const heroMesh = g.sceneObjs.teamMeshes[g.turnIdx % g.sceneObjs.teamMeshes.length];
+        const stepObj = g.gMeta.steps[g.gateIdx % g.gMeta.steps.length];
         const q = g.curQuestion;
         g.phase = 'animating';
 
@@ -16490,6 +16861,7 @@
             p.correct++;
             p.score += ptsEarned;
             if (firstTry) { g.combo++; if (g.combo > g.maxCombo) g.maxCombo = g.combo; }
+            if (heroMesh) heroMesh.aura.visible = g.combo >= 2;
             sfx(720, 0.1); setTimeout(() => sfx(960, 0.14), 100);
         } else {
             p.score += ptsEarned;
@@ -16506,7 +16878,19 @@
                 ${q?.exp ? `<div class="text-xs font-bold text-slate-600">💡 ${esc(q.exp)}</div>` : ''}
             </div>`;
 
-        // HIỆU ỨNG 3D MÃN NHÃN THEO TỪNG GAME!
+        const advanceNext = () => {
+            if (!folkGame) return;
+            if (heroMesh) {
+                heroMesh.rig.rotation.set(0, 0, 0);
+                heroMesh.rig.position.set(0, 0, 0);
+            }
+            g.gateIdx++;
+            g.turnIdx++;
+            updateFolkHud();
+            openNextFolkloreGate();
+        };
+
+        // 1. SƠN TINH ⚔️ THỦY TINH — 8 CHIÊU 3D RIÊNG BIỆT (HỔ THẦN / HẢI TRIỀU / BĂNG PHONG / MỘC TRẬN / DỰNG NÚI!)
         if (g.gameId === 'sontinh') {
             const isSonTurn = p.side === 'son';
             const skillPool = isSonTurn ? STTT_SON_SKILLS : STTT_THUY_SKILLS;
@@ -16521,7 +16905,8 @@
                 if (passed) g.stScore++;
                 g.sceneObjs.sonGod.aura.visible = g.combo >= 2;
                 g.sceneObjs.tigerGod.root.visible = (sk.id === 'ho_than' || sk.id === 'thanh_son');
-                g.sceneObjs.raisedMountain.visible = (sk.id === 'dung_nui' || sk.id === 'luy_da' || g.gateIdx >= 2);
+                g.sceneObjs.raisedMountain.visible = (sk.id === 'dung_nui' || sk.id === 'luy_da' || sk.id === 'dia_chan' || g.gateIdx >= 2);
+                g.sceneObjs.forestGrp.visible = (sk.id === 'moc_tran' || sk.id === 'phong_moc_vu' || g.sceneObjs.forestGrp.visible);
                 spawnFloatingDamagePopup(`-${finalDmg}`, '#fef08a');
                 if ($('fkBanner3D')) $('fkBanner3D').textContent = `⛰️ ${p.name} tung ${sk.icon} ${sk.name.toUpperCase()} (-${finalDmg} HP Thủy Tinh)!`;
             } else {
@@ -16531,75 +16916,176 @@
                 g.stHp = Math.max(0, g.stHp - (finalDmg - absorbed));
                 if (passed) g.ttScore++;
                 g.sceneObjs.thuyGod.aura.visible = g.combo >= 2;
-                g.sceneObjs.giantWave.visible = true;
+                g.sceneObjs.giantWave.visible = (sk.id !== 'bang_phong');
+                g.sceneObjs.iceSpikes.visible = (sk.id === 'bang_phong');
                 spawnFloatingDamagePopup(`-${finalDmg}`, '#38bdf8');
                 if ($('fkBanner3D')) $('fkBanner3D').textContent = `🌊 ${p.name} tung ${sk.icon} ${sk.name.toUpperCase()} (-${finalDmg} HP Sơn Tinh)!`;
             }
 
-            sfxExplosion3D();
-            vp.shake(1.1, 0.45);
-            const targetPos = isSonTurn ? new THREE.Vector3(4.5, 1.8, 0) : new THREE.Vector3(-4.5, 1.8, 0);
+            sfxExplosion3D(); vp.shake(1.1, 0.45);
+            const targetPos = isSonTurn ? new THREE.Vector3(4.2, 1.8, 0) : new THREE.Vector3(-4.2, 1.8, 0);
             vp.spawnBurst(targetPos, {
-                count: 38,
+                count: 42,
                 colors: isSonTurn ? [0xfacc15, 0x4ade80, 0xf97316, 0xffffff] : [0x38bdf8, 0x0284c7, 0xbae6fd, 0xffffff],
-                size: 0.34, speed: 9.5, gravity: -11, shape: 'octa', emissive: true, life: 1.1, bounce: 0.2
+                size: 0.36, speed: 9.5, gravity: -11, shape: 'octa', emissive: true, life: 1.15, bounce: 0.2
             });
 
             g.setFx({
-                age: 0, dur: 1.35,
+                age: 0, dur: 1.5,
                 onTick(u) {
                     if (g.sceneObjs.tigerGod.root.visible) {
-                        g.sceneObjs.tigerGod.root.position.set(-2.5 + u * 5.8, 0.5 + Math.sin(u * Math.PI) * 2.4, 0);
+                        g.sceneObjs.tigerGod.root.position.set(-2.5 + u * 6.2, 0.5 + Math.sin(u * Math.PI) * 2.8, 0);
                     }
                     if (g.sceneObjs.giantWave.visible) {
-                        g.sceneObjs.giantWave.position.set(3.5 - u * 7.2, 2.0 + Math.sin(u * Math.PI) * 0.8, 0);
+                        g.sceneObjs.giantWave.position.set(3.5 - u * 7.4, 2.0 + Math.sin(u * Math.PI) * 0.9, 0);
                     }
+                    if (g.sceneObjs.iceSpikes.visible) {
+                        g.sceneObjs.iceSpikes.scale.y = Math.min(1.3, u * 2.2);
+                    }
+                    if (heroMesh) heroMesh.rig.position.y = Math.sin(u * Math.PI) * 1.6;
                 },
                 onDone() {
                     if (!folkGame) return;
                     g.sceneObjs.tigerGod.root.visible = false;
                     g.sceneObjs.giantWave.visible = false;
-                    g.gateIdx++;
-                    g.turnIdx++;
-                    // Nếu 1 người chơi -> máy Thủy Tinh phản đòn nhẹ mỗi 2 lượt cho kịch tính!
-                    if (g.players.length === 1 && g.gateIdx < g.totalGates && g.ttHp > 0 && g.gateIdx % 2 === 1) {
+                    g.sceneObjs.iceSpikes.visible = false;
+                    if (g.players.length === 1 && g.gateIdx < g.totalGates - 1 && g.ttHp > 0 && g.gateIdx % 2 === 1) {
                         g.stHp = Math.max(200, g.stHp - 260);
                         g.ttScore++;
                     }
-                    updateFolkHud();
-                    openNextFolkloreGate();
+                    advanceNext();
                 }
             });
-        } else {
-            // Hiệu ứng 3D cho Thạch Sanh / Mai An Tiêm / Cổ Loa
-            if (g.gameId === 'antiem') {
-                if (g.gateIdx >= 1) g.sceneObjs.hut.visible = true;
-                g.sceneObjs.melons.forEach((m, i) => { if (i <= g.gateIdx) m.visible = true; });
+            return;
+        }
+
+        // 2. THẠCH SANH 3D — 6 PHA HÀNH ĐỘNG RIÊNG (HANG / ĐÀN THẦN / RÌU SẤM / CUNG BẮN ĐẠI BÀNG / NIÊU CƠM / LỒNG LÝ THÔNG!)
+        if (g.gameId === 'thachsanh') {
+            const sk = stepObj.key;
+            const origX = heroMesh.root.position.x;
+            if (sk === 'lute') {
+                sfxMagicCast3D('holy');
+                g.sceneObjs.musicWave.visible = true;
+                spawnFloatingDamagePopup('🎵 RU NGỦ 💤', '#fde047');
+                g.setFx({
+                    age: 0, dur: 1.6,
+                    onTick(u) {
+                        g.sceneObjs.musicWave.position.set(origX + u * 11, 2.0, 0);
+                        g.sceneObjs.musicWave.scale.setScalar(0.6 + u * 2.2);
+                        g.sceneObjs.python.root.rotation.z = Math.sin(u * 12) * 0.22;
+                    },
+                    onDone() { g.sceneObjs.musicWave.visible = false; g.sceneObjs.python.root.rotation.z = 0; advanceNext(); }
+                });
+            } else if (sk === 'axe') {
+                sfxSwordClash3D(); sfxExplosion3D(); vp.shake(1.15, 0.45);
+                spawnFloatingDamagePopup('🪓 -500 CHẰN TINH!', '#f97316');
+                g.setFx({
+                    age: 0, dur: 1.6,
+                    onTick(u) {
+                        const tX = u < 0.5 ? origX + (u * 2) * 9.5 : origX + (1 - (u - 0.5) * 2) * 9.5;
+                        heroMesh.root.position.x = tX;
+                        heroMesh.rig.position.y = Math.sin(u * Math.PI) * 3.8;
+                        heroMesh.rig.rotation.z = -u * Math.PI * 4;
+                        if (u > 0.48 && u < 0.56) {
+                            vp.spawnBurst(new THREE.Vector3(4.5, 1.8, 0), { count: 38, colors: [0xfacc15, 0xf97316, 0x38bdf8], size: 0.36, speed: 10, gravity: -12, shape: 'octa', emissive: true, life: 1.1, bounce: 0.25 });
+                        }
+                    },
+                    onDone() { heroMesh.root.position.x = origX; advanceNext(); }
+                });
+            } else if (sk === 'eagle') {
+                sfxHarpoonFire3D();
+                g.sceneObjs.goldenArrow.visible = true;
+                spawnFloatingDamagePopup('🏹 TRÚNG ĐẠI BÀNG!', '#facc15');
+                let hit = false;
+                g.setFx({
+                    age: 0, dur: 1.65,
+                    onTick(u) {
+                        const p1 = new THREE.Vector3(origX + 1, 2.2, 0);
+                        const p2 = g.sceneObjs.eagle.root.position.clone();
+                        const cur = new THREE.Vector3().lerpVectors(p1, p2, Math.min(1, u * 1.45));
+                        g.sceneObjs.goldenArrow.position.copy(cur);
+                        g.sceneObjs.goldenArrow.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p2.clone().sub(p1).normalize());
+                        if (u > 0.65 && !hit) {
+                            hit = true; sfxExplosion3D(); vp.shake(0.95, 0.4);
+                            vp.spawnBurst(p2, { count: 36, colors: [0xfacc15, 0x78350f, 0xffffff], size: 0.3, speed: 9, gravity: -10, shape: 'box', emissive: true, life: 1.2, bounce: 0.2 });
+                        }
+                        if (hit) g.sceneObjs.eagle.root.position.y = Math.max(1.2, 6.8 - (u - 0.65) * 14);
+                    },
+                    onDone() { g.sceneObjs.goldenArrow.visible = false; g.sceneObjs.eagle.root.position.y = 6.8; advanceNext(); }
+                });
+            } else if (sk === 'pot') {
+                sfxMagicCast3D('holy');
+                spawnFloatingDamagePopup('🍲 +100% HỒI SỨC!', '#4ade80');
+                vp.spawnBurst(g.sceneObjs.ricePot.position.clone().add(new THREE.Vector3(0, 1.0, 0)), { count: 40, colors: [0xfef08a, 0x4ade80, 0xffffff], size: 0.28, speed: 7, gravity: -3, shape: 'sphere', emissive: true, life: 1.3, bounce: 0 });
+                g.setFx({ age: 0, dur: 1.4, onTick(u) { g.sceneObjs.ricePot.scale.setScalar(1 + Math.sin(u * Math.PI) * 0.45); heroMesh.rig.position.y = Math.sin(u * Math.PI * 3) * 0.9; }, onDone() { g.sceneObjs.ricePot.scale.setScalar(1); advanceNext(); } });
+            } else if (sk === 'lythong') {
+                sfxFanfare(); g.sceneObjs.lyThongCage.visible = true;
+                spawnFloatingDamagePopup('⚖️ BẮT LÝ THÔNG!', '#facc15');
+                vp.launchFireworks(0, 8.5, 0, 5);
+                g.setFx({ age: 0, dur: 1.6, onTick(u) { g.sceneObjs.lyThongCage.position.y = 8.0 - u * 6.2; g.sceneObjs.lyThongCage.rotation.y += 0.12; }, onDone: advanceNext });
+            } else {
+                sfxPunch();
+                spawnFloatingDamagePopup('🕳️ MỞ HANG!', '#38bdf8');
+                vp.spawnBurst(new THREE.Vector3(4.5, 2.2, -3.5), { count: 30, colors: [0x38bdf8, 0xfacc15, 0xa855f7], size: 0.3, speed: 8, gravity: -9, shape: 'octa', emissive: true, life: 1.1, bounce: 0.2 });
+                g.setFx({ age: 0, dur: 1.35, onTick(u) { heroMesh.rig.position.y = Math.sin(u * Math.PI) * 2.2; }, onDone: advanceNext });
             }
-            const burstPos = g.gameId === 'thachsanh' ? new THREE.Vector3(6.0, 3.2, 0) : new THREE.Vector3(0, 2.2, 0);
-            vp.spawnBurst(burstPos, {
-                count: 34, colors: [0xfacc15, 0x38bdf8, 0x4ade80, 0xf472b6],
-                size: 0.32, speed: 9, gravity: -10, shape: 'octa', emissive: true, life: 1.05, bounce: 0.25
-            });
-            sfxExplosion3D();
-            vp.shake(0.85, 0.4);
-            g.setFx({
-                age: 0, dur: 1.25,
-                onTick(u) {
-                    if (g.sceneObjs.hero) {
-                        g.sceneObjs.hero.root.position.y = (g.gameId === 'antiem' ? 0.85 : 0.1) + Math.sin(u * Math.PI) * 2.2;
-                        g.sceneObjs.hero.root.rotation.y = u * Math.PI * 2;
-                    }
-                },
-                onDone() {
-                    if (!folkGame) return;
-                    if (g.sceneObjs.hero) g.sceneObjs.hero.root.rotation.y = 0;
-                    g.gateIdx++;
-                    g.turnIdx++;
-                    updateFolkHud();
-                    openNextFolkloreGate();
-                }
-            });
+            return;
+        }
+
+        // 3. MAI AN TIÊM 3D — 6 PHA HÀNH ĐỘNG (NHẶT ĐỒ / DỰNG NHÀ / GIEO HẠT / LỚN DƯA / ĐUỔI LỢN RỪNG / THƯƠNG THUYỀN CẬP BẾN!)
+        if (g.gameId === 'antiem') {
+            const sk = stepObj.key;
+            if (sk === 'house') {
+                g.sceneObjs.hut.visible = true;
+                sfxPunch(); sfx(740, 0.14);
+                spawnFloatingDamagePopup('🏡 DỰNG NHÀ XONG!', '#facc15');
+                vp.spawnBurst(g.sceneObjs.hut.position.clone().add(new THREE.Vector3(0, 2.5, 0)), { count: 34, colors: [0xfacc15, 0x92400e, 0xffffff], size: 0.3, speed: 8, gravity: -12, shape: 'box', emissive: true, life: 1.1, bounce: 0.3 });
+                g.setFx({ age: 0, dur: 1.45, onTick(u) { g.sceneObjs.hut.scale.setScalar(0.2 + u * 0.8); }, onDone() { g.sceneObjs.hut.scale.setScalar(1); advanceNext(); } });
+            } else if (sk === 'plant' || sk === 'breed') {
+                g.sceneObjs.melons.forEach((m, i) => { m.visible = true; });
+                sfxMagicCast3D('holy');
+                spawnFloatingDamagePopup('🍉 DƯA HẤU NGỌT!', '#4ade80');
+                vp.spawnBurst(new THREE.Vector3(0, 2.2, 2.8), { count: 38, colors: [0x22c55e, 0xef4444, 0xfef08a], size: 0.28, speed: 7.5, gravity: -9, shape: 'sphere', emissive: true, life: 1.2, bounce: 0.25 });
+                g.setFx({ age: 0, dur: 1.5, onTick(u) { g.sceneObjs.melons.forEach(m => m.scale.set(0.3 + u * 1.0, 0.3 + u * 0.7, 0.3 + u * 0.7)); }, onDone: advanceNext });
+            } else if (sk === 'guard') {
+                g.sceneObjs.boar.visible = true; g.sceneObjs.campfire.visible = true;
+                sfxExplosion3D();
+                spawnFloatingDamagePopup('🔥 ĐUỔI THÚ DỮ!', '#f97316');
+                vp.spawnBurst(new THREE.Vector3(0.5, 1.8, 0.6), { count: 34, colors: [0xf97316, 0xef4444, 0xfef08a], size: 0.3, speed: 8, gravity: -5, shape: 'sphere', emissive: true, life: 1.1, bounce: 0 });
+                g.setFx({ age: 0, dur: 1.6, onTick(u) { g.sceneObjs.boar.position.x = 4.5 + u * 12; heroMesh.rig.position.y = Math.sin(u * Math.PI * 2) * 1.4; }, onDone() { g.sceneObjs.boar.visible = false; advanceNext(); } });
+            } else if (sk === 'trade') {
+                sfxFanfare();
+                spawnFloatingDamagePopup('⛵ ĐỔI VÀNG & LƯƠNG THỰC!', '#facc15');
+                vp.launchFireworks(2, 8.5, 0, 5);
+                g.setFx({ age: 0, dur: 1.8, onTick(u) { g.sceneObjs.ship.position.x = 16.5 - u * 7.2; }, onDone: advanceNext });
+            } else {
+                sfx(680, 0.12);
+                spawnFloatingDamagePopup('🪵 THU THẬP NGUYÊN LIỆU!', '#fde047');
+                vp.spawnBurst(heroMesh.root.position.clone().add(new THREE.Vector3(1.5, 1.5, 0)), { count: 28, colors: [0xfacc15, 0x4ade80, 0x38bdf8], size: 0.26, speed: 7, gravity: -9, shape: 'box', emissive: true, life: 1.0, bounce: 0.25 });
+                g.setFx({ age: 0, dur: 1.3, onTick(u) { heroMesh.rig.position.y = Math.abs(Math.sin(u * Math.PI * 3)) * 1.4; }, onDone: advanceNext });
+            }
+            return;
+        }
+
+        // 4. NỎ THẦN CỔ LOA 3D — 6 PHA HÀNH ĐỘNG (MẬT THƯ / RƯƠNG MẬT MÃ / ĐÈN QUÉT GIÁN ĐIỆP / MƯA TÊN NỎ THẦN!)
+        const sk = stepObj.key;
+        if (sk === 'night' || sk === 'vote' || sk === 'interrogate') {
+            g.sceneObjs.spotlightCone.visible = true;
+            sfxMagicCast3D('lightning');
+            spawnFloatingDamagePopup(sk === 'vote' ? '🕵️ BẮT GIÁN ĐIỆP!' : '🔍 LỘ DẤU VẾT!', '#fef08a');
+            vp.spawnBurst(g.sceneObjs.spy.root.position.clone().add(new THREE.Vector3(0, 1.6, 0)), { count: 36, colors: [0xef4444, 0xfacc15, 0x38bdf8], size: 0.3, speed: 8.5, gravity: -9, shape: 'octa', emissive: true, life: 1.2, bounce: 0.2 });
+            g.setFx({ age: 0, dur: 1.55, onTick(u) { g.sceneObjs.spy.root.rotation.y += 0.28; g.sceneObjs.spotlightCone.scale.x = 0.8 + Math.sin(u * 12) * 0.25; }, onDone() { g.sceneObjs.spotlightCone.visible = false; advanceNext(); } });
+        } else if (sk === 'mychau') {
+            sfxCannonFire(); sfxFanfare(); vp.shake(1.1, 0.45);
+            spawnFloatingDamagePopup('🏹 NỎ THẦN KHAI HỎA!', '#facc15');
+            vp.launchFireworks(0, 9.0, 0, 8);
+            vp.spawnBurst(g.sceneObjs.crossbow.position.clone(), { count: 50, colors: [0xfacc15, 0xfef08a, 0x38bdf8, 0xf472b6], size: 0.35, speed: 12, gravity: -4, shape: 'octa', emissive: true, life: 1.4, bounce: 0 });
+            g.setFx({ age: 0, dur: 1.75, onTick(u) { g.sceneObjs.crossbow.position.y = 2.8 + Math.sin(u * Math.PI) * 3.5; g.sceneObjs.crossbow.rotation.y += 0.25; }, onDone: advanceNext });
+        } else {
+            sfxMagicCast3D('holy');
+            spawnFloatingDamagePopup(sk === 'chest' ? '🔐 MỞ RƯƠNG NỎ THẦN!' : '📜 GIẢI MẬT THƯ!', '#38bdf8');
+            vp.spawnBurst(g.sceneObjs.chest.position.clone().add(new THREE.Vector3(0, 1.2, 0)), { count: 34, colors: [0xfacc15, 0x38bdf8, 0xa855f7], size: 0.28, speed: 8, gravity: -8, shape: 'octa', emissive: true, life: 1.15, bounce: 0.25 });
+            g.setFx({ age: 0, dur: 1.4, onTick(u) { g.sceneObjs.chest.scale.setScalar(1 + Math.sin(u * Math.PI) * 0.35); heroMesh.rig.position.y = Math.sin(u * Math.PI) * 1.8; }, onDone() { g.sceneObjs.chest.scale.setScalar(1); advanceNext(); } });
         }
     }
 
