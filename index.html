@@ -620,6 +620,76 @@
             0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
             40% { transform: translateY(-5px); opacity: 1; }
         }
+
+        /* ==================== BỘ 4 GAME CỔ TÍCH VIỆT NAM — CỔNG TIẾNG ANH & SƠN TINH THỦY TINH ==================== */
+        .sttt-arena-shell {
+            background: linear-gradient(180deg, #1e1b4b 0%, #312e81 45%, #1e293b 100%);
+            border: 4px solid #f59e0b;
+            border-radius: 24px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.35);
+        }
+        .sttt-skill-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            width: 100%;
+            padding: 5px 7px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 900;
+            text-align: left;
+            border: 2px solid rgba(255,255,255,0.22);
+            transition: transform 0.1s, border-color 0.15s, box-shadow 0.15s;
+            cursor: pointer;
+        }
+        .sttt-skill-btn:hover { transform: scale(1.03); border-color: #fde047; }
+        .sttt-skill-btn.selected {
+            border-color: #fde047 !important;
+            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.7), 0 4px 12px rgba(0,0,0,0.35);
+            transform: scale(1.04);
+        }
+        .sttt-dmg-float {
+            position: absolute;
+            left: 50%;
+            top: 38%;
+            transform: translate(-50%, -50%);
+            z-index: 25;
+            font-size: 42px;
+            font-weight: 900;
+            color: #fef08a;
+            text-shadow: 0 4px 0 #991b1b, 0 0 18px rgba(245, 158, 11, 0.95);
+            pointer-events: none;
+            animation: stttDmgPop 1.3s ease-out forwards;
+        }
+        @keyframes stttDmgPop {
+            0% { transform: translate(-50%, -10%) scale(0.4); opacity: 0; }
+            25% { transform: translate(-50%, -55%) scale(1.25); opacity: 1; }
+            75% { transform: translate(-50%, -85%) scale(1.0); opacity: 1; }
+            100% { transform: translate(-50%, -120%) scale(0.9); opacity: 0; }
+        }
+        .reorder-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 7px 12px;
+            border-radius: 14px;
+            font-weight: 900;
+            font-size: 13px;
+            border: 2px solid #818cf8;
+            background: #eef2ff;
+            color: #312e81;
+            box-shadow: 0 3px 0 #6366f1;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.08s;
+        }
+        .reorder-chip:active { transform: translateY(2px); box-shadow: none; }
+        .reorder-chip.used { opacity: 0.35; pointer-events: none; }
+        .story-line-active {
+            background: linear-gradient(90deg, #fef9c3 0%, #fde68a 100%) !important;
+            border-color: #f59e0b !important;
+            transform: scale(1.01);
+        }
     </style>
 </head>
 <body class="px-2.5 pt-2 md:px-6 md:pt-4 flex flex-col items-center">
@@ -820,6 +890,40 @@
                     </div>
                     <span class="px-2.5 py-1 bg-white text-cyan-800 font-black text-[11px] rounded-xl shadow shrink-0">ONLINE ➡️</span>
                 </button>
+            </div>
+
+
+            <!-- Bộ 4 Game Cổ Tích Việt Nam — Cổng Tiếng Anh (1–5 Người / Online / Sổ Từ Quên) -->
+            <div class="bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 p-3.5 md:p-4 rounded-3xl shadow-md border-4 border-amber-300 space-y-2.5">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <div class="text-sm md:text-base font-black text-amber-950">🏮 BỘ 4 GAME CỔ TÍCH VIỆT NAM — CỔNG TIẾNG ANH 3D (1–5 NGƯỜI • ONLINE)</div>
+                        <div class="text-[11px] font-bold text-amber-800">5 dạng câu hỏi xoay vòng theo đúng lứa tuổi • Sai có gợi ý & lưu Sổ Từ Quên • Kết ván nghe Kể Truyện Song Ngữ!</div>
+                    </div>
+                    <button type="button" onclick="open3DGameFromHome('folk_review')" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-black shadow btn-bounce shrink-0">📓 Sổ Từ Quên & Ôn Bài</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                    <button type="button" onclick="open3DGameFromHome('folk_sontinh')" class="p-3 rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-600 to-blue-700 text-white shadow-lg border-2 border-yellow-300 text-left btn-bounce">
+                        <div class="flex items-center justify-between"><span class="text-2xl">⛰️🌊🐯</span><span class="px-1.5 py-0.5 bg-yellow-300 text-emerald-950 rounded-lg text-[10px] font-black">HOT 3D</span></div>
+                        <div class="font-black text-xs md:text-sm mt-1">Sơn Tinh ⚔️ Thủy Tinh</div>
+                        <div class="text-[10.5px] font-bold text-emerald-100 leading-snug mt-0.5">8 chiêu Hổ Thần / Hải Triều 3D • Dựng đê, dời núi, gọi sóng!</div>
+                    </button>
+                    <button type="button" onclick="open3DGameFromHome('folk_thachsanh')" class="p-3 rounded-2xl bg-gradient-to-br from-orange-600 via-amber-600 to-red-600 text-white shadow-lg border-2 border-amber-200 text-left btn-bounce">
+                        <div class="flex items-center justify-between"><span class="text-2xl">🪕🪓🦅</span><span class="px-1.5 py-0.5 bg-white text-orange-800 rounded-lg text-[10px] font-black">1–5 BẠN</span></div>
+                        <div class="font-black text-xs md:text-sm mt-1">Thạch Sanh – Đàn Thần</div>
+                        <div class="text-[10.5px] font-bold text-amber-100 leading-snug mt-0.5">Chém Chằn Tinh • Gảy đàn • Bắn Đại Bàng • Vạch mặt Lý Thông!</div>
+                    </button>
+                    <button type="button" onclick="open3DGameFromHome('folk_antiem')" class="p-3 rounded-2xl bg-gradient-to-br from-lime-600 via-green-600 to-emerald-700 text-white shadow-lg border-2 border-lime-200 text-left btn-bounce">
+                        <div class="flex items-center justify-between"><span class="text-2xl">🍉🏝️⛵</span><span class="px-1.5 py-0.5 bg-white text-green-800 rounded-lg text-[10px] font-black">SINH TỒN</span></div>
+                        <div class="font-black text-xs md:text-sm mt-1">Mai An Tiêm – Đảo Dưa</div>
+                        <div class="text-[10.5px] font-bold text-lime-100 leading-snug mt-0.5">Dựng nhà • Trồng & lai dưa hấu • Đấu giá thương thuyền!</div>
+                    </button>
+                    <button type="button" onclick="open3DGameFromHome('folk_coloa')" class="p-3 rounded-2xl bg-gradient-to-br from-indigo-700 via-purple-700 to-slate-900 text-white shadow-lg border-2 border-purple-300 text-left btn-bounce">
+                        <div class="flex items-center justify-between"><span class="text-2xl">🏹🏰🕵️</span><span class="px-1.5 py-0.5 bg-yellow-300 text-purple-950 rounded-lg text-[10px] font-black">TRINH THÁM</span></div>
+                        <div class="font-black text-xs md:text-sm mt-1">Nỏ Thần – Bóng Ma Cổ Loa</div>
+                        <div class="text-[10.5px] font-bold text-purple-100 leading-snug mt-0.5">Giải mật thư • Hỏi cung • Bỏ phiếu tìm gián điệp & Mỵ Châu!</div>
+                    </button>
+                </div>
             </div>
 
             <!-- Thẻ nổi bật Luyện Hội Thoại AI 100 Tình Huống -->
@@ -1178,6 +1282,33 @@
                         <span class="px-2 py-0.5 bg-yellow-300 text-cyan-950 font-black text-[10px] rounded-xl shrink-0">ONLINE</span>
                     </button>
                 </div>
+
+                <!-- Bộ 4 Game Cổ Tích Việt Nam — Cổng Tiếng Anh 3D -->
+                <div class="mb-3 p-3 rounded-2xl bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border-2 border-amber-300 space-y-2">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <span class="font-black text-amber-950 text-xs md:text-sm">🏮 Bộ 4 Game Cổ Tích Việt Nam — Cổng Tiếng Anh (1–5 Người • Online • 3 Cấp Độ Tuổi)</span>
+                        <button type="button" onclick="openForgottenWordsReview()" class="px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-[11px] font-black btn-bounce">📓 Sổ Từ Quên & Ôn Bài</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                        <button type="button" onclick="startFolkloreGame('sontinh')" class="p-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-blue-700 text-white shadow border-2 border-yellow-300 text-left btn-bounce">
+                            <div class="font-black text-xs">⛰️🌊 Sơn Tinh ⚔️ Thủy Tinh 3D</div>
+                            <div class="text-[10px] font-bold text-emerald-100">Hổ Thần Giáng Thế • Hải Triều • 8 chiêu mỗi phe!</div>
+                        </button>
+                        <button type="button" onclick="startFolkloreGame('thachsanh')" class="p-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-red-600 text-white shadow border-2 border-amber-200 text-left btn-bounce">
+                            <div class="font-black text-xs">🪕🪓 Thạch Sanh – Đàn Thần 3D</div>
+                            <div class="text-[10px] font-bold text-amber-100">Chằn Tinh • Đàn Thần • Đại Bàng • Lý Thông!</div>
+                        </button>
+                        <button type="button" onclick="startFolkloreGame('antiem')" class="p-2.5 rounded-xl bg-gradient-to-r from-lime-600 to-emerald-700 text-white shadow border-2 border-lime-200 text-left btn-bounce">
+                            <div class="font-black text-xs">🍉🏝️ Mai An Tiêm – Đảo Dưa 3D</div>
+                            <div class="text-[10px] font-bold text-lime-100">Dựng nhà • Trồng dưa • Chợ thương thuyền!</div>
+                        </button>
+                        <button type="button" onclick="startFolkloreGame('coloa')" class="p-2.5 rounded-xl bg-gradient-to-r from-indigo-700 to-purple-800 text-white shadow border-2 border-purple-300 text-left btn-bounce">
+                            <div class="font-black text-xs">🏹🕵️ Nỏ Thần – Cổ Loa 3D</div>
+                            <div class="text-[10px] font-bold text-purple-100">Mật thư • Rương mật mã • Tìm gián điệp!</div>
+                        </button>
+                    </div>
+                </div>
+
                 <div id="gameMenu" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-4"></div>
                 <div id="gameArea" class="bg-white rounded-3xl p-4 text-sm font-bold text-slate-700 min-h-[220px] border-2 border-sky-200 shadow-inner">
                     <div class="text-center py-8 text-sky-600">
@@ -7952,6 +8083,11 @@
             else if (kind === 'shark3d') startSharkEscape3D();
             else if (kind === 'race3d') startTurboRacing3D();
             else if (kind === 'apoc3d') startApocalypse3D();
+            else if (kind === 'folk_sontinh') startFolkloreGame('sontinh');
+            else if (kind === 'folk_thachsanh') startFolkloreGame('thachsanh');
+            else if (kind === 'folk_antiem') startFolkloreGame('antiem');
+            else if (kind === 'folk_coloa') startFolkloreGame('coloa');
+            else if (kind === 'folk_review') openForgottenWordsReview();
             $('cardGameSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 60);
     }
@@ -15016,6 +15152,1550 @@
                     <button type="button" onclick="apoc3D?.vp?.launchFireworks(0, 9.5, 0, 8)" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-500 text-red-950 font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🎆 Bắn Thêm Pháo Hoa!</button>
                     <button type="button" onclick="launchApocalypse3DMatch()" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🔥 Chơi Lại 6 Chặng!</button>
                     <button type="button" onclick="startApocalypse3D()" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-xs md:text-sm rounded-xl btn-bounce">⚙️ Đổi đội / Online</button>
+                </div>
+            </div>
+        `;
+    }
+
+
+
+    // =================================================================================================
+    //  BỘ 4 GAME CỔ TÍCH VIỆT NAM — CƠ CHẾ "CỔNG TIẾNG ANH" 3D (1–5 NGƯỜI • ONLINE • SỔ TỪ QUÊN • SONG NGỮ)
+    //  1. Thạch Sanh – Đàn Thần Diệt Yêu
+    //  2. Sơn Tinh ⚔️ Thủy Tinh: Mùa Nước Dâng (Giao diện 2 cột 8 kỹ năng + Hổ Thần Giáng Thế & Hải Triều 3D!)
+    //  3. Mai An Tiêm – Đảo Dưa Hấu
+    //  4. Nỏ Thần – Bóng Ma Cổ Loa
+    // =================================================================================================
+
+    const FOLK_LEVEL_META = {
+        auto: { id: 'auto', label: '🎯 Tự động theo tuổi từng người', desc: 'Tự khớp trình độ 4–10t (L1), 11–13t (L2), 14+t (L3)' },
+        1: { id: 1, label: '🌱 Level 1 (Tiểu học • 4–10t)', desc: 'Từ vựng cốt lõi, tranh ảnh, câu ngắn dễ nhớ' },
+        2: { id: 2, label: '🐣 Level 2 (Lớp 6–7 • 11–13t)', desc: 'Câu đơn, chia thì quá khứ, hội thoại, số nhiều' },
+        3: { id: 3, label: '🚀 Level 3 (Lớp 8–9+ • 14+t)', desc: 'Câu phức, đọc hiểu suy luận, giải mật thư nâng cao' }
+    };
+
+    function getFolkLevelForAge(age) {
+        const a = parseInt(age, 10) || 9;
+        if (a <= 10) return 1;
+        if (a <= 13) return 2;
+        return 3;
+    }
+
+    // Kỹ năng 2 phe cho Sơn Tinh ⚔️ Thủy Tinh (lấy cảm hứng trực tiếp từ 2 bảng chiêu thức kinh điển!)
+    const STTT_SON_SKILLS = [
+        { id: 'thach_chuong', icon: '🪨', name: 'Thạch Chưởng', dmg: 320, shield: 0, bg: 'linear-gradient(135deg,#15803d,#166534)', stepTag: 'dike' },
+        { id: 'dia_chan', icon: '🌋', name: 'Địa Chấn', dmg: 380, shield: 0, bg: 'linear-gradient(135deg,#b45309,#92400e)', stepTag: 'mountain' },
+        { id: 'moc_tran', icon: '🌲', name: 'Mộc Trận', dmg: 260, shield: 180, bg: 'linear-gradient(135deg,#16a34a,#15803d)', stepTag: 'forest' },
+        { id: 'phong_moc_vu', icon: '🍃', name: 'Phong Mộc Vũ', dmg: 340, shield: 120, bg: 'linear-gradient(135deg,#059669,#047857)', stepTag: 'forest' },
+        { id: 'dung_nui', icon: '⛰️', name: 'Dựng Núi', dmg: 280, shield: 300, bg: 'linear-gradient(135deg,#4d7c0f,#3f6212)', stepTag: 'mountain' },
+        { id: 'luy_da', icon: '🧱', name: 'Lũy Đá', dmg: 220, shield: 380, bg: 'linear-gradient(135deg,#57534e,#44403c)', stepTag: 'dike' },
+        { id: 'ho_than', icon: '🐯', name: 'Hổ Thần Giáng Thế', dmg: 600, shield: 150, vip: true, bg: 'linear-gradient(135deg,#d97706,#15803d)', stepTag: 'summon' },
+        { id: 'thanh_son', icon: '👑', name: 'Thánh Sơn Giáng', dmg: 650, shield: 200, vip: true, bg: 'linear-gradient(135deg,#ca8a04,#b45309)', stepTag: 'report' }
+    ];
+
+    const STTT_THUY_SKILLS = [
+        { id: 'thuy_chuong', icon: '💧', name: 'Thủy Chưởng', dmg: 320, shield: 0, bg: 'linear-gradient(135deg,#0284c7,#0369a1)', stepTag: 'wave' },
+        { id: 'bang_phong', icon: '❄️', name: 'Băng Phong', dmg: 360, shield: 100, bg: 'linear-gradient(135deg,#06b6d4,#0e7490)', stepTag: 'wave' },
+        { id: 'vuc_thuy', icon: '🌀', name: 'Vực Thủy Uyên', dmg: 410, shield: 0, bg: 'linear-gradient(135deg,#1d4ed8,#1e3a8a)', stepTag: 'summon' },
+        { id: 'mua_bao', icon: '⛈️', name: 'Mưa Bão', dmg: 350, shield: 80, bg: 'linear-gradient(135deg,#4f46e5,#3730a3)', stepTag: 'wave' },
+        { id: 'hai_trieu', icon: '🌊', name: 'Hải Triều', dmg: 480, shield: 0, bg: 'linear-gradient(135deg,#0369a1,#1e40af)', stepTag: 'wave' },
+        { id: 'thuy_giap', icon: '🛡️', name: 'Thủy Giáp', dmg: 200, shield: 420, bg: 'linear-gradient(135deg,#0e7490,#155e75)', stepTag: 'dike' },
+        { id: 'thuy_long_quyen', icon: '🐉', name: 'Thủy Long Quyền', dmg: 560, shield: 120, vip: true, bg: 'linear-gradient(135deg,#2563eb,#7c3aed)', stepTag: 'summon' },
+        { id: 'trieu_thuy_long', icon: '👑', name: 'Triệu Thủy Long', dmg: 640, shield: 180, vip: true, bg: 'linear-gradient(135deg,#eab308,#1d4ed8)', stepTag: 'report' }
+    ];
+
+    const FOLKLORE_GAMES = {
+        thachsanh: {
+            id: 'thachsanh', icon: '🪕', title: 'Thạch Sanh – Đàn Thần Diệt Yêu',
+            themeBg: 'from-orange-950 via-amber-900 to-red-950', border: '#f59e0b',
+            roles: ['🪓 Thạch Sanh (Điền từ)', '🪕 Nhạc Sĩ (Nghe)', '🏹 Thợ Săn (Sắp xếp)', '🕵️ Thám Tử (Đọc hiểu)', '🍲 Đầu Bếp (Từ vựng)'],
+            steps: [
+                { key: 'cave', icon: '🕳️', title: 'Vào hang Chằn Tinh', qType: 'vocab', action: 'Đọc biển cảnh báo & mở cửa hang tối!' },
+                { key: 'lute', icon: '🪕', title: 'Gảy Đàn Thần ru ngủ', qType: 'listen', action: 'Gảy đàn phát sóng nhạc vàng ru quái vật!' },
+                { key: 'axe', icon: '🪓', title: 'Đánh trúng Chằn Tinh', qType: 'fill', action: 'Vung Rìu Thần bổ sấm sét vào Chằn Tinh!' },
+                { key: 'eagle', icon: '🦅', title: 'Bắn Đại Bàng Khổng Lồ', qType: 'reorder', action: 'Giương cung vàng bắn rụng Đại Bàng cứu Công Chúa!' },
+                { key: 'pot', icon: '🍲', title: 'Nấu Niêu Cơm Thần hồi sức', qType: 'vocab', action: 'Nấu niêu cơm đầy ắp hồi phục năng lượng!' },
+                { key: 'lythong', icon: '⚖️', title: 'Vạch mặt Lý Thông gian dối', qType: 'reading', action: 'Đọc 3 lời khai & chỉ mặt kẻ nói dối trước Nhà Vua!' }
+            ],
+            bilingualStory: [
+                ["Once upon a time, a brave and kind boy named Thach Sanh lived under a banyan tree.", "Ngày xửa ngày xưa, có một chàng trai dũng cảm và tốt bụng tên là Thạch Sanh sống dưới gốc đa."],
+                ["He saw a danger sign at the dark cave, yet he entered bravely to protect the villagers.", "Chàng thấy biển báo nguy hiểm ở hang tối nhưng vẫn dũng cảm bước vào để bảo vệ dân làng."],
+                ["Thach Sanh swung his magic axe and defeated the fierce monster python.", "Thạch Sanh vung chiếc rìu thần và đánh bại con Chằn Tinh hung dữ."],
+                ["Later, he shot an arrow at the giant eagle flying over the mountain to rescue the princess.", "Sau đó, chàng bắn mũi tên vào con Đại Bàng khổng lồ bay qua núi để giải cứu công chúa."],
+                ["His magic lute played sweet music that made the princess speak and revealed Ly Thong's lies.", "Tiếng đàn thần êm ái giúp công chúa cất tiếng nói và vạch trần lời nói dối của Lý Thông."],
+                ["Finally, Thach Sanh shared his magic rice pot with everyone and became a wise king.", "Cuối cùng, Thạch Sanh chia sẻ niêu cơm thần cho mọi người và trở thành vị vua anh minh."]
+            ]
+        },
+        sontinh: {
+            id: 'sontinh', icon: '⛰️🌊', title: 'Sơn Tinh ⚔️ Thủy Tinh: Mùa Nước Dâng',
+            themeBg: 'from-emerald-950 via-teal-900 to-blue-950', border: '#22c55e',
+            roles: ['⛰️ Sơn Tinh (Dựng Đê & Núi)', '🌊 Thủy Tinh (Hải Triều)', '🌲 Đội Trồng Rừng', '🐯 Triệu Hồi Hổ Thần', '🐉 Triệu Hồi Thủy Quái'],
+            steps: [
+                { key: 'dike', icon: '🧱', title: 'Dựng Đê Lũy Đá', qType: 'vocab', action: 'Xây khối đê chắn nước lũ!' },
+                { key: 'forest', icon: '🌲', title: 'Trồng Rừng Mộc Trận', qType: 'fill', action: 'Trồng rừng giữ đất chống sạt lở!' },
+                { key: 'mountain', icon: '⛰️', title: 'Dời Núi Tản Viên', qType: 'reorder', action: 'Nâng ngọn núi cao hơn dòng lũ!' },
+                { key: 'summon', icon: '🐯🐉', title: 'Hổ Thần vs Thủy Quái', qType: 'fill', action: 'Triệu hồi Linh Thú 3D tung đòn cực đại!' },
+                { key: 'wave', icon: '🌊', title: 'Hải Triều & Phương Hướng', qType: 'listen', action: 'Nghe hướng gió bão & điều khiển đại sóng!' },
+                { key: 'report', icon: '📜', title: 'Báo Cáo Cuối Năm', qType: 'reading', action: 'Đọc báo cáo thống kê ngôi làng được bảo vệ!' }
+            ],
+            bilingualStory: [
+                ["Long ago, King Hung wanted to choose a brave husband for Princess My Nuong.", "Ngày xưa, Vua Hùng muốn kén một người chồng tài giỏi cho công chúa Mỵ Nương."],
+                ["Two mighty gods arrived: Son Tinh, the Mountain God, and Thuy Tinh, the Water God.", "Hai vị thần hùng mạnh đến cầu hôn: Sơn Tinh là thần Núi, còn Thủy Tinh là thần Nước."],
+                ["Son Tinh brought the wedding gifts early and married the princess at sunrise.", "Sơn Tinh mang sính lễ đến sớm và rước công chúa về núi khi bình minh lên."],
+                ["Angry Thuy Tinh summoned heavy rain, dark storms, and giant waves to flood the land.", "Thủy Tinh tức giận gọi mưa to, bão lớn và những con sóng khổng lồ nhấn chìm đất liền."],
+                ["Son Tinh built strong dams, planted thick forests, and raised the mountain higher every hour.", "Sơn Tinh đắp đê vững chắc, trồng rừng rậm rạp và nâng núi cao thêm từng giờ."],
+                ["At last, the water receded and the peaceful villages were safely protected.", "Cuối cùng nước lũ rút đi và những ngôi làng yên bình được bảo vệ an toàn."]
+            ]
+        },
+        antiem: {
+            id: 'antiem', icon: '🍉', title: 'Mai An Tiêm – Đảo Dưa Hấu',
+            themeBg: 'from-lime-950 via-emerald-900 to-teal-950', border: '#84cc16',
+            roles: ['🍉 Mai An Tiêm (Trồng Dưa)', '🏡 Thợ Dựng Nhà', '🥥 Người Nhặt Đồ', '🏹 Bảo Vệ Đảo', '⛵ Thương Gia Mua Bán'],
+            steps: [
+                { key: 'gather', icon: '🪵', title: 'Nhặt đồ trên đảo hoang', qType: 'vocab', action: 'Thu thập gỗ, đá, nước ngọt và hạt giống!' },
+                { key: 'house', icon: '🏡', title: 'Đọc công thức dựng nhà', qType: 'reading', action: 'Đọc đúng số lượng gỗ & dây thừng để dựng mái nhà!' },
+                { key: 'plant', icon: '🌱', title: 'Trồng hạt theo thời tiết', qType: 'fill', action: 'Gieo hạt dưa dưới ánh nắng rực rỡ!' },
+                { key: 'breed', icon: '🍉', title: 'Lai tạo giống dưa ngọt', qType: 'reorder', action: 'Chăm sóc vườn dưa hấu vỏ xanh ruột đỏ mọng!' },
+                { key: 'guard', icon: '🐗', title: 'Phòng thú dữ trên đảo', qType: 'listen', action: 'Nghe cảnh báo nguy hiểm & né đòn kịp lúc!' },
+                { key: 'trade', icon: '⛵', title: 'Buôn bán với thương thuyền', qType: 'reading', action: 'Giao tiếp mặc cả bán dưa hấu giá cao!' }
+            ],
+            bilingualStory: [
+                ["Mai An Tiem and his family were sent to live on a quiet, empty island.", "Mai An Tiêm và gia đình bị đưa ra sống trên một hòn đảo hoang vắng."],
+                ["Instead of giving up, they collected wood, stones, and ropes to build a sturdy house.", "Thay vì bỏ cuộc, họ nhặt gỗ, đá và dây thừng để dựng một ngôi nhà vững chắc."],
+                ["One sunny day, a wild bird dropped strange black seeds onto the warm sand.", "Một ngày nắng đẹp, một chú chim rừng thả xuống bãi cát ấm những hạt đen kỳ lạ."],
+                ["An Tiem planted the seeds carefully and grew big, sweet red watermelons.", "An Tiêm chăm chỉ gieo hạt và trồng được những quả dưa hấu ruột đỏ to và ngọt lịm."],
+                ["He carved his name on the melons and floated them across the sea to passing ships.", "Chàng khắc tên mình lên vỏ dưa rồi thả trôi theo sóng biển tới những con tàu đi qua."],
+                ["Merchants loved the delicious fruit, traded food with him, and the king welcomed him home.", "Thương lái mê mẩn thứ quả ngon ngọt, đổi lương thực cho chàng và nhà vua đón chàng trở về."]
+            ]
+        },
+        coloa: {
+            id: 'coloa', icon: '🏹', title: 'Nỏ Thần – Bóng Ma Cổ Loa',
+            themeBg: 'from-indigo-950 via-purple-950 to-slate-950', border: '#a855f7',
+            roles: ['👑 An Dương Vương', '👸 Mỵ Châu', '🐢 Sứ Giả Kim Quy', '🕵️ Thám Tử Cổ Loa', '🛡️ Tướng Quân Canh Thành'],
+            steps: [
+                { key: 'council', icon: '📜', title: 'Họp Ban Ngày – Đọc Mật Thư', qType: 'reading', action: 'Đọc mật thư tiếng Anh nắm manh mối bí mật!' },
+                { key: 'chest', icon: '🔐', title: 'Cất giữ bí mật – Mở Rương', qType: 'vocab', action: 'Giải mật mã từ vựng khóa rương Nỏ Thần!' },
+                { key: 'night', icon: '🌙', title: 'Đêm Khuya – Lùng Bắt Gián Điệp', qType: 'fill', action: 'Trả lời câu khó trong đêm tối lần ra dấu vết!' },
+                { key: 'interrogate', icon: '❓', title: 'Hỏi Cung Nghi Phạm', qType: 'reorder', action: 'Đặt câu hỏi điều tra chuẩn xác!' },
+                { key: 'vote', icon: '🗳️', title: 'Bỏ Phiếu Tìm Lời Mâu Thuẫn', qType: 'reading', action: 'Phát hiện lời khai giả trong 3 nhân chứng!' },
+                { key: 'mychau', icon: '👸', title: 'Kết Chương – Lựa Chọn Mỵ Châu', qType: 'listen', action: 'Nghe & chọn câu thoại đúng ngữ cảnh bảo vệ Cổ Loa!' }
+            ],
+            bilingualStory: [
+                ["King An Duong Vuong built the mighty spiral citadel of Co Loa.", "Vua An Dương Vương xây dựng tòa thành Cổ Loa hình xoáy ốc kiên cố."],
+                ["The Golden Turtle gave the king a sacred claw to craft a magic crossbow.", "Thần Kim Quy trao cho nhà vua chiếc móng linh thiêng để chế tạo Nỏ Thần."],
+                ["A secret spy entered the palace at night to steal the secret of the crossbow.", "Một gián điệp bí mật lẻn vào cung ban đêm để đánh cắp bí mật của Nỏ Thần."],
+                ["Clever guards read secret letters, checked clues, and asked sharp questions.", "Các chiến binh thông minh đọc mật thư, kiểm tra manh mối và đặt câu hỏi sắc bén."],
+                ["They found the lying witness during the royal vote and caught the spy in time.", "Họ phát hiện lời khai mâu thuẫn trong phiên bỏ phiếu và bắt gọn gián điệp kịp lúc."],
+                ["Thanks to wisdom and teamwork, Princess My Chau and Co Loa remained safe forever.", "Nhờ trí tuệ và tinh thần đoàn kết, công chúa Mỵ Châu và thành Cổ Loa mãi mãi bình an."]
+            ]
+        }
+    };
+
+    // ==================== NGÂN HÀNG CÂU HỎI CỔ TÍCH ĐA CẤP ĐỘ (LEVEL 1 / 2 / 3) + 5 DẠNG ====================
+    const FOLK_STATIC_BANK = {
+        thachsanh: [
+            // VOCAB
+            { lv: 1, step: 'cave', type: 'vocab', q: 'Biển báo trước hang Chằn Tinh ghi: "Danger! Do not enter." — "Danger" nghĩa là gì?', opts: ['Nguy hiểm', 'An toàn', 'Món quà', 'Vườn hoa'], ans: 0, hint: 'Hang Chằn Tinh rất đáng sợ, không nên tự ý bước vào!', exp: '"Danger! Do not enter." = Nguy hiểm! Cấm vào.' },
+            { lv: 2, step: 'cave', type: 'vocab', q: 'Which word means "mạnh mẽ" (dùng tả sức mạnh Thạch Sanh)?', opts: ['strong', 'weak', 'slow', 'sleepy'], ans: 0, hint: 'Trái nghĩa với "weak" (yếu ớt).', exp: '"Strong" = mạnh mẽ.' },
+            { lv: 3, step: 'cave', type: 'vocab', q: 'The sign warns: "Proceed with extreme caution." What does "caution" mean?', opts: ['Sự cẩn trọng', 'Sự vội vàng', 'Niềm vui', 'Giấc ngủ'], ans: 0, hint: 'Trước khi vào hang quái vật, bạn phải hết sức thận trọng.', exp: '"Extreme caution" = hết sức cẩn trọng.' },
+            { lv: 1, step: 'pot', type: 'vocab', q: '🍲 Trong niêu cơm thần có món "rice". "Rice" là gì?', opts: ['Cơm / Gạo', 'Nước cam', 'Bánh quy', 'Quả táo'], ans: 0, hint: 'Món ăn trắng dẻo quen thuộc mỗi bữa của người Việt!', exp: '"Rice" = cơm, gạo.' },
+            { lv: 1, step: 'pot', type: 'vocab', q: '🍲 Chọn từ tiếng Anh đúng cho món "súp / canh nóng":', opts: ['soup', 'soap', 'shoe', 'snow'], ans: 0, hint: 'Chữ cái cuối là "p", khác với "soap" (xà phòng).', exp: '"Soup" = canh, súp.' },
+            { lv: 2, step: 'pot', type: 'vocab', q: '🍲 Which food word means "cá nướng thơm ngon"?', opts: ['grilled fish', 'cold stone', 'broken bow', 'wooden axe'], ans: 0, hint: 'Chứa từ "fish" (cá).', exp: '"Grilled fish" = cá nướng.' },
+            { lv: 3, step: 'pot', type: 'vocab', q: '🍲 The magic rice pot never runs empty; it provides an "endless" meal. "Endless" means:', opts: ['Vô tận, ăn mãi không hết', 'Hết sạch ngay lập tức', 'Rất đắng', 'Không thể ăn được'], ans: 0, hint: 'Gốc từ "end" (kết thúc) + "-less" (không có).', exp: '"Endless" = vô tận, không bao giờ cạn.' },
+            // LISTEN
+            { lv: 1, step: 'lute', type: 'listen', audio: 'Close your eyes and go to sleep now.', q: '🎧 Nghe tiếng Đàn Thần hát ru và chọn từ còn thiếu: "Close your eyes and go to ___ now."', opts: ['sleep', 'run', 'jump', 'cry'], ans: 0, hint: 'Đàn thần đang ru Chằn Tinh ngủ say!', exp: 'Câu hát ru: "Close your eyes and go to sleep now."' },
+            { lv: 2, step: 'lute', type: 'listen', audio: 'The soft music makes the angry monster calm and peaceful.', q: '🎧 Nghe câu đàn thần và chọn từ diễn tả cảm giác yên bình:', opts: ['peaceful', 'noisy', 'greedy', 'hungry'], ans: 0, hint: 'Bắt đầu bằng "peace..." (hòa bình, yên bình).', exp: '"Calm and peaceful" = bình tĩnh và yên bình.' },
+            { lv: 3, step: 'lute', type: 'listen', audio: 'Every gentle melody reminded the princess of her brave rescuer.', q: '🎧 Nghe câu và chọn người mà giai điệu gợi nhớ cho Công Chúa:', opts: ['her brave rescuer', 'a greedy merchant', 'a wild tiger', 'an old fisherman'], ans: 0, hint: 'Người đã dũng cảm cứu công chúa ("rescuer").', exp: 'Nghe rõ cụm "her brave rescuer" (người giải cứu dũng cảm của nàng).' },
+            // FILL
+            { lv: 1, step: 'axe', type: 'fill', q: 'Điền động từ đúng (quá khứ): "Thach Sanh ___ his magic axe. (swing -> swung / swinging)"', opts: ['swung', 'swinging', 'swings to', 'swang'], ans: 0, hint: 'Quá khứ bất quy tắc của "swing" (vung rìu) là "swung".', exp: 'Swing -> Swung (đã vung mạnh chiếc rìu).' },
+            { lv: 2, step: 'axe', type: 'fill', q: 'Điền từ đúng để tung đòn mạnh: "The brave hero ___ the fierce monster yesterday."', opts: ['defeated', 'defeat', 'defeating', 'defeats'], ans: 0, hint: 'Có dấu hiệu quá khứ "yesterday" -> thêm -ed.', exp: '"Defeated" (đã đánh bại) ở thì quá khứ đơn.' },
+            { lv: 3, step: 'axe', type: 'fill', q: 'Điền dạng đúng: "Although the python was huge, Thach Sanh refused ___ down."', opts: ['to back', 'backing', 'backed', 'back'], ans: 0, hint: 'Cấu trúc "refuse + to V" (từ chối làm gì).', exp: '"Refused to back down" = từ chối lùi bước.' },
+            // REORDER
+            { lv: 1, step: 'eagle', type: 'reorder', q: '🏹 Sắp xếp câu để bắn trúng Đại Bàng:', words: ['The eagle', 'flies', 'over', 'the mountain'], answer: 'The eagle flies over the mountain', hint: 'Bắt đầu bằng chủ ngữ "The eagle" + động từ "flies"...', exp: 'Câu chuẩn: "The eagle flies over the mountain."' },
+            { lv: 2, step: 'eagle', type: 'reorder', q: '🏹 Sắp xếp câu bắn cung cứu Công Chúa:', words: ['He', 'shot', 'a golden arrow', 'at the eagle'], answer: 'He shot a golden arrow at the eagle', hint: 'Chủ ngữ "He" + động từ quá khứ "shot"...', exp: 'Câu chuẩn: "He shot a golden arrow at the eagle."' },
+            { lv: 3, step: 'eagle', type: 'reorder', q: '🏹 Sắp xếp câu hoàn chỉnh:', words: ['Thach Sanh', 'followed', 'the wounded eagle', 'to its secret cave'], answer: 'Thach Sanh followed the wounded eagle to its secret cave', hint: '"Thach Sanh followed..." + đối tượng + địa điểm.', exp: 'Câu chuẩn: "Thach Sanh followed the wounded eagle to its secret cave."' },
+            // READING
+            { lv: 1, step: 'lythong', type: 'reading', passage: 'Thach Sanh says: "I fought the monster in the cave." Ly Thong says: "I killed the monster all alone!" The villagers say: "We saw Ly Thong run away fast."', q: '⚖️ Đọc 3 lời khai trên — Ai là người nói dối (Who lied)?', opts: ['Ly Thong', 'Thach Sanh', 'The villagers', 'The princess'], ans: 0, hint: 'Dân làng thấy Lý Thông chạy mất dép, vậy ai đang khoe khoang giả dối?', exp: 'Lý Thông nói dối vì dân làng thấy hắn bỏ chạy.' },
+            { lv: 2, step: 'lythong', type: 'reading', passage: 'Ly Thong locked the cave entrance with a heavy rock after Thach Sanh rescued the princess. Then Ly Thong told the king that he saved her himself.', q: '⚖️ Why did Ly Thong lock the cave with a heavy rock?', opts: ['To trap Thach Sanh and steal the credit', 'To protect Thach Sanh from rain', 'To hide the magic rice pot', 'To build a new palace'], ans: 0, hint: 'Hắn muốn cướp công cứu công chúa!', exp: 'Lý Thông lấp hang để nhốt Thạch Sanh và cướp công.' },
+            { lv: 3, step: 'lythong', type: 'reading', passage: 'When the princess heard the sound of the magic lute from the prison, she immediately spoke again and explained who truly rescued her from the giant eagle.', q: '⚖️ What caused the princess to speak again?', opts: ['Hearing the sound of Thach Sanh\'s magic lute', 'Receiving gold coins from Ly Thong', 'Eating soup in the royal garden', 'Seeing a rainbow over the mountain'], ans: 0, hint: 'Đọc vế đầu: "When the princess heard..."', exp: 'Nghe tiếng Đàn Thần từ ngục tối khiến công chúa cất tiếng nói lại.' }
+        ],
+        sontinh: [
+            // VOCAB (Dựng đê)
+            { lv: 1, step: 'dike', type: 'vocab', q: '🧱 Từ tiếng Anh nào có nghĩa là "con đê / đập chắn nước"?', opts: ['dam', 'dog', 'cup', 'hat'], ans: 0, hint: 'Từ ngắn 3 chữ cái bắt đầu bằng chữ D!', exp: '"Dam" = đập, đê chắn nước.' },
+            { lv: 1, step: 'dike', type: 'vocab', q: '🌊 Từ nào có nghĩa là "trận lũ lụt"?', opts: ['flood', 'flower', 'floor', 'flute'], ans: 0, hint: 'Nước dâng ngập tràn gọi là "flood"!', exp: '"Flood" = lũ lụt.' },
+            { lv: 2, step: 'dike', type: 'vocab', q: '⛰️ Which word means "ngọn núi cao"?', opts: ['mountain', 'river', 'valley', 'island'], ans: 0, hint: 'Sơn Tinh là thần của ngọn núi!', exp: '"Mountain" = ngọn núi.' },
+            { lv: 3, step: 'dike', type: 'vocab', q: '🧱 To prevent erosion, the villagers reinforced the stone "embankment". "Reinforced" means:', opts: ['Gia cố cho vững chắc hơn', 'Phá bỏ hoàn toàn', 'Bỏ mặc ngập nước', 'Sơn màu hồng'], ans: 0, hint: 'Gốc từ "force" (sức mạnh) -> tăng thêm sức mạnh chống lũ.', exp: '"Reinforced" = được gia cố vững chắc.' },
+            // FILL (Trồng rừng & Triệu hồi)
+            { lv: 1, step: 'forest', type: 'fill', q: '🌲 Điền danh từ số nhiều để trồng rừng: "Son Tinh plants three green ___ (tree)."', opts: ['trees', 'tree', 'treeing', 'a tree'], ans: 0, hint: 'Có số lượng "three" (3 cây) -> thêm "s" vào cuối!', exp: 'Số nhiều của "tree" là "trees".' },
+            { lv: 2, step: 'forest', type: 'fill', q: '🌲 Điền dạng số nhiều bất quy tắc: "Green ___ (leaf) cover the high hills."', opts: ['leaves', 'leafs', 'leaf', 'leaving'], ans: 0, hint: 'Danh từ tận cùng bằng -f đổi thành -ves!', exp: 'Leaf -> Leaves (những chiếc lá).' },
+            { lv: 2, step: 'summon', type: 'fill', q: '🐯🐉 Câu triệu hồi Linh Thú: "The golden tiger ___ loudly and jumps into battle!"', opts: ['roars', 'roar', 'roaring', 'to roar'], ans: 0, hint: 'Chủ ngữ số ít "The golden tiger" -> động từ thêm -s.', exp: '"The golden tiger roars" = Hổ Thần gầm vang.' },
+            { lv: 3, step: 'summon', type: 'fill', q: '🌊🐉 Câu triệu hồi cấp cao: "The higher the floodwaters ___, the taller the mountain grows."', opts: ['rise', 'rose', 'rising', 'rises'], ans: 0, hint: 'Chủ ngữ số nhiều "floodwaters" ở hiện tại đơn -> "rise".', exp: 'Cấu trúc so sánh kép: "The higher the floodwaters rise..."' },
+            // REORDER (Dời núi)
+            { lv: 1, step: 'mountain', type: 'reorder', q: '⛰️ Xếp câu mệnh lệnh dời núi chắn lũ:', words: ['Move', 'the mountain', 'to', 'the north'], answer: 'Move the mountain to the north', hint: 'Câu mệnh lệnh bắt đầu bằng động từ "Move"...', exp: '"Move the mountain to the north." = Dời núi về phía Bắc.' },
+            { lv: 2, step: 'mountain', type: 'reorder', q: '🧱 Xếp câu chỉ huy dựng lũy đá:', words: ['Build', 'a strong', 'stone wall', 'along the river'], answer: 'Build a strong stone wall along the river', hint: 'Động từ mệnh lệnh "Build" đứng đầu câu!', exp: '"Build a strong stone wall along the river."' },
+            { lv: 3, step: 'mountain', type: 'reorder', q: '🐯 Xếp câu triệu hồi Hổ Thần Giáng Thế:', words: ['Summon', 'the golden tiger', 'to protect', 'every village'], answer: 'Summon the golden tiger to protect every village', hint: '"Summon" (triệu hồi) + đối tượng + mục đích "to protect...".', exp: '"Summon the golden tiger to protect every village."' },
+            // LISTEN (Dâng sóng / phương hướng)
+            { lv: 1, step: 'wave', type: 'listen', audio: 'Send the giant wave to the north!', q: '🎧 Nghe lệnh điều khiển sóng và chọn đúng phương hướng:', opts: ['⬆️ North (Phía Bắc)', '⬇️ South (Phía Nam)', '⬅️ Left (Bên Trái)', '➡️ Right (Bên Phải)'], ans: 0, hint: 'Chú ý từ cuối cùng trong câu nghe được!', exp: 'Lệnh nói: "Send the giant wave to the north!" (Phía Bắc).' },
+            { lv: 2, step: 'wave', type: 'listen', audio: 'Turn left quickly and raise the mountain on the right side.', q: '🎧 Nghe hướng dẫn và chọn vị trí cần nâng núi:', opts: ['➡️ On the right side', '⬅️ On the left side', '⬇️ To the south', '🌊 Under the sea'], ans: 0, hint: 'Nghe kỹ cụm "raise the mountain..."', exp: 'Câu nói: "raise the mountain on the right side" (ở bên phải).' },
+            { lv: 3, step: 'wave', type: 'listen', audio: 'Heavy storms are approaching from the south, so reinforce the southern dam immediately.', q: '🎧 Nghe cảnh báo bão và chọn nơi cần gia cố đê ngay lập tức:', opts: ['⬇️ The southern dam (Đê phía Nam)', '⬆️ The northern forest', '➡️ The eastern hill', '⬅️ The western cave'], ans: 0, hint: 'Nghe hướng bão thổi tới ("from the south").', exp: 'Cần gia cố "the southern dam" (con đê phía Nam).' },
+            // READING (Báo cáo cuối năm)
+            { lv: 1, step: 'report', type: 'reading', passage: 'There were five villages near the river. The flood destroyed two villages, but Son Tinh\'s stone wall protected the rest.', q: '📜 Báo cáo cuối năm: How many villages were saved?', opts: ['Three villages (3 làng)', 'Two villages (2 làng)', 'Five villages (5 làng)', 'One village (1 làng)'], ans: 0, hint: 'Có 5 làng, lũ phá 2 làng -> còn lại bao nhiêu làng được cứu?', exp: '5 - 2 = 3 ngôi làng được bảo vệ an toàn!' },
+            { lv: 2, step: 'report', type: 'reading', passage: 'Last autumn, Thuy Tinh raised the river water by ten meters. However, Son Tinh raised Tan Vien Mountain by twelve meters, keeping all farms dry.', q: '📜 Why did all the farms stay dry?', opts: ['Because the mountain rose higher than the water', 'Because it did not rain at all', 'Because the river froze into ice', 'Because villagers moved to an island'], ans: 0, hint: 'So sánh 12 mét núi và 10 mét nước!', exp: 'Núi cao thêm 12m (> 10m nước) nên đồng ruộng khô ráo.' },
+            { lv: 3, step: 'report', type: 'reading', passage: 'Annual Flood Report: After planting 500 bamboo trees and widening three dams, flood damage dropped by eighty percent compared to the previous year.', q: '📜 What caused flood damage to drop by 80%?', opts: ['Planting 500 bamboo trees and widening three dams', 'Closing all mountain roads', 'Stopping all fishing boats', 'Building wooden houses'], ans: 0, hint: 'Đọc mệnh đề sau "After...".', exp: 'Nhờ trồng 500 bụi tre và mở rộng 3 con đê.' }
+        ],
+        antiem: [
+            // VOCAB (Nhặt đồ trên đảo)
+            { lv: 1, step: 'gather', type: 'vocab', q: '🪵 Bạn nhặt được "wood" trên bãi biển. "Wood" là gì?', opts: ['Gỗ', 'Đá cuội', 'Nước biển', 'Cánh buồm'], ans: 0, hint: 'Dùng để dựng nhà gỗ và nhóm lửa!', exp: '"Wood" = gỗ.' },
+            { lv: 1, step: 'gather', type: 'vocab', q: '🍉 Từ tiếng Anh của "quả dưa hấu" là gì?', opts: ['watermelon', 'pineapple', 'strawberry', 'coconut'], ans: 0, hint: 'Ghép từ "water" (nước) + "melon" (dưa)!', exp: '"Watermelon" = quả dưa hấu.' },
+            { lv: 2, step: 'gather', type: 'vocab', q: '🪢 Which object is used to tie wooden logs together when building a hut?', opts: ['rope (dây thừng)', 'sand (cát)', 'smoke (khói)', 'cloud (mây)'], ans: 0, hint: 'Vật dài và bền để buộc chặt các khúc gỗ!', exp: '"Rope" = dây thừng.' },
+            { lv: 3, step: 'gather', type: 'vocab', q: '🌱 Before planting, An Tiem checked the "fertile" soil near the stream. "Fertile" means:', opts: ['Màu mỡ, tốt cho cây trồng', 'Khô cằn sỏi đá', 'Mặn chát nước biển', 'Đóng băng lạnh giá'], ans: 0, hint: 'Đất giúp hạt dưa nảy mầm lớn nhanh!', exp: '"Fertile soil" = đất màu mỡ.' },
+            // READING (Công thức dựng nhà & Buôn bán thương thuyền)
+            { lv: 1, step: 'house', type: 'reading', passage: 'House Recipe: "To build a warm hut on the island, you need five wooden logs and two strong ropes."', q: '🏡 Đọc công thức dựng nhà: Cần bao nhiêu khúc gỗ (logs) và dây thừng (ropes)?', opts: ['5 logs & 2 ropes', '2 logs & 5 ropes', '10 logs & 1 rope', '3 logs & 3 ropes'], ans: 0, hint: '"five" = 5, "two" = 2!', exp: 'Công thức yêu cầu: five logs (5 khúc gỗ) and two ropes (2 dây thừng).' },
+            { lv: 2, step: 'house', type: 'reading', passage: 'Roof Guide: "Cut eight palm leaves for the roof. Use four thick bamboo poles to hold the corners firmly against sea winds."', q: '🏡 Cần bao nhiêu cây tre (bamboo poles) để chống 4 góc nhà?', opts: ['Four (4 cây)', 'Eight (8 cây)', 'Two (2 cây)', 'Twelve (12 cây)'], ans: 0, hint: 'Tìm cụm "bamboo poles" trong đoạn hướng dẫn.', exp: 'Cần "four thick bamboo poles" (4 cột tre chắc chắn).' },
+            { lv: 1, step: 'trade', type: 'reading', passage: 'A merchant ship stops at the island. The captain asks: "How much is this sweet red melon?"', q: '⛵ Đóng vai Mai An Tiêm — Chọn câu trả lời phù hợp nhất:', opts: ['It costs two bags of rice.', 'My house is made of wood.', 'Look out behind you!', 'It is rainy today.'], ans: 0, hint: 'Thương gia đang hỏi giá ("How much...?")!', exp: 'Hỏi giá tiền/trao đổi -> trả lời "It costs two bags of rice."' },
+            { lv: 2, step: 'trade', type: 'reading', passage: 'Merchant: "These watermelons taste amazing! If I buy ten melons, can you give me a fair discount?"', q: '⛵ Chọn câu trả lời khéo léo của người bán:', opts: ['Sure! Buy ten and get one extra melon for free.', 'No, I forgot my umbrella at home.', 'The island has many tall palm trees.', 'Please swim across the ocean.'], ans: 0, hint: 'Khách mua 10 quả hỏi giảm giá -> ưu đãi mua 10 tặng 1!', exp: 'Câu trả lời tự nhiên và đúng ngữ cảnh buôn bán.' },
+            { lv: 3, step: 'trade', type: 'reading', passage: 'Captain: "We have sailed for three weeks and our crew desperately needs fresh fruit. Would you trade twenty melons for salt, cloth, and steel tools?"', q: '⛵ Why does the captain want to trade salt and tools for melons?', opts: ['His crew has been at sea for 3 weeks and needs fresh fruit', 'He wants to build a house on the island', 'His ship is out of wooden logs', 'He wants to catch wild birds'], ans: 0, hint: 'Đọc câu đầu tiên của thuyền trưởng!', exp: 'Thủy thủ đi biển 3 tuần nên rất cần trái cây tươi.' },
+            // FILL (Trồng hạt - thời tiết/thời gian)
+            { lv: 1, step: 'plant', type: 'fill', q: '☀️ Điền từ thời tiết đúng để hạt nảy mầm: "The sun is bright. It is ___ today."', opts: ['sunny', 'snowy', 'dark', 'angry'], ans: 0, hint: 'Có "The sun" (mặt trời) -> trời nắng là "sunny"!', exp: '"Sunny" = có nắng.' },
+            { lv: 2, step: 'plant', type: 'fill', q: '🌱 Điền giới từ thời gian: "An Tiem waters his melon garden every day ___ the morning."', opts: ['in', 'on', 'at', 'under'], ans: 0, hint: 'Trước buổi trong ngày (morning/afternoon/evening) dùng "in"!', exp: '"In the morning" = vào buổi sáng.' },
+            { lv: 3, step: 'plant', type: 'fill', q: '🌧️ Điền liên từ đúng: "___ the soil was sandy, the watermelon vines grew remarkably fast."', opts: ['Although', 'Because of', 'During', 'Despite'], ans: 0, hint: 'Theo sau là cả mệnh đề "the soil was sandy" và mang nghĩa tương phản "Mặc dù".', exp: '"Although" + S + V = Mặc dù.' },
+            // REORDER (Lai tạo hạt giống)
+            { lv: 1, step: 'breed', type: 'reorder', q: '🍉 Sắp xếp câu mô tả quả dưa hấu mới:', words: ['This melon', 'is', 'big', 'and sweet'], answer: 'This melon is big and sweet', hint: 'Bắt đầu bằng "This melon is..."', exp: '"This melon is big and sweet." = Quả dưa này to và ngọt.' },
+            { lv: 2, step: 'breed', type: 'reorder', q: '🍉 Sắp xếp câu hướng dẫn trồng dưa ngon:', words: ['Fresh water', 'helps', 'the green vines', 'grow fast'], answer: 'Fresh water helps the green vines grow fast', hint: 'Chủ ngữ "Fresh water" + động từ "helps"...', exp: '"Fresh water helps the green vines grow fast."' },
+            { lv: 3, step: 'breed', type: 'reorder', q: '🍉 Sắp xếp câu mô tả giống dưa thượng hạng:', words: ['The red fruit', 'tastes', 'refreshing', 'on hot summer days'], answer: 'The red fruit tastes refreshing on hot summer days', hint: '"The red fruit tastes..." + tính từ + thời gian.', exp: '"The red fruit tastes refreshing on hot summer days."' },
+            // LISTEN (Cảnh báo thú dữ)
+            { lv: 1, step: 'guard', type: 'listen', audio: 'Look out! A wild boar is behind you! Climb the tree now!', q: '🎧 Nghe cảnh báo thú dữ và chọn hành động cứu nguy:', opts: ['🌳 Climb the tree (Trèo lên cây)', '😴 Go to sleep (Đi ngủ)', '🍽️ Eat lunch (Ăn trưa)', '📚 Read a book (Đọc sách)'], ans: 0, hint: 'Nghe câu cuối: "Climb the tree now!"', exp: 'Hành động đúng là trèo lên cây tránh lợn rừng!' },
+            { lv: 2, step: 'guard', type: 'listen', audio: 'Stay quiet and light a bright campfire to scare the wild animals away.', q: '🎧 Nghe hướng dẫn và chọn cách đuổi thú dữ:', opts: ['🔥 Light a bright campfire (Đốt lửa trại sáng)', '🌊 Jump into the deep ocean', '🍉 Throw all the melons away', '🎵 Sing a loud song'], ans: 0, hint: 'Nghe cụm "light a bright campfire"!', exp: 'Thắp lửa trại sáng để xua đuổi thú dữ ban đêm.' },
+            { lv: 3, step: 'guard', type: 'listen', audio: 'Never leave food outside the hut overnight, or hungry monkeys will raid the garden.', q: '🎧 Nghe cảnh báo: Chuyện gì xảy ra nếu để thức ăn ngoài nhà qua đêm?', opts: ['🐒 Hungry monkeys will raid the garden', '⛵ Merchant ships will leave early', '🌧️ Heavy rain will flood the beach', '🐦 Birds will bring more seeds'], ans: 0, hint: 'Nghe vế sau chữ "or..."', exp: 'Lũ khỉ đói sẽ kéo vào phá vườn dưa.' }
+        ],
+        coloa: [
+            // READING (Họp ban ngày - mật thư & Bỏ phiếu tìm mâu thuẫn)
+            { lv: 1, step: 'council', type: 'reading', passage: 'Secret Letter: "Guard the West Gate tonight. A stranger wearing a black cloak was seen near the magic crossbow room."', q: '📜 Đọc mật thư: Phải canh gác cổng nào tối nay?', opts: ['West Gate (Cổng Tây)', 'East Gate (Cổng Đông)', 'South River', 'Kitchen Door'], ans: 0, hint: 'Đọc ngay câu đầu của mật thư!', exp: 'Mật thư dặn: "Guard the West Gate tonight."' },
+            { lv: 2, step: 'council', type: 'reading', passage: 'Secret Note: "The golden claw is hidden inside the bronze box behind the throne. Only the king holds the silver key."', q: '📜 Móng rùa vàng (Nỏ Thần) đang được giấu ở đâu?', opts: ['Inside the bronze box behind the throne', 'Under the bridge outside the wall', 'In the garden near the lotus pond', 'On top of the watchtower'], ans: 0, hint: 'Tìm cụm "is hidden inside..."', exp: 'Cất trong chiếc hộp đồng sau ngai vàng.' },
+            { lv: 3, step: 'council', type: 'reading', passage: 'Encrypted Dispatch: "Two messengers arrived at dawn, but only the one carrying a red lotus seal was sent by the Golden Turtle."', q: '📜 Làm sao nhận ra sứ giả thật của Thần Kim Quy?', opts: ['He carries a red lotus seal (Mang ấn hoa sen đỏ)', 'He wears a black cloak', 'He arrives at midnight', 'He brings two horses'], ans: 0, hint: 'Đọc cụm "only the one carrying..."', exp: 'Sứ giả thật mang ấn dấu hoa sen đỏ ("a red lotus seal").' },
+            { lv: 1, step: 'vote', type: 'reading', passage: 'Guard A: "I stayed at the East Gate all night." Guard B: "I cooked soup in the kitchen." Suspect C: "I was sleeping in my room, and I saw Guard A steal the bow at the West Gate!"', q: '🗳️ Bỏ phiếu tìm gián điệp: Lời khai nào MÂU THUẪN (nói dối)?', opts: ['Suspect C (Nói đang ngủ nhưng lại thấy tận mắt ở cổng Tây!)', 'Guard A', 'Guard B', 'None of them'], ans: 0, hint: 'Nếu đang ngủ trong phòng thì làm sao thấy chuyện ngoài cổng thành được?', exp: 'Suspect C tự mâu thuẫn khi vừa nói đang ngủ vừa khẳng định nhìn thấy ở Cổng Tây!' },
+            { lv: 2, step: 'vote', type: 'reading', passage: 'Witness 1: "The rain stopped before midnight." Witness 2: "The spy left wet footprints in the hallway at 1:00 AM." Suspect X: "My boots are dry because I walked in the rain at 1:00 AM."', q: '🗳️ Ai đang khai mâu thuẫn vô lý?', opts: ['Suspect X (Đi trong mưa mà giày khô, lại trùng lúc mưa đã tạnh!)', 'Witness 1', 'Witness 2', 'The Golden Turtle'], ans: 0, hint: 'So sánh câu của Suspect X với thời tiết lúc 1 giờ sáng!', exp: 'Suspect X nói dối: mưa đã tạnh trước nửa đêm và đi mưa không thể khô giày.' },
+            { lv: 3, step: 'vote', type: 'reading', passage: 'Advisor A: "No one entered the treasury without signing the scroll." Advisor B: "Three signatures appear on tonight\'s scroll." Spy C: "I visited the treasury twice tonight, yet my name is not on the scroll because I forgot my pen."', q: '🗳️ Dựa vào 3 lời khai, bằng chứng nào vạch trần Spy C?', opts: ['Spy C entered without signing the mandatory scroll', 'Advisor B counted three signatures', 'Advisor A lost the scroll', 'The scroll was written in gold'], ans: 0, hint: 'Không ai được phép vào kho mà không ký tên!', exp: 'Quy định bắt buộc ký tên khi vào kho, nên Spy C đã lẻn vào trái phép.' },
+            // VOCAB (Cất giữ bí mật - Mở rương)
+            { lv: 1, step: 'chest', type: 'vocab', q: '🔐 Giải mật mã mở rương: Từ "secret" nghĩa là gì?', opts: ['Bí mật', 'Ồn ào', 'Cánh đồng', 'Chiếc thuyền'], ans: 0, hint: 'Điều chỉ riêng vua và tướng quân được biết!', exp: '"Secret" = bí mật.' },
+            { lv: 2, step: 'chest', type: 'vocab', q: '🔐 Mật mã rương Cổ Loa: Which word means "gián điệp / kẻ do thám"?', opts: ['spy', 'king', 'turtle', 'archer'], ans: 0, hint: 'Từ ngắn 3 chữ cái: S-P-Y!', exp: '"Spy" = gián điệp.' },
+            { lv: 3, step: 'chest', type: 'vocab', q: '🔐 Giải mã cổ ngữ: What does "betrayal" mean in the legend of Co Loa?', opts: ['Sự phản bội', 'Sự tha thứ', 'Lễ cưới', 'Chiến thắng'], ans: 0, hint: 'Hành động đánh tráo lẫy Nỏ Thần lừa dối lòng tin.', exp: '"Betrayal" = sự phản bội.' },
+            // FILL (Ban đêm - Câu hỏi khó)
+            { lv: 1, step: 'night', type: 'fill', q: '🌙 Đêm khuya canh gác: "The spy ___ hiding behind the stone wall."', opts: ['was', 'were', 'are', 'am'], ans: 0, hint: '"The spy" là số ít ở quá khứ -> dùng "was"!', exp: 'Chủ ngữ số ít ở quá khứ tiếp diễn dùng "was".' },
+            { lv: 2, step: 'night', type: 'fill', q: '🌙 Truy vết ban đêm: "He left muddy footprints ___ he ran across the wet yard."', opts: ['because', 'but', 'or', 'unless'], ans: 0, hint: 'Chỉ nguyên nhân để lại dấu chân bùn ("bởi vì")!', exp: '"Because" = bởi vì.' },
+            { lv: 3, step: 'night', type: 'fill', q: '🌙 Câu hỏi khó ban đêm: "Had the guard locked the gate earlier, the spy ___ never have escaped."', opts: ['would', 'will', 'did', 'has'], ans: 0, hint: 'Đảo ngữ câu điều kiện loại 3: Had + S + V3, S + would have + V3!', exp: 'Điều kiện loại 3 dùng "would never have escaped".' },
+            // REORDER (Hỏi cung)
+            { lv: 1, step: 'interrogate', type: 'reorder', q: '❓ Xếp câu hỏi cung nghi phạm:', words: ['Where', 'were', 'you', 'last night?'], answer: 'Where were you last night?', hint: 'Từ để hỏi "Where" đứng đầu, rồi đến "were you..."', exp: '"Where were you last night?" = Đêm qua ngươi ở đâu?' },
+            { lv: 2, step: 'interrogate', type: 'reorder', q: '❓ Xếp câu hỏi điều tra chìa khóa rương:', words: ['Who', 'opened', 'the secret chest', 'at midnight?'], answer: 'Who opened the secret chest at midnight?', hint: 'Từ để hỏi "Who" + động từ "opened"...', exp: '"Who opened the secret chest at midnight?"' },
+            { lv: 3, step: 'interrogate', type: 'reorder', q: '❓ Xếp câu hỏi truy vấn trước triều đình:', words: ['Why', 'did you', 'hide', 'the golden claw?'], answer: 'Why did you hide the golden claw?', hint: '"Why did you" + động từ nguyên mẫu "hide"...', exp: '"Why did you hide the golden claw?"' },
+            // LISTEN (Kết chương - Mỵ Châu)
+            { lv: 1, step: 'mychau', type: 'listen', audio: 'Father, please check the magic crossbow before the enemy comes!', q: '🎧 Nghe lời Mỵ Châu và chọn điều nàng nhắc Vua Cha:', opts: ['🏹 Kiểm tra Nỏ Thần trước khi quân địch tới', '🍲 Nấu bữa tối trong bếp', '⛵ Đi ngắm biển buổi sáng', '🌸 Hái hoa trong vườn'], ans: 0, hint: 'Nghe cụm "check the magic crossbow"!', exp: 'Mỵ Châu kịp thời nhắc cha kiểm tra Nỏ Thần!' },
+            { lv: 2, step: 'mychau', type: 'listen', audio: 'I will never show the sacred crossbow to any stranger without the king\'s permission.', q: '🎧 Nghe lựa chọn của Mỵ Châu — Nàng quyết định làm gì?', opts: ['🛡️ Giữ kín bí mật Nỏ Thần nếu chưa có lệnh vua', '🗝️ Đưa chìa khóa cho người lạ', '🚪 Mở cổng thành vào ban đêm', '🕊️ Rời khỏi thành Cổ Loa'], ans: 0, hint: 'Nghe kỹ chữ "never show..."!', exp: 'Mỵ Châu kiên quyết bảo vệ bí mật Nỏ Thần!' },
+            { lv: 3, step: 'mychau', type: 'listen', audio: 'The Golden Turtle warned that the true enemy was standing right behind the king\'s back.', q: '🎧 Nghe lời cảnh báo của Thần Kim Quy: Kẻ thù thật sự ở đâu?', opts: ['🕵️ Đứng ngay sau lưng nhà vua', '🌊 Ngoài khơi xa nghìn dặm', '⛰️ Trên đỉnh núi cao', '🌲 Trong rừng trúc sâu'], ans: 0, hint: 'Nghe cụm cuối: "right behind the king\'s back"!', exp: 'Thần Kim Quy cảnh báo kẻ thù ở ngay sau lưng nhà vua.' }
+        ]
+    };
+
+    // Kho từ vựng mở rộng theo chủ đề từng truyện (để sinh thêm hàng trăm câu hỏi biến thể không trùng lặp khi chơi ván dài!)
+    const FOLK_EXTRA_VOCAB = {
+        thachsanh: [
+            { w: 'axe', vi: 'chiếc rìu', ic: '🪓', lv: 1 }, { w: 'lute', vi: 'cây đàn thần', ic: '🪕', lv: 1 },
+            { w: 'eagle', vi: 'chim đại bàng', ic: '🦅', lv: 1 }, { w: 'cave', vi: 'hang động', ic: '🕳️', lv: 1 },
+            { w: 'monster', vi: 'quái vật', ic: '👹', lv: 1 }, { w: 'princess', vi: 'công chúa', ic: '👸', lv: 1 },
+            { w: 'arrow', vi: 'mũi tên', ic: '🏹', lv: 1 }, { w: 'rice', vi: 'cơm trắng', ic: '🍚', lv: 1 },
+            { w: 'brave', vi: 'dũng cảm', ic: '🛡️', lv: 1 }, { w: 'honest', vi: 'trung thực', ic: '🤝', lv: 2 },
+            { w: 'greedy', vi: 'tham lam', ic: '😠', lv: 2 }, { w: 'rescue', vi: 'giải cứu', ic: '🦸', lv: 2 },
+            { w: 'prison', vi: 'ngục tối', ic: '⛓️', lv: 2 }, { w: 'melody', vi: 'giai điệu', ic: '🎶', lv: 2 },
+            { w: 'deceive', vi: 'lừa dối', ic: '🎭', lv: 3 }, { w: 'courageous', vi: 'quả cảm', ic: '⚔️', lv: 3 },
+            { w: 'generous', vi: 'hào phóng', ic: '🍲', lv: 3 }, { w: 'testimony', vi: 'lời khai nhân chứng', ic: '⚖️', lv: 3 }
+        ],
+        sontinh: [
+            { w: 'mountain', vi: 'ngọn núi', ic: '⛰️', lv: 1 }, { w: 'river', vi: 'dòng sông', ic: '🏞️', lv: 1 },
+            { w: 'rain', vi: 'cơn mưa', ic: '🌧️', lv: 1 }, { w: 'wave', vi: 'con sóng', ic: '🌊', lv: 1 },
+            { w: 'forest', vi: 'khu rừng', ic: '🌲', lv: 1 }, { w: 'storm', vi: 'cơn bão', ic: '⛈️', lv: 1 },
+            { w: 'tiger', vi: 'chúa sơn lâm / hổ', ic: '🐯', lv: 1 }, { w: 'dam', vi: 'con đê / đập', ic: '🧱', lv: 1 },
+            { w: 'flood', vi: 'lũ lụt', ic: '🌊', lv: 2 }, { w: 'thunder', vi: 'tiếng sấm', ic: '⚡', lv: 2 },
+            { w: 'shield', vi: 'khiên bảo vệ', ic: '🛡️', lv: 2 }, { w: 'village', vi: 'ngôi làng', ic: '🏘️', lv: 2 },
+            { w: 'earthquake', vi: 'động đất / địa chấn', ic: '🌋', lv: 2 }, { w: 'summon', vi: 'triệu hồi', ic: '✨', lv: 2 },
+            { w: 'fortress', vi: 'pháo đài lũy đá', ic: '🏰', lv: 3 }, { w: 'recede', vi: 'rút xuống (nước lũ)', ic: '📉', lv: 3 },
+            { w: 'erosion', vi: 'sạt lở đất', ic: '🪨', lv: 3 }, { w: 'triumph', vi: 'khải hoàn chiến thắng', ic: '🏆', lv: 3 }
+        ],
+        antiem: [
+            { w: 'island', vi: 'hòn đảo', ic: '🏝️', lv: 1 }, { w: 'seed', vi: 'hạt giống', ic: '🌱', lv: 1 },
+            { w: 'melon', vi: 'quả dưa', ic: '🍉', lv: 1 }, { w: 'wood', vi: 'gỗ', ic: '🪵', lv: 1 },
+            { w: 'stone', vi: 'hòn đá', ic: '🪨', lv: 1 }, { w: 'bird', vi: 'chú chim', ic: '🐦', lv: 1 },
+            { w: 'ship', vi: 'con tàu', ic: '⛵', lv: 1 }, { w: 'sunny', vi: 'có nắng', ic: '☀️', lv: 1 },
+            { w: 'rope', vi: 'dây thừng', ic: '🪢', lv: 2 }, { w: 'harvest', vi: 'thu hoạch', ic: '🧺', lv: 2 },
+            { w: 'merchant', vi: 'thương gia', ic: '💰', lv: 2 }, { w: 'shelter', vi: 'mái nhà trú ẩn', ic: '🏡', lv: 2 },
+            { w: 'trade', vi: 'trao đổi buôn bán', ic: '🤝', lv: 2 }, { w: 'bargain', vi: 'mặc cả giá', ic: '🏷️', lv: 2 },
+            { w: 'cultivate', vi: 'canh tác trồng trọt', ic: '🌿', lv: 3 }, { w: 'prosperous', vi: 'trù phú thịnh vượng', ic: '✨', lv: 3 },
+            { w: 'self-reliant', vi: 'tự lực cánh sinh', ic: '💪', lv: 3 }, { w: 'expedition', vi: 'chuyến hải trình', ic: '🧭', lv: 3 }
+        ],
+        coloa: [
+            { w: 'king', vi: 'nhà vua', ic: '👑', lv: 1 }, { w: 'castle', vi: 'thành lũy', ic: '🏰', lv: 1 },
+            { w: 'bow', vi: 'cây cung / nỏ', ic: '🏹', lv: 1 }, { w: 'turtle', vi: 'rùa vàng', ic: '🐢', lv: 1 },
+            { w: 'key', vi: 'chìa khóa', ic: '🗝️', lv: 1 }, { w: 'night', vi: 'ban đêm', ic: '🌙', lv: 1 },
+            { w: 'letter', vi: 'bức thư', ic: '📜', lv: 1 }, { w: 'secret', vi: 'bí mật', ic: '🔐', lv: 1 },
+            { w: 'spy', vi: 'gián điệp', ic: '🕵️', lv: 2 }, { w: 'clue', vi: 'manh mối', ic: '🔍', lv: 2 },
+            { w: 'witness', vi: 'nhân chứng', ic: '👀', lv: 2 }, { w: 'guard', vi: 'lính canh', ic: '🛡️', lv: 2 },
+            { w: 'footprint', vi: 'dấu chân', ic: '👣', lv: 2 }, { w: 'suspect', vi: 'nghi phạm', ic: '❓', lv: 2 },
+            { w: 'citadel', vi: 'kinh thành cổ', ic: '🏛️', lv: 3 }, { w: 'contradict', vi: 'mâu thuẫn lời khai', ic: '⚖️', lv: 3 },
+            { w: 'conspiracy', vi: 'âm mưu bí mật', ic: '🌑', lv: 3 }, { w: 'vigilant', vi: 'cảnh giác cao độ', ic: '🦅', lv: 3 }
+        ]
+    };
+
+    // ==================== QUẢN LÝ "📓 SỔ TỪ QUÊN" THEO TỪNG HỌC VIÊN ====================
+    function getForgottenBook(kidId = currentKidId) {
+        try { return JSON.parse(store.get('magicForgottenBook_' + kidId)) || []; }
+        catch (e) { return []; }
+    }
+
+    function saveForgottenBook(arr, kidId = currentKidId) {
+        store.set('magicForgottenBook_' + kidId, JSON.stringify((arr || []).slice(0, 60)));
+    }
+
+    function addToForgottenBook(qObj, gameId) {
+        if (!qObj || !qObj.q) return;
+        const list = getForgottenBook();
+        const sig = qObj.q + '|' + (qObj.answer || qObj.opts?.[qObj.ans] || '');
+        const existing = list.find(x => x.sig === sig);
+        if (existing) {
+            existing.wrongCount = (existing.wrongCount || 1) + 1;
+            existing.at = Date.now();
+        } else {
+            list.unshift({
+                sig,
+                gameId,
+                qObj: JSON.parse(JSON.stringify(qObj)),
+                wrongCount: 1,
+                at: Date.now()
+            });
+        }
+        saveForgottenBook(list);
+    }
+
+    function removeFromForgottenBook(sig) {
+        const list = getForgottenBook().filter(x => x.sig !== sig);
+        saveForgottenBook(list);
+    }
+
+    // Sinh câu hỏi Cổng Tiếng Anh chuẩn xác theo (gameId, stepKey, preferredType, targetLevel, usedSet, reviewPool)
+    function generateFolkloreGateQuestion(gameId, stepKey, preferredType, targetLv, usedSet, sessionMissedQueue = []) {
+        // 25% cơ hội lôi lại 1 câu từng sai trong "Sổ Từ Quên" (để nhắc học viên ôn lại ở các Cổng sau!)
+        if (sessionMissedQueue.length && Math.random() < 0.35) {
+            const recycled = sessionMissedQueue.shift();
+            return { ...JSON.parse(JSON.stringify(recycled)), isRecycledMistake: true };
+        }
+
+        const staticList = FOLK_STATIC_BANK[gameId] || [];
+        // Ưu tiên khớp đúng (stepKey + targetLv), sau đó nới rộng sang đúng targetLv
+        const exactPool = staticList.filter(q => q.step === stepKey && q.lv === targetLv);
+        const lvPool = staticList.filter(q => q.lv === targetLv);
+        const stepPool = staticList.filter(q => q.step === stepKey);
+
+        for (const pool of [exactPool, stepPool, lvPool, staticList]) {
+            const unused = shuf(pool).filter(q => !usedSet.has(q.q));
+            if (unused.length) {
+                const chosen = JSON.parse(JSON.stringify(unused[0]));
+                usedSet.add(chosen.q);
+                if (chosen.type !== 'reorder' && Array.isArray(chosen.opts)) {
+                    const correctTxt = chosen.opts[chosen.ans];
+                    chosen.opts = shuf(chosen.opts);
+                    chosen.ans = chosen.opts.indexOf(correctTxt);
+                }
+                return chosen;
+            }
+        }
+
+        // Nếu ván dài đã dùng hết câu tĩnh -> sinh động từ FOLK_EXTRA_VOCAB theo đúng Level & 5 dạng xoay vòng!
+        const vocabPool = FOLK_EXTRA_VOCAB[gameId] || FOLK_EXTRA_VOCAB.thachsanh;
+        const lvVocab = vocabPool.filter(v => v.lv <= targetLv);
+        const target = pick(lvVocab.length ? lvVocab : vocabPool);
+        const others = shuf(vocabPool.filter(v => v.w !== target.w)).slice(0, 3);
+        const mode = preferredType || pick(['vocab', 'listen', 'fill', 'reorder']);
+
+        if (mode === 'listen') {
+            const opts = shuf([`${target.ic} ${target.vi}`, ...others.map(o => `${o.ic} ${o.vi}`)]);
+            return {
+                lv: targetLv, step: stepKey, type: 'listen',
+                audio: target.w,
+                q: `🎧 Nghe từ khóa trong truyện và chọn đúng nghĩa tiếng Việt:`,
+                opts, ans: opts.indexOf(`${target.ic} ${target.vi}`),
+                hint: `Từ này có biểu tượng gợi ý là ${target.ic} và bắt đầu bằng chữ "${target.w[0].toUpperCase()}".`,
+                exp: `Từ vừa đọc là "${target.w}" = ${target.vi} ${target.ic}.`,
+                vocabTag: target.w
+            };
+        }
+        if (mode === 'fill') {
+            const opts = shuf([target.w, ...others.map(o => o.w)]);
+            return {
+                lv: targetLv, step: stepKey, type: 'fill',
+                q: `✍️ Điền từ tiếng Anh mang nghĩa "${target.vi}" ${target.ic}: "The hero needs a ___ right now!"`,
+                opts, ans: opts.indexOf(target.w),
+                hint: `Chữ cái đầu là "${target.w[0].toUpperCase()}", gồm ${target.w.length} chữ cái.`,
+                exp: `Đáp án đúng là "${target.w}" (${target.vi}).`,
+                vocabTag: target.w
+            };
+        }
+        if (mode === 'reorder') {
+            const parts = ['We', 'found', `the ${target.w}`, 'on the map'];
+            return {
+                lv: targetLv, step: stepKey, type: 'reorder',
+                q: `🧩 Sắp xếp các mảnh từ sau thành câu hoàn chỉnh (${target.ic} ${target.vi}):`,
+                words: parts,
+                answer: parts.join(' '),
+                hint: 'Bắt đầu bằng "We found..."',
+                exp: `Câu chuẩn: "${parts.join(' ')}."`,
+                vocabTag: target.w
+            };
+        }
+        const opts = shuf([target.w, ...others.map(o => o.w)]);
+        return {
+            lv: targetLv, step: stepKey, type: 'vocab',
+            q: `${target.ic} Which English word means "${target.vi}"?`,
+            opts, ans: opts.indexOf(target.w),
+            hint: `Từ bắt đầu bằng chữ "${target.w[0].toUpperCase()}" (${target.w.length} chữ cái).`,
+            exp: `"${target.w}" = ${target.vi} ${target.ic}.`,
+            vocabTag: target.w
+        };
+    }
+
+    // ==================== CHẾ ĐỘ "📓 SỔ TỪ QUÊN & ÔN BÀI" ====================
+    let reviewSession = null;
+    function openForgottenWordsReview() {
+        cleanup3DGames();
+        const area = $('gameArea');
+        const book = getForgottenBook();
+        if (!book.length) {
+            area.innerHTML = `
+                <div class="text-center py-8 space-y-3 bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl border-2 border-emerald-300 p-5">
+                    <div class="text-5xl">📓✨</div>
+                    <h4 class="text-lg font-black text-emerald-800">Sổ Từ Quên Đang Trống Rỗng!</h4>
+                    <p class="text-xs font-bold text-slate-600 max-w-md mx-auto">Tuyệt vời! Hiện chưa có câu/từ nào bị sai cần ôn lại. Hãy vào chơi 1 trong 4 Game Cổ Tích Việt Nam — bất kỳ câu nào làm sai sẽ tự động được lưu vào đây để bạn luyện lại!</p>
+                    <button type="button" onclick="startFolkloreGame('sontinh')" class="px-5 py-2.5 bg-emerald-600 text-white font-black text-xs rounded-xl shadow btn-bounce">⛰️🌊 Chơi Sơn Tinh ⚔️ Thủy Tinh Ngay!</button>
+                </div>`;
+            return;
+        }
+        reviewSession = { idx: 0, list: shuf(book), fixedCount: 0 };
+        renderReviewQuestion();
+    }
+
+    function renderReviewQuestion() {
+        const area = $('gameArea');
+        if (!reviewSession || reviewSession.idx >= reviewSession.list.length) {
+            area.innerHTML = `
+                <div class="text-center py-8 space-y-3 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-5 shadow-lg">
+                    <div class="text-5xl">🏆📓</div>
+                    <h4 class="text-xl font-black text-yellow-200">HOÀN THÀNH PHIÊN ÔN BÀI SỔ TỪ QUÊN!</h4>
+                    <p class="text-xs font-bold">Bạn đã chinh phục lại ${reviewSession?.fixedCount || 0} câu từng sai! Trí nhớ siêu đỉnh!</p>
+                    <button type="button" onclick="openForgottenWordsReview()" class="px-5 py-2 bg-white text-teal-800 font-black text-xs rounded-xl shadow btn-bounce">🔄 Kiểm tra Sổ Từ Quên</button>
+                </div>`;
+            burst(...ctr(), WIN, 18);
+            return;
+        }
+        const entry = reviewSession.list[reviewSession.idx];
+        const q = entry.qObj;
+        const gMeta = FOLKLORE_GAMES[entry.gameId] || { icon: '🏮', title: 'Cổ Tích' };
+        if (q.audio) setTimeout(() => speakOneShot(q.audio, 0.84), 250);
+
+        area.innerHTML = `
+            <div class="bg-gradient-to-br from-rose-50 via-amber-50 to-white rounded-2xl border-2 border-rose-300 p-4 space-y-3">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-rose-600 text-white font-black text-xs">📓 ÔN BÀI SỔ TỪ QUÊN (${reviewSession.idx + 1}/${reviewSession.list.length})</span>
+                    <span class="text-xs font-black text-amber-800">${gMeta.icon} ${esc(gMeta.title)} • Từng sai ${entry.wrongCount} lần</span>
+                </div>
+                ${q.passage ? `<div class="p-2.5 rounded-xl bg-white border border-amber-200 text-xs font-semibold text-slate-700">${esc(q.passage)}</div>` : ''}
+                ${q.audio ? `<div class="text-center"><button type="button" data-a="${esc(q.audio)}" onclick="speakOneShot(this.dataset.a, 0.82)" class="px-4 py-1.5 bg-amber-400 text-amber-950 font-black rounded-xl text-xs btn-bounce">🔊 Nghe lại Audio</button></div>` : ''}
+                <div class="text-sm md:text-base font-black text-slate-800">${esc(q.q)}</div>
+                ${q.type === 'reorder' ? `
+                    <div class="p-3 bg-white rounded-xl border border-indigo-200 space-y-2 text-center">
+                        <div class="text-xs font-bold text-slate-500">Bấm đúng câu hoàn chỉnh:</div>
+                        <button type="button" onclick="answerReviewItem(true)" class="px-4 py-2 bg-emerald-600 text-white font-black text-xs rounded-xl btn-bounce">✅ "${esc(q.answer)}"</button>
+                    </div>
+                ` : `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${(q.opts || []).map((opt, oi) => `
+                            <button type="button" onclick="answerReviewItem(${oi === q.ans})" class="p-3 rounded-xl border-2 border-rose-200 bg-white hover:bg-rose-50 text-left text-xs md:text-sm font-black text-slate-800 btn-bounce">
+                                <span class="inline-block w-6 h-6 rounded-full bg-rose-600 text-white text-center leading-6 font-black mr-1.5 text-xs">${['A','B','C','D'][oi]}</span>${esc(opt)}
+                            </button>
+                        `).join('')}
+                    </div>`}
+                <div id="revFb" class="text-xs font-black text-center min-h-[18px]"></div>
+            </div>
+        `;
+    }
+
+    window.answerReviewItem = function (isOk) {
+        if (!reviewSession) return;
+        const entry = reviewSession.list[reviewSession.idx];
+        if (isOk) {
+            reviewSession.fixedCount++;
+            removeFromForgottenBook(entry.sig);
+            sfx(820, 0.12);
+            if ($('revFb')) $('revFb').innerHTML = `<span class="text-emerald-700">✅ CHUẨN RỒI! Đã gạch khỏi Sổ Từ Quên! (${esc(entry.qObj.exp || '')})</span>`;
+            sessionTracker.scoreEarned += 10; updateSessionUI();
+            setTimeout(() => { reviewSession.idx++; renderReviewQuestion(); }, 950);
+        } else {
+            sfx(210, 0.2);
+            if ($('revFb')) $('revFb').innerHTML = `<span class="text-rose-600">💡 Gợi ý: ${esc(entry.qObj.hint || entry.qObj.exp || 'Thử chọn lại nhé!')}</span>`;
+        }
+    };
+
+    // ==================== SẢNH CHỌN GAME CỔ TÍCH (1–5 NGƯỜI • 3 LEVEL • ONLINE • SỐ CÂU) ====================
+    let folkDraft = { gameId: 'sontinh', playerCount: 1, level: 'auto', totalGates: 6, online: false, teamMode: 'role' };
+    let folkGame = null;
+
+    function startFolkloreGame(gameId) {
+        cleanup3DGames();
+        unlockIOSAudioSession(false);
+        abortActiveMic();
+        folkDraft.gameId = FOLKLORE_GAMES[gameId] ? gameId : 'sontinh';
+        renderFolkloreLobby();
+    }
+
+    function renderFolkloreLobby() {
+        const area = $('gameArea');
+        const gMeta = FOLKLORE_GAMES[folkDraft.gameId] || FOLKLORE_GAMES.sontinh;
+        const me = cachedKids.find(k => k.id === currentKidId) || cachedKids[0];
+        const others = cachedKids.filter(k => k.id !== me.id);
+        const oRoom = window.Online3D?.getRoom();
+        const inOnlineLobby = oRoom && oRoom.gameKey === ('folk_' + folkDraft.gameId) && oRoom.status === 'lobby';
+        const forgottenCount = getForgottenBook().length;
+
+        if (inOnlineLobby) {
+            const isHost = oRoom.hostId === me.id;
+            const canStart = oRoom.players.length >= 2;
+            area.innerHTML = `
+                <div class="bg-gradient-to-br ${gMeta.themeBg} text-white rounded-2xl p-4 md:p-5 border-2 border-yellow-300 space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <div>
+                            <div class="text-xs font-black text-amber-300 uppercase">☁️ Phòng Online ${gMeta.icon} ${esc(gMeta.title)} (${oRoom.players.length}/${oRoom.maxPlayers})</div>
+                            <div class="text-3xl font-black text-yellow-300 tracking-widest">Mã Phòng: ${esc(oRoom.code)}</div>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="window.Online3D.copyCode('${esc(oRoom.code)}')" class="px-3 py-1.5 bg-amber-400 text-slate-950 font-black text-xs rounded-xl btn-bounce">📋 Copy Mã</button>
+                            <button type="button" onclick="window.Online3D.stop();renderFolkloreLobby()" class="px-3 py-1.5 bg-rose-500 text-white font-black text-xs rounded-xl btn-bounce">🚪 Rời</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-${Math.min(5, oRoom.maxPlayers)} gap-2">
+                        ${Array.from({ length: oRoom.maxPlayers }, (_, idx) => {
+                            const pl = oRoom.players[idx];
+                            const roleName = gMeta.roles[idx % gMeta.roles.length];
+                            return pl ? `
+                                <div class="p-3 rounded-xl border-2 border-yellow-300 bg-white/15 text-center">
+                                    <div class="text-2xl">${pl.icon}</div>
+                                    <div class="font-black text-xs mt-1">${esc(pl.name)} (${pl.age}t)</div>
+                                    <div class="text-[10px] text-amber-200 font-bold">${esc(roleName)}</div>
+                                </div>` : `
+                                <div class="p-3 rounded-xl border-2 border-dashed border-white/25 bg-white/5 text-center text-xs text-amber-200 flex items-center justify-center">⏳ Chờ bạn...</div>`;
+                        }).join('')}
+                    </div>
+                    ${canStart ? (isHost
+                        ? `<button type="button" onclick="startFolkloreOnlineNow()" class="w-full py-3.5 bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 font-black text-base rounded-2xl shadow-xl btn-bounce">🚀 BẮT ĐẦU MỞ CỔNG TIẾNG ANH ONLINE (${oRoom.players.length} BẠN)!</button>`
+                        : `<div class="text-center py-3 bg-white/10 rounded-2xl font-black text-amber-300 animate-pulse">✅ Đã vào phòng! Chờ chủ phòng bấm Bắt Đầu...</div>`)
+                        : `<div class="text-center text-xs font-bold text-amber-200">Gửi mã <b>${esc(oRoom.code)}</b> cho bạn ở máy khác để vào cùng chơi!</div>`}
+                </div>`;
+            return;
+        }
+
+        const roleDesc = folkDraft.playerCount === 1
+            ? '1 người: Tự vượt mọi Cổng + có 3 🧿 Lá Bùa Gợi Ý!'
+            : folkDraft.playerCount <= 3
+            ? `${folkDraft.playerCount} người: Mỗi bạn đảm nhiệm 1 vai (${gMeta.roles.slice(0, folkDraft.playerCount).join(' • ')})!`
+            : `${folkDraft.playerCount} người: Đủ vai + chế độ 🧩 Ghép Mảnh Đồng Đội đánh Boss & Chuyền câu khó!`;
+
+        area.innerHTML = `
+            <div class="bg-gradient-to-br ${gMeta.themeBg} text-white rounded-2xl p-4 md:p-5 border-2 border-yellow-300 space-y-3.5">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <h4 class="text-lg md:text-xl font-black text-yellow-300">${gMeta.icon} ${esc(gMeta.title)}</h4>
+                        <p class="text-xs font-bold text-amber-100 leading-relaxed">
+                            Cơ chế <b>Cổng Tiếng Anh 5 Dạng</b> (Chọn nghĩa • Điền từ • Nghe chọn • Sắp xếp câu • Đọc hiểu mini). Sai lần 1 có Gợi ý; sai lần 2 lưu vào <b>📓 Sổ Từ Quên</b> (${forgottenCount} từ). Kết ván nghe <b>📖 Truyện Song Ngữ</b>!
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="folkDraft.online=false;renderFolkloreLobby()" class="px-3 py-1 rounded-full text-xs font-black btn-bounce ${!folkDraft.online ? 'bg-amber-400 text-slate-950' : 'bg-white/15 text-amber-100'}">📱 Chung 1 Máy</button>
+                        <button type="button" onclick="folkDraft.online=true;if(folkDraft.playerCount<2)folkDraft.playerCount=2;renderFolkloreLobby()" class="px-3 py-1 rounded-full text-xs font-black btn-bounce ${folkDraft.online ? 'bg-emerald-400 text-slate-950' : 'bg-white/15 text-amber-100'}">☁️ Online Nhiều Máy</button>
+                    </div>
+                </div>
+
+                <!-- Chuyển nhanh giữa 4 game Cổ Tích -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs">
+                    ${Object.values(FOLKLORE_GAMES).map(fg => `
+                        <button type="button" onclick="folkDraft.gameId='${fg.id}';renderFolkloreLobby()" class="p-2 rounded-xl border-2 font-black text-left truncate btn-bounce ${folkDraft.gameId === fg.id ? 'bg-yellow-300 text-slate-950 border-white shadow' : 'bg-white/10 text-white border-white/20'}">${fg.icon} ${esc(fg.title.split('–')[0].split(':')[0])}</button>
+                    `).join('')}
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/20">
+                        <div class="font-black text-amber-300 mb-1.5">👥 Số người chơi (1–5):</div>
+                        <div class="grid grid-cols-5 gap-1">
+                            ${(folkDraft.online ? [2, 3, 4, 5] : [1, 2, 3, 4, 5]).map(n => `
+                                <button type="button" onclick="folkDraft.playerCount=${n};renderFolkloreLobby()" class="py-1.5 rounded-lg font-black border btn-bounce ${folkDraft.playerCount === n ? 'bg-amber-400 text-slate-950 border-white' : 'bg-white/10 border-white/20 text-white'}">${n}</button>
+                            `).join('')}
+                        </div>
+                        <div class="text-[10.5px] text-amber-100 mt-1.5 font-bold">${roleDesc}</div>
+                    </div>
+
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/20">
+                        <div class="font-black text-amber-300 mb-1.5">🎓 Độ khó câu hỏi (Level):</div>
+                        <select onchange="folkDraft.level=this.value==='auto'?'auto':Number(this.value);renderFolkloreLobby()" class="w-full rounded-xl px-2.5 py-2 text-xs font-black text-slate-900 bg-white">
+                            ${Object.values(FOLK_LEVEL_META).map(lv => `<option value="${lv.id}" ${String(folkDraft.level) === String(lv.id) ? 'selected' : ''}>${lv.label}</option>`).join('')}
+                        </select>
+                        <div class="text-[10.5px] text-amber-100 mt-1 font-bold">${FOLK_LEVEL_META[folkDraft.level]?.desc || ''}</div>
+                    </div>
+
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/20">
+                        <div class="font-black text-amber-300 mb-1.5">🚪 Số Cổng Tiếng Anh / ván:</div>
+                        <div class="grid grid-cols-3 gap-1">
+                            ${[[6,'6 cổng'],[10,'10 cổng'],[14,'14 cổng']].map(([cnt, lbl]) => `
+                                <button type="button" onclick="folkDraft.totalGates=${cnt};renderFolkloreLobby()" class="py-1.5 rounded-lg font-black border btn-bounce ${folkDraft.totalGates === cnt ? 'bg-emerald-400 text-slate-950 border-white' : 'bg-white/10 border-white/20 text-white'}">${lbl}</button>
+                            `).join('')}
+                        </div>
+                        <div class="text-[10.5px] text-amber-100 mt-1.5 font-bold">Chọn nhiều cổng để luyện từ vựng đã hơn!</div>
+                    </div>
+                </div>
+
+                ${folkDraft.online ? `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-900">
+                        <div class="bg-white p-3.5 rounded-2xl space-y-2">
+                            <div class="font-black text-sm text-amber-900">🏟️ Tạo Phòng Online (${folkDraft.playerCount} người)</div>
+                            <button type="button" onclick="createFolkloreOnlineRoom()" class="w-full py-3 bg-gradient-to-r from-amber-500 to-rose-600 text-white font-black text-sm rounded-xl shadow btn-bounce">🚀 Tạo Phòng Online & Lấy Mã 4 Số</button>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl space-y-2">
+                            <div class="font-black text-sm text-indigo-900">🔑 Vào Phòng Online Bằng Mã</div>
+                            <div class="flex gap-2">
+                                <input id="fkOnlineCodeIn" type="text" maxlength="6" inputmode="numeric" placeholder="Mã 4 số..." class="flex-1 min-w-0 text-center font-black tracking-widest py-2 px-3 border-2 border-amber-300 rounded-xl bg-amber-50">
+                                <button type="button" onclick="joinFolkloreOnlineRoom($('fkOnlineCodeIn').value)" class="px-4 py-2 bg-indigo-600 text-white font-black text-xs rounded-xl btn-bounce">Vào</button>
+                            </div>
+                            <div id="fkOpenOnlineList" class="text-xs font-bold text-slate-500">Đang tìm phòng mở...</div>
+                        </div>
+                    </div>
+                ` : `
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/20 space-y-2.5">
+                        <div class="text-xs font-black text-yellow-200">🎭 Thiết lập ${folkDraft.playerCount} thành viên (Tự khớp tuổi từng người):</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-${Math.min(5, Math.max(2, folkDraft.playerCount))} gap-2">
+                            ${Array.from({ length: folkDraft.playerCount }, (_, idx) => {
+                                const defKid = idx === 0 ? me : (others[idx - 1] || null);
+                                const defName = defKid ? defKid.name : `Người Chơi ${idx + 1}`;
+                                const defAge = defKid ? (getKidAge(defKid.id) || 9) : 9;
+                                const roleLbl = gMeta.roles[idx % gMeta.roles.length];
+                                return `
+                                    <div class="bg-slate-900/75 p-2 rounded-xl border border-amber-400/50 space-y-1">
+                                        <div class="font-black text-[11px] text-amber-200 truncate">${esc(roleLbl)}</div>
+                                        <input id="fkName_${idx}" type="text" value="${esc(defName)}" class="w-full rounded-lg px-2 py-1 text-xs font-black text-slate-900 bg-white">
+                                        <div class="flex items-center gap-1">
+                                            <span class="text-[10px] font-bold text-amber-200 shrink-0">🎂 Tuổi:</span>
+                                            <input id="fkAge_${idx}" type="number" min="4" max="80" value="${defAge}" class="w-full rounded-lg px-1.5 py-0.5 text-xs font-black text-slate-900 bg-white text-center">
+                                        </div>
+                                    </div>`;
+                            }).join('')}
+                        </div>
+                        <button type="button" onclick="launchFolkloreMatch()" class="w-full py-3.5 bg-gradient-to-r from-yellow-400 via-amber-400 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-slate-950 font-black text-base rounded-2xl shadow-xl btn-bounce">
+                            🚪 MỞ CỔNG TIẾNG ANH — BẮT ĐẦU ${gMeta.icon} ${esc(gMeta.title.toUpperCase())}!
+                        </button>
+                    </div>
+                `}
+            </div>
+        `;
+
+        if (folkDraft.online) {
+            window.Online3D.listOpenRooms('folk_' + folkDraft.gameId).then(rooms => {
+                const el = $('fkOpenOnlineList');
+                if (!el) return;
+                el.innerHTML = rooms.length ? rooms.map(rm => `
+                    <button type="button" onclick="joinFolkloreOnlineRoom('${esc(rm.code)}')" class="w-full mt-1 p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 flex justify-between items-center font-black text-amber-950 btn-bounce">
+                        <span>${gMeta.icon} ${esc(rm.players[0]?.name || 'Host')} • #${esc(rm.code)} (${rm.players.length}/${rm.maxPlayers})</span>
+                        <span class="px-2 py-0.5 bg-amber-600 text-white rounded-lg text-[10px]">Vào ➡️</span>
+                    </button>`).join('') : '<span class="italic text-slate-400">Chưa có phòng nào đang chờ. Hãy bấm Tạo Phòng!</span>';
+            });
+        }
+    }
+
+    async function createFolkloreOnlineRoom() {
+        const key = 'folk_' + folkDraft.gameId;
+        const rm = await window.Online3D.createRoom(key, Math.max(2, folkDraft.playerCount || 2), getMyOnlinePlayerProfile(), {
+            gameId: folkDraft.gameId, level: folkDraft.level, totalGates: folkDraft.totalGates
+        }, onFolkloreOnlineSync);
+        if (rm) { showToast(`☁️ Đã tạo phòng Cổ Tích Online #${rm.code}!`, 'success'); renderFolkloreLobby(); }
+    }
+
+    async function joinFolkloreOnlineRoom(code) {
+        const key = 'folk_' + folkDraft.gameId;
+        const rm = await window.Online3D.joinRoom(key, code, getMyOnlinePlayerProfile(), onFolkloreOnlineSync);
+        if (rm) { showToast(`✅ Đã vào phòng Cổ Tích Online #${rm.code}!`, 'success'); renderFolkloreLobby(); }
+    }
+
+    async function startFolkloreOnlineNow() {
+        const rm = window.Online3D.getRoom();
+        if (!rm || rm.players.length < 2) return;
+        rm.status = 'playing';
+        rm.lastAction = null;
+        await window.Online3D.push(rm);
+        launchFolkloreMatch(rm);
+    }
+
+    function onFolkloreOnlineSync(rm) {
+        if (!rm || !String(rm.gameKey || '').startsWith('folk_')) return;
+        if (rm.status === 'lobby') { renderFolkloreLobby(); return; }
+        if (rm.status === 'playing' && !folkGame) { launchFolkloreMatch(rm); return; }
+        if (folkGame && folkGame.onlineRoom && rm.lastAction && rm.lastAction.seq !== folkGame.lastPlayedActionSeq) {
+            folkGame.lastPlayedActionSeq = rm.lastAction.seq;
+            folkGame.onlineRoom = rm;
+            const act = rm.lastAction;
+            if (act.type === 'gate_result') {
+                if (act.skillId) folkGame.selectedSkillId = act.skillId;
+                folkGame.turnIdx = act.turnIdx;
+                applyFolkloreGateOutcome(act.passed, act.ptsEarned, act.firstTry, true);
+            }
+        }
+    }
+
+    // ==================== DỰNG MÔ HÌNH 3D ĐẶC SẮC CHO BỘ 4 GAME CỔ TÍCH (ĐẶC BIỆT SƠN TINH ⚔️ THỦY TINH!) ====================
+    function buildWingedTigerGod3D(THREE) {
+        const root = new THREE.Group();
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.45, metalness: 0.35, roughness: 0.35 });
+        const stripeMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
+        const wingMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, emissive: 0xfacc15, emissiveIntensity: 0.55, side: THREE.DoubleSide });
+
+        const body = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.35, 1.3), goldMat); body.position.y = 1.45; body.castShadow = true; root.add(body);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.75, 12, 10), goldMat); head.position.set(1.65, 1.95, 0); root.add(head);
+        for (let i = 0; i < 4; i++) {
+            const st = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.38, 1.34), stripeMat);
+            st.position.set(-0.9 + i * 0.65, 1.45, 0); root.add(st);
+        }
+        [[1.0, 0.55, 0.5], [1.0, 0.55, -0.5], [-1.0, 0.55, 0.5], [-1.0, 0.55, -0.5]].forEach(([lx, ly, lz]) => {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.18, 1.1, 7), goldMat);
+            leg.position.set(lx, ly, lz); root.add(leg);
+        });
+        // Đôi cánh thần xanh-vàng rực rỡ giống ảnh Hổ Thần Giáng Thế!
+        const wingL = new THREE.Mesh(new THREE.ConeGeometry(1.5, 3.6, 4), wingMat);
+        wingL.position.set(-0.1, 2.55, 1.35); wingL.rotation.x = 0.75; wingL.rotation.z = 0.35; root.add(wingL);
+        const wingR = new THREE.Mesh(new THREE.ConeGeometry(1.5, 3.6, 4), wingMat);
+        wingR.position.set(-0.1, 2.55, -1.35); wingR.rotation.x = -0.75; wingR.rotation.z = 0.35; root.add(wingR);
+        root.visible = false;
+        return { root, wingL, wingR };
+    }
+
+    function buildChibiGod3D(THREE, primaryColor, crownColor, isWaterGod) {
+        const g = new THREE.Group();
+        const bodyMat = new THREE.MeshStandardMaterial({ color: primaryColor, roughness: 0.4 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.55 });
+        const accMat = new THREE.MeshStandardMaterial({ color: crownColor, emissive: crownColor, emissiveIntensity: 0.35, metalness: 0.45 });
+
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.72, 1.35, 10), bodyMat); body.position.y = 0.85; body.castShadow = true; g.add(body);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.68, 14, 12), skinMat); head.position.y = 2.05; head.castShadow = true; g.add(head);
+        // Vương miện / Mũ lá thần
+        const crown = new THREE.Mesh(new THREE.ConeGeometry(0.75, 0.85, 6), accMat); crown.position.y = 2.85; g.add(crown);
+        // Mắt chibi to sáng
+        [-0.26, 0.26].forEach(ez => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
+            eye.position.set(isWaterGod ? -0.58 : 0.58, 2.1, ez); g.add(eye);
+        });
+        // Khiên / Quyền trượng
+        const weapon = new THREE.Mesh(
+            isWaterGod ? new THREE.CylinderGeometry(0.08, 0.08, 2.8, 6) : new THREE.CylinderGeometry(0.72, 0.72, 0.16, 14),
+            accMat
+        );
+        if (!isWaterGod) weapon.rotation.z = Math.PI / 2;
+        weapon.position.set(isWaterGod ? -0.95 : 0.95, 1.25, 0.45);
+        g.add(weapon);
+
+        // Vòng hào quang Combo 3D
+        const aura = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.08, 8, 24), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+        aura.rotation.x = Math.PI / 2; aura.position.y = 0.15; aura.visible = false; g.add(aura);
+        return { root: g, weapon, aura };
+    }
+
+    function launchFolkloreMatch(onlineRoomObj = null) {
+        const keepOnline = onlineRoomObj && String(onlineRoomObj.gameKey || '').startsWith('folk_');
+        if (!keepOnline) cleanup3DGames();
+        else if (active3DGame) { try { active3DGame.cleanup(); } catch (e) {} active3DGame = null; }
+        unlockIOSAudioSession(false);
+
+        const gameId = keepOnline ? (onlineRoomObj.extra?.gameId || 'sontinh') : folkDraft.gameId;
+        const gMeta = FOLKLORE_GAMES[gameId] || FOLKLORE_GAMES.sontinh;
+        const levelPref = keepOnline ? (onlineRoomObj.extra?.level || 'auto') : folkDraft.level;
+        const totalGates = keepOnline ? (onlineRoomObj.extra?.totalGates || 6) : (folkDraft.totalGates || 6);
+
+        const players = [];
+        if (keepOnline) {
+            onlineRoomObj.players.forEach((rp, i) => {
+                players.push({
+                    idx: i, id: rp.id, name: rp.name, icon: rp.icon || '🌟', age: rp.age,
+                    role: gMeta.roles[i % gMeta.roles.length],
+                    side: (gameId === 'sontinh' && i % 2 === 1) ? 'thuy' : 'son',
+                    score: 0, correct: 0, wrong: 0, combo: 0
+                });
+            });
+        } else {
+            const cnt = folkDraft.playerCount || 1;
+            for (let i = 0; i < cnt; i++) {
+                const name = ($('fkName_' + i)?.value || `Bạn ${i + 1}`).trim();
+                const age = parseInt($('fkAge_' + i)?.value, 10) || 9;
+                players.push({
+                    idx: i, id: 'loc_' + i, name, icon: ['🦊', '🐼', '🦁', '🐰', '🦄'][i % 5], age,
+                    role: gMeta.roles[i % gMeta.roles.length],
+                    side: (gameId === 'sontinh' && i % 2 === 1) ? 'thuy' : 'son',
+                    score: 0, correct: 0, wrong: 0, combo: 0
+                });
+            }
+        }
+
+        const isSTTT = (gameId === 'sontinh');
+        const area = $('gameArea');
+
+        if (isSTTT) {
+            // GIAO DIỆN ĐẶC BIỆT CHO SƠN TINH ⚔️ THỦY TINH (GIỐNG 2 ẢNH THAM KHẢO!)
+            area.innerHTML = `
+                <div class="sttt-arena-shell p-3 md:p-4 text-white space-y-3">
+                    <!-- Top Header + HP & Shield Bars -->
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <div class="text-base md:text-xl font-black text-yellow-300 tracking-wide">⛰️ SƠN TINH ⚔️ THỦY TINH 🌊</div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${keepOnline ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-black text-[11px]">☁️ Online #${esc(onlineRoomObj.code)}</span>` : ''}
+                            ${renderGameMusicControlsHTML()}
+                            <button type="button" onclick="folkGame?.vp?.resetCamera()" class="px-2 py-1 bg-white/15 hover:bg-white/25 text-white rounded-xl text-[11px] font-black btn-bounce">🎥 Góc nhìn</button>
+                            <button type="button" onclick="startFolkloreGame('sontinh')" class="px-2 py-1 bg-white/15 hover:bg-white/25 text-white rounded-xl text-[11px] font-black btn-bounce">⚙️</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-11 items-center gap-2 text-xs font-black">
+                        <div class="col-span-5 space-y-1">
+                            <div class="flex justify-between text-emerald-300"><span>⛰️ SƠN TINH</span><span id="stHpTxt">3000/3000 • 🛡️0</span></div>
+                            <div class="h-4 bg-slate-800 rounded-full overflow-hidden border-2 border-emerald-400">
+                                <div id="stHpBar" class="h-full bg-gradient-to-r from-lime-400 to-emerald-500 transition-all duration-500" style="width:100%"></div>
+                            </div>
+                        </div>
+                        <div class="col-span-1 text-center text-sm md:text-base font-black text-yellow-300" id="stttScorePill">0-0</div>
+                        <div class="col-span-5 space-y-1">
+                            <div class="flex justify-between text-sky-300"><span id="ttHpTxt">3000/3000 • 🛡️0</span><span>THỦY TINH 🌊</span></div>
+                            <div class="h-4 bg-slate-800 rounded-full overflow-hidden border-2 border-sky-400">
+                                <div id="ttHpBar" class="h-full bg-gradient-to-r from-sky-400 to-blue-600 transition-all duration-500 ml-auto" style="width:100%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3-Column Stage: Phe Sơn Tinh Skills | 3D Waterfall Arena | Phe Thủy Tinh Skills -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
+                        <div class="lg:col-span-3 bg-emerald-950/60 p-2 rounded-2xl border border-emerald-400/40 space-y-1">
+                            <div class="text-center text-[11px] font-black text-emerald-300 pb-1 border-b border-emerald-400/30">⛰️ PHE SƠN TINH</div>
+                            <div id="stSkillCol" class="grid grid-cols-2 lg:grid-cols-1 gap-1"></div>
+                        </div>
+
+                        <div class="lg:col-span-6 relative">
+                            <div id="folk3DStage" class="stage-3d-wrap !h-[300px] md:!h-[360px]" style="border-color:#facc15;">
+                                <div class="hud-3d-top">
+                                    <div id="fkHudGate" class="hud-3d-pill text-yellow-300">🚪 Cổng 1/${totalGates}</div>
+                                    <div id="fkHudCombo" class="hud-3d-pill text-emerald-300">🔥 Combo x0</div>
+                                </div>
+                                <div id="fkBanner3D" class="hud-3d-banner">⛰️🌊 Chọn kỹ năng & mở Cổng Tiếng Anh để tung chiêu 3D!</div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-3 bg-blue-950/60 p-2 rounded-2xl border border-sky-400/40 space-y-1">
+                            <div class="text-center text-[11px] font-black text-sky-300 pb-1 border-b border-sky-400/30">🌊 PHE THỦY TINH</div>
+                            <div id="ttSkillCol" class="grid grid-cols-2 lg:grid-cols-1 gap-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- Top Phe Sơn Tinh / Top Phe Thủy Tinh -->
+                    <div class="grid grid-cols-2 gap-2 text-[11px] font-bold">
+                        <div id="topPheSonBox" class="bg-emerald-950/70 border border-emerald-400/50 rounded-xl p-2 text-emerald-200"></div>
+                        <div id="topPheThuyBox" class="bg-blue-950/70 border border-sky-400/50 rounded-xl p-2 text-sky-200"></div>
+                    </div>
+
+                    <!-- Khung Cổng Tiếng Anh -->
+                    <div id="folkControlBox" class="bg-white text-slate-800 p-3.5 md:p-4 rounded-2xl border-2 border-yellow-300"></div>
+                </div>
+            `;
+        } else {
+            area.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <div id="folkStepsPills" class="flex flex-wrap gap-1"></div>
+                        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                            ${keepOnline ? `<span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-black text-[11px]">☁️ Online #${esc(onlineRoomObj.code)}</span>` : ''}
+                            ${renderGameMusicControlsHTML()}
+                            <button type="button" onclick="folkGame?.vp?.resetCamera()" class="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-950 rounded-xl text-xs font-black btn-bounce">🎥 Góc nhìn</button>
+                            <button type="button" onclick="startFolkloreGame('${gameId}')" class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-black btn-bounce">⚙️ Đổi ván</button>
+                        </div>
+                    </div>
+
+                    <div id="folk3DStage" class="stage-3d-wrap" style="border-color:${gMeta.border};">
+                        <div class="hud-3d-top">
+                            <div id="fkHudGate" class="hud-3d-pill text-yellow-300">${gMeta.icon} Cổng 1/${totalGates}</div>
+                            <div id="fkHudCombo" class="hud-3d-pill text-emerald-300">🔥 Combo x0 • 🧿 Bùa: 3</div>
+                        </div>
+                        <div id="fkBanner3D" class="hud-3d-banner">${gMeta.icon} ${esc(gMeta.title)} — Vượt Cổng Tiếng Anh!</div>
+                    </div>
+
+                    <div id="folkControlBox" class="bg-amber-50/75 p-3.5 md:p-4 rounded-2xl border-2 border-amber-300"></div>
+                </div>
+            `;
+        }
+
+        const skyCfg = gameId === 'sontinh' ? { sky: 0xfb923c, fog: 0xfdba74, ground: 0x0369a1 }
+            : gameId === 'thachsanh' ? { sky: 0x1e1b4b, fog: 0x312e81, ground: 0x44403c }
+            : gameId === 'antiem' ? { sky: 0x38bdf8, fog: 0x7dd3fc, ground: 0x06b6d4 }
+            : { sky: 0x0f172a, fog: 0x1e1b4b, ground: 0x334155 };
+
+        const vp = create3DViewport($('folk3DStage'), {
+            skyColor: skyCfg.sky, fogColor: skyCfg.fog, fogNear: 32, fogFar: 86,
+            dist: 20.5, pitch: 0.34, yaw: 0.06, lookY: 2.0
+        });
+        if (!vp) return;
+        const THREE = window.THREE;
+
+        // Nền địa hình chung
+        const ground = new THREE.Mesh(new THREE.BoxGeometry(58, 1.2, 38), new THREE.MeshStandardMaterial({ color: skyCfg.ground, roughness: 0.7 }));
+        ground.position.y = -0.6; ground.receiveShadow = true; vp.scene.add(ground);
+
+        // Dựng sân khấu 3D riêng cho từng câu chuyện Cổ Tích!
+        const sceneObjs = {};
+
+        if (gameId === 'sontinh') {
+            // Sân khấu tròn Sơn Tinh ⚔️ Thủy Tinh giữa núi Tản Viên & thác nước!
+            const ring = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 9.2, 0.5, 28), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.7 }));
+            ring.position.y = 0.15; vp.scene.add(ring);
+            const innerRing = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.2, 0.54, 28), new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.8 }));
+            innerRing.position.y = 0.15; vp.scene.add(innerRing);
+
+            // Núi Tản Viên xanh phía sau + Thác nước trắng
+            const bgMt = new THREE.Mesh(new THREE.ConeGeometry(8.5, 13, 8), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+            bgMt.position.set(-7.5, 6, -11); vp.scene.add(bgMt);
+            const waterfall = new THREE.Mesh(new THREE.BoxGeometry(1.8, 10, 0.5), new THREE.MeshBasicMaterial({ color: 0xbae6fd }));
+            waterfall.position.set(-5.8, 4.8, -8.5); vp.scene.add(waterfall);
+
+            const sonGod = buildChibiGod3D(THREE, 0x16a34a, 0x84cc16, false);
+            sonGod.root.position.set(-4.5, 0.45, 0); vp.scene.add(sonGod.root);
+            const thuyGod = buildChibiGod3D(THREE, 0x0284c7, 0x38bdf8, true);
+            thuyGod.root.position.set(4.5, 0.45, 0); vp.scene.add(thuyGod.root);
+
+            // Sóng Thần Hải Triều 3D & Hổ Thần Giáng Thế 3D (có cánh vàng!)
+            const giantWave = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3.2, 5.2, 14, 1, false, 0, Math.PI), new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.5, transparent: true, opacity: 0.85 }));
+            giantWave.rotation.x = Math.PI / 2; giantWave.position.set(2.0, 2.2, 0); giantWave.visible = false; vp.scene.add(giantWave);
+
+            const tigerGod = buildWingedTigerGod3D(THREE);
+            tigerGod.root.position.set(-1.5, 0.5, 0); vp.scene.add(tigerGod.root);
+
+            // Núi đá & Rừng cây mọc lên khi Sơn Tinh dựng đê/trồng rừng
+            const raisedMountain = new THREE.Mesh(new THREE.ConeGeometry(2.4, 4.5, 6), new THREE.MeshStandardMaterial({ color: 0x57534e }));
+            raisedMountain.position.set(-1.8, 2.2, -2.8); raisedMountain.visible = false; vp.scene.add(raisedMountain);
+
+            sceneObjs.sonGod = sonGod; sceneObjs.thuyGod = thuyGod;
+            sceneObjs.giantWave = giantWave; sceneObjs.tigerGod = tigerGod; sceneObjs.raisedMountain = raisedMountain;
+        } else if (gameId === 'thachsanh') {
+            const hero = buildChibiGod3D(THREE, 0xea580c, 0xfacc15, false);
+            hero.root.position.set(-5.8, 0.1, 0); vp.scene.add(hero.root);
+            const boss = buildDragon3D(THREE);
+            boss.group.position.set(6.2, 3.5, 0); vp.scene.add(boss.group);
+            const ricePot = new THREE.Mesh(new THREE.SphereGeometry(0.95, 12, 10), new THREE.MeshStandardMaterial({ color: 0xd97706, emissive: 0xf59e0b, emissiveIntensity: 0.45 }));
+            ricePot.position.set(-2.5, 0.7, 2.8); vp.scene.add(ricePot);
+            sceneObjs.hero = hero; sceneObjs.boss = boss; sceneObjs.ricePot = ricePot;
+        } else if (gameId === 'antiem') {
+            const sand = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 10.5, 1.5, 18), new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.9 }));
+            sand.position.set(0, 0.1, 0); vp.scene.add(sand);
+            const hero = buildChibiGod3D(THREE, 0x16a34a, 0xfacc15, false);
+            hero.root.position.set(-3.2, 0.85, 0.6); vp.scene.add(hero.root);
+            // Nhà gỗ & 6 quả dưa hấu mọc dần lên theo tiến độ!
+            const hut = new THREE.Group();
+            const hWall = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.2, 2.6), new THREE.MeshStandardMaterial({ color: 0x92400e })); hWall.position.y = 1.9; hut.add(hWall);
+            const hRoof = new THREE.Mesh(new THREE.ConeGeometry(2.8, 1.8, 4), new THREE.MeshStandardMaterial({ color: 0xd97706 })); hRoof.rotation.y = Math.PI / 4; hRoof.position.y = 3.8; hut.add(hRoof);
+            hut.position.set(2.5, 0, -2.5); hut.visible = false; vp.scene.add(hut);
+            const melons = Array.from({ length: 6 }, (_, i) => {
+                const m = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 10), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.4 }));
+                m.scale.set(1.25, 0.95, 0.95); m.position.set(-1.5 + (i % 3) * 1.8, 1.15, 2.2 + Math.floor(i / 3) * 1.6);
+                m.visible = false; vp.scene.add(m); return m;
+            });
+            sceneObjs.hero = hero; sceneObjs.hut = hut; sceneObjs.melons = melons;
+        } else {
+            // Cổ Loa 3D: Thành xoáy ốc + Nỏ Thần Kim Quy vàng phát sáng!
+            [8.5, 5.8].forEach((rad, i) => {
+                const wall = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.45, 8, 28, Math.PI * 1.75), new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 }));
+                wall.rotation.x = Math.PI / 2; wall.position.y = 0.6 + i * 0.2; vp.scene.add(wall);
+            });
+            const crossbow = new THREE.Group();
+            const cbBody = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.3, 0.45), new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.7, metalness: 0.6 }));
+            crossbow.add(cbBody);
+            const cbArc = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.14, 8, 16, Math.PI), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.8 }));
+            cbArc.rotation.z = -Math.PI / 2; cbArc.position.x = 0.8; crossbow.add(cbArc);
+            crossbow.position.set(0, 2.4, 0); vp.scene.add(crossbow);
+            const hero = buildChibiGod3D(THREE, 0x7c3aed, 0xfacc15, false);
+            hero.root.position.set(-4.0, 0.1, 1.5); vp.scene.add(hero.root);
+            sceneObjs.hero = hero; sceneObjs.crossbow = crossbow;
+        }
+
+        let fxAnim = null;
+        vp.setUpdate((dt, t) => {
+            if (sceneObjs.sonGod) {
+                sceneObjs.sonGod.root.position.y = 0.45 + Math.abs(Math.sin(t * 4)) * 0.14;
+                sceneObjs.thuyGod.root.position.y = 0.45 + Math.abs(Math.sin(t * 4 + 1.5)) * 0.14;
+                if (sceneObjs.tigerGod.root.visible) {
+                    sceneObjs.tigerGod.wingL.rotation.x = 0.5 + Math.sin(t * 14) * 0.45;
+                    sceneObjs.tigerGod.wingR.rotation.x = -0.5 - Math.sin(t * 14) * 0.45;
+                }
+            }
+            if (sceneObjs.boss) {
+                sceneObjs.boss.group.position.y = 3.5 + Math.sin(t * 3) * 0.45;
+                const fl = Math.sin(t * 6) * 0.65;
+                sceneObjs.boss.leftWingPivot.rotation.x = fl;
+                sceneObjs.boss.rightWingPivot.rotation.x = -fl;
+            }
+            if (sceneObjs.crossbow) {
+                sceneObjs.crossbow.rotation.y += dt * 1.1;
+                sceneObjs.crossbow.position.y = 2.4 + Math.sin(t * 3) * 0.25;
+            }
+            if (sceneObjs.hero) {
+                sceneObjs.hero.root.position.y = (gameId === 'antiem' ? 0.85 : 0.1) + Math.abs(Math.sin(t * 4)) * 0.12;
+            }
+            if (fxAnim) {
+                fxAnim.age += dt;
+                const u = Math.min(1, fxAnim.age / fxAnim.dur);
+                fxAnim.onTick(u, dt, t);
+                if (u >= 1) {
+                    const cb = fxAnim.onDone;
+                    fxAnim = null;
+                    cb && cb();
+                }
+            }
+        });
+
+        folkGame = {
+            gameId, gMeta, vp, THREE, sceneObjs,
+            onlineRoom: keepOnline ? onlineRoomObj : null,
+            lastPlayedActionSeq: keepOnline ? (onlineRoomObj.lastAction?.seq || 0) : 0,
+            players, levelPref, totalGates,
+            gateIdx: 0, turnIdx: 0,
+            wrongOnCurrent: 0,
+            charmsLeft: 3, // 3 Lá bùa gợi ý!
+            passLeft: 2,   // 2 lần chuyền câu khó cho đồng đội!
+            combo: 0, maxCombo: 0,
+            learnedWords: new Set(),
+            sessionMistakes: [],
+            sessionMissedQueue: [],
+            usedQuestions: new Set(),
+            curQuestion: null,
+            reorderPicked: [],
+            phase: 'question',
+            // Dành riêng cho Sơn Tinh ⚔️ Thủy Tinh:
+            stHp: 3000, stShield: 0, ttHp: 3000, ttShield: 0, stScore: 0, ttScore: 0,
+            selectedSkillId: STTT_SON_SKILLS[6].id, // Mặc định chọn Hổ Thần Giáng Thế!
+            setFx(a) { fxAnim = a; }
+        };
+
+        active3DGame = {
+            cleanup() {
+                stopAudio();
+                vp.cleanup();
+                folkGame = null;
+            }
+        };
+
+        if (window.GameMusic) window.GameMusic.start();
+        if (isSTTT) renderStttSkillColumns();
+        updateFolkHud();
+        openNextFolkloreGate();
+    }
+
+    function renderStttSkillColumns() {
+        if (!folkGame || folkGame.gameId !== 'sontinh') return;
+        const g = folkGame;
+        const p = g.players[g.turnIdx % g.players.length];
+        const renderList = (arr, side) => arr.map(sk => `
+            <button type="button" onclick="folkGame.selectedSkillId='${sk.id}';renderStttSkillColumns()" class="sttt-skill-btn text-white ${g.selectedSkillId === sk.id ? 'selected' : ''}" style="background:${sk.bg}">
+                <span class="text-base leading-none shrink-0">${sk.icon}</span>
+                <span class="truncate flex-1">${esc(sk.name)}</span>
+                ${sk.vip ? '<span class="px-1 bg-yellow-300 text-red-900 rounded text-[9px] font-black">VIP</span>' : ''}
+            </button>
+        `).join('');
+        if ($('stSkillCol')) $('stSkillCol').innerHTML = renderList(STTT_SON_SKILLS, 'son');
+        if ($('ttSkillCol')) $('ttSkillCol').innerHTML = renderList(STTT_THUY_SKILLS, 'thuy');
+    }
+
+    function updateFolkHud() {
+        if (!folkGame) return;
+        const g = folkGame;
+        if ($('fkHudGate')) $('fkHudGate').textContent = `${g.gMeta.icon} Cổng ${Math.min(g.totalGates, g.gateIdx + 1)}/${g.totalGates}`;
+        if ($('fkHudCombo')) $('fkHudCombo').textContent = `🔥 Combo x${g.combo} • 🧿 Bùa: ${g.charmsLeft}`;
+
+        if (g.gameId === 'sontinh') {
+            if ($('stHpTxt')) $('stHpTxt').textContent = `${g.stHp}/3000 • 🛡️${g.stShield}`;
+            if ($('ttHpTxt')) $('ttHpTxt').textContent = `${g.ttHp}/3000 • 🛡️${g.ttShield}`;
+            if ($('stHpBar')) $('stHpBar').style.width = `${Math.max(0, Math.round(g.stHp / 3000 * 100))}%`;
+            if ($('ttHpBar')) $('ttHpBar').style.width = `${Math.max(0, Math.round(g.ttHp / 3000 * 100))}%`;
+            if ($('stttScorePill')) $('stttScorePill').textContent = `${g.stScore}-${g.ttScore}`;
+            const sonPs = g.players.filter(p => p.side === 'son');
+            const thuyPs = g.players.filter(p => p.side === 'thuy');
+            if ($('topPheSonBox')) $('topPheSonBox').innerHTML = `<div class="font-black text-emerald-300">🏆 TOP PHE SƠN TINH</div>` + (sonPs.length ? sonPs.map(p => `${p.icon} ${esc(p.name)}: <b>${p.score}đ</b>`).join(' • ') : 'AI Sơn Tinh');
+            if ($('topPheThuyBox')) $('topPheThuyBox').innerHTML = `<div class="font-black text-sky-300">🏆 TOP PHE THỦY TINH</div>` + (thuyPs.length ? thuyPs.map(p => `${p.icon} ${esc(p.name)}: <b>${p.score}đ</b>`).join(' • ') : 'AI Thủy Tinh');
+        } else if ($('folkStepsPills')) {
+            $('folkStepsPills').innerHTML = g.gMeta.steps.map((st, idx) => {
+                const curStep = g.gateIdx % g.gMeta.steps.length;
+                const done = idx < g.gateIdx;
+                return `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-black border ${done ? 'bg-emerald-500 text-white border-emerald-600' : idx === curStep ? 'bg-amber-400 text-slate-950 border-amber-600' : 'bg-white text-slate-500 border-slate-200'}">${done ? '✅' : st.icon} ${esc(st.title.split('–')[0].trim())}</span>`;
+            }).join('');
+        }
+    }
+
+    function spawnFloatingDamagePopup(text, color = '#fef08a') {
+        const host = $('folk3DStage');
+        if (!host) return;
+        const el = document.createElement('div');
+        el.className = 'sttt-dmg-float';
+        el.style.color = color;
+        el.textContent = text;
+        host.appendChild(el);
+        setTimeout(() => el.remove(), 1350);
+    }
+
+    function openNextFolkloreGate() {
+        if (!folkGame) return;
+        const g = folkGame;
+        if (g.gateIdx >= g.totalGates || (g.gameId === 'sontinh' && (g.stHp <= 0 || g.ttHp <= 0))) {
+            g.phase = 'finished';
+            renderFolkloreVictoryAndBilingualStory();
+            return;
+        }
+
+        const p = g.players[g.turnIdx % g.players.length];
+        const stepObj = g.gMeta.steps[g.gateIdx % g.gMeta.steps.length];
+        g.wrongOnCurrent = 0;
+        g.reorderPicked = [];
+        g.phase = 'question';
+        updateFolkHud();
+
+        if (g.onlineRoom && p.id !== currentKidId) {
+            $('folkControlBox').innerHTML = `<div class="text-center py-5 font-black text-indigo-700 animate-pulse">☁️ ONLINE (#${esc(g.onlineRoom.code)}): Đang chờ ${p.icon} <b>${esc(p.name)}</b> (${esc(p.role)}) mở Cổng Tiếng Anh...</div>`;
+            return;
+        }
+
+        const targetLv = g.levelPref === 'auto' ? getFolkLevelForAge(p.age) : Number(g.levelPref);
+        const q = generateFolkloreGateQuestion(g.gameId, stepObj.key, stepObj.qType, targetLv, g.usedQuestions, g.sessionMissedQueue);
+        g.curQuestion = q;
+        if (q.type === 'reorder') {
+            g.reorderShuffled = shuf(q.words.map((w, i) => ({ idx: i, text: w, owner: g.players.length >= 4 ? g.players[i % g.players.length].name : '' })));
+        }
+
+        if ($('fkBanner3D')) $('fkBanner3D').textContent = `${stepObj.icon} ${stepObj.title} — ${stepObj.action}`;
+        renderFolkloreGateCard();
+        if (q.audio) setTimeout(() => speakOneShot(q.audio, 0.84), 260);
+    }
+
+    function renderFolkloreGateCard() {
+        if (!folkGame || !folkGame.curQuestion) return;
+        const g = folkGame;
+        const q = g.curQuestion;
+        const p = g.players[g.turnIdx % g.players.length];
+        const stepObj = g.gMeta.steps[g.gateIdx % g.gMeta.steps.length];
+        const typeNames = { vocab: '📚 Chọn Nghĩa', fill: '✍️ Điền Từ', listen: '🎧 Nghe & Chọn', reorder: '🧩 Sắp Xếp Câu', reading: '📖 Đọc Hiểu Mini' };
+        const isGroupPuzzle = q.type === 'reorder' && g.players.length >= 4;
+
+        const activeSkill = g.gameId === 'sontinh'
+            ? ([...STTT_SON_SKILLS, ...STTT_THUY_SKILLS].find(s => s.id === g.selectedSkillId) || STTT_SON_SKILLS[0])
+            : null;
+
+        $('folkControlBox').innerHTML = `
+            <div class="space-y-3">
+                <div class="flex flex-wrap justify-between items-center gap-2 bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-black">
+                    <span>${p.icon} ${esc(p.name)} (${p.age}t • L${q.lv}) — ${esc(p.role)}</span>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full bg-indigo-500 text-white">${typeNames[q.type] || '🚪 Cổng Tiếng Anh'}</span>
+                        ${q.isRecycledMistake ? '<span class="px-2 py-0.5 rounded-full bg-rose-500 text-white">📓 Ôn lại từ Sổ Từ Quên!</span>' : ''}
+                        ${activeSkill ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">Chiêu: ${activeSkill.icon} ${esc(activeSkill.name)}</span>` : ''}
+                    </div>
+                </div>
+
+                <!-- Thanh trợ giúp (Lá bùa gợi ý / Chuyền đồng đội / Hỏi lại) -->
+                <div class="flex flex-wrap justify-between items-center gap-1.5 text-[11px] font-black">
+                    <span class="text-amber-800">${stepObj.icon} <b>${esc(stepObj.title)}:</b> ${esc(stepObj.action)}</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${g.charmsLeft > 0 ? `<button type="button" onclick="useFolkloreCharm()" class="px-2.5 py-1 bg-amber-400 hover:bg-amber-500 text-amber-950 rounded-xl shadow-sm btn-bounce">🧿 Lá bùa gợi ý (${g.charmsLeft})</button>` : ''}
+                        ${g.players.length >= 2 && g.passLeft > 0 ? `<button type="button" onclick="passFolkloreQuestionToTeammate()" class="px-2.5 py-1 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 rounded-xl btn-bounce">🤝 Chuyền đồng đội (${g.passLeft})</button>` : ''}
+                    </div>
+                </div>
+
+                ${q.passage ? `<div class="p-3 rounded-xl bg-amber-50 border-2 border-amber-200 text-xs md:text-sm font-bold text-slate-800 leading-relaxed">${esc(q.passage)}</div>` : ''}
+                ${q.audio ? `<div class="text-center"><button type="button" data-a="${esc(q.audio)}" onclick="speakOneShot(this.dataset.a, 0.82)" class="px-5 py-2 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black rounded-xl text-xs md:text-sm shadow btn-bounce">🔊 Nghe Giọng Đọc Tiếng Anh (Tự tắt nhạc)</button></div>` : ''}
+
+                <div class="text-sm md:text-base font-black text-slate-900 text-center">${esc(q.q)}</div>
+
+                <div id="fkHintBox" class="${g.wrongOnCurrent > 0 ? '' : 'hid'} p-2.5 rounded-xl bg-yellow-100 border-2 border-amber-400 text-xs font-black text-amber-950 text-center">
+                    💡 Gợi ý lần 1: ${esc(q.hint || 'Hãy đọc kỹ câu hỏi và thử lại nhé!')}
+                </div>
+
+                ${q.type === 'reorder' ? `
+                    <div class="space-y-2.5">
+                        ${isGroupPuzzle ? '<div class="text-center text-[11px] font-black text-purple-700">🧩 CHẾ ĐỘ GHÉP MẢNH 4–5 NGƯỜI: Mỗi mảnh gắn tên người giữ — Cả đội lần lượt chạm ghép thành câu chuẩn làm choáng Boss!</div>' : ''}
+                        <div id="fkReorderSlots" class="min-h-[52px] p-2.5 rounded-2xl bg-slate-100 border-2 border-dashed border-indigo-400 flex flex-wrap justify-center items-center gap-1.5">
+                            ${g.reorderPicked.length
+                                ? g.reorderPicked.map((item, pos) => `<button type="button" onclick="folkReorderUnpick(${pos})" class="reorder-chip !bg-indigo-600 !text-white !border-indigo-700">${esc(item.text)} ✕</button>`).join('')
+                                : '<span class="text-xs font-bold text-slate-400">Chạm từng mảnh từ bên dưới để ghép câu...</span>'}
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            ${(g.reorderShuffled || []).map((item, si) => {
+                                const used = g.reorderPicked.some(x => x.idx === item.idx);
+                                return `<button type="button" onclick="folkReorderPick(${si})" class="reorder-chip ${used ? 'used' : ''}">${esc(item.text)}${item.owner ? ` <span class="text-[9px] bg-white/80 px-1.5 rounded-full text-pink-700">${esc(item.owner)}</span>` : ''}</button>`;
+                            }).join('')}
+                        </div>
+                        <div class="flex justify-center gap-2">
+                            <button type="button" onclick="folkGame.reorderPicked=[];renderFolkloreGateCard()" class="px-4 py-2 bg-slate-200 text-slate-700 font-black text-xs rounded-xl btn-bounce">🔄 Xếp lại</button>
+                            <button type="button" onclick="submitFolkloreReorder()" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce">✅ Kiểm Tra Câu Ghép</button>
+                        </div>
+                    </div>
+                ` : `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="fkMcqGrid">
+                        ${(q.opts || []).map((opt, oi) => `
+                            <button type="button" id="fkOpt_${oi}" onclick="submitFolkloreMcq(${oi})" class="p-3 rounded-xl border-2 border-indigo-200 bg-white hover:bg-indigo-50 hover:border-indigo-500 text-left text-xs md:text-sm font-black text-slate-800 shadow-sm btn-bounce">
+                                <span class="inline-block w-6 h-6 rounded-full bg-indigo-600 text-white text-center leading-6 font-black mr-1.5 text-xs">${['A', 'B', 'C', 'D'][oi]}</span>
+                                ${esc(opt)}
+                            </button>
+                        `).join('')}
+                    </div>`}
+                <div id="fkGateFeedback" class="text-center text-xs font-black min-h-[18px]"></div>
+            </div>
+        `;
+    }
+
+    window.folkReorderPick = function (si) {
+        if (!folkGame || folkGame.phase !== 'question') return;
+        const item = folkGame.reorderShuffled[si];
+        if (!item || folkGame.reorderPicked.some(x => x.idx === item.idx)) return;
+        folkGame.reorderPicked.push(item);
+        sfx(560, 0.05);
+        renderFolkloreGateCard();
+    };
+
+    window.folkReorderUnpick = function (pos) {
+        if (!folkGame || folkGame.phase !== 'question') return;
+        folkGame.reorderPicked.splice(pos, 1);
+        renderFolkloreGateCard();
+    };
+
+    window.useFolkloreCharm = function () {
+        if (!folkGame || folkGame.phase !== 'question' || folkGame.charmsLeft <= 0) return;
+        const g = folkGame;
+        const q = g.curQuestion;
+        g.charmsLeft--;
+        updateFolkHud();
+        sfx(780, 0.1);
+        if ($('fkHintBox')) $('fkHintBox').classList.remove('hid');
+
+        if (q.type === 'reorder') {
+            // Tự động đặt sẵn mảnh từ đúng tiếp theo!
+            const targetWords = q.words;
+            const nextPos = g.reorderPicked.length;
+            if (nextPos < targetWords.length) {
+                const want = targetWords[nextPos];
+                const match = g.reorderShuffled.find(it => it.text === want && !g.reorderPicked.some(p => p.idx === it.idx));
+                if (match) g.reorderPicked.push(match);
+                renderFolkloreGateCard();
+            }
+        } else {
+            // Loại bỏ 2 đáp án sai!
+            const wrongs = shuf(q.opts.map((_, i) => i).filter(i => i !== q.ans)).slice(0, 2);
+            wrongs.forEach(wi => {
+                const btn = $('fkOpt_' + wi);
+                if (btn) { btn.disabled = true; btn.classList.add('opacity-30', 'line-through'); }
+            });
+        }
+        showToast('🧿 Đã dùng Lá Bùa Gợi Ý!', 'success');
+    };
+
+    window.passFolkloreQuestionToTeammate = function () {
+        if (!folkGame || folkGame.phase !== 'question' || folkGame.passLeft <= 0) return;
+        folkGame.passLeft--;
+        folkGame.turnIdx = (folkGame.turnIdx + 1) % folkGame.players.length;
+        const nextP = folkGame.players[folkGame.turnIdx];
+        showToast(`🤝 Đã chuyền Cổng Tiếng Anh cho ${nextP.name}!`, 'success');
+        renderFolkloreGateCard();
+    };
+
+    window.submitFolkloreReorder = function () {
+        if (!folkGame || folkGame.phase !== 'question') return;
+        const g = folkGame;
+        const q = g.curQuestion;
+        const built = g.reorderPicked.map(x => x.text).join(' ').trim();
+        if (g.reorderPicked.length < q.words.length) {
+            return showToast('Hãy ghép đủ tất cả các mảnh từ trước khi kiểm tra!', 'warning');
+        }
+        const ok = normalizeEssayAnswer(built) === normalizeEssayAnswer(q.answer);
+        handleFolkloreAttempt(ok);
+    };
+
+    window.submitFolkloreMcq = function (optIdx) {
+        if (!folkGame || folkGame.phase !== 'question') return;
+        const ok = optIdx === folkGame.curQuestion.ans;
+        handleFolkloreAttempt(ok);
+    };
+
+    function handleFolkloreAttempt(isCorrect) {
+        if (!folkGame || folkGame.phase !== 'question') return;
+        const g = folkGame;
+        const q = g.curQuestion;
+
+        if (isCorrect) {
+            const firstTry = g.wrongOnCurrent === 0;
+            const pts = firstTry ? (20 + Math.min(20, g.combo * 5)) : 12;
+            if (q.vocabTag) g.learnedWords.add(q.vocabTag);
+            else g.learnedWords.add((q.answer || q.opts?.[q.ans] || '').slice(0, 24));
+            if (g.onlineRoom) {
+                const rm = g.onlineRoom;
+                rm.lastAction = { seq: Date.now(), type: 'gate_result', turnIdx: g.turnIdx, skillId: g.selectedSkillId, passed: true, ptsEarned: pts, firstTry };
+                g.lastPlayedActionSeq = rm.lastAction.seq;
+                window.Online3D.push(rm);
+            }
+            applyFolkloreGateOutcome(true, pts, firstTry, false);
+            return;
+        }
+
+        // TRẢ LỜI SAI: Lần 1 -> Gợi ý + thử lại; Lần 2 -> Hiện đáp án & giải thích + Lưu Sổ Từ Quên + qua Cổng điểm thấp hơn!
+        g.wrongOnCurrent++;
+        g.combo = 0;
+        const p = g.players[g.turnIdx % g.players.length];
+        p.wrong++;
+        sfx(220, 0.2);
+
+        if (g.wrongOnCurrent === 1) {
+            if ($('fkHintBox')) $('fkHintBox').classList.remove('hid');
+            if ($('fkGateFeedback')) $('fkGateFeedback').innerHTML = '<span class="text-rose-600">❌ Sai lần 1! Xem 💡 Gợi ý ở trên và thử lại ngay nhé!</span>';
+            g.vp.shake(0.55, 0.3);
+            updateFolkHud();
+            return;
+        }
+
+        // Sai lần 2 -> Đưa vào Sổ Từ Quên + Tái xuất hiện ở các Cổng sau!
+        addToForgottenBook(q, g.gameId);
+        g.sessionMistakes.push({ q: q.q, ans: q.answer || q.opts?.[q.ans] || '', exp: q.exp || '' });
+        g.sessionMissedQueue.push(q);
+
+        if (g.onlineRoom) {
+            const rm = g.onlineRoom;
+            rm.lastAction = { seq: Date.now(), type: 'gate_result', turnIdx: g.turnIdx, skillId: g.selectedSkillId, passed: false, ptsEarned: 5, firstTry: false };
+            g.lastPlayedActionSeq = rm.lastAction.seq;
+            window.Online3D.push(rm);
+        }
+        applyFolkloreGateOutcome(false, 5, false, false);
+    }
+
+    function applyFolkloreGateOutcome(passed, ptsEarned, firstTry, fromRemote) {
+        if (!folkGame) return;
+        const g = folkGame;
+        const THREE = g.THREE;
+        const vp = g.vp;
+        const p = g.players[g.turnIdx % g.players.length];
+        const q = g.curQuestion;
+        g.phase = 'animating';
+
+        if (passed) {
+            p.correct++;
+            p.score += ptsEarned;
+            if (firstTry) { g.combo++; if (g.combo > g.maxCombo) g.maxCombo = g.combo; }
+            sfx(720, 0.1); setTimeout(() => sfx(960, 0.14), 100);
+        } else {
+            p.score += ptsEarned;
+            g.combo = 0;
+        }
+
+        const correctLabel = q ? (q.answer || q.opts?.[q.ans] || '') : '';
+        $('folkControlBox').innerHTML = `
+            <div class="text-center py-3 space-y-1">
+                <div class="text-sm md:text-base font-black ${passed ? 'text-emerald-700' : 'text-amber-700'}">
+                    ${passed ? `✅ MỞ CỔNG THÀNH CÔNG! (+${ptsEarned}đ${g.combo >= 2 ? ` • 🔥 COMBO x${g.combo}!` : ''})` : `📓 Sai 2 lần — Đã lưu vào Sổ Từ Quên để ôn lại! (+${ptsEarned}đ)`}
+                </div>
+                ${correctLabel ? `<div class="text-xs font-black text-indigo-800">Đáp án chuẩn: "${esc(correctLabel)}"</div>` : ''}
+                ${q?.exp ? `<div class="text-xs font-bold text-slate-600">💡 ${esc(q.exp)}</div>` : ''}
+            </div>`;
+
+        // HIỆU ỨNG 3D MÃN NHÃN THEO TỪNG GAME!
+        if (g.gameId === 'sontinh') {
+            const isSonTurn = p.side === 'son';
+            const skillPool = isSonTurn ? STTT_SON_SKILLS : STTT_THUY_SKILLS;
+            const sk = skillPool.find(s => s.id === g.selectedSkillId) || (isSonTurn ? STTT_SON_SKILLS[6] : STTT_THUY_SKILLS[4]);
+            const finalDmg = passed ? Math.round(sk.dmg * (1 + Math.min(0.4, g.combo * 0.1))) : 150;
+
+            if (isSonTurn) {
+                g.stShield += passed ? sk.shield : 0;
+                const absorbed = Math.min(g.ttShield, finalDmg);
+                g.ttShield -= absorbed;
+                g.ttHp = Math.max(0, g.ttHp - (finalDmg - absorbed));
+                if (passed) g.stScore++;
+                g.sceneObjs.sonGod.aura.visible = g.combo >= 2;
+                g.sceneObjs.tigerGod.root.visible = (sk.id === 'ho_than' || sk.id === 'thanh_son');
+                g.sceneObjs.raisedMountain.visible = (sk.id === 'dung_nui' || sk.id === 'luy_da' || g.gateIdx >= 2);
+                spawnFloatingDamagePopup(`-${finalDmg}`, '#fef08a');
+                if ($('fkBanner3D')) $('fkBanner3D').textContent = `⛰️ ${p.name} tung ${sk.icon} ${sk.name.toUpperCase()} (-${finalDmg} HP Thủy Tinh)!`;
+            } else {
+                g.ttShield += passed ? sk.shield : 0;
+                const absorbed = Math.min(g.stShield, finalDmg);
+                g.stShield -= absorbed;
+                g.stHp = Math.max(0, g.stHp - (finalDmg - absorbed));
+                if (passed) g.ttScore++;
+                g.sceneObjs.thuyGod.aura.visible = g.combo >= 2;
+                g.sceneObjs.giantWave.visible = true;
+                spawnFloatingDamagePopup(`-${finalDmg}`, '#38bdf8');
+                if ($('fkBanner3D')) $('fkBanner3D').textContent = `🌊 ${p.name} tung ${sk.icon} ${sk.name.toUpperCase()} (-${finalDmg} HP Sơn Tinh)!`;
+            }
+
+            sfxExplosion3D();
+            vp.shake(1.1, 0.45);
+            const targetPos = isSonTurn ? new THREE.Vector3(4.5, 1.8, 0) : new THREE.Vector3(-4.5, 1.8, 0);
+            vp.spawnBurst(targetPos, {
+                count: 38,
+                colors: isSonTurn ? [0xfacc15, 0x4ade80, 0xf97316, 0xffffff] : [0x38bdf8, 0x0284c7, 0xbae6fd, 0xffffff],
+                size: 0.34, speed: 9.5, gravity: -11, shape: 'octa', emissive: true, life: 1.1, bounce: 0.2
+            });
+
+            g.setFx({
+                age: 0, dur: 1.35,
+                onTick(u) {
+                    if (g.sceneObjs.tigerGod.root.visible) {
+                        g.sceneObjs.tigerGod.root.position.set(-2.5 + u * 5.8, 0.5 + Math.sin(u * Math.PI) * 2.4, 0);
+                    }
+                    if (g.sceneObjs.giantWave.visible) {
+                        g.sceneObjs.giantWave.position.set(3.5 - u * 7.2, 2.0 + Math.sin(u * Math.PI) * 0.8, 0);
+                    }
+                },
+                onDone() {
+                    if (!folkGame) return;
+                    g.sceneObjs.tigerGod.root.visible = false;
+                    g.sceneObjs.giantWave.visible = false;
+                    g.gateIdx++;
+                    g.turnIdx++;
+                    // Nếu 1 người chơi -> máy Thủy Tinh phản đòn nhẹ mỗi 2 lượt cho kịch tính!
+                    if (g.players.length === 1 && g.gateIdx < g.totalGates && g.ttHp > 0 && g.gateIdx % 2 === 1) {
+                        g.stHp = Math.max(200, g.stHp - 260);
+                        g.ttScore++;
+                    }
+                    updateFolkHud();
+                    openNextFolkloreGate();
+                }
+            });
+        } else {
+            // Hiệu ứng 3D cho Thạch Sanh / Mai An Tiêm / Cổ Loa
+            if (g.gameId === 'antiem') {
+                if (g.gateIdx >= 1) g.sceneObjs.hut.visible = true;
+                g.sceneObjs.melons.forEach((m, i) => { if (i <= g.gateIdx) m.visible = true; });
+            }
+            const burstPos = g.gameId === 'thachsanh' ? new THREE.Vector3(6.0, 3.2, 0) : new THREE.Vector3(0, 2.2, 0);
+            vp.spawnBurst(burstPos, {
+                count: 34, colors: [0xfacc15, 0x38bdf8, 0x4ade80, 0xf472b6],
+                size: 0.32, speed: 9, gravity: -10, shape: 'octa', emissive: true, life: 1.05, bounce: 0.25
+            });
+            sfxExplosion3D();
+            vp.shake(0.85, 0.4);
+            g.setFx({
+                age: 0, dur: 1.25,
+                onTick(u) {
+                    if (g.sceneObjs.hero) {
+                        g.sceneObjs.hero.root.position.y = (g.gameId === 'antiem' ? 0.85 : 0.1) + Math.sin(u * Math.PI) * 2.2;
+                        g.sceneObjs.hero.root.rotation.y = u * Math.PI * 2;
+                    }
+                },
+                onDone() {
+                    if (!folkGame) return;
+                    if (g.sceneObjs.hero) g.sceneObjs.hero.root.rotation.y = 0;
+                    g.gateIdx++;
+                    g.turnIdx++;
+                    updateFolkHud();
+                    openNextFolkloreGate();
+                }
+            });
+        }
+    }
+
+    // ==================== BẢNG TỔNG KẾT SAU VÁN + SÁCH TRUYỆN SONG NGỮ CÓ GIỌNG ĐỌC ====================
+    let folkStoryReadToken = 0;
+    function playFolkloreBilingualStory() {
+        if (!folkGame) return;
+        const lines = folkGame.gMeta.bilingualStory || [];
+        if (!lines.length) return;
+        stopAudio();
+        const myTok = ++folkStoryReadToken;
+        let idx = 0;
+        const nextLine = () => {
+            if (!folkGame || myTok !== folkStoryReadToken || idx >= lines.length) {
+                document.querySelectorAll('.fk-story-line').forEach(el => el.classList.remove('story-line-active'));
+                return;
+            }
+            document.querySelectorAll('.fk-story-line').forEach(el => el.classList.remove('story-line-active'));
+            const curEl = $('fkStoryLine_' + idx);
+            if (curEl) {
+                curEl.classList.add('story-line-active');
+                curEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            const enText = lines[idx][0];
+            speakOneShot(enText, 0.82);
+            const estMs = Math.max(2600, enText.length * 76 + 900);
+            idx++;
+            setTimeout(nextLine, estMs);
+        };
+        nextLine();
+    }
+
+    function renderFolkloreVictoryAndBilingualStory() {
+        if (!folkGame) return;
+        const g = folkGame;
+        const ranked = [...g.players].sort((a, b) => b.score - a.score);
+        g.vp.launchFireworks(0, 8.5, 0, 10);
+        sfxFanfare();
+        sessionTracker.gamesPlayed = (sessionTracker.gamesPlayed || 0) + 1;
+        sessionTracker.scoreEarned = (sessionTracker.scoreEarned || 0) + 50;
+        updateSessionUI();
+        burst(...ctr(), WIN, 30);
+
+        const stttVerdict = g.gameId === 'sontinh'
+            ? (g.stHp >= g.ttHp ? '⛰️ PHE SƠN TINH CHIẾN THẮNG! BẢO VỆ THÀNH CÔNG BẢN LÀNG!' : '🌊 PHE THỦY TINH CHIẾN THẮNG! HẢI TRIỀU DÂNG CAO!')
+            : `🎉 HOÀN THÀNH XUẤT SẮC ${g.gMeta.icon} ${esc(g.gMeta.title.toUpperCase())}!`;
+
+        $('folkControlBox').innerHTML = `
+            <div class="space-y-4 text-slate-800">
+                <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 text-white text-center shadow-lg">
+                    <div class="text-xs font-black uppercase tracking-widest">🏆 TỔNG KẾT CỔNG TIẾNG ANH • COMBO CAO NHẤT: x${g.maxCombo} 🏆</div>
+                    <div class="text-lg md:text-2xl font-black text-yellow-200 mt-1">${stttVerdict}</div>
+                    <div class="text-xs font-bold mt-1">📚 Từ mới học được: <b>${g.learnedWords.size}</b> • 📓 Câu lưu Sổ Từ Quên: <b>${g.sessionMistakes.length}</b> • +50đ Nhiệm vụ!</div>
+                </div>
+
+                <!-- Bảng điểm từng thành viên -->
+                <div class="grid grid-cols-1 sm:grid-cols-${Math.min(3, ranked.length)} gap-2 text-xs font-bold">
+                    ${ranked.map((pl, ri) => `
+                        <div class="p-2.5 rounded-xl border-2 ${ri === 0 ? 'bg-amber-50 border-amber-400' : 'bg-slate-50 border-slate-200'}">
+                            <div class="font-black text-sm">${['🥇','🥈','🥉','4️⃣','5️⃣'][ri]} ${pl.icon} ${esc(pl.name)} (${pl.age}t)</div>
+                            <div>Điểm: <b class="text-emerald-700">${pl.score}đ</b> • Đúng ${pl.correct} • Sai ${pl.wrong}</div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                ${g.sessionMistakes.length ? `
+                    <div class="p-3 rounded-2xl bg-rose-50 border-2 border-rose-300 space-y-1.5 text-xs">
+                        <div class="flex justify-between items-center">
+                            <span class="font-black text-rose-800">📓 Các câu hay sai đã đưa vào Sổ Từ Quên:</span>
+                            <button type="button" onclick="openForgottenWordsReview()" class="px-3 py-1 bg-rose-600 text-white font-black rounded-xl btn-bounce">🔁 Ôn lại câu sai ngay</button>
+                        </div>
+                        ${g.sessionMistakes.map(m => `<div class="bg-white p-2 rounded-xl border border-rose-100">• <b>${esc(m.q)}</b> → <span class="text-emerald-700 font-black">${esc(m.ans)}</span></div>`).join('')}
+                    </div>` : ''}
+
+                <!-- KỂ LẠI TRUYỆN SONG NGỮ (1 CÂU TIẾNG ANH - 1 CÂU DỊCH) CÓ GIỌNG ĐỌC -->
+                <div class="p-3.5 rounded-2xl bg-gradient-to-br from-indigo-50 via-purple-50 to-amber-50 border-2 border-indigo-300 space-y-2.5">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <div>
+                            <div class="font-black text-sm text-indigo-900">📖 Kể Lại Truyện Song Ngữ (Tiếng Anh Thật Sự Dùng Được)</div>
+                            <div class="text-[11px] font-bold text-slate-600">1 câu Tiếng Anh + 1 câu dịch Tiếng Việt — chạm từng câu hoặc bấm Nghe Cả Truyện!</div>
+                        </div>
+                        <button type="button" onclick="playFolkloreBilingualStory()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl shadow btn-bounce">▶️ Nghe Kể Cả Truyện</button>
+                    </div>
+                    <div class="space-y-1.5 max-h-[240px] overflow-y-auto pr-1">
+                        ${(g.gMeta.bilingualStory || []).map(([en, vi], idx) => `
+                            <div id="fkStoryLine_${idx}" data-en="${esc(en)}" onclick="speakOneShot(this.dataset.en, 0.82)" class="fk-story-line p-2.5 rounded-xl bg-white border border-indigo-200 cursor-pointer hover:border-indigo-500 transition-all">
+                                <div class="text-xs md:text-sm font-black text-indigo-950">🔊 ${idx + 1}. ${esc(en)}</div>
+                                <div class="text-xs font-bold text-slate-600 mt-0.5">🇻🇳 ${esc(vi)}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button type="button" onclick="launchFolkloreMatch()" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🔥 Chơi Lại Ván Mới!</button>
+                    <button type="button" onclick="startFolkloreGame('${g.gameId}')" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-xs md:text-sm rounded-xl btn-bounce">🏮 Chọn Game Cổ Tích Khác</button>
                 </div>
             </div>
         `;
