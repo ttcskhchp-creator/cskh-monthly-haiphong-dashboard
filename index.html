@@ -768,27 +768,37 @@
                 <span class="px-4 py-2 bg-white text-rose-600 font-black text-xs md:text-sm rounded-2xl shadow">Vào Phòng Ngay ➡️</span>
             </button>
 
-            <!-- 2 Game 3D Mới Nổi Bật -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <button onclick="open3DGameFromHome('castle3d')" class="p-4 rounded-3xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 text-white shadow-lg border-4 border-sky-200 flex items-center justify-between gap-3 text-left btn-bounce">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <span class="text-4xl shrink-0">🏰💣👑</span>
+            <!-- 3 Game 3D Mới Nổi Bật -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <button onclick="open3DGameFromHome('castle3d')" class="p-3.5 rounded-3xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 text-white shadow-lg border-4 border-sky-200 flex items-center justify-between gap-2.5 text-left btn-bounce">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-3xl shrink-0">🏰💣</span>
                         <div class="min-w-0">
-                            <div class="text-sm md:text-base font-black truncate">🏰 BẮN PHÁ LÂU ĐÀI 3D (2 NGƯỜI / VS ROBOT)</div>
-                            <div class="text-[11px] font-bold text-sky-100">Random ngắm mục tiêu 3D • Trả lời đúng bắn sập tường thành & bắt sống Vua đối phương!</div>
+                            <div class="text-xs md:text-sm font-black truncate">🏰 BẮN LÂU ĐÀI 3D (BẮT VUA)</div>
+                            <div class="text-[10.5px] font-bold text-sky-100 leading-snug">Random ngắm mục tiêu • Phá sập tường thành & bắt sống Vua!</div>
                         </div>
                     </div>
-                    <span class="px-3 py-1.5 bg-white text-blue-700 font-black text-xs rounded-xl shadow shrink-0">Chơi 3D ➡️</span>
+                    <span class="px-2.5 py-1 bg-white text-blue-700 font-black text-[11px] rounded-xl shadow shrink-0">3D ➡️</span>
                 </button>
-                <button onclick="open3DGameFromHome('raid3d')" class="p-4 rounded-3xl bg-gradient-to-r from-purple-700 via-fuchsia-600 to-pink-600 text-white shadow-lg border-4 border-purple-200 flex items-center justify-between gap-3 text-left btn-bounce">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <span class="text-4xl shrink-0">🧙‍♂️🐉👸</span>
+                <button onclick="open3DGameFromHome('raid3d')" class="p-3.5 rounded-3xl bg-gradient-to-r from-purple-700 via-fuchsia-600 to-pink-600 text-white shadow-lg border-4 border-purple-200 flex items-center justify-between gap-2.5 text-left btn-bounce">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-3xl shrink-0">🧙‍♂️🐉</span>
                         <div class="min-w-0">
-                            <div class="text-sm md:text-base font-black truncate">🐉 DIỆT PHÙ THỦY & RỒNG 3D (2–3 NGƯỜI)</div>
-                            <div class="text-[11px] font-bold text-pink-100">Hợp lực tung phép thuật 3D • Đúng hết toàn bộ câu hỏi để giải cứu Công Chúa & Người Dân!</div>
+                            <div class="text-xs md:text-sm font-black truncate">🐉 DIỆT PHÙ THỦY & RỒNG 3D</div>
+                            <div class="text-[10.5px] font-bold text-pink-100 leading-snug">2–3 người tung phép 3D • Đúng hết câu hỏi cứu Công Chúa!</div>
                         </div>
                     </div>
-                    <span class="px-3 py-1.5 bg-white text-purple-700 font-black text-xs rounded-xl shadow shrink-0">Chiến 3D ➡️</span>
+                    <span class="px-2.5 py-1 bg-white text-purple-700 font-black text-[11px] rounded-xl shadow shrink-0">3D ➡️</span>
+                </button>
+                <button onclick="open3DGameFromHome('shark3d')" class="p-3.5 rounded-3xl bg-gradient-to-r from-cyan-600 via-teal-600 to-blue-700 text-white shadow-lg border-4 border-cyan-200 flex items-center justify-between gap-2.5 text-left btn-bounce">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-3xl shrink-0">🏊🦈</span>
+                        <div class="min-w-0">
+                            <div class="text-xs md:text-sm font-black truncate">🦈 BƠI THOÁT & SĂN CÁ MẬP 3D</div>
+                            <div class="text-[10.5px] font-bold text-cyan-100 leading-snug">1–4 người bơi né cá mập • Lên bờ vác thuyền săn lại cá mập!</div>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 bg-yellow-300 text-cyan-950 font-black text-[11px] rounded-xl shadow shrink-0">NEW ➡️</span>
                 </button>
             </div>
 
@@ -1074,7 +1084,7 @@
         <!-- ==================== BƯỚC 5: PHÒNG TRÒ CHƠI ĐA CHỦ ĐỀ HẤP DẪN ==================== -->
         <section data-tab-panel="play" class="hid space-y-4">
             <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-4 py-2.5 rounded-2xl shadow flex flex-wrap justify-between items-center gap-2 text-xs md:text-sm font-black">
-                <span>🎮 BƯỚC 5 / 5: Phòng Trò Chơi 24 Chủ Đề (6 Game Kinh Điển + 2 Game Chiến Đấu 3D Đỉnh Cao!)</span>
+                <span>🎮 BƯỚC 5 / 5: Phòng Trò Chơi 24 Chủ Đề (6 Game Kinh Điển + 3 Game Hành Động 3D Đỉnh Cao!)</span>
                 <span id="step5AgeBadge" class="bg-white/20 px-2.5 py-0.5 rounded-full text-xs"></span>
             </div>
 
@@ -1093,29 +1103,39 @@
             <!-- 5B: Chọn Game 3D Hoặc 6 Game Từ Vựng Trực Quan -->
             <div id="cardGameSection" class="p-4 md:p-5 bg-sky-50 border-4 border-sky-300 rounded-3xl shadow-md">
                 <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                    <h3 class="font-black text-sky-800 text-base md:text-lg">🕹️ 2. Chọn Trò Chơi (6 Game Từ Vựng + 2 Game 3D Hành Động)</h3>
+                    <h3 class="font-black text-sky-800 text-base md:text-lg">🕹️ 2. Chọn Trò Chơi (6 Game Từ Vựng + 3 Game 3D Hành Động)</h3>
                     <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-black text-[11px]">✨ WebGL 3D mượt trên iPhone / iPad / PC</span>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-3">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mb-3">
                     <button type="button" onclick="startCastleSiege3D()" class="p-3 rounded-2xl bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-600 text-white shadow-md border-2 border-sky-200 flex items-center justify-between gap-2 text-left btn-bounce">
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-3xl">🏰💣</span>
-                            <div>
-                                <div class="font-black text-sm">🏰 Bắn Phá Lâu Đài 3D (Bắt Vua)</div>
-                                <div class="text-[11px] font-bold text-sky-100">Random ngắm 5 bộ phận lâu đài • Pháo 3D nổ tung gạch đá & lồng vàng bắt Vua!</div>
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-3xl shrink-0">🏰💣</span>
+                            <div class="min-w-0">
+                                <div class="font-black text-xs md:text-sm truncate">🏰 Bắn Lâu Đài 3D (Bắt Vua)</div>
+                                <div class="text-[10.5px] font-bold text-sky-100 leading-snug">Random ngắm 5 bộ phận • Phá tường & bắt sống Vua!</div>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 bg-yellow-300 text-blue-950 font-black text-[11px] rounded-xl shrink-0">3D NEW</span>
+                        <span class="px-2 py-0.5 bg-yellow-300 text-blue-950 font-black text-[10px] rounded-xl shrink-0">3D</span>
                     </button>
                     <button type="button" onclick="startMagicRaid3D()" class="p-3 rounded-2xl bg-gradient-to-r from-purple-700 via-fuchsia-600 to-rose-500 text-white shadow-md border-2 border-pink-200 flex items-center justify-between gap-2 text-left btn-bounce">
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-3xl">🧙‍♂️🐉</span>
-                            <div>
-                                <div class="font-black text-sm">🐉 Diệt Phù Thủy & Rồng 3D (2–3 Bạn)</div>
-                                <div class="text-[11px] font-bold text-pink-100">Tung 4 phép thuật 3D • Đúng hết câu hỏi để phá lồng pha lê cứu Công Chúa & Người Dân!</div>
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-3xl shrink-0">🧙‍♂️🐉</span>
+                            <div class="min-w-0">
+                                <div class="font-black text-xs md:text-sm truncate">🐉 Diệt Phù Thủy & Rồng 3D</div>
+                                <div class="text-[10.5px] font-bold text-pink-100 leading-snug">2–3 bạn tung phép 3D • Đúng hết cứu Công Chúa!</div>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 bg-yellow-300 text-purple-950 font-black text-[11px] rounded-xl shrink-0">3D CO-OP</span>
+                        <span class="px-2 py-0.5 bg-yellow-300 text-purple-950 font-black text-[10px] rounded-xl shrink-0">CO-OP</span>
+                    </button>
+                    <button type="button" onclick="startSharkEscape3D()" class="p-3 rounded-2xl bg-gradient-to-r from-cyan-600 via-teal-600 to-blue-700 text-white shadow-md border-2 border-cyan-200 flex items-center justify-between gap-2 text-left btn-bounce">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-3xl shrink-0">🏊🦈</span>
+                            <div class="min-w-0">
+                                <div class="font-black text-xs md:text-sm truncate">🦈 Bơi Thoát & Săn Cá Mập 3D</div>
+                                <div class="text-[10.5px] font-bold text-cyan-100 leading-snug">1–4 người bơi né cá mập • Lên bờ vác thuyền săn lại!</div>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 bg-yellow-300 text-cyan-950 font-black text-[10px] rounded-xl shrink-0">NEW 3D</span>
                     </button>
                 </div>
                 <div id="gameMenu" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-4"></div>
@@ -7725,6 +7745,7 @@
         setTimeout(() => {
             if (kind === 'castle3d') startCastleSiege3D();
             else if (kind === 'raid3d') startMagicRaid3D();
+            else if (kind === 'shark3d') startSharkEscape3D();
             $('cardGameSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 60);
     }
@@ -9924,6 +9945,1234 @@
             burst(...ctr(), WIN, 30);
             renderRaidControlBox();
         }, 480);
+    }
+
+
+
+    // =================================================================================================
+    //  GAME 3D #3: 🏊‍♂️🦈🚤 BƠI THOÁT CÁ MẬP & VÁC THUYỀN SĂN LẠI 3D (1, 2, 3, HOẶC 4 NGƯỜI CHƠI)
+    // =================================================================================================
+    const SHARK_SWIMMER_SKINS = [
+        { id: 'coral', name: 'Đỏ San Hô', icon: '🔴', suit: 0xef4444, cap: 0xfef08a, boat: 0xef4444 },
+        { id: 'emerald', name: 'Xanh Ngọc', icon: '🟢', suit: 0x10b981, cap: 0x67e8f9, boat: 0x10b981 },
+        { id: 'amber', name: 'Vàng Nắng', icon: '🟡', suit: 0xf59e0b, cap: 0xffffff, boat: 0xf59e0b },
+        { id: 'violet', name: 'Tím Biển', icon: '🟣', suit: 0x8b5cf6, cap: 0xf9a8d4, boat: 0x8b5cf6 }
+    ];
+
+    let sharkDraft = { playerCount: 1, swimSteps: 3 };
+    let sharkGame = null;
+
+    function sfxSharkHeartbeat3D() {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            const c = sfx.c || (sfx.c = new AC());
+            if (c.state === 'suspended') c.resume().catch(() => {});
+            const now = c.currentTime;
+            [[0, 62], [0.22, 68], [0.46, 62], [0.68, 70]].forEach(([dt, freq]) => {
+                const o = c.createOscillator(), g = c.createGain();
+                o.type = 'triangle';
+                o.frequency.setValueAtTime(freq, now + dt);
+                g.gain.setValueAtTime(0.24, now + dt);
+                g.gain.exponentialRampToValueAtTime(0.001, now + dt + 0.18);
+                o.connect(g); g.connect(c.destination);
+                o.start(now + dt); o.stop(now + dt + 0.2);
+            });
+        } catch (e) {}
+    }
+
+    function sfxSplash3D() {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            const c = sfx.c || (sfx.c = new AC());
+            if (c.state === 'suspended') c.resume().catch(() => {});
+            const now = c.currentTime;
+            const bufLen = Math.floor(c.sampleRate * 0.32);
+            const buf = c.createBuffer(1, bufLen, c.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufLen, 1.3);
+            const src = c.createBufferSource();
+            src.buffer = buf;
+            const f = c.createBiquadFilter();
+            f.type = 'bandpass';
+            f.frequency.setValueAtTime(1100, now);
+            f.frequency.exponentialRampToValueAtTime(360, now + 0.3);
+            const g = c.createGain();
+            g.gain.setValueAtTime(0.22, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+            src.connect(f); f.connect(g); g.connect(c.destination);
+            src.start(now);
+        } catch (e) {}
+    }
+
+    function sfxChomp3D() {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            const c = sfx.c || (sfx.c = new AC());
+            if (c.state === 'suspended') c.resume().catch(() => {});
+            const now = c.currentTime;
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = 'sawtooth';
+            o.frequency.setValueAtTime(210, now);
+            o.frequency.exponentialRampToValueAtTime(42, now + 0.24);
+            g.gain.setValueAtTime(0.28, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+            o.connect(g); g.connect(c.destination);
+            o.start(now); o.stop(now + 0.28);
+            sfxSplash3D();
+        } catch (e) {}
+    }
+
+    function sfxBoatSputter3D() {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            const c = sfx.c || (sfx.c = new AC());
+            if (c.state === 'suspended') c.resume().catch(() => {});
+            const now = c.currentTime;
+            [0, 0.16, 0.34, 0.56].forEach((dt, i) => {
+                const o = c.createOscillator(), g = c.createGain();
+                o.type = 'sawtooth';
+                o.frequency.setValueAtTime(125 - i * 20, now + dt);
+                o.frequency.exponentialRampToValueAtTime(45, now + dt + 0.12);
+                g.gain.setValueAtTime(0.18, now + dt);
+                g.gain.exponentialRampToValueAtTime(0.001, now + dt + 0.13);
+                o.connect(g); g.connect(c.destination);
+                o.start(now + dt); o.stop(now + dt + 0.14);
+            });
+        } catch (e) {}
+    }
+
+    function sfxHarpoonFire3D() {
+        [440, 680, 960].forEach((f, i) => setTimeout(() => sfx(f, 0.08), i * 50));
+    }
+
+    function startSharkEscape3D() {
+        cleanup3DGames();
+        unlockIOSAudioSession(false);
+        abortActiveMic();
+        renderSharkLobby();
+    }
+
+    function renderSharkLobby() {
+        const area = $('gameArea');
+        const me = cachedKids.find(k => k.id === currentKidId) || cachedKids[0];
+        const others = cachedKids.filter(k => k.id !== me.id);
+
+        area.innerHTML = `
+            <div class="bg-gradient-to-br from-cyan-950 via-sky-900 to-blue-950 text-white rounded-2xl p-4 md:p-5 border-2 border-cyan-300 space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <h4 class="text-lg md:text-xl font-black text-cyan-200">🏊‍♂️🦈 BƠI THOÁT CÁ MẬP & VÁC THUYỀN SĂN LẠI 3D!</h4>
+                        <p class="text-xs font-bold text-sky-100 leading-relaxed">
+                            Chơi được <b>1, 2, 3 hoặc 4 người</b>! <b>Chặng 1:</b> Bơi giữa đại dương bị cá mập đuổi sát lưng — trả lời đúng để <b>⚡ tăng tốc về bờ</b>, sai <b>2 lần</b> bị cá mập ăn thịt!<br>
+                            <b>Chặng 2:</b> Về đích lên bờ <b>🚣 vác thuyền ra khơi săn lại cá mập</b> — đúng <b>2 câu</b> bắt sống cá mập 🏆; sai là <b>⛽ thuyền hết xăng chìm</b> & cá mập gọi cả đàn tới ăn thịt!
+                        </p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-cyan-500 text-slate-950 text-xs font-black">3D 1–4 Người ✨</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/20">
+                        <div class="font-black text-amber-300 mb-1.5">👥 Chọn số người chơi (1–4 người):</div>
+                        <div class="grid grid-cols-4 gap-1.5">
+                            ${[1, 2, 3, 4].map(n => `
+                                <button type="button" onclick="sharkDraft.playerCount=${n};renderSharkLobby()" class="py-2 rounded-xl font-black border-2 btn-bounce ${sharkDraft.playerCount === n ? 'bg-amber-400 border-white text-slate-950 shadow' : 'bg-white/10 border-white/20 text-sky-100'}">${n} Người</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/20">
+                        <div class="font-black text-amber-300 mb-1.5">🏝️ Độ dài đường bơi về đảo:</div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button type="button" onclick="sharkDraft.swimSteps=3;renderSharkLobby()" class="py-2 rounded-xl font-black border-2 btn-bounce ${sharkDraft.swimSteps === 3 ? 'bg-emerald-400 border-white text-slate-950 shadow' : 'bg-white/10 border-white/20 text-sky-100'}">⚡ 3 chặng (Nhanh)</button>
+                            <button type="button" onclick="sharkDraft.swimSteps=4;renderSharkLobby()" class="py-2 rounded-xl font-black border-2 btn-bounce ${sharkDraft.swimSteps === 4 ? 'bg-emerald-400 border-white text-slate-950 shadow' : 'bg-white/10 border-white/20 text-sky-100'}">🌊 4 chặng (Gay cấn)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 p-3.5 rounded-2xl border border-white/20 space-y-2.5">
+                    <div class="text-xs font-black text-yellow-200">🏊 Thiết lập ${sharkDraft.playerCount} người chơi (Câu hỏi tự khớp đúng tuổi từng người):</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 ${sharkDraft.playerCount >= 3 ? 'lg:grid-cols-' + sharkDraft.playerCount : ''} gap-2">
+                        ${Array.from({ length: sharkDraft.playerCount }, (_, idx) => {
+                            const defKid = idx === 0 ? me : (others[idx - 1] || null);
+                            const defName = defKid ? defKid.name : `Thợ Lặn ${idx + 1}`;
+                            const defAge = defKid ? (getKidAge(defKid.id) || 9) : 9;
+                            const sk = SHARK_SWIMMER_SKINS[idx % SHARK_SWIMMER_SKINS.length];
+                            return `
+                                <div class="bg-slate-900/75 p-2.5 rounded-xl border border-cyan-400/50 space-y-1.5">
+                                    <div class="font-black text-xs text-cyan-200">${sk.icon} Người chơi ${idx + 1} (${sk.name})</div>
+                                    <input id="shName_${idx}" type="text" value="${esc(defName)}" placeholder="Tên..." class="w-full rounded-lg px-2.5 py-1.5 text-xs font-black text-slate-900 bg-white">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-[11px] font-bold text-sky-200 shrink-0">🎂 Tuổi:</span>
+                                        <input id="shAge_${idx}" type="number" min="4" max="80" value="${defAge}" class="w-full rounded-lg px-2 py-1 text-xs font-black text-slate-900 bg-white text-center">
+                                    </div>
+                                </div>`;
+                        }).join('')}
+                    </div>
+                    <button type="button" onclick="launchSharkEscape3DMatch()" class="w-full py-3.5 bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-400 hover:from-cyan-300 hover:to-amber-300 text-slate-950 font-black text-base rounded-2xl shadow-lg btn-bounce">
+                        🌊 NHẢY XUỐNG BIỂN — BẮT ĐẦU THOÁT CÁ MẬP 3D!
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    // Dựng mô hình Vận động viên bơi 3D (có tay quạt nước, chân đạp, kính lặn & hào quang tăng tốc)
+    function buildSwimmer3D(THREE, skinObj) {
+        const root = new THREE.Group();
+        const suitMat = new THREE.MeshStandardMaterial({ color: skinObj.suit, roughness: 0.45 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.55 });
+        const capMat = new THREE.MeshStandardMaterial({ color: skinObj.cap, roughness: 0.35 });
+        const goggleMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x38bdf8, emissiveIntensity: 0.5 });
+
+        // Nhóm thân nằm ngang khi bơi về +X (có thể dựng đứng khi lên bờ vác thuyền!)
+        const poseGrp = new THREE.Group();
+        root.add(poseGrp);
+
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.44, 0.58), suitMat);
+        torso.castShadow = true;
+        poseGrp.add(torso);
+
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 12), skinMat);
+        head.position.set(0.78, 0.1, 0);
+        poseGrp.add(head);
+
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(0.34, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), capMat);
+        cap.position.set(0.76, 0.14, 0);
+        poseGrp.add(cap);
+
+        const goggles = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, 0.44), goggleMat);
+        goggles.position.set(1.02, 0.12, 0);
+        poseGrp.add(goggles);
+
+        const armGeo = new THREE.BoxGeometry(0.78, 0.16, 0.16);
+        const armL = new THREE.Group();
+        armL.position.set(0.4, 0.06, 0.36);
+        const armLMesh = new THREE.Mesh(armGeo, skinMat);
+        armLMesh.position.x = 0.3;
+        armL.add(armLMesh);
+        poseGrp.add(armL);
+
+        const armR = new THREE.Group();
+        armR.position.set(0.4, 0.06, -0.36);
+        const armRMesh = new THREE.Mesh(armGeo, skinMat);
+        armRMesh.position.x = 0.3;
+        armR.add(armRMesh);
+        poseGrp.add(armR);
+
+        const legGeo = new THREE.BoxGeometry(0.85, 0.18, 0.18);
+        const legL = new THREE.Group();
+        legL.position.set(-0.55, 0, 0.17);
+        const legLMesh = new THREE.Mesh(legGeo, skinMat);
+        legLMesh.position.x = -0.4;
+        legL.add(legLMesh);
+        poseGrp.add(legL);
+
+        const legR = new THREE.Group();
+        legR.position.set(-0.55, 0, -0.17);
+        const legRMesh = new THREE.Mesh(legGeo, skinMat);
+        legRMesh.position.x = -0.4;
+        legR.add(legRMesh);
+        poseGrp.add(legR);
+
+        // Vòng hào quang tăng tốc
+        const boostRing = new THREE.Mesh(
+            new THREE.TorusGeometry(0.72, 0.07, 8, 18),
+            new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.85 })
+        );
+        boostRing.rotation.y = Math.PI / 2;
+        boostRing.position.set(0, 0.1, 0);
+        boostRing.visible = false;
+        poseGrp.add(boostRing);
+
+        return { root, poseGrp, armL, armR, legL, legR, boostRing };
+    }
+
+    // Dựng mô hình Cá Mập Đại Dương 3D (có vây lưng, đuôi vẫy, hàm răng nhọn đóng mở đớp mồi & lưới vàng bắt giữ)
+    function buildShark3D(THREE, scale = 1.0) {
+        const root = new THREE.Group();
+        const bodyMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.42, metalness: 0.12 });
+        const darkMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 });
+        const bellyMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.6 });
+        const mouthMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.6 });
+        const toothMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2 });
+
+        // Thân cá mập (hướng đầu về +X)
+        const body = new THREE.Mesh(new THREE.SphereGeometry(1.0, 14, 12), bodyMat);
+        body.scale.set(2.35, 0.78, 0.82);
+        body.castShadow = true;
+        root.add(body);
+
+        const belly = new THREE.Mesh(new THREE.SphereGeometry(0.92, 12, 10), bellyMat);
+        belly.scale.set(2.0, 0.45, 0.72);
+        belly.position.set(0.15, -0.32, 0);
+        root.add(belly);
+
+        // Mõm nhọn trên
+        const snout = new THREE.Mesh(new THREE.ConeGeometry(0.68, 1.35, 10), bodyMat);
+        snout.rotation.z = -Math.PI / 2;
+        snout.position.set(2.45, 0.16, 0);
+        root.add(snout);
+
+        // Vây lưng cao cắt mặt nước
+        const dorsal = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.45, 4), darkMat);
+        dorsal.position.set(0.1, 1.15, 0);
+        dorsal.rotation.z = 0.28;
+        dorsal.scale.set(1.2, 1, 0.35);
+        root.add(dorsal);
+
+        // Hai vây ngực 2 bên
+        [-1, 1].forEach(side => {
+            const fin = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.25, 4), darkMat);
+            fin.position.set(0.45, -0.18, side * 0.95);
+            fin.rotation.x = side * 1.15;
+            fin.rotation.z = 0.3;
+            fin.scale.set(0.9, 1, 0.3);
+            root.add(fin);
+        });
+
+        // Mắt cá mập hung dữ phát sáng vàng
+        [-0.45, 0.45].forEach(ez => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+            eye.position.set(1.72, 0.28, ez);
+            root.add(eye);
+            const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 6), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
+            pupil.position.set(1.81, 0.28, ez * 1.04);
+            root.add(pupil);
+        });
+
+        // Hàm dưới bản lề có răng nhọn (mở rộng để đớp!)
+        const jawPivot = new THREE.Group();
+        jawPivot.position.set(1.35, -0.18, 0);
+        const jaw = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.28, 0.78), mouthMat);
+        jaw.position.set(0.5, -0.1, 0);
+        jawPivot.add(jaw);
+        for (let i = 0; i < 4; i++) {
+            [-0.28, 0.28].forEach(tz => {
+                const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.22, 4), toothMat);
+                tooth.position.set(0.22 + i * 0.22, 0.1, tz);
+                jawPivot.add(tooth);
+            });
+        }
+        root.add(jawPivot);
+
+        // Răng hàm trên
+        for (let i = 0; i < 4; i++) {
+            [-0.28, 0.28].forEach(tz => {
+                const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.22, 4), toothMat);
+                tooth.rotation.z = Math.PI;
+                tooth.position.set(1.62 + i * 0.22, -0.05, tz);
+                root.add(tooth);
+            });
+        }
+
+        // Đuôi cá mập vẫy mạnh
+        const tailPivot = new THREE.Group();
+        tailPivot.position.set(-2.1, 0, 0);
+        const tailShaft = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.3, 8), bodyMat);
+        tailShaft.rotation.z = Math.PI / 2;
+        tailShaft.position.x = -0.5;
+        tailPivot.add(tailShaft);
+        const tailUp = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.45, 4), darkMat);
+        tailUp.position.set(-1.15, 0.5, 0);
+        tailUp.rotation.z = 0.55;
+        tailUp.scale.set(0.8, 1, 0.25);
+        tailPivot.add(tailUp);
+        const tailDown = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.95, 4), darkMat);
+        tailDown.position.set(-1.05, -0.38, 0);
+        tailDown.rotation.z = 2.55;
+        tailDown.scale.set(0.8, 1, 0.25);
+        tailPivot.add(tailDown);
+        root.add(tailPivot);
+
+        // Lưới Hoàng Kim 3D (hiện khi bắt sống cá mập!)
+        const captureNet = new THREE.Mesh(
+            new THREE.SphereGeometry(2.35, 14, 10),
+            new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.75, wireframe: true })
+        );
+        captureNet.scale.set(1.35, 0.72, 0.75);
+        captureNet.visible = false;
+        root.add(captureNet);
+
+        root.scale.setScalar(scale);
+        return { root, jawPivot, tailPivot, captureNet };
+    }
+
+    // Dựng mô hình Thuyền Săn Cá Mập 3D (mũi tàu, súng bắn lưới, động cơ đuôi + chân vịt quay & thuyền trưởng)
+    function buildHuntingBoat3D(THREE, skinObj) {
+        const root = new THREE.Group();
+        const hullMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
+        const stripeMat = new THREE.MeshStandardMaterial({ color: skinObj.boat, roughness: 0.45 });
+        const woodMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.8 });
+        const metalMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.65, roughness: 0.3 });
+
+        // Thân thuyền hướng mũi về -X (lao từ đảo bên phải ra biển bên trái săn cá mập!)
+        const hull = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.65, 1.35), hullMat);
+        hull.position.y = 0.35; hull.castShadow = true; root.add(hull);
+
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.66, 0.22, 1.39), stripeMat);
+        stripe.position.y = 0.52; root.add(stripe);
+
+        const bow = new THREE.Mesh(new THREE.ConeGeometry(0.92, 1.25, 4), stripeMat);
+        bow.rotation.z = Math.PI / 2;
+        bow.rotation.x = Math.PI / 4;
+        bow.position.set(-1.92, 0.38, 0);
+        bow.scale.set(1, 1, 0.72);
+        root.add(bow);
+
+        const deck = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.14, 1.12), woodMat);
+        deck.position.y = 0.68; root.add(deck);
+
+        // Súng bắn lưới / lao săn cá mập ở mũi thuyền
+        const harpoon = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 1.25, 8), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.6 }));
+        harpoon.rotation.z = Math.PI / 2;
+        harpoon.position.set(-1.55, 1.05, 0);
+        root.add(harpoon);
+
+        // Động cơ gắn đuôi (chỗ bốc khói đen khi hết xăng!)
+        const motor = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.65, 0.45), metalMat);
+        motor.position.set(1.45, 0.55, 0);
+        root.add(motor);
+        const prop = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.55, 0.14), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
+        prop.position.set(1.72, 0.22, 0);
+        root.add(prop);
+
+        // Người lái thuyền đứng bên trong
+        const captain = new THREE.Group();
+        const cBody = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 0.85, 8), stripeMat);
+        cBody.position.y = 1.12; captain.add(cBody);
+        const cHead = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 10), new THREE.MeshStandardMaterial({ color: 0xfde68a }));
+        cHead.position.y = 1.72; captain.add(cHead);
+        const cHat = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.12, 10), new THREE.MeshStandardMaterial({ color: skinObj.cap }));
+        cHat.position.y = 1.98; captain.add(cHat);
+        captain.position.x = 0.15;
+        root.add(captain);
+
+        return { root, prop, captain, motor };
+    }
+
+    function launchSharkEscape3DMatch() {
+        cleanup3DGames();
+        unlockIOSAudioSession(false);
+
+        const count = sharkDraft.playerCount || 1;
+        const targetSwimSteps = sharkDraft.swimSteps || 3;
+        const players = [];
+        for (let i = 0; i < count; i++) {
+            const name = ($('shName_' + i)?.value || `Thợ Lặn ${i + 1}`).trim();
+            const age = parseInt($('shAge_' + i)?.value, 10) || 9;
+            const grp = getAgeGroupByAge(age);
+            const skin = SHARK_SWIMMER_SKINS[i % SHARK_SWIMMER_SKINS.length];
+            const laneZ = count === 1 ? 0 : ((i - (count - 1) / 2) * 3.8);
+            players.push({
+                idx: i, name, age, ageGroup: grp.id, levelShort: grp.short, skin, laneZ,
+                stage: 'swim', // 'swim' | 'hunt' | 'won' | 'eaten'
+                swimStep: 0,
+                swimWrong: 0,
+                huntHits: 0,
+                fuel: 100,
+                x: -11.5,
+                sharkX: -16.2,
+                eatenReason: ''
+            });
+        }
+
+        const area = $('gameArea');
+        area.innerHTML = `
+            <div class="space-y-3">
+                <!-- Thanh trạng thái 1–4 người chơi -->
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <div id="sharkPlayersBar" class="flex flex-wrap gap-1.5"></div>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="sharkGame?.vp?.resetCamera()" class="px-2.5 py-1 bg-cyan-100 hover:bg-cyan-200 text-cyan-900 rounded-xl text-xs font-black btn-bounce">🎥 Góc nhìn</button>
+                        <button type="button" onclick="startSharkEscape3D()" class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-black btn-bounce">⚙️ Đổi đội</button>
+                    </div>
+                </div>
+
+                <!-- Sân khấu Đại Dương 3D Three.js -->
+                <div id="shark3DStage" class="stage-3d-wrap" style="border-color:#22d3ee;">
+                    <div class="hud-3d-top">
+                        <div id="sharkHudLeft" class="hud-3d-pill text-cyan-200">🏊 Chặng 1: Bơi về bờ đảo!</div>
+                        <div id="sharkHudMid" class="hud-3d-pill text-amber-300">✋ Kéo màn hình xoay 3D</div>
+                        <div id="sharkHudRight" class="hud-3d-pill text-rose-300">🦈 Sai 2 lần khi bơi = Bị ăn thịt!</div>
+                    </div>
+                    <div id="sharkBanner3D" class="hud-3d-banner">🌊 Cuộc đua thoát khỏi Cá Mập 3D bắt đầu!!</div>
+                </div>
+
+                <!-- Bảng câu hỏi & điều khiển lượt -->
+                <div id="sharkControlBox" class="bg-cyan-50/70 p-3.5 md:p-4 rounded-2xl border-2 border-cyan-300"></div>
+            </div>
+        `;
+
+        const vp = create3DViewport($('shark3DStage'), {
+            skyColor: 0x38bdf8, fogColor: 0x7dd3fc, fogNear: 34, fogFar: 86,
+            hemiSky: 0xe0f2fe, hemiGround: 0x0369a1, hemiInt: 1.0, sunColor: 0xfef08a, sunInt: 1.15,
+            dist: count >= 3 ? 25.5 : 21.5, pitch: 0.42, yaw: 0.08, lookX: -1, lookY: 1.2
+        });
+        if (!vp) return;
+        const THREE = window.THREE;
+
+        // Đại dương 3D xanh sâu + lớp mặt nước gợn sóng
+        const deepSea = new THREE.Mesh(
+            new THREE.BoxGeometry(72, 2.2, 46),
+            new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.65 })
+        );
+        deepSea.position.y = -1.6;
+        vp.scene.add(deepSea);
+
+        const seaGeo = new THREE.PlaneGeometry(72, 46, 28, 18);
+        const seaMat = new THREE.MeshStandardMaterial({
+            color: 0x06b6d4, emissive: 0x0e7490, emissiveIntensity: 0.22,
+            roughness: 0.22, metalness: 0.18, transparent: true, opacity: 0.88, flatShading: true
+        });
+        const seaMesh = new THREE.Mesh(seaGeo, seaMat);
+        seaMesh.rotation.x = -Math.PI / 2;
+        seaMesh.position.y = 0;
+        seaMesh.receiveShadow = true;
+        vp.scene.add(seaMesh);
+        const seaBaseZ = Float32Array.from(seaGeo.attributes.position.array);
+
+        // Phao đánh dấu làn bơi & Vạch đích gần bờ đảo (x = 8.8)
+        const finishLineBar = new THREE.Mesh(
+            new THREE.BoxGeometry(0.35, 0.22, 18),
+            new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.6 })
+        );
+        finishLineBar.position.set(8.6, 0.08, 0);
+        vp.scene.add(finishLineBar);
+
+        for (let bx = -12; bx <= 8; bx += 4) {
+            [-8.8, 8.8].forEach(bz => {
+                const buoy = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.32, 8, 8),
+                    new THREE.MeshStandardMaterial({ color: bx === 8 ? 0xfacc15 : 0xef4444 })
+                );
+                buoy.position.set(bx, 0.15, bz);
+                vp.scene.add(buoy);
+            });
+        }
+
+        // Bờ Đảo Đích (x = 13.8): bãi cát vàng + thảm cỏ + 2 cây dừa 3D
+        const islandGrp = new THREE.Group();
+        islandGrp.position.set(14.2, 0, 0);
+        const sand = new THREE.Mesh(
+            new THREE.CylinderGeometry(6.8, 8.8, 1.8, 18),
+            new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.92 })
+        );
+        sand.position.y = 0.25; sand.scale.set(0.85, 1, 1.55); sand.receiveShadow = true;
+        islandGrp.add(sand);
+        const grassCap = new THREE.Mesh(
+            new THREE.CylinderGeometry(4.5, 5.6, 0.55, 16),
+            new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.85 })
+        );
+        grassCap.position.set(1.2, 1.2, 0); grassCap.scale.set(0.8, 1, 1.45);
+        islandGrp.add(grassCap);
+
+        // 2 Cây dừa 3D trên đảo
+        [[-5.5], [5.5]].forEach(([pz]) => {
+            const palm = new THREE.Group();
+            palm.position.set(1.5, 1.35, pz);
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.34, 4.4, 7), new THREE.MeshStandardMaterial({ color: 0x92400e }));
+            trunk.position.y = 2.1; trunk.rotation.z = -0.14; palm.add(trunk);
+            const frondMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.7 });
+            for (let k = 0; k < 6; k++) {
+                const ang = (k / 6) * Math.PI * 2;
+                const fr = new THREE.Mesh(new THREE.ConeGeometry(0.45, 2.3, 4), frondMat);
+                fr.position.set(0.35 + Math.cos(ang) * 0.9, 4.25, Math.sin(ang) * 0.9);
+                fr.rotation.z = -Math.PI / 2.2;
+                fr.rotation.y = -ang;
+                palm.add(fr);
+            }
+            islandGrp.add(palm);
+        });
+        vp.scene.add(islandGrp);
+
+        // Dựng cho mỗi người chơi: 1 Vận động viên 3D + 1 Cá Mập 3D riêng làn + 1 Thuyền Săn 3D đậu sẵn trên bãi cát đảo + 1 Phao nổi khi bị ăn thịt
+        players.forEach(p => {
+            p.swimmer = buildSwimmer3D(THREE, p.skin);
+            p.swimmer.root.position.set(p.x, 0.2, p.laneZ);
+            vp.scene.add(p.swimmer.root);
+
+            p.shark = buildShark3D(THREE, 0.92);
+            p.shark.root.position.set(p.sharkX, 0.12, p.laneZ);
+            vp.scene.add(p.shark.root);
+
+            p.boat = buildHuntingBoat3D(THREE, p.skin);
+            p.boat.root.position.set(11.4, 0.95, p.laneZ);
+            p.boat.captain.visible = false; // chưa lên thuyền
+            vp.scene.add(p.boat.root);
+
+            // Phao cứu sinh nổi lên mặt nước nếu bị cá mập ăn thịt
+            p.remnant = new THREE.Mesh(
+                new THREE.TorusGeometry(0.48, 0.15, 8, 16),
+                new THREE.MeshStandardMaterial({ color: p.skin.suit, emissive: 0xffffff, emissiveIntensity: 0.15 })
+            );
+            p.remnant.rotation.x = Math.PI / 2;
+            p.remnant.position.set(p.x, 0.15, p.laneZ);
+            p.remnant.visible = false;
+            vp.scene.add(p.remnant);
+        });
+
+        // Đàn 6 con Cá Mập Viện Binh (ẩn sẵn, trồi lên bao vây ăn thịt khi thuyền hết xăng chìm!)
+        const packSharks = Array.from({ length: 6 }, () => {
+            const sh = buildShark3D(THREE, 0.78);
+            sh.root.visible = false;
+            vp.scene.add(sh.root);
+            return sh;
+        });
+
+        // Quả đạn lưới/lao vàng 3D & Vòng sóng gọi đàn cá mập
+        const harpoonBolt = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.14, 0.22, 1.8, 8),
+            new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xf59e0b, emissiveIntensity: 0.95 })
+        );
+        harpoonBolt.rotation.z = Math.PI / 2;
+        harpoonBolt.visible = false;
+        vp.scene.add(harpoonBolt);
+
+        const callWave = new THREE.Mesh(
+            new THREE.RingGeometry(0.8, 1.25, 24),
+            new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide, transparent: true, opacity: 0.8 })
+        );
+        callWave.rotation.x = -Math.PI / 2;
+        callWave.visible = false;
+        vp.scene.add(callWave);
+
+        let activeAnim = null;
+        let qTimerIv = null;
+
+        vp.setUpdate((dt, t) => {
+            // Sóng biển 3D nhấp nhô nhẹ
+            const posAttr = seaGeo.attributes.position;
+            for (let i = 0; i < posAttr.count; i++) {
+                const bx = seaBaseZ[i * 3];
+                const by = seaBaseZ[i * 3 + 1];
+                posAttr.setZ(i, Math.sin(bx * 0.35 + t * 2.4) * 0.16 + Math.cos(by * 0.4 + t * 1.9) * 0.12);
+            }
+            posAttr.needsUpdate = true;
+
+            // Hoạt ảnh cơ bản của từng người chơi, cá mập và thuyền
+            players.forEach((p, idx) => {
+                if (p.swimmer.root.visible && p.stage === 'swim') {
+                    const fast = (activeAnim && activeAnim.pIdx === idx && activeAnim.type === 'turbo') ? 19 : 9.5;
+                    p.swimmer.armL.rotation.z = Math.sin(t * fast + idx) * 0.95;
+                    p.swimmer.armR.rotation.z = -Math.sin(t * fast + idx) * 0.95;
+                    p.swimmer.legL.rotation.z = Math.sin(t * fast * 1.2) * 0.45;
+                    p.swimmer.legR.rotation.z = -Math.sin(t * fast * 1.2) * 0.45;
+                    p.swimmer.root.position.y = 0.22 + Math.sin(t * 4.5 + idx) * 0.08;
+                }
+                if (p.shark.root.visible) {
+                    const tailSpd = (activeAnim && activeAnim.pIdx === idx) ? 14 : 7.5;
+                    p.shark.tailPivot.rotation.y = Math.sin(t * tailSpd + idx) * 0.5;
+                    if (!activeAnim || activeAnim.pIdx !== idx) {
+                        p.shark.jawPivot.rotation.z = -0.14 - Math.abs(Math.sin(t * 3 + idx)) * 0.22;
+                    }
+                    if (p.stage === 'won') {
+                        p.shark.root.position.y = 1.65 + Math.sin(t * 4) * 0.2;
+                        p.shark.root.rotation.y += dt * 2.2;
+                    }
+                }
+                if (p.boat.root.visible && p.stage === 'hunt') {
+                    p.boat.prop.rotation.x += dt * 16;
+                    if (!activeAnim || activeAnim.pIdx !== idx || activeAnim.type !== 'sink_pack') {
+                        p.boat.root.position.y = 0.08 + Math.sin(t * 4 + idx) * 0.09;
+                        p.boat.root.rotation.z = Math.sin(t * 3.2 + idx) * 0.05;
+                    }
+                }
+                if (p.remnant.visible) {
+                    p.remnant.position.y = 0.12 + Math.sin(t * 3.5 + idx) * 0.08;
+                    p.remnant.rotation.z += dt * 0.9;
+                }
+            });
+
+            // Xử lý các hoạt ảnh kịch tính 3D
+            if (activeAnim) {
+                activeAnim.age += dt;
+                const u = Math.min(1, activeAnim.age / activeAnim.dur);
+                if (activeAnim.onTick) activeAnim.onTick(u, dt, t);
+                if (u >= 1) {
+                    const done = activeAnim.onDone;
+                    activeAnim = null;
+                    done && done();
+                }
+            }
+        });
+
+        sharkGame = {
+            vp, THREE,
+            players,
+            targetSwimSteps,
+            packSharks,
+            harpoonBolt,
+            callWave,
+            turnIdx: 0,
+            phase: 'intro',
+            curQuestion: null,
+            usedQuestions: new Set(),
+            setAnim(a) { activeAnim = a; },
+            clearQTimer() { clearInterval(qTimerIv); qTimerIv = null; },
+            setQTimer(iv) { clearInterval(qTimerIv); qTimerIv = iv; }
+        };
+
+        active3DGame = {
+            cleanup() {
+                sharkGame?.clearQTimer();
+                vp.cleanup();
+                sharkGame = null;
+            }
+        };
+
+        updateSharkPlayersBar();
+        startNextSharkPlayerTurn(true);
+    }
+
+    function setSharkBanner(msg) {
+        if ($('sharkBanner3D')) $('sharkBanner3D').textContent = msg;
+    }
+
+    function updateSharkPlayersBar() {
+        if (!sharkGame) return;
+        const bar = $('sharkPlayersBar');
+        if (!bar) return;
+        bar.innerHTML = sharkGame.players.map((p, idx) => {
+            const isCur = idx === sharkGame.turnIdx && sharkGame.phase !== 'finished';
+            let statusTxt = '';
+            let cls = 'bg-sky-100 text-sky-900 border-sky-300';
+            if (p.stage === 'swim') {
+                statusTxt = `🏊 ${p.swimStep}/${sharkGame.targetSwimSteps} • Sai ${p.swimWrong}/2`;
+                cls = isCur ? 'bg-cyan-600 text-white border-yellow-300 ring-2 ring-yellow-300' : 'bg-sky-50 text-sky-900 border-sky-300';
+            } else if (p.stage === 'hunt') {
+                statusTxt = `🚤 Săn ${p.huntHits}/2 • ⛽${p.fuel}%`;
+                cls = isCur ? 'bg-amber-500 text-slate-950 border-white ring-2 ring-amber-300' : 'bg-amber-50 text-amber-900 border-amber-300';
+            } else if (p.stage === 'won') {
+                statusTxt = '🏆 Săn thành công!';
+                cls = 'bg-emerald-600 text-white border-emerald-300';
+            } else {
+                statusTxt = '💀 Bị ăn thịt';
+                cls = 'bg-rose-700 text-white border-rose-300 opacity-85';
+            }
+            return `<span class="px-2.5 py-1 rounded-full border-2 font-black text-[11px] ${cls}">${p.skin.icon} ${esc(p.name)}: ${statusTxt}</span>`;
+        }).join('');
+    }
+
+    function startNextSharkPlayerTurn(isFirst = false) {
+        if (!sharkGame) return;
+        const g = sharkGame;
+        g.clearQTimer();
+        // Ẩn đàn cá mập viện binh của lượt trước (nếu có)
+        g.packSharks.forEach(s => { s.root.visible = false; });
+        g.callWave.visible = false;
+
+        const alive = g.players.filter(p => p.stage === 'swim' || p.stage === 'hunt');
+        if (!alive.length) {
+            g.phase = 'finished';
+            updateSharkPlayersBar();
+            renderSharkFinalRanking();
+            return;
+        }
+
+        if (!isFirst) {
+            for (let step = 1; step <= g.players.length; step++) {
+                const candIdx = (g.turnIdx + step) % g.players.length;
+                const cand = g.players[candIdx];
+                if (cand.stage === 'swim' || cand.stage === 'hunt') {
+                    g.turnIdx = candIdx;
+                    break;
+                }
+            }
+        }
+
+        const p = g.players[g.turnIdx];
+        updateSharkPlayersBar();
+
+        if (p.stage === 'swim') {
+            beginSharkSwimChaseSequence(p);
+        } else if (p.stage === 'hunt') {
+            beginBoatHuntChaseSequence(p);
+        }
+    }
+
+    // CHẶNG 1: Cá mập tăng tốc đuổi sát lưng người bơi -> bật câu hỏi để tăng tốc!
+    function beginSharkSwimChaseSequence(p) {
+        const g = sharkGame;
+        g.phase = 'chasing';
+        if ($('sharkHudLeft')) $('sharkHudLeft').textContent = `🏊 ${p.name} • Chặng 1 (${p.swimStep}/${g.targetSwimSteps})`;
+        if ($('sharkHudRight')) $('sharkHudRight').textContent = `⚠️ Sai ${p.swimWrong}/2 (Sai 2 lần = Bị ăn thịt!)`;
+        setSharkBanner(`🚨 CÁ MẬP ĐANG ĐUỔI KỊP ${p.name.toUpperCase()}!! Chuẩn bị trả lời câu hỏi tăng tốc!`);
+
+        $('sharkControlBox').innerHTML = `
+            <div class="text-center py-4 font-black text-rose-700 animate-pulse">
+                🦈 Cá mập đang lao sát sau lưng ${p.skin.icon} <b>${esc(p.name)}</b>! Chuẩn bị trả lời nhanh để tăng tốc thoát thân...
+            </div>`;
+
+        sfxSharkHeartbeat3D();
+        g.vp.focusOn(p.x + 1.2, 1.2, p.laneZ, 15.5, 0.12);
+
+        const startSwimmerX = p.x;
+        const endSwimmerX = Math.min(7.8, p.x + 1.4);
+        const startSharkX = Math.min(p.sharkX, startSwimmerX - 4.8);
+        const closeSharkX = endSwimmerX - 2.35; // áp sát ngay sau chân!
+
+        g.setAnim({
+            type: 'chase',
+            pIdx: p.idx,
+            age: 0,
+            dur: 1.35,
+            onTick(u) {
+                p.x = startSwimmerX + (endSwimmerX - startSwimmerX) * u;
+                p.sharkX = startSharkX + (closeSharkX - startSharkX) * u;
+                p.swimmer.root.position.set(p.x, 0.22, p.laneZ);
+                p.shark.root.position.set(p.sharkX, 0.14, p.laneZ);
+                p.shark.jawPivot.rotation.z = -0.25 - Math.abs(Math.sin(u * 14)) * 0.42;
+                if (Math.random() < 0.45) {
+                    g.vp.spawnBurst(new g.THREE.Vector3(p.x - 0.8, 0.2, p.laneZ), { count: 2, colors: [0xe0f2fe, 0x38bdf8], size: 0.14, speed: 2.5, gravity: -9, shape: 'sphere', life: 0.4, bounce: 0 });
+                }
+            },
+            onDone() {
+                if (!sharkGame) return;
+                openSharkQuestionModal(p);
+            }
+        });
+    }
+
+    // CHẶNG 2: Vác thuyền ra khơi đuổi săn lại cá mập!
+    function beginBoatHuntChaseSequence(p) {
+        const g = sharkGame;
+        g.phase = 'boat_chase';
+        if ($('sharkHudLeft')) $('sharkHudLeft').textContent = `🚤 ${p.name} • SĂN CÁ MẬP (${p.huntHits}/2 phát trúng)`;
+        if ($('sharkHudRight')) $('sharkHudRight').textContent = `⛽ Xăng: ${p.fuel}% (Sai = Hết xăng chìm!)`;
+        setSharkBanner(`🚤 ${p.name.toUpperCase()} đang tăng ga đuổi săn cá mập! Đúng ${2 - p.huntHits} câu nữa là bắt sống!`);
+
+        $('sharkControlBox').innerHTML = `
+            <div class="text-center py-4 font-black text-amber-800 animate-pulse">
+                🚤 ${p.skin.icon} <b>${esc(p.name)}</b> đang rượt đuổi cá mập trên biển! Chuẩn bị khai hỏa lưới săn...
+            </div>`;
+
+        sfxSplash3D();
+        g.vp.focusOn((p.x + p.sharkX) * 0.5, 1.4, p.laneZ, 17.5, -0.15);
+
+        const startBoatX = p.x;
+        const endBoatX = Math.max(-5.5, p.x - 1.8);
+        const startSharkX = p.sharkX;
+        const endSharkX = endBoatX - 5.2;
+
+        g.setAnim({
+            type: 'boat_chase',
+            pIdx: p.idx,
+            age: 0,
+            dur: 1.15,
+            onTick(u) {
+                p.x = startBoatX + (endBoatX - startBoatX) * u;
+                p.sharkX = startSharkX + (endSharkX - startSharkX) * u;
+                p.boat.root.position.set(p.x, 0.1, p.laneZ);
+                p.shark.root.position.set(p.sharkX, 0.12, p.laneZ);
+                if (Math.random() < 0.55) {
+                    g.vp.spawnBurst(new g.THREE.Vector3(p.x + 1.8, 0.15, p.laneZ), { count: 2, colors: [0xffffff, 0xbae6fd], size: 0.18, speed: 2.5, gravity: -8, shape: 'sphere', life: 0.4, bounce: 0 });
+                }
+            },
+            onDone() {
+                if (!sharkGame) return;
+                openSharkQuestionModal(p);
+            }
+        });
+    }
+
+    function openSharkQuestionModal(p) {
+        if (!sharkGame) return;
+        const g = sharkGame;
+        g.phase = 'question';
+        const q = generate3DBattleQuestion(p.ageGroup, g.usedQuestions);
+        g.curQuestion = q;
+        if (q?.audio) setTimeout(() => speakOneShot(q.audio, 0.85), 250);
+
+        const isSwim = p.stage === 'swim';
+        const dangerTxt = isSwim
+            ? (p.swimWrong === 1 ? '☠️ CẢNH BÁO ĐỎ: Đã sai 1 lần — Sai câu này bị cá mập ĂN THỊT NGAY!' : '⚡ Trả lời đúng để TĂNG TỐC thoát cá mập! (Sai 2 lần bị ăn thịt)')
+            : '⛽ CẢNH BÁO: Trả lời đúng bắn lưới săn cá mập! Sai là HẾT XĂNG CHÌM THUYỀN!';
+
+        $('sharkControlBox').innerHTML = `
+            <div class="space-y-3">
+                <div class="flex flex-wrap justify-between items-center gap-2 ${isSwim ? 'bg-cyan-950' : 'bg-amber-950'} text-white px-3.5 py-2 rounded-xl text-xs font-black">
+                    <span>${p.skin.icon} ${esc(p.name)} (${p.age}t • ${esc(p.levelShort)}) — ${isSwim ? `🏊 Chặng bơi ${p.swimStep + 1}/${g.targetSwimSteps}` : `🚤 Săn cá mập ${p.huntHits + 1}/2`}</span>
+                    <span class="text-yellow-300">${dangerTxt}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="flex-1 h-3.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="shTimerBar" class="arena-timer-ring h-full bg-emerald-500" style="width:100%"></div>
+                    </div>
+                    <span id="shTimerTxt" class="font-black text-xs text-rose-600 min-w-[54px] text-right">⏱️ 15s</span>
+                </div>
+                ${q?.iconBig ? `<div class="text-center text-5xl">${q.iconBig}</div>` : ''}
+                ${q?.audio ? `<div class="text-center"><button type="button" data-a="${esc(q.audio)}" onclick="speakOneShot(this.dataset.a, 0.85)" class="px-4 py-1.5 bg-amber-400 text-amber-950 font-black rounded-xl text-xs btn-bounce">🔊 Nghe lại Audio</button></div>` : ''}
+                ${q?.passage ? `<div class="p-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">${esc(q.passage)}</div>` : ''}
+                <div class="text-sm md:text-base font-black text-slate-800 text-center">${esc(q?.q || '')}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${(q?.opts || []).map((opt, oi) => `
+                        <button type="button" onclick="answerSharkQuestion(${oi}, false)" class="p-3 rounded-xl border-2 border-cyan-300 bg-white hover:bg-cyan-50 hover:border-cyan-600 text-left text-xs md:text-sm font-black text-slate-800 shadow-sm btn-bounce">
+                            <span class="inline-block w-6 h-6 rounded-full bg-cyan-600 text-white text-center leading-6 font-black mr-1.5 text-xs">${['A', 'B', 'C', 'D'][oi]}</span>
+                            ${esc(opt)}
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+
+        const t0 = Date.now();
+        g.setQTimer(setInterval(() => {
+            if (!sharkGame || sharkGame.phase !== 'question') { g.clearQTimer(); return; }
+            const leftMs = Math.max(0, 15000 - (Date.now() - t0));
+            const leftS = Math.ceil(leftMs / 1000);
+            if ($('shTimerBar')) {
+                $('shTimerBar').style.width = (leftMs / 15000 * 100) + '%';
+                $('shTimerBar').style.backgroundColor = leftS <= 5 ? '#ef4444' : leftS <= 9 ? '#f59e0b' : '#10b981';
+            }
+            if ($('shTimerTxt')) $('shTimerTxt').textContent = `⏱️ ${leftS}s`;
+            if (leftMs <= 0) answerSharkQuestion(-1, true);
+        }, 150));
+    }
+
+    function answerSharkQuestion(optIdx, timedOut) {
+        if (!sharkGame || sharkGame.phase !== 'question') return;
+        const g = sharkGame;
+        g.clearQTimer();
+        const p = g.players[g.turnIdx];
+        const q = g.curQuestion;
+        const correct = !timedOut && q && optIdx === q.ans;
+        g.phase = 'animating';
+
+        $('sharkControlBox').innerHTML = `
+            <div class="text-center py-3 font-black ${correct ? 'text-emerald-700' : 'text-rose-600'}">
+                ${correct
+                    ? (p.stage === 'swim' ? '⚡ CHÍNH XÁC! Bật tăng tốc bơi bứt phá bỏ xa cá mập!' : '🎯 CHÍNH XÁC! Khai hỏa súng bắn lưới trúng cá mập!')
+                    : (timedOut ? '⏰ Hết 15 giây rồi!!' : '❌ Trả lời chưa đúng rồi!!')}
+                <div class="text-xs text-slate-600 mt-1">💡 ${esc(q?.exp || '')}</div>
+            </div>`;
+
+        if (p.stage === 'swim') {
+            if (correct) runSwimmerTurboBoost3D(p);
+            else runSharkSwimBite3D(p);
+        } else {
+            if (correct) runBoatHarpoonHit3D(p);
+            else runBoatSinkAndSharkPack3D(p);
+        }
+    }
+
+    // 3D Animation: Người bơi tăng tốc về bờ -> nếu về đích thì LÊN BỜ & VÁC THUYỀN RA KHƠI SĂN LẠI CÁ MẬP!
+    function runSwimmerTurboBoost3D(p) {
+        const g = sharkGame;
+        const THREE = g.THREE;
+        p.swimStep++;
+        const reachedShore = p.swimStep >= g.targetSwimSteps;
+        const startX = p.x;
+        const targetX = reachedShore ? 9.8 : Math.min(7.4, -10.5 + (p.swimStep / g.targetSwimSteps) * 19.0);
+        const startSharkX = p.sharkX;
+        const pushBackSharkX = Math.max(-17, startSharkX - 3.2);
+
+        p.swimmer.boostRing.visible = true;
+        sfx(720, 0.1); setTimeout(() => sfx(980, 0.14), 100);
+        sfxSplash3D();
+        setSharkBanner(`⚡ ${p.name} TĂNG TỐC CỰC ĐẠI! (${p.swimStep}/${g.targetSwimSteps})`);
+
+        g.setAnim({
+            type: 'turbo',
+            pIdx: p.idx,
+            age: 0,
+            dur: 1.05,
+            onTick(u) {
+                p.x = startX + (targetX - startX) * u;
+                p.sharkX = startSharkX + (pushBackSharkX - startSharkX) * u;
+                p.swimmer.root.position.set(p.x, 0.26, p.laneZ);
+                p.shark.root.position.set(p.sharkX, 0.12, p.laneZ);
+                p.swimmer.boostRing.rotation.x += 0.25;
+                g.vp.spawnBurst(new THREE.Vector3(p.x - 1.1, 0.22, p.laneZ), { count: 3, colors: [0xfef08a, 0x38bdf8, 0xffffff], size: 0.18, speed: 4.5, gravity: -8, shape: 'sphere', emissive: true, life: 0.45, bounce: 0 });
+            },
+            onDone() {
+                if (!sharkGame) return;
+                p.swimmer.boostRing.visible = false;
+                updateSharkPlayersBar();
+                if (reachedShore) {
+                    runShoreCarryBoatTransition3D(p);
+                } else {
+                    g.vp.addTimer(() => startNextSharkPlayerTurn(false), 650);
+                }
+            }
+        });
+    }
+
+    // 3D Animation: Về đích -> Lên bờ cát -> Đứng dậy VÁC THUYỀN lên vai lao ra biển -> Quay đầu săn lại cá mập!
+    function runShoreCarryBoatTransition3D(p) {
+        const g = sharkGame;
+        const THREE = g.THREE;
+        setSharkBanner(`🏝️ ${p.name.toUpperCase()} VỀ ĐÍCH LÊN BỜ & VÁC THUYỀN RA KHƠI SĂN LẠI CÁ MẬP!! 🚤`);
+        g.vp.focusOn(10.5, 2.0, p.laneZ, 16, -0.2);
+        sfxFanfare();
+
+        // Dựng đứng người bơi trên bãi cát để vác thuyền lên đầu!
+        p.swimmer.poseGrp.rotation.z = Math.PI / 2;
+        p.swimmer.root.position.set(11.4, 1.3, p.laneZ);
+
+        g.setAnim({
+            type: 'carry_boat',
+            pIdx: p.idx,
+            age: 0,
+            dur: 1.85,
+            onTick(u) {
+                if (u < 0.45) {
+                    // Nhấc bổng thuyền lên vai!
+                    const k = u / 0.45;
+                    p.boat.root.position.set(11.4, 0.95 + k * 1.45, p.laneZ);
+                } else {
+                    // Vác thuyền chạy từ bờ cát xuống nước!
+                    const k = (u - 0.45) / 0.55;
+                    const cx = 11.4 - k * 4.4;
+                    const cy = 2.4 - k * 2.25;
+                    p.swimmer.root.position.set(cx, 1.3 - k * 1.0, p.laneZ);
+                    p.boat.root.position.set(cx, cy, p.laneZ);
+                }
+            },
+            onDone() {
+                if (!sharkGame) return;
+                sfxSplash3D();
+                g.vp.spawnBurst(new THREE.Vector3(7.0, 0.3, p.laneZ), { count: 24, colors: [0xffffff, 0x38bdf8, 0xbae6fd], size: 0.28, speed: 6.5, gravity: -12, shape: 'sphere', life: 0.75, bounce: 0 });
+                // Ẩn swimmer nằm, hiện thuyền trưởng đứng trên thuyền và quay đầu cá mập bỏ chạy!
+                p.swimmer.root.visible = false;
+                p.boat.captain.visible = true;
+                p.stage = 'hunt';
+                p.x = 7.0;
+                p.boat.root.position.set(p.x, 0.1, p.laneZ);
+                p.sharkX = -2.2;
+                p.shark.root.position.set(p.sharkX, 0.14, p.laneZ);
+                p.shark.root.rotation.y = Math.PI; // Cá mập quay đầu bỏ chạy sang trái (-X)!
+                updateSharkPlayersBar();
+                g.vp.addTimer(() => startNextSharkPlayerTurn(false), 750);
+            }
+        });
+    }
+
+    // 3D Animation: Sai ở Chặng 1 (Sai 1 lần -> suýt bị đớp; Sai 2 lần -> bị cá mập ăn thịt!)
+    function runSharkSwimBite3D(p) {
+        const g = sharkGame;
+        const THREE = g.THREE;
+        p.swimWrong++;
+        const eaten = p.swimWrong >= 2;
+
+        const startSharkX = p.sharkX;
+        const lungeX = eaten ? p.x + 0.15 : p.x - 1.35;
+        sfxChomp3D();
+        g.vp.shake(eaten ? 1.25 : 0.75, 0.5);
+
+        g.setAnim({
+            type: eaten ? 'eaten_swim' : 'warn_bite',
+            pIdx: p.idx,
+            age: 0,
+            dur: eaten ? 1.35 : 0.95,
+            onTick(u) {
+                const lungeT = Math.min(1, u * 1.8);
+                p.sharkX = startSharkX + (lungeX - startSharkX) * lungeT;
+                p.shark.root.position.set(p.sharkX, 0.25 + Math.sin(u * Math.PI) * 0.6, p.laneZ);
+                // Hàm cá mập mở toang rồi ngậm sập cực mạnh!
+                p.shark.jawPivot.rotation.z = u < 0.45 ? -0.95 : -0.05;
+                if (eaten && u > 0.45 && p.swimmer.root.visible) {
+                    p.swimmer.root.visible = false;
+                    p.remnant.position.set(p.x, 0.15, p.laneZ);
+                    p.remnant.visible = true;
+                    g.vp.spawnBurst(new THREE.Vector3(p.x, 0.45, p.laneZ), { count: 34, colors: [0xef4444, 0xfb7185, 0xffffff, 0x38bdf8], size: 0.34, speed: 8.5, gravity: -13, shape: 'sphere', emissive: true, life: 1.05, bounce: 0 });
+                }
+            },
+            onDone() {
+                if (!sharkGame) return;
+                if (eaten) {
+                    p.stage = 'eaten';
+                    p.eatenReason = 'Bị cá mập ăn thịt khi đang bơi (sai 2 lần)';
+                    setSharkBanner(`🦈💀 CHOMP!! Cá mập đã ăn thịt ${p.name} rồi!!`);
+                    burst(...ctr(), OOPS, 14);
+                } else {
+                    g.vp.spawnBurst(new THREE.Vector3(p.x - 0.5, 0.35, p.laneZ), { count: 18, colors: [0xfef08a, 0xef4444, 0xffffff], size: 0.24, speed: 6, gravity: -10, shape: 'sphere', life: 0.65, bounce: 0 });
+                    setSharkBanner(`😱 SUÝT BỊ ĐỚP! ${p.name} sai 1/2 lần — Sai thêm 1 lần nữa sẽ bị cá mập ăn thịt!`);
+                }
+                updateSharkPlayersBar();
+                g.vp.addTimer(() => startNextSharkPlayerTurn(false), 1150);
+            }
+        });
+    }
+
+    // 3D Animation: Chặng 2 trả lời ĐÚNG -> Bắn lao/lưới vàng trúng cá mập (Đúng 2 câu = Bắt sống cá mập!)
+    function runBoatHarpoonHit3D(p) {
+        const g = sharkGame;
+        const THREE = g.THREE;
+        p.huntHits++;
+        const caught = p.huntHits >= 2;
+        sfxHarpoonFire3D();
+
+        const startPos = new THREE.Vector3(p.x - 1.9, 1.05, p.laneZ);
+        const endPos = new THREE.Vector3(p.sharkX, 0.45, p.laneZ);
+        g.harpoonBolt.visible = true;
+        g.harpoonBolt.position.copy(startPos);
+
+        g.setAnim({
+            type: 'harpoon',
+            pIdx: p.idx,
+            age: 0,
+            dur: 0.72,
+            onTick(u) {
+                const pos = new THREE.Vector3().lerpVectors(startPos, endPos, u);
+                pos.y += Math.sin(u * Math.PI) * 1.6;
+                g.harpoonBolt.position.copy(pos);
+                g.vp.spawnBurst(pos, { count: 2, colors: [0xfacc15, 0xfef08a], size: 0.14, speed: 1.5, gravity: 0, shape: 'sphere', emissive: true, life: 0.3, bounce: 0 });
+            },
+            onDone() {
+                if (!sharkGame) return;
+                g.harpoonBolt.visible = false;
+                sfxExplosion3D();
+                g.vp.shake(0.95, 0.45);
+                g.vp.spawnBurst(endPos, { count: 32, colors: [0xfacc15, 0x38bdf8, 0xffffff, 0xf97316], size: 0.32, speed: 8.5, gravity: -11, shape: 'octa', emissive: true, life: 1.0, bounce: 0 });
+
+                if (caught) {
+                    p.stage = 'won';
+                    p.shark.captureNet.visible = true;
+                    p.shark.root.position.set(p.x - 3.2, 1.65, p.laneZ);
+                    g.vp.focusOn(p.x - 1.5, 1.8, p.laneZ, 15, 0.25);
+                    g.vp.launchFireworks(p.x - 1.5, 6.5, p.laneZ, 5);
+                    sfxFanfare();
+                    setSharkBanner(`🏆🎉 ${p.name.toUpperCase()} BẮN LƯỚI VÀNG SĂN THÀNH CÔNG CÁ MẬP ĐẠI DƯƠNG!!`);
+                    sessionTracker.gamesPlayed = (sessionTracker.gamesPlayed || 0) + 1;
+                    sessionTracker.scoreEarned = (sessionTracker.scoreEarned || 0) + 40;
+                    updateSessionUI();
+                    burst(...ctr(), WIN, 26);
+                } else {
+                    setSharkBanner(`🎯 PHÁT TRÚNG 1/2! Cá mập bị dính lưới chậm lại rồi — thêm 1 câu đúng nữa là bắt sống!`);
+                }
+                updateSharkPlayersBar();
+                g.vp.addTimer(() => startNextSharkPlayerTurn(false), caught ? 2100 : 1100);
+            }
+        });
+    }
+
+    // 3D Animation: Chặng 2 trả lời SAI -> THUYỀN HẾT XĂNG & CHÌM -> CÁ MẬP GỌI ĐÀN 6 CON ĐẾN ĂN THỊT!!
+    function runBoatSinkAndSharkPack3D(p) {
+        const g = sharkGame;
+        const THREE = g.THREE;
+        p.fuel = 0;
+        updateSharkPlayersBar();
+        if ($('sharkHudRight')) $('sharkHudRight').textContent = '⛽ 0% HẾT XĂNG — THUYỀN ĐANG CHÌM!!';
+        setSharkBanner(`⛽💥 THUYỀN CỦA ${p.name.toUpperCase()} HẾT XĂNG & CHÌM! CÁ MẬP ĐANG GỌI CẢ ĐÀN TỚI!! 🦈🦈🦈`);
+
+        sfxBoatSputter3D();
+        g.vp.focusOn(p.x, 1.2, p.laneZ, 16.5, 0.18);
+
+        // Chuẩn bị vòng sonar gọi đàn tại vị trí cá mập chính
+        g.callWave.visible = true;
+        g.callWave.position.set(p.sharkX, 0.18, p.laneZ);
+        g.callWave.scale.setScalar(1);
+
+        // Đặt 6 con cá mập viện binh bao vây xung quanh con thuyền
+        const packStarts = g.packSharks.map((sh, k) => {
+            const ang = (k / g.packSharks.length) * Math.PI * 2 + 0.3;
+            const rad = 11.5;
+            const sx = p.x + Math.cos(ang) * rad;
+            const sz = p.laneZ + Math.sin(ang) * rad;
+            sh.root.visible = true;
+            sh.root.position.set(sx, -0.35, sz);
+            sh.root.rotation.y = Math.atan2(-(p.laneZ - sz), p.x - sx);
+            return { sh, sx, sz, ang };
+        });
+
+        const bossStartX = p.sharkX;
+        p.shark.root.rotation.y = 0; // Cá mập chính quay đầu lại về phía thuyền (+X)!
+        let chompFired = false;
+
+        g.setAnim({
+            type: 'sink_pack',
+            pIdx: p.idx,
+            age: 0,
+            dur: 2.8,
+            onTick(u) {
+                // Giai đoạn A (0..0.45): Động cơ bốc khói đen, thuyền nghiêng chìm dần & cá mập phát sóng gọi đàn!
+                if (u < 0.48) {
+                    const k = u / 0.48;
+                    p.boat.root.position.y = 0.1 - k * 1.35;
+                    p.boat.root.rotation.z = k * 0.65;
+                    p.boat.root.rotation.x = k * 0.4;
+                    g.callWave.scale.setScalar(1 + k * 7.5);
+                    if (Math.random() < 0.65) {
+                        g.vp.spawnBurst(new THREE.Vector3(p.x + 1.4, Math.max(0.2, 0.9 - k * 0.9), p.laneZ), { count: 2, colors: [0x1e293b, 0x475569, 0x94a3b8], size: 0.24, speed: 2.8, gravity: 2.5, shape: 'sphere', life: 0.65, bounce: 0 });
+                    }
+                } else {
+                    // Giai đoạn B (0.48..1.0): Thuyền chìm hẳn & ĐÀN 7 CON CÁ MẬP lao vọt vào đớp chửng!
+                    const k = (u - 0.48) / 0.52;
+                    g.callWave.visible = false;
+                    p.boat.root.position.y = -1.25 - k * 1.4;
+                    p.shark.root.position.set(bossStartX + (p.x - bossStartX) * Math.min(1, k * 1.2), 0.25, p.laneZ);
+                    p.shark.jawPivot.rotation.z = -0.85 * Math.abs(Math.sin(k * 16));
+
+                    packStarts.forEach(item => {
+                        const r = Math.max(1.1, 11.5 * (1 - k));
+                        const spinAng = item.ang + k * 1.4;
+                        const nx = p.x + Math.cos(spinAng) * r;
+                        const nz = p.laneZ + Math.sin(spinAng) * r;
+                        item.sh.root.position.set(nx, 0.16, nz);
+                        item.sh.root.rotation.y = Math.atan2(-(p.laneZ - nz), p.x - nx);
+                        item.sh.tailPivot.rotation.y = Math.sin(k * 28 + item.ang) * 0.55;
+                        item.sh.jawPivot.rotation.z = -0.8 * Math.abs(Math.sin(k * 18 + item.ang));
+                    });
+
+                    if (k > 0.65 && !chompFired) {
+                        chompFired = true;
+                        sfxChomp3D();
+                        setTimeout(() => sfxChomp3D(), 220);
+                        g.vp.shake(1.35, 0.6);
+                        p.boat.root.visible = false;
+                        p.remnant.position.set(p.x, 0.18, p.laneZ);
+                        p.remnant.visible = true;
+                        g.vp.spawnBurst(new THREE.Vector3(p.x, 0.45, p.laneZ), { count: 44, colors: [0xef4444, 0xfb7185, 0xffffff, 0x38bdf8], size: 0.36, speed: 9.5, gravity: -13, shape: 'sphere', emissive: true, life: 1.25, bounce: 0 });
+                    }
+                }
+            },
+            onDone() {
+                if (!sharkGame) return;
+                p.stage = 'eaten';
+                p.eatenReason = 'Thuyền hết xăng chìm & bị cả đàn cá mập ăn thịt';
+                setSharkBanner(`🦈🦈🦈 ĐÀN CÁ MẬP ĐÃ ĂN THỊT ${p.name.toUpperCase()} DO THUYỀN HẾT XĂNG CHÌM!!`);
+                burst(...ctr(), OOPS, 16);
+                updateSharkPlayersBar();
+                g.vp.addTimer(() => startNextSharkPlayerTurn(false), 1500);
+            }
+        });
+    }
+
+    function renderSharkFinalRanking() {
+        if (!sharkGame) return;
+        const g = sharkGame;
+        const winners = g.players.filter(p => p.stage === 'won');
+        const eaten = g.players.filter(p => p.stage === 'eaten');
+        g.vp.resetCamera();
+        if (winners.length) g.vp.launchFireworks(0, 7.5, 0, 5);
+
+        $('sharkControlBox').innerHTML = `
+            <div class="text-center space-y-3">
+                <div class="p-4 rounded-2xl ${winners.length ? 'bg-gradient-to-r from-emerald-500 via-teal-600 to-cyan-600' : 'bg-gradient-to-r from-rose-600 via-red-600 to-orange-600'} text-white shadow-lg">
+                    <div class="text-xs font-black uppercase tracking-widest">🏁 TỔNG KẾT ĐẠI DƯƠNG 3D 🏁</div>
+                    <div class="text-xl md:text-2xl font-black text-yellow-200 mt-1">
+                        ${winners.length
+                            ? `🏆 THỢ SĂN CÁ MẬP: ${winners.map(w => w.skin.icon + ' ' + esc(w.name)).join(' & ')}!! 🚤🦈`
+                            : '🦈 CẢ ĐỘI ĐỀU LÀM MỒI CHO CÁ MẬP RỒI! THỬ LẠI NÀO! 😅'}
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left text-xs font-bold">
+                    ${g.players.map(p => `
+                        <div class="p-3 rounded-xl border-2 ${p.stage === 'won' ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}">
+                            <div class="font-black text-sm">${p.skin.icon} ${esc(p.name)} (${p.age}t)</div>
+                            <div class="mt-0.5">${p.stage === 'won' ? '🏆 Lên bờ vác thuyền & bắt sống cá mập thành công!' : '💀 ' + esc(p.eatenReason)}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button type="button" onclick="launchSharkEscape3DMatch()" class="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🔥 Chơi Lại Trận Mới!</button>
+                    <button type="button" onclick="startSharkEscape3D()" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-xs md:text-sm rounded-xl btn-bounce">⚙️ Đổi số người (1–4)</button>
+                </div>
+            </div>
+        `;
     }
 
 
