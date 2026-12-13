@@ -768,8 +768,8 @@
                 <span class="px-4 py-2 bg-white text-rose-600 font-black text-xs md:text-sm rounded-2xl shadow">Vào Phòng Ngay ➡️</span>
             </button>
 
-            <!-- 3 Game 3D Mới Nổi Bật -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <!-- 4 Game 3D Mới Nổi Bật -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <button onclick="open3DGameFromHome('castle3d')" class="p-3.5 rounded-3xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 text-white shadow-lg border-4 border-sky-200 flex items-center justify-between gap-2.5 text-left btn-bounce">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <span class="text-3xl shrink-0">🏰💣</span>
@@ -785,7 +785,7 @@
                         <span class="text-3xl shrink-0">🧙‍♂️🐉</span>
                         <div class="min-w-0">
                             <div class="text-xs md:text-sm font-black truncate">🐉 DIỆT PHÙ THỦY & RỒNG 3D</div>
-                            <div class="text-[10.5px] font-bold text-pink-100 leading-snug">2–3 người tung phép 3D • Đúng hết câu hỏi cứu Công Chúa!</div>
+                            <div class="text-[10.5px] font-bold text-pink-100 leading-snug">2–3 người tung phép • Cưỡi Rồng đưa Công Chúa về Lâu Đài bắn Pháo Hoa!</div>
                         </div>
                     </div>
                     <span class="px-2.5 py-1 bg-white text-purple-700 font-black text-[11px] rounded-xl shadow shrink-0">3D ➡️</span>
@@ -794,11 +794,21 @@
                     <div class="flex items-center gap-2.5 min-w-0">
                         <span class="text-3xl shrink-0">🏊🦈</span>
                         <div class="min-w-0">
-                            <div class="text-xs md:text-sm font-black truncate">🦈 BƠI THOÁT & SĂN CÁ MẬP 3D</div>
-                            <div class="text-[10.5px] font-bold text-cyan-100 leading-snug">1–4 người bơi né cá mập • Lên bờ vác thuyền săn lại cá mập!</div>
+                            <div class="text-xs md:text-sm font-black truncate">🦈 CÁ MẬP & HẢI TẶC 3D (5 HỒI)</div>
+                            <div class="text-[10.5px] font-bold text-cyan-100 leading-snug">Bơi thoát cá mập • Nướng đảo • Diệt Hải Tặc • Trực thăng về Thành Phố!</div>
                         </div>
                     </div>
-                    <span class="px-2.5 py-1 bg-yellow-300 text-cyan-950 font-black text-[11px] rounded-xl shadow shrink-0">NEW ➡️</span>
+                    <span class="px-2.5 py-1 bg-white text-cyan-800 font-black text-[11px] rounded-xl shadow shrink-0">3D ➡️</span>
+                </button>
+                <button onclick="open3DGameFromHome('race3d')" class="p-3.5 rounded-3xl bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 text-white shadow-lg border-4 border-amber-200 flex items-center justify-between gap-2.5 text-left btn-bounce">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-3xl shrink-0">🏎️🔥</span>
+                        <div class="min-w-0">
+                            <div class="text-xs md:text-sm font-black truncate">🏎️ ĐUA XE SIÊU TỐC 3D (1–4 NGƯỜI)</div>
+                            <div class="text-[10.5px] font-bold text-amber-100 leading-snug">F1 • Địa Hình • Mô Tô • Tên Lửa • Bật Nitro & bắn Tên Lửa về đích!</div>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 bg-yellow-300 text-red-950 font-black text-[11px] rounded-xl shadow shrink-0">NEW ➡️</span>
                 </button>
             </div>
 
@@ -1084,7 +1094,7 @@
         <!-- ==================== BƯỚC 5: PHÒNG TRÒ CHƠI ĐA CHỦ ĐỀ HẤP DẪN ==================== -->
         <section data-tab-panel="play" class="hid space-y-4">
             <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-4 py-2.5 rounded-2xl shadow flex flex-wrap justify-between items-center gap-2 text-xs md:text-sm font-black">
-                <span>🎮 BƯỚC 5 / 5: Phòng Trò Chơi 24 Chủ Đề (6 Game Kinh Điển + 3 Game Hành Động 3D Đỉnh Cao!)</span>
+                <span>🎮 BƯỚC 5 / 5: Phòng Trò Chơi 24 Chủ Đề (6 Game Kinh Điển + 4 Game Hành Động 3D Đỉnh Cao!)</span>
                 <span id="step5AgeBadge" class="bg-white/20 px-2.5 py-0.5 rounded-full text-xs"></span>
             </div>
 
@@ -1103,10 +1113,10 @@
             <!-- 5B: Chọn Game 3D Hoặc 6 Game Từ Vựng Trực Quan -->
             <div id="cardGameSection" class="p-4 md:p-5 bg-sky-50 border-4 border-sky-300 rounded-3xl shadow-md">
                 <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                    <h3 class="font-black text-sky-800 text-base md:text-lg">🕹️ 2. Chọn Trò Chơi (6 Game Từ Vựng + 3 Game 3D Hành Động)</h3>
+                    <h3 class="font-black text-sky-800 text-base md:text-lg">🕹️ 2. Chọn Trò Chơi (6 Game Từ Vựng + 4 Game 3D Hành Động)</h3>
                     <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-black text-[11px]">✨ WebGL 3D mượt trên iPhone / iPad / PC</span>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mb-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-3">
                     <button type="button" onclick="startCastleSiege3D()" class="p-3 rounded-2xl bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-600 text-white shadow-md border-2 border-sky-200 flex items-center justify-between gap-2 text-left btn-bounce">
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="text-3xl shrink-0">🏰💣</span>
@@ -1122,7 +1132,7 @@
                             <span class="text-3xl shrink-0">🧙‍♂️🐉</span>
                             <div class="min-w-0">
                                 <div class="font-black text-xs md:text-sm truncate">🐉 Diệt Phù Thủy & Rồng 3D</div>
-                                <div class="text-[10.5px] font-bold text-pink-100 leading-snug">2–3 bạn tung phép 3D • Đúng hết cứu Công Chúa!</div>
+                                <div class="text-[10.5px] font-bold text-pink-100 leading-snug">2–3 bạn tung phép • Cưỡi Rồng về Lâu Đài bắn Pháo Hoa!</div>
                             </div>
                         </div>
                         <span class="px-2 py-0.5 bg-yellow-300 text-purple-950 font-black text-[10px] rounded-xl shrink-0">CO-OP</span>
@@ -1131,11 +1141,21 @@
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="text-3xl shrink-0">🏊🦈</span>
                             <div class="min-w-0">
-                                <div class="font-black text-xs md:text-sm truncate">🦈 Bơi Thoát & Săn Cá Mập 3D</div>
-                                <div class="text-[10.5px] font-bold text-cyan-100 leading-snug">1–4 người bơi né cá mập • Lên bờ vác thuyền săn lại!</div>
+                                <div class="font-black text-xs md:text-sm truncate">🦈 Cá Mập & Hải Tặc 3D (5 Hồi)</div>
+                                <div class="text-[10.5px] font-bold text-cyan-100 leading-snug">Bơi thoát • Săn & Nướng • Diệt Hải Tặc • Trực thăng về Thành Phố!</div>
                             </div>
                         </div>
-                        <span class="px-2 py-0.5 bg-yellow-300 text-cyan-950 font-black text-[10px] rounded-xl shrink-0">NEW 3D</span>
+                        <span class="px-2 py-0.5 bg-yellow-300 text-cyan-950 font-black text-[10px] rounded-xl shrink-0">5 HỒI</span>
+                    </button>
+                    <button type="button" onclick="startTurboRacing3D()" class="p-3 rounded-2xl bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 text-white shadow-md border-2 border-amber-200 flex items-center justify-between gap-2 text-left btn-bounce">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-3xl shrink-0">🏎️🔥</span>
+                            <div class="min-w-0">
+                                <div class="font-black text-xs md:text-sm truncate">🏎️ Đua Xe Siêu Tốc 3D (1–4 Người)</div>
+                                <div class="text-[10.5px] font-bold text-amber-100 leading-snug">Chọn Siêu Xe F1 / Địa Hình / Mô Tô / Tên Lửa • Nitro & Tên Lửa!</div>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 bg-yellow-300 text-red-950 font-black text-[10px] rounded-xl shrink-0">NEW 3D</span>
                     </button>
                 </div>
                 <div id="gameMenu" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-4"></div>
@@ -1153,7 +1173,7 @@
         <!-- ==================== TAB: LUYỆN HỘI THOẠI VỚI AI — 100 TÌNH HUỐNG CUỘC SỐNG ==================== -->
         <section data-tab-panel="chat" class="hid space-y-4">
             <div class="bg-gradient-to-r from-teal-600 via-emerald-600 to-cyan-600 text-white px-4 py-3 rounded-2xl shadow flex flex-wrap justify-between items-center gap-2 text-xs md:text-sm font-black">
-                <span>🤖💬 LUYỆN HỘI THOẠI VỚI AI — 100 TÌNH HUỐNG CUỘC SỐNG (Nói Micro / Gõ chữ • Phản hồi & Chấm điểm tức thì)</span>
+                <span>🤖💬 LUYỆN HỘI THOẠI VỚI AI — 100 TÌNH HUỐNG TRỘN LẪN TỰ ĐỘNG (Nói / Viết • Sửa Lỗi & Gợi Ý Thông Dụng)</span>
                 <div class="flex flex-wrap items-center gap-1.5">
                     <span id="chatAgeBadge" class="bg-white/20 px-2.5 py-0.5 rounded-full text-xs"></span>
                     <button type="button" onclick="openAiChatSettingsModal()" class="bg-white/20 hover:bg-white/30 px-2.5 py-0.5 rounded-full text-xs font-black btn-bounce" title="Cấu hình Gemini API (tùy chọn) để trò chuyện AI tự do">⚙️ Cài AI</button>
@@ -1161,14 +1181,17 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-                <!-- Cột trái: Bộ lọc & Danh sách 100 tình huống thực tế -->
+                <!-- Cột trái: Danh sách 100 tình huống tự động trộn lẫn -->
                 <div class="lg:col-span-4 bg-white p-3.5 rounded-3xl shadow-md border-4 border-teal-200 space-y-2.5">
-                    <div class="flex justify-between items-center gap-2">
+                    <div class="flex justify-between items-center gap-1.5">
                         <div>
-                            <h2 class="text-sm md:text-base font-black text-teal-800">🌍 100 Tình Huống Thực Tế</h2>
+                            <h2 class="text-sm md:text-base font-black text-teal-800">🌍 100 Tình Huống (Trộn Auto)</h2>
                             <div id="convProgressText" class="text-[11px] font-black text-emerald-600">Tiến độ: 0 / 100 tình huống</div>
                         </div>
-                        <button type="button" onclick="pickRandomConversation()" class="px-3 py-1.5 bg-pink-500 hover:bg-pink-600 text-white rounded-xl text-xs font-black shadow-sm btn-bounce shrink-0">🎲 Ngẫu nhiên</button>
+                        <div class="flex gap-1 shrink-0">
+                            <button type="button" onclick="shuffleConversationOrder(true)" class="px-2.5 py-1.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 rounded-xl text-xs font-black btn-bounce" title="Trộn ngẫu nhiên thứ tự 100 tình huống">🔀 Trộn</button>
+                            <button type="button" onclick="pickRandomConversation()" class="px-2.5 py-1.5 bg-pink-500 hover:bg-pink-600 text-white rounded-xl text-xs font-black shadow-sm btn-bounce" title="Chọn nhanh 1 tình huống ngẫu nhiên">🎲 Đổi bài</button>
+                        </div>
                     </div>
 
                     <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
@@ -1177,72 +1200,93 @@
 
                     <input id="convSearchInput" type="search" oninput="renderConversationList()" placeholder="🔎 Tìm tình huống (VD: sân bay, cà phê, phỏng vấn...)" class="w-full rounded-xl border-2 border-teal-200 focus:border-teal-500 px-3 py-2 text-xs font-bold bg-teal-50/40 outline-none">
 
-                    <!-- Lọc theo 10 chủ đề -->
                     <div id="convCatPills" class="flex flex-wrap gap-1"></div>
-
-                    <!-- Lọc theo trình độ / trạng thái -->
                     <div id="convLevelPills" class="flex flex-wrap gap-1 pt-1 border-t border-slate-100"></div>
-
                     <div id="convMatchCount" class="text-[11px] font-bold text-slate-500"></div>
 
-                    <!-- Danh sách tình huống -->
-                    <div id="convListBox" class="space-y-1.5 max-h-[380px] lg:max-h-[470px] overflow-y-auto pr-1"></div>
+                    <div id="convListBox" class="space-y-1.5 max-h-[360px] lg:max-h-[500px] overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- Cột phải: Sân khấu Hội Thoại Trực Tiếp Với AI -->
+                <!-- Cột phải: Sân khấu Hội Thoại Thiết Kế Mới Dễ Thao Tác -->
                 <div class="lg:col-span-8 bg-white p-3.5 md:p-5 rounded-3xl shadow-lg border-4 border-indigo-300 space-y-3">
-                    <!-- Thanh thông tin nhân vật AI & mục tiêu -->
+                    <!-- Thẻ thông tin tình huống & vai AI -->
                     <div id="convHeaderCard" class="p-3 rounded-2xl bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 border-2 border-indigo-200 space-y-2"></div>
 
-                    <!-- Thanh công cụ nhanh (Tự đọc, Dịch Việt, Gợi ý, Chế độ AI) -->
+                    <!-- Thanh cài đặt gọn (Tự đọc, Dịch Việt, Gợi ý, Tiến độ lượt) -->
                     <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2 rounded-2xl border border-slate-200 text-[11px] font-black">
                         <div class="flex flex-wrap items-center gap-1.5">
                             <button type="button" id="btnChatAutoSpeak" onclick="toggleChatOption('autoSpeak')" class="px-2.5 py-1 rounded-xl border btn-bounce"></button>
                             <button type="button" id="btnChatShowVi" onclick="toggleChatOption('showVi')" class="px-2.5 py-1 rounded-xl border btn-bounce"></button>
                             <button type="button" id="btnChatShowHints" onclick="toggleChatOption('showHints')" class="px-2.5 py-1 rounded-xl border btn-bounce"></button>
                         </div>
-                        <div class="flex items-center gap-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
                             <span id="chatAiEnginePill" class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">🤖 AI Nhập Vai</span>
+                            <span id="chatTurnProgressTxt" class="px-2.5 py-1 rounded-full bg-pink-100 text-pink-800">Chưa bắt đầu</span>
                             <button type="button" onclick="restartCurrentConversation()" class="px-2.5 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 btn-bounce">🔄 Làm lại</button>
                         </div>
                     </div>
 
-                    <!-- Cụm từ mẫu trọng tâm của tình huống -->
+                    <!-- Cụm từ mẫu trọng tâm -->
                     <div id="convKeyPhrasesBar" class="flex flex-wrap gap-1.5 items-center text-xs"></div>
 
-                    <!-- Khung tin nhắn hội thoại -->
-                    <div id="aiChatLog" class="chat-scroll bg-gradient-to-b from-slate-50 to-indigo-50/35 rounded-2xl border-2 border-slate-200 p-3 space-y-3"></div>
+                    <!-- Khung tin nhắn hội thoại (hoặc Màn hình Chờ Bấm Bắt Đầu Nói Chuyện) -->
+                    <div id="aiChatLog" class="chat-scroll bg-gradient-to-b from-slate-50 to-indigo-50/40 rounded-2xl border-2 border-slate-200 p-3 md:p-4 space-y-3"></div>
 
                     <!-- Bảng tổng kết sau khi hoàn thành tình huống -->
                     <div id="convSummaryCard" class="hid"></div>
 
-                    <!-- Gợi ý câu trả lời mẫu (Nghe mẫu hoặc bấm chọn nhanh) -->
-                    <div id="aiChatHints" class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-2.5 space-y-1.5"></div>
+                    <!-- Bảng Sửa Lỗi & Câu Gợi Ý Thông Dụng (hiện nổi bật ngay khi phát hiện lỗi hoặc cần cải thiện) -->
+                    <div id="aiChatCorrectionCard" class="hid"></div>
 
-                    <!-- Thanh ghi âm Micro (iPhone/iPad/PC) + Gõ chữ -->
-                    <div class="bg-indigo-50/70 p-3 rounded-2xl border-2 border-indigo-200 space-y-2">
-                        <div id="chatMicStatusRow" class="hid text-xs font-bold space-y-1">
-                            <div id="chatMicMsg" class="text-indigo-800 font-black"></div>
-                            <div class="mic-lv"><i id="chatMicLv"></i></div>
-                            <div id="chatMicCd" class="mic-cd hid"></div>
-                        </div>
+                    <!-- Gợi ý câu trả lời thông dụng cho lượt hiện tại -->
+                    <div id="aiChatHints" class="bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-3 space-y-2"></div>
 
-                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
-                            <button id="chatMicBtn" type="button" onclick="toggleAiChatVoiceInput()" class="w-full sm:w-auto px-4 py-2.5 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce shrink-0">
-                                🎙️ Bấm Nói Tiếng Anh
+                    <!-- BỘ ĐIỀU KHIỂN NÓI / VIẾT THIẾT KẾ MỚI (NÚT NÓI CỰC TO + CHUYỂN CHẾ ĐỘ NÓI / VIẾT DỄ DÀNG) -->
+                    <div id="chatComposerCard" class="bg-gradient-to-br from-indigo-50 via-white to-pink-50 p-3.5 rounded-3xl border-3 border-indigo-300 shadow-inner space-y-3">
+                        <!-- Thanh chọn nhanh 2 chế độ: Nói (Micro) hoặc Viết (Gõ chữ) -->
+                        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl">
+                            <button type="button" id="chatTabSpeakBtn" onclick="setChatInputMode('speak')" class="py-2.5 px-3 rounded-xl font-black text-xs md:text-sm transition-all btn-bounce bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow">
+                                🎙️ Chế Độ NÓI (Micro)
                             </button>
-                            <input id="chatTextInput" type="text" autocomplete="off" placeholder="Hoặc gõ câu trả lời tiếng Anh của bạn vào đây..." onkeydown="if(event.key==='Enter')sendAiChatText()" class="flex-1 min-w-0 bg-white border-2 border-indigo-300 focus:border-indigo-600 rounded-xl px-3 py-2.5 text-sm font-bold outline-none">
-                            <button id="chatSendBtn" type="button" onclick="sendAiChatText()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce shrink-0">
-                                Gửi ➡️
+                            <button type="button" id="chatTabWriteBtn" onclick="setChatInputMode('write')" class="py-2.5 px-3 rounded-xl font-black text-xs md:text-sm transition-all btn-bounce bg-white text-slate-600 hover:text-indigo-700">
+                                ⌨️ Chế Độ VIẾT (Gõ chữ)
                             </button>
                         </div>
 
-                        <div class="flex flex-wrap justify-between items-center gap-2 text-[11px] font-bold text-slate-600">
-                            <div class="flex flex-wrap gap-1.5">
-                                <button type="button" onclick="repeatLastAiMessage(0.72)" class="px-2.5 py-1 bg-white hover:bg-indigo-100 border border-indigo-200 text-indigo-800 rounded-lg font-black btn-bounce">🐢 AI đọc lại chậm</button>
-                                <button type="button" onclick="nextConversationScenario()" class="px-2.5 py-1 bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-800 rounded-lg font-black btn-bounce">⏭️ Tình huống kế tiếp</button>
+                        <!-- Vùng 1: CHẾ ĐỘ NÓI — NÚT BẤM ĐỂ NÓI CỰC TO, RÕ RÀNG -->
+                        <div id="chatSpeakModePanel" class="space-y-2.5">
+                            <div id="chatMicStatusRow" class="hid bg-white border-2 border-rose-200 rounded-2xl p-2.5 text-xs font-bold space-y-1.5">
+                                <div id="chatMicMsg" class="text-indigo-900 font-black text-center"></div>
+                                <div class="mic-lv"><i id="chatMicLv"></i></div>
+                                <div id="chatMicCd" class="mic-cd hid"></div>
                             </div>
-                            <span id="chatTurnProgressTxt" class="font-black text-indigo-700">Lượt 1 / 4</span>
+
+                            <button id="chatMicBtn" type="button" onclick="toggleAiChatVoiceInput()" class="w-full min-h-[72px] md:min-h-[82px] px-5 py-4 bg-gradient-to-r from-pink-500 via-rose-500 to-orange-500 hover:from-pink-600 hover:via-rose-600 hover:to-orange-600 text-white font-black rounded-2xl shadow-xl border-4 border-pink-200 flex items-center justify-center gap-3 btn-bounce">
+                                <span id="chatMicBtnIcon" class="text-3xl md:text-4xl leading-none">🎙️</span>
+                                <span class="text-left">
+                                    <span id="chatMicBtnTitle" class="block text-base md:text-xl leading-tight">BẤM ĐỂ NÓI TIẾNG ANH</span>
+                                    <span id="chatMicBtnSub" class="block text-[11px] md:text-xs font-bold text-pink-100 mt-0.5">AI tự động nghe, sửa lỗi ngữ pháp & gợi ý câu thông dụng</span>
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Vùng 2: CHẾ ĐỘ VIẾT — Ô NHẬP LỚN DỄ GÕ & GỬI -->
+                        <div id="chatWriteModePanel" class="hid space-y-2">
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input id="chatTextInput" type="text" autocomplete="off" placeholder="Gõ câu trả lời tiếng Anh của bạn tại đây (AI sẽ tự sửa lỗi nếu có)..." onkeydown="if(event.key==='Enter')sendAiChatText()" class="flex-1 min-w-0 bg-white border-2 border-indigo-300 focus:border-indigo-600 rounded-2xl px-4 py-3.5 text-sm md:text-base font-bold outline-none shadow-sm">
+                                <button id="chatSendBtn" type="button" onclick="sendAiChatText()" class="px-6 py-3.5 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-black text-sm md:text-base rounded-2xl shadow-md btn-bounce shrink-0">
+                                    Gửi Câu ➡️
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hàng tiện ích nhanh phía dưới -->
+                        <div class="flex flex-wrap justify-between items-center gap-2 pt-1 border-t border-indigo-100 text-xs font-bold">
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="repeatLastAiMessage(0.72)" class="px-3 py-1.5 bg-white hover:bg-indigo-100 border border-indigo-200 text-indigo-800 rounded-xl font-black btn-bounce">🐢 Nghe AI đọc chậm</button>
+                                <button type="button" onclick="nextConversationScenario()" class="px-3 py-1.5 bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-800 rounded-xl font-black btn-bounce">⏭️ Tình huống kế tiếp</button>
+                            </div>
+                            <span class="text-[11px] text-slate-500 font-bold">💡 Có thể chuyển Nói ⇄ Viết bất cứ lúc nào</span>
                         </div>
                     </div>
                 </div>
@@ -6936,7 +6980,7 @@
             });
         }
 
-        arenaRoom.roundEvent = { actionType, headline, winners: winners.map(x => x.id), losers: losers.map(x => x.id) };
+        arenaRoom.roundEvent = { at: Date.now(), round: arenaRoom.round, actionType, headline, winners: winners.map(x => x.id), losers: losers.map(x => x.id) };
 
         // Kiểm tra điều kiện về đích: có bạn chạm đích (score >= targetScore) HOẶC hết tổng số vòng
         const reachedFinish = ps.some(p => p.score >= arenaRoom.targetScore);
@@ -7007,7 +7051,7 @@
     function renderArenaActiveView(force = false) {
         if (!arenaRoom) return;
         const r = arenaRoom;
-        const sig = JSON.stringify([r.status, r.round, r.turnIdx, r.players.map(p => [p.id, p.score, p.visualState]), Object.keys(r.roundAnswers || {}).length]);
+        const sig = JSON.stringify([r.status, r.round, r.turnIdx, r.roundEvent?.at || 0, r.players.map(p => [p.id, p.score, p.visualState]), Object.keys(r.roundAnswers || {}).length]);
         if (!force && sig === arenaLastRenderedSignature) return;
         arenaLastRenderedSignature = sig;
 
@@ -7732,6 +7776,7 @@
             if (kind === 'castle3d') startCastleSiege3D();
             else if (kind === 'raid3d') startMagicRaid3D();
             else if (kind === 'shark3d') startSharkEscape3D();
+            else if (kind === 'race3d') startTurboRacing3D();
             $('cardGameSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 60);
     }
@@ -7874,12 +7919,37 @@
 
     window.GameMusic = (() => {
         let enabled = store.get('magicGameMusicOff') !== '1';
-        let songId = store.get('magicGameSong') || 'jingle';
+        let songMode = store.get('magicGameSong') || 'auto'; // 'auto' = tự động trộn lẫn & đổi bài sau mỗi vòng!
+        let currentSongId = GAME_SONGS[Math.floor(Math.random() * GAME_SONGS.length)].id;
+        let shuffleQueue = [];
         let playing = false;
         let stepIdx = 0;
         let timer = null;
         let activeOscs = [];
         const suspendReasons = new Set();
+
+        function refillShuffleQueue(excludeId) {
+            const ids = shuf(GAME_SONGS.map(s => s.id));
+            if (ids.length > 1 && ids[0] === excludeId) {
+                ids.push(ids.shift());
+            }
+            shuffleQueue = ids;
+        }
+
+        function pickNextAutoSong() {
+            if (!shuffleQueue.length) refillShuffleQueue(currentSongId);
+            let nextId = shuffleQueue.shift();
+            if (nextId === currentSongId && shuffleQueue.length) {
+                shuffleQueue.push(nextId);
+                nextId = shuffleQueue.shift();
+            }
+            return nextId || GAME_SONGS[0].id;
+        }
+
+        function getActiveSongObj() {
+            const id = songMode === 'auto' ? currentSongId : songMode;
+            return GAME_SONGS.find(s => s.id === id) || GAME_SONGS[0];
+        }
 
         function killOscs() {
             activeOscs.forEach(o => { try { o.stop(); o.disconnect(); } catch (e) {} });
@@ -7887,20 +7957,23 @@
         }
 
         function refreshBtns() {
+            const curSong = getActiveSongObj();
             document.querySelectorAll('.gm-mute-btn').forEach(btn => {
                 const pausedByVoice = suspendReasons.size > 0;
-                btn.textContent = !enabled ? '🔇 Nhạc: Tắt' : (pausedByVoice ? '🔕 Tạm tắt (Nghe/Nói)' : '🎵 Nhạc: Bật');
+                btn.textContent = !enabled
+                    ? '🔇 Nhạc: Tắt'
+                    : (pausedByVoice ? '🔕 Tạm tắt (Nghe/Nói)' : `🎵 ${curSong.icon} ${curSong.name}`);
                 btn.className = 'gm-mute-btn px-2.5 py-1 rounded-xl text-[11px] font-black btn-bounce ' +
                     (!enabled ? 'bg-slate-200 text-slate-600' : pausedByVoice ? 'bg-amber-200 text-amber-900' : 'bg-pink-500 text-white shadow-sm');
             });
-            document.querySelectorAll('.gm-song-sel').forEach(sel => { sel.value = songId; });
+            document.querySelectorAll('.gm-song-sel').forEach(sel => { sel.value = songMode; });
         }
 
         function scheduleNext() {
             if (!playing || !enabled || suspendReasons.size > 0) return;
-            const song = GAME_SONGS.find(s => s.id === songId) || GAME_SONGS[0];
+            const song = getActiveSongObj();
             const [freq, beats] = song.notes[stepIdx % song.notes.length];
-            stepIdx = (stepIdx + 1) % song.notes.length;
+            stepIdx++;
             const beatMs = 60000 / (song.tempo || 160);
             const durMs = Math.max(90, beats * beatMs);
 
@@ -7938,16 +8011,32 @@
                     }
                 } catch (e) {}
             }
+
+            // Khi hết 1 bài nhạc: nếu đang ở chế độ Auto Trộn -> tự động đổi sang bài ngẫu nhiên khác!
+            if (stepIdx >= song.notes.length) {
+                stepIdx = 0;
+                if (songMode === 'auto') {
+                    currentSongId = pickNextAutoSong();
+                    refreshBtns();
+                    timer = setTimeout(scheduleNext, durMs + 420);
+                    return;
+                }
+            }
             timer = setTimeout(scheduleNext, durMs);
         }
 
         return {
             start(defaultSong) {
-                if (defaultSong && !store.get('magicGameSongPickedByUser')) songId = defaultSong;
                 playing = true;
                 clearTimeout(timer); timer = null;
                 killOscs();
                 stepIdx = 0;
+                if (songMode === 'auto') {
+                    // Mỗi lần vào game tự động xáo trộn bài mở đầu ngẫu nhiên!
+                    currentSongId = pickNextAutoSong();
+                } else if (defaultSong && !store.get('magicGameSongPickedByUser')) {
+                    currentSongId = defaultSong;
+                }
                 refreshBtns();
                 if (enabled && suspendReasons.size === 0) scheduleNext();
             },
@@ -7966,9 +8055,20 @@
                 if (playing && enabled && suspendReasons.size === 0) scheduleNext();
             },
             setSong(id) {
-                songId = id;
-                store.set('magicGameSong', id);
-                store.set('magicGameSongPickedByUser', '1');
+                songMode = id || 'auto';
+                store.set('magicGameSong', songMode);
+                store.set('magicGameSongPickedByUser', songMode === 'auto' ? '' : '1');
+                if (songMode === 'auto') currentSongId = pickNextAutoSong();
+                else currentSongId = songMode;
+                clearTimeout(timer); timer = null;
+                killOscs();
+                stepIdx = 0;
+                refreshBtns();
+                if (playing && enabled && suspendReasons.size === 0) scheduleNext();
+            },
+            nextTrack() {
+                currentSongId = pickNextAutoSong();
+                if (songMode !== 'auto') songMode = 'auto';
                 clearTimeout(timer); timer = null;
                 killOscs();
                 stepIdx = 0;
@@ -7988,22 +8088,26 @@
                     timer = setTimeout(scheduleNext, 350);
                 }
             },
-            getSongId() { return songId; },
+            getSongId() { return songMode; },
+            getCurrentSong() { return getActiveSongObj(); },
             isEnabled() { return enabled; }
         };
     })();
 
     function renderGameMusicControlsHTML() {
-        const cur = window.GameMusic ? window.GameMusic.getSongId() : 'jingle';
+        const curMode = window.GameMusic ? window.GameMusic.getSongId() : 'auto';
+        const curSong = window.GameMusic ? window.GameMusic.getCurrentSong() : GAME_SONGS[0];
         const on = window.GameMusic ? window.GameMusic.isEnabled() : true;
         return `
             <div class="inline-flex flex-wrap items-center gap-1 bg-white/90 px-2 py-1 rounded-2xl border-2 border-pink-200 shadow-sm">
                 <button type="button" onclick="window.GameMusic.toggleMute()" class="gm-mute-btn px-2.5 py-1 rounded-xl text-[11px] font-black btn-bounce ${on ? 'bg-pink-500 text-white shadow-sm' : 'bg-slate-200 text-slate-600'}">
-                    ${on ? '🎵 Nhạc: Bật' : '🔇 Nhạc: Tắt'}
+                    ${on ? `🎵 ${curSong.icon} ${esc(curSong.name)}` : '🔇 Nhạc: Tắt'}
                 </button>
                 <select onchange="window.GameMusic.setSong(this.value)" class="gm-song-sel border border-pink-200 rounded-xl px-2 py-1 text-[11px] font-black text-pink-900 bg-pink-50/70 outline-none">
-                    ${GAME_SONGS.map(s => `<option value="${s.id}" ${s.id === cur ? 'selected' : ''}>${s.icon} ${esc(s.name)}</option>`).join('')}
+                    <option value="auto" ${curMode === 'auto' ? 'selected' : ''}>🔀 Tự động trộn nhạc</option>
+                    ${GAME_SONGS.map(s => `<option value="${s.id}" ${s.id === curMode ? 'selected' : ''}>${s.icon} ${esc(s.name)}</option>`).join('')}
                 </select>
+                <button type="button" onclick="window.GameMusic.nextTrack()" class="px-2 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-black btn-bounce" title="Đổi sang bài nhạc khác ngay">⏭️</button>
             </div>
         `;
     }
@@ -8393,6 +8497,29 @@
         return { root, rig, armL, armR, blackEye, starRing, vehicles };
     }
 
+    function replayArena3DShowdown() {
+        if (!arena3D || !arenaRoom) return;
+        arena3D.lastEventAt = 0;
+        if (!arenaRoom.roundEvent) {
+            // Chế độ giao hữu thử đòn ngay trên võ đài!
+            const ps = arenaRoom.players;
+            if (ps.length >= 2) {
+                arena3D.runCombatShowdown(
+                    arenaRoom.mode === 'fight' ? 'punch' : 'trip',
+                    [ps[0]],
+                    [ps[1]],
+                    arenaRoom
+                );
+                sfxPunch();
+            } else if (ps.length === 1) {
+                arena3D.runCombatShowdown('tie', [ps[0]], [], arenaRoom);
+                sfxPunch();
+            }
+            return;
+        }
+        renderArena3DStage(arenaRoom);
+    }
+
     function renderArena3DStage(r) {
         const box = $('arenaStageContainer');
         if (!box) return;
@@ -8418,7 +8545,8 @@
                                     ${[['auto','🎲 Tự nâng cấp'],['bike','🚲 Xe đạp'],['moto','🏍️ Xe máy'],['rocket','🚀 Tên lửa']].map(([k, lbl]) => `
                                         <button type="button" onclick="setArenaRaceToolPref('${k}')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-black btn-bounce ${arenaRaceToolPref === k ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'}">${lbl}</button>
                                     `).join('')}
-                                </div>` : ''}
+                                </div>` : `
+                                <button type="button" onclick="replayArena3DShowdown()" class="px-2.5 py-0.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-[10.5px] font-black shadow-sm btn-bounce">🥊 Xem Thử / Lại Pha Đánh!</button>`}
                         </div>
                         <div class="flex flex-wrap items-center gap-1.5">
                             ${renderGameMusicControlsHTML()}
@@ -8431,7 +8559,7 @@
                             <div class="hud-3d-pill">${isFight ? '🥊 Võ Đài 3D' : `🏁 Đích: ${r.targetScore}đ`}</div>
                             <div class="hud-3d-pill text-amber-300">✋ Kéo màn hình xoay 3D</div>
                         </div>
-                        <div id="arenaBanner3D" class="hud-3d-banner">${r.roundEvent ? esc(r.roundEvent.headline) : (isFight ? '🥋 Trả lời nhanh & đúng để tung tuyệt chiêu võ nghệ đặc trưng của loài vật!' : '🚀 Trả lời đúng cưỡi Xe Đạp / Xe Máy / Tên Lửa bứt tốc về đích!')}</div>
+                        <div id="arenaBanner3D" class="hud-3d-banner">${r.roundEvent ? esc(r.roundEvent.headline) : (isFight ? '🥋 Trả lời nhanh & đúng để lao vào tung tuyệt chiêu võ nghệ 3D!' : '🚀 Trả lời đúng cưỡi Xe Đạp / Xe Máy / Tên Lửa bứt tốc về đích!')}</div>
                     </div>
                     <div id="arenaQuotesRow" class="flex flex-wrap justify-center gap-2"></div>
                 </div>
@@ -8441,7 +8569,7 @@
                 skyColor: isFight ? 0x1e1b4b : 0x7dd3fc,
                 fogColor: isFight ? 0x312e81 : 0xbae6fd,
                 fogNear: 30, fogFar: 75,
-                dist: isFight ? 17.5 : 22.5,
+                dist: isFight ? 17.0 : 22.5,
                 pitch: isFight ? 0.34 : 0.42,
                 yaw: isFight ? 0 : 0.08,
                 lookY: 1.5
@@ -8487,21 +8615,39 @@
                 arch.position.set(12, 5.0, 0); vp.scene.add(arch);
             }
 
+            // Vòng sóng xung kích 3D & Tia năng lượng tuyệt chiêu 3D trên võ đài!
+            const shockRing = new THREE.Mesh(
+                new THREE.RingGeometry(0.6, 1.25, 28),
+                new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+            );
+            shockRing.rotation.x = -Math.PI / 2;
+            shockRing.position.y = 0.15;
+            shockRing.visible = false;
+            vp.scene.add(shockRing);
+
+            const specialBeam = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.28, 0.52, 1.0, 12),
+                new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.9 })
+            );
+            specialBeam.visible = false;
+            vp.scene.add(specialBeam);
+
             const actors = {};
             const n = r.players.length;
             r.players.forEach((p, idx) => {
                 const m = buildArenaAnimal3D(THREE, p.animal);
                 if (isFight) {
                     const bx = n === 2 ? (idx === 0 ? -4.2 : 4.2) : (idx === 0 ? -4.8 : idx === 1 ? 0 : 4.8);
-                    const bz = n === 3 && idx === 1 ? -2.2 : 0.6;
+                    const bz = n === 3 ? (idx === 1 ? -3.0 : 1.5) : 0;
+                    const baseYaw = Math.atan2(-(-bz), -bx); // Hướng mặt vào tâm võ đài!
                     m.root.position.set(bx, 0, bz);
-                    m.root.rotation.y = bx <= 0 ? 0 : Math.PI;
-                    actors[p.id] = { mesh: m, basePos: new THREE.Vector3(bx, 0, bz), curX: bx, animal: p.animal };
+                    m.root.rotation.y = baseYaw;
+                    actors[p.id] = { mesh: m, basePos: new THREE.Vector3(bx, 0, bz), baseYaw, curX: bx, animal: p.animal };
                 } else {
                     const lz = (idx - (n - 1) / 2) * 3.4;
                     m.root.position.set(-11.5, 0.08, lz);
                     m.root.rotation.y = 0;
-                    actors[p.id] = { mesh: m, basePos: new THREE.Vector3(-11.5, 0.08, lz), curX: -11.5, targetX: -11.5, laneZ: lz, animal: p.animal };
+                    actors[p.id] = { mesh: m, basePos: new THREE.Vector3(-11.5, 0.08, lz), baseYaw: 0, curX: -11.5, targetX: -11.5, laneZ: lz, animal: p.animal };
                 }
                 vp.scene.add(m.root);
             });
@@ -8511,18 +8657,26 @@
             vp.setUpdate((dt, t) => {
                 Object.entries(actors).forEach(([pid, act], i) => {
                     const m = act.mesh;
-                    if (m.starRing.visible) m.starRing.rotation.y += dt * 6;
+                    if (m.starRing.visible) m.starRing.rotation.y += dt * 7;
                     if (!showdownAnim) {
-                        const baseLift = (!isFight && (m.vehicles.rocket.group.visible ? 0.95 : (m.vehicles.bike.group.visible || m.vehicles.moto.group.visible) ? 0.62 : 0)) || 0;
-                        m.rig.position.y = baseLift + Math.abs(Math.sin(t * 4 + i)) * 0.12;
-                        m.armL.position.x = 0.55 + Math.sin(t * 6 + i) * 0.08;
-                        m.armR.position.x = 0.55 - Math.sin(t * 6 + i) * 0.08;
+                        if (isFight) {
+                            // Tư thế thủ thế võ nghệ sống động (nhún chân, đấm gió liên tục chờ xuất chiêu!)
+                            m.rig.position.y = Math.abs(Math.sin(t * 5.2 + i * 1.4)) * 0.18;
+                            m.rig.rotation.z = Math.sin(t * 3.5 + i) * 0.06;
+                            m.armL.position.x = 0.58 + Math.max(0, Math.sin(t * 7.5 + i)) * 0.34;
+                            m.armR.position.x = 0.58 + Math.max(0, Math.sin(t * 7.5 + i + Math.PI)) * 0.34;
+                        } else {
+                            const baseLift = m.vehicles.rocket.group.visible ? 0.95 : (m.vehicles.bike.group.visible || m.vehicles.moto.group.visible) ? 0.62 : 0;
+                            m.rig.position.y = baseLift + Math.abs(Math.sin(t * 5 + i)) * 0.12;
+                            m.armL.position.x = 0.55 + Math.sin(t * 6 + i) * 0.08;
+                            m.armR.position.x = 0.55 - Math.sin(t * 6 + i) * 0.08;
+                        }
                     }
                     if (!isFight && typeof act.targetX === 'number') {
-                        act.curX += (act.targetX - act.curX) * 0.07;
+                        act.curX += (act.targetX - act.curX) * 0.075;
                         m.root.position.x = act.curX;
                         Object.values(m.vehicles).forEach(v => {
-                            if (v.group.visible && v.wheels) v.wheels.forEach(w => { w.rotation.z -= dt * 10; });
+                            if (v.group.visible && v.wheels) v.wheels.forEach(w => { w.rotation.z -= dt * 11; });
                             if (v.group.visible && v.flame) v.flame.scale.x = 0.8 + Math.sin(t * 28) * 0.35;
                         });
                     }
@@ -8533,21 +8687,222 @@
                     const u = Math.min(1, showdownAnim.age / showdownAnim.dur);
                     showdownAnim.onTick(u, dt, t);
                     if (u >= 1) {
-                        showdownAnim.onDone && showdownAnim.onDone();
+                        const cb = showdownAnim.onDone;
                         showdownAnim = null;
+                        shockRing.visible = false;
+                        specialBeam.visible = false;
+                        cb && cb();
                     }
                 }
             });
 
+            const runCombatShowdown = (actionType, winnersList, losersList, roomSnap) => {
+                // Reset tất cả nhân vật về vị trí xuất phát trước khi diễn pha đánh mới
+                Object.values(actors).forEach(a => {
+                    a.mesh.root.position.copy(a.basePos);
+                    a.mesh.root.rotation.y = a.baseYaw;
+                    a.mesh.rig.position.set(0, 0, 0);
+                    a.mesh.rig.rotation.set(0, 0, 0);
+                });
+
+                if (isFight) {
+                    if (actionType === 'tie' && winnersList.length >= 2) {
+                        // HÒA ĐIỂM: Cả 2/3 võ sĩ cùng LAO VÀO GIỮA SÀN ĐẤU VA CHẠM NẢY LỬA!
+                        const fighters = winnersList.map(w => actors[w.id]).filter(Boolean);
+                        let clashed = false;
+                        showdownAnim = {
+                            age: 0, dur: 1.55,
+                            onTick(u) {
+                                const rush = u < 0.45 ? (u / 0.45) : (1 - (u - 0.45) / 0.55);
+                                fighters.forEach((f, fi) => {
+                                    const cur = new THREE.Vector3().lerpVectors(f.basePos, new THREE.Vector3(0, 0, 0), rush * 0.76);
+                                    f.mesh.root.position.set(cur.x, 0, cur.z);
+                                    f.mesh.rig.position.y = Math.sin(u * Math.PI) * 2.2;
+                                    f.mesh.armL.position.x = 0.55 + Math.sin(u * 26) * 0.45;
+                                    f.mesh.armR.position.x = 0.55 - Math.sin(u * 26) * 0.45;
+                                });
+                                if (u > 0.43 && !clashed) {
+                                    clashed = true;
+                                    sfxPunch();
+                                    vp.shake(1.0, 0.45);
+                                    shockRing.visible = true;
+                                    shockRing.position.set(0, 0.2, 0);
+                                    shockRing.material.color.setHex(0xfacc15);
+                                    vp.spawnBurst(new THREE.Vector3(0, 1.8, 0), { count: 38, colors: [0xfacc15, 0xf97316, 0x38bdf8, 0xffffff], size: 0.32, speed: 9.5, gravity: -9, shape: 'octa', emissive: true, life: 1.0, bounce: 0 });
+                                }
+                                if (shockRing.visible) shockRing.scale.setScalar(1 + (u - 0.43) * 9);
+                            },
+                            onDone() {
+                                fighters.forEach(f => {
+                                    f.mesh.root.position.copy(f.basePos);
+                                    f.mesh.rig.position.set(0, 0, 0);
+                                    f.mesh.rig.rotation.set(0, 0, 0);
+                                });
+                            }
+                        };
+                        return;
+                    }
+
+                    if (actionType === 'all_miss') {
+                        // CÙNG TRẢ LỜI SAI: Lao lên trượt chân ngã ngửa cực hài!
+                        const allActs = Object.values(actors);
+                        let bonked = false;
+                        showdownAnim = {
+                            age: 0, dur: 1.35,
+                            onTick(u) {
+                                allActs.forEach(a => {
+                                    const cur = new THREE.Vector3().lerpVectors(a.basePos, new THREE.Vector3(0, 0, 0), Math.min(0.4, u * 0.9));
+                                    a.mesh.root.position.set(cur.x, 0, cur.z);
+                                    if (u > 0.42) {
+                                        const k = Math.min(1, (u - 0.42) / 0.35);
+                                        a.mesh.rig.rotation.z = -k * 1.35;
+                                        a.mesh.rig.position.y = Math.sin(k * Math.PI) * 0.9;
+                                    }
+                                });
+                                if (u > 0.42 && !bonked) {
+                                    bonked = true;
+                                    sfxTrip();
+                                    vp.shake(0.65, 0.3);
+                                    allActs.forEach(a => vp.spawnBurst(a.mesh.root.position.clone().add(new THREE.Vector3(0, 1.2, 0)), { count: 14, colors: [0xfacc15, 0xcbd5e1], size: 0.22, speed: 5, gravity: -10, shape: 'sphere', life: 0.75, bounce: 0 }));
+                                }
+                            },
+                            onDone() {
+                                allActs.forEach(a => { a.mesh.root.position.copy(a.basePos); a.mesh.rig.rotation.set(0, 0, 0); a.mesh.rig.position.set(0, 0, 0); });
+                            }
+                        };
+                        return;
+                    }
+
+                    // CÓ NGƯỜI THẮNG -> LAO SANG TUNG TUYỆT CHIÊU ĐẶC TRƯNG ĐÁNH BAY ĐỐI THỦ!
+                    const wActs = winnersList.map(w => ({ p: w, act: actors[w.id], move: getAnimalSignatureMove(w.animal) })).filter(x => x.act);
+                    const lActs = losersList.map(l => ({ p: l, act: actors[l.id] })).filter(x => x.act);
+                    if (!wActs.length) return;
+                    const primaryTarget = lActs[0]?.act?.basePos?.clone() || new THREE.Vector3(0, 0, 0);
+                    let impactFired = false;
+
+                    showdownAnim = {
+                        age: 0, dur: 1.68,
+                        onTick(u) {
+                            // 0..0.38: Lao vun vút sang đối thủ | 0.38..0.68: Ra đòn liên hoàn & đối thủ văng lùi | 0.68..1.0: Về lại vị trí thủ thế
+                            wActs.forEach(({ act, move }) => {
+                                const startPos = act.basePos;
+                                const faceYaw = Math.atan2(-(primaryTarget.z - startPos.z), primaryTarget.x - startPos.x);
+                                act.mesh.root.rotation.y = faceYaw;
+
+                                let prog = 0;
+                                if (u < 0.38) prog = u / 0.38;
+                                else if (u < 0.68) prog = 1.0;
+                                else prog = 1 - (u - 0.68) / 0.32;
+
+                                const stopDist = (move.style === 'fire_breath' || move.style === 'rainbow_beam') ? 0.45 : 0.84;
+                                const cur = new THREE.Vector3().lerpVectors(startPos, primaryTarget, prog * stopDist);
+                                act.mesh.root.position.set(cur.x, 0, cur.z);
+
+                                // Tuyệt chiêu võ nghệ đặc trưng từng loài vật!
+                                if (move.style === 'high_jump' || move.style === 'water_leap') {
+                                    act.mesh.rig.position.y = Math.sin(Math.min(1, u / 0.7) * Math.PI) * 3.8;
+                                    act.mesh.rig.rotation.z = u > 0.3 && u < 0.65 ? -0.6 : 0;
+                                } else if (move.style === 'flip_kick' || move.style === 'kungfu_roll') {
+                                    act.mesh.rig.position.y = Math.sin(Math.min(1, u / 0.72) * Math.PI) * 2.5;
+                                    act.mesh.rig.rotation.z = u < 0.7 ? (-u * Math.PI * 6) : 0;
+                                } else if (move.style === 'tail_spin' || move.style === 'whirlwind') {
+                                    act.mesh.rig.rotation.y = u < 0.7 ? (u * Math.PI * 10) : 0;
+                                    act.mesh.rig.position.y = Math.sin(u * Math.PI) * 1.2;
+                                } else if (move.style === 'fire_breath' || move.style === 'rainbow_beam') {
+                                    act.mesh.rig.position.y = Math.sin(u * Math.PI) * 1.1;
+                                    if (u >= 0.32 && u <= 0.68) {
+                                        const fromP = cur.clone().add(new THREE.Vector3(0, 1.7, 0));
+                                        const toP = primaryTarget.clone().add(new THREE.Vector3(0, 1.4, 0));
+                                        const dist = Math.max(0.5, fromP.distanceTo(toP));
+                                        specialBeam.visible = true;
+                                        specialBeam.material.color.setHex(move.style === 'rainbow_beam' ? 0xe879f9 : 0xf97316);
+                                        specialBeam.scale.set(1.2 + Math.sin(u * 35) * 0.35, dist, 1.2);
+                                        specialBeam.position.copy(fromP).lerp(toP, 0.5);
+                                        specialBeam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), toP.clone().sub(fromP).normalize());
+                                    } else {
+                                        specialBeam.visible = false;
+                                    }
+                                } else {
+                                    // Đấm liên hoàn 1-2-3 tốc độ cao!
+                                    act.mesh.rig.position.y = Math.sin(u * Math.PI) * 1.3;
+                                    act.mesh.armL.position.x = 0.55 + Math.max(0, Math.sin(u * 42)) * 0.75;
+                                    act.mesh.armR.position.x = 0.55 + Math.max(0, Math.sin(u * 42 + Math.PI)) * 0.75;
+                                }
+                            });
+
+                            // Khoảnh khắc trúng đòn: Nổ hạt 3D + Sóng xung kích + Đánh bay đối thủ văng vào dây đài!
+                            if (u >= 0.38 && !impactFired) {
+                                impactFired = true;
+                                sfxPunch();
+                                setTimeout(() => sfxPunch(), 170);
+                                vp.shake(1.25, 0.52);
+                                shockRing.visible = true;
+                                shockRing.position.set(primaryTarget.x, 0.22, primaryTarget.z);
+                                shockRing.material.color.setHex(wActs[0].move.color);
+                                lActs.forEach(({ act }) => {
+                                    vp.spawnBurst(act.basePos.clone().add(new THREE.Vector3(0, 1.5, 0)), {
+                                        count: 38, colors: [wActs[0].move.color, 0xfef08a, 0xef4444, 0xffffff],
+                                        size: 0.32, speed: 10, gravity: -11, shape: 'octa', emissive: true, life: 1.05, bounce: 0.3
+                                    });
+                                });
+                            }
+
+                            if (shockRing.visible && u >= 0.38) {
+                                shockRing.scale.setScalar(1 + (u - 0.38) * 10.5);
+                            }
+
+                            // Đối thủ văng giật lùi, ngã ngửa rồi loạng choạng đứng dậy!
+                            if (u >= 0.38) {
+                                const hitK = Math.min(1, (u - 0.38) / 0.55);
+                                const knockCurve = Math.sin(hitK * Math.PI);
+                                lActs.forEach(({ act }) => {
+                                    const dirOut = act.basePos.clone().sub(wActs[0].act.basePos).normalize();
+                                    const kbPos = act.basePos.clone().addScaledVector(dirOut, knockCurve * 2.1);
+                                    kbPos.x = Math.max(-6.8, Math.min(6.8, kbPos.x));
+                                    kbPos.z = Math.max(-4.8, Math.min(4.8, kbPos.z));
+                                    act.mesh.root.position.set(kbPos.x, 0, kbPos.z);
+                                    act.mesh.rig.position.y = knockCurve * 1.4;
+                                    act.mesh.rig.rotation.z = -knockCurve * 1.15;
+                                });
+                            }
+                        },
+                        onDone() {
+                            Object.values(actors).forEach(a => {
+                                a.mesh.root.position.copy(a.basePos);
+                                a.mesh.root.rotation.y = a.baseYaw;
+                                a.mesh.rig.position.set(0, 0, 0);
+                                a.mesh.rig.rotation.set(0, 0, 0);
+                            });
+                        }
+                    };
+                } else {
+                    // CHẠY THI 3D: Phun lửa Xe Đạp / Xe Máy / Tên Lửa & vấp ngã!
+                    winnersList.forEach(w => {
+                        const act = actors[w.id];
+                        if (act) {
+                            const veh = getRaceVehicleForPlayer(w);
+                            const cols = veh.id === 'rocket' ? [0xf97316, 0xfef08a, 0xef4444] : veh.id === 'moto' ? [0x94a3b8, 0xfef08a] : [0x38bdf8, 0xffffff];
+                            vp.spawnBurst(new THREE.Vector3(act.curX - 1.2, 0.8, act.laneZ), { count: 26, colors: cols, size: 0.25, speed: 6.5, gravity: -6, shape: 'sphere', emissive: true, life: 0.9, bounce: 0 });
+                        }
+                    });
+                    losersList.forEach(l => {
+                        const act = actors[l.id];
+                        if (act) {
+                            vp.spawnBurst(new THREE.Vector3(act.curX, 0.5, act.laneZ), { count: 18, colors: [0xfacc15, 0xfef08a], size: 0.22, speed: 5, gravity: -12, shape: 'box', life: 0.85, bounce: 0.4 });
+                        }
+                    });
+                }
+            };
+
             arena3D = {
                 vp, THREE, rosterSig, isFight, actors,
                 lastEventAt: 0,
-                triggerAnim(a) { showdownAnim = a; }
+                runCombatShowdown
             };
         }
 
         if (!arena3D) return;
-        const { vp, THREE, actors, isFight } = arena3D;
+        const { actors, isFight } = arena3D;
 
         if ($('arenaBanner3D') && r.roundEvent?.headline) {
             $('arenaBanner3D').textContent = r.roundEvent.headline;
@@ -8578,75 +8933,14 @@
             }
         });
 
-        if (r.roundEvent && r.roundEvent.at && r.roundEvent.at !== arena3D.lastEventAt) {
-            arena3D.lastEventAt = r.roundEvent.at;
-            const winners = r.players.filter(p => p.visualState === 'attack' || p.visualState === 'sprint');
-            const losers = r.players.filter(p => p.visualState === 'blackeye' || p.visualState === 'trip');
-
-            if (isFight && winners.length) {
-                const w = winners[0];
-                const wAct = actors[w.id];
-                const lAct = losers[0] ? actors[losers[0].id] : null;
-                const move = getAnimalSignatureMove(w.animal);
-                const startPos = wAct.basePos.clone();
-                const targetPos = lAct ? lAct.basePos.clone() : new THREE.Vector3(0, 0, 0);
-                let burstDone = false;
-
-                arena3D.triggerAnim({
-                    age: 0, dur: 1.25,
-                    onTick(u) {
-                        const rush = u < 0.5 ? (u * 2) : ((1 - u) * 2);
-                        const cur = new THREE.Vector3().lerpVectors(startPos, targetPos, rush * 0.72);
-                        wAct.mesh.root.position.set(cur.x, 0, cur.z);
-
-                        if (move.style === 'high_jump' || move.style === 'water_leap') {
-                            wAct.mesh.rig.position.y = Math.sin(u * Math.PI) * 3.4;
-                        } else if (move.style === 'flip_kick' || move.style === 'kungfu_roll') {
-                            wAct.mesh.rig.position.y = Math.sin(u * Math.PI) * 2.1;
-                            wAct.mesh.rig.rotation.z = -u * Math.PI * 4;
-                        } else if (move.style === 'tail_spin' || move.style === 'whirlwind') {
-                            wAct.mesh.rig.rotation.y = u * Math.PI * 6;
-                        } else {
-                            wAct.mesh.rig.position.y = Math.sin(u * Math.PI) * 1.4;
-                            wAct.mesh.armL.position.x = 0.55 + Math.sin(u * 20) * 0.45;
-                        }
-
-                        if (u > 0.46 && !burstDone) {
-                            burstDone = true;
-                            vp.shake(0.95, 0.4);
-                            vp.spawnBurst(targetPos.clone().add(new THREE.Vector3(0, 1.4, 0)), {
-                                count: 32, colors: [move.color, 0xfef08a, 0xffffff, 0xef4444],
-                                size: 0.3, speed: 8.5, gravity: -11, shape: 'octa', emissive: true, life: 0.95, bounce: 0
-                            });
-                            if (lAct) lAct.mesh.rig.rotation.z = -0.55;
-                        }
-                    },
-                    onDone() {
-                        wAct.mesh.root.position.copy(wAct.basePos);
-                        wAct.mesh.rig.position.y = 0;
-                        wAct.mesh.rig.rotation.set(0, 0, 0);
-                        if (lAct) lAct.mesh.rig.rotation.z = 0;
-                    }
-                });
-            } else if (!isFight) {
-                winners.forEach(w => {
-                    const act = actors[w.id];
-                    if (act) {
-                        const veh = getRaceVehicleForPlayer(w);
-                        const cols = veh.id === 'rocket' ? [0xf97316, 0xfef08a, 0xef4444] : veh.id === 'moto' ? [0x94a3b8, 0xfef08a] : [0x38bdf8, 0xffffff];
-                        vp.spawnBurst(new THREE.Vector3(act.curX - 1.2, 0.8, act.laneZ), { count: 24, colors: cols, size: 0.25, speed: 6.5, gravity: -6, shape: 'sphere', emissive: true, life: 0.9, bounce: 0 });
-                    }
-                });
-                losers.forEach(l => {
-                    const act = actors[l.id];
-                    if (act) {
-                        vp.spawnBurst(new THREE.Vector3(act.curX, 0.5, act.laneZ), { count: 16, colors: [0xfacc15, 0xfef08a], size: 0.2, speed: 5, gravity: -12, shape: 'box', life: 0.8, bounce: 0.4 });
-                    }
-                });
-            }
+        const evKey = r.roundEvent ? (r.roundEvent.at || `${r.round}_${r.roundEvent.actionType}_${r.players.map(p => p.score).join('_')}`) : 0;
+        if (r.roundEvent && evKey && evKey !== arena3D.lastEventAt) {
+            arena3D.lastEventAt = evKey;
+            const winners = r.players.filter(p => (r.roundEvent.winners || []).includes(p.id) || p.visualState === 'attack' || p.visualState === 'sprint');
+            const losers = r.players.filter(p => (r.roundEvent.losers || []).includes(p.id) || p.visualState === 'blackeye' || p.visualState === 'trip');
+            arena3D.runCombatShowdown(r.roundEvent.actionType || 'punch', winners, losers, r);
         }
     }
-
 
     // Bộ dựng Viewport 3D Three.js dùng chung (có kéo xoay góc nhìn, rung màn hình, hạt & pháo hoa 3D)
     function create3DViewport(container, opts = {}) {
@@ -12250,6 +12544,708 @@
         `;
     }
 
+
+    // =================================================================================================
+    //  GAME 3D #4: 🏎️🔥🚀 ĐUA XE SIÊU TỐC 3D — TURBO GRAND PRIX (1, 2, 3, HOẶC 4 NGƯỜI CHƠI / ĐẤU BOT)
+    // =================================================================================================
+    const TURBO_CAR_MODELS = [
+        { id: 'f1', icon: '🏎️', name: 'Siêu Xe F1 Đỏ', body: 0xef4444, trim: 0xfef08a, nitro: 0x38bdf8 },
+        { id: 'monster', icon: '🚙', name: 'Địa Hình Xanh', body: 0x0ea5e9, trim: 0x34d399, nitro: 0xfacc15 },
+        { id: 'cyber', icon: '🏍️', name: 'Mô Tô Cyber Vàng', body: 0xf59e0b, trim: 0x1e293b, nitro: 0xf97316 },
+        { id: 'rocket', icon: '🚀', name: 'Xe Tên Lửa Tím', body: 0x8b5cf6, trim: 0xf472b6, nitro: 0xe879f9 }
+    ];
+
+    let raceDraft = { playerCount: 1, trackSteps: 4 };
+    let race3D = null;
+
+    function sfxEngineRev3D() {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            const c = sfx.c || (sfx.c = new AC());
+            if (c.state === 'suspended') c.resume().catch(() => {});
+            const now = c.currentTime;
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = 'sawtooth';
+            o.frequency.setValueAtTime(95, now);
+            o.frequency.exponentialRampToValueAtTime(340, now + 0.45);
+            o.frequency.exponentialRampToValueAtTime(190, now + 0.72);
+            g.gain.setValueAtTime(0.16, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+            o.connect(g); g.connect(c.destination);
+            o.start(now); o.stop(now + 0.78);
+        } catch (e) {}
+    }
+
+    function sfxTireScreech3D() {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            const c = sfx.c || (sfx.c = new AC());
+            if (c.state === 'suspended') c.resume().catch(() => {});
+            const now = c.currentTime;
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(1250, now);
+            o.frequency.linearRampToValueAtTime(780, now + 0.35);
+            g.gain.setValueAtTime(0.15, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+            o.connect(g); g.connect(c.destination);
+            o.start(now); o.stop(now + 0.45);
+        } catch (e) {}
+    }
+
+    function startTurboRacing3D() {
+        cleanup3DGames();
+        unlockIOSAudioSession(false);
+        abortActiveMic();
+        renderTurboRacingLobby();
+    }
+
+    function renderTurboRacingLobby() {
+        const area = $('gameArea');
+        const me = cachedKids.find(k => k.id === currentKidId) || cachedKids[0];
+        const others = cachedKids.filter(k => k.id !== me.id);
+
+        area.innerHTML = `
+            <div class="bg-gradient-to-br from-slate-900 via-red-950 to-amber-950 text-white rounded-2xl p-4 md:p-5 border-2 border-amber-400 space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <h4 class="text-lg md:text-xl font-black text-amber-300">🏎️🔥 ĐUA XE SIÊU TỐC 3D — TURBO GRAND PRIX!</h4>
+                        <p class="text-xs font-bold text-amber-100 leading-relaxed">
+                            Chơi <b>1 người (đấu 2 xe Bot 3D)</b> hoặc <b>2–4 người</b> cùng đua! Mỗi lượt chọn chiến thuật <b>🔥 Bật Nitro Tăng Tốc</b> hoặc <b>🚀 Bắn Tên Lửa Làm Chậm Xe Dẫn Đầu</b> rồi trả lời câu hỏi tiếng Anh (gồm cả <b>🗣️ Speaking</b>). Trả lời sai sẽ cán vũng dầu xoay mòng mòng 360°!
+                        </p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-amber-400 text-red-950 text-xs font-black">3D Racing • 1–4 Người</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/20">
+                        <div class="font-black text-amber-300 mb-1.5">👥 Số tay đua (1 người tự ghép thêm 2 Bot):</div>
+                        <div class="grid grid-cols-4 gap-1.5">
+                            ${[1, 2, 3, 4].map(n => `
+                                <button type="button" onclick="raceDraft.playerCount=${n};renderTurboRacingLobby()" class="py-2 rounded-xl font-black border-2 btn-bounce ${raceDraft.playerCount === n ? 'bg-amber-400 border-white text-slate-950 shadow' : 'bg-white/10 border-white/20 text-amber-100'}">${n} ${n === 1 ? '(+Bot)' : 'Bạn'}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/20">
+                        <div class="font-black text-amber-300 mb-1.5">🏁 Độ dài đường đua Grand Prix:</div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button type="button" onclick="raceDraft.trackSteps=4;renderTurboRacingLobby()" class="py-2 rounded-xl font-black border-2 btn-bounce ${raceDraft.trackSteps === 4 ? 'bg-emerald-400 border-white text-slate-950 shadow' : 'bg-white/10 border-white/20 text-amber-100'}">⚡ 4 chặng (Nhanh)</button>
+                            <button type="button" onclick="raceDraft.trackSteps=6;renderTurboRacingLobby()" class="py-2 rounded-xl font-black border-2 btn-bounce ${raceDraft.trackSteps === 6 ? 'bg-emerald-400 border-white text-slate-950 shadow' : 'bg-white/10 border-white/20 text-amber-100'}">🏆 6 chặng (Đỉnh cao)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 p-3.5 rounded-2xl border border-white/20 space-y-2.5">
+                    <div class="text-xs font-black text-yellow-200">🚗 Chọn Siêu Xe 3D & Độ Tuổi Cho Tay Đua:</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 ${raceDraft.playerCount >= 3 ? 'lg:grid-cols-' + raceDraft.playerCount : ''} gap-2">
+                        ${Array.from({ length: raceDraft.playerCount }, (_, idx) => {
+                            const defKid = idx === 0 ? me : (others[idx - 1] || null);
+                            const defName = defKid ? defKid.name : `Tay Đua ${idx + 1}`;
+                            const defAge = defKid ? (getKidAge(defKid.id) || 9) : 9;
+                            return `
+                                <div class="bg-slate-900/75 p-2.5 rounded-xl border border-amber-400/50 space-y-1.5">
+                                    <div class="font-black text-xs text-amber-300">Tay Đua ${idx + 1}</div>
+                                    <input id="rcName_${idx}" type="text" value="${esc(defName)}" placeholder="Tên..." class="w-full rounded-lg px-2.5 py-1.5 text-xs font-black text-slate-900 bg-white">
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <input id="rcAge_${idx}" type="number" min="4" max="80" value="${defAge}" class="rounded-lg px-2 py-1 text-xs font-black text-slate-900 bg-white text-center" title="Tuổi">
+                                        <select id="rcCar_${idx}" class="col-span-2 rounded-lg px-1.5 py-1 text-[11px] font-black text-slate-900 bg-white">
+                                            ${TURBO_CAR_MODELS.map((c, ci) => `<option value="${ci}" ${ci === idx % TURBO_CAR_MODELS.length ? 'selected' : ''}>${c.icon} ${c.name}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                </div>`;
+                        }).join('')}
+                    </div>
+                    <button type="button" onclick="launchTurboRacing3DMatch()" class="w-full py-3.5 bg-gradient-to-r from-red-500 via-orange-500 to-amber-400 hover:from-red-600 hover:to-amber-500 text-white font-black text-base rounded-2xl shadow-lg btn-bounce">
+                        🏁 XUẤT PHÁT — ĐUA XE SIÊU TỐC 3D NGAY!
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    function buildTurboCar3D(THREE, modelObj) {
+        const root = new THREE.Group();
+        const bodyMat = new THREE.MeshStandardMaterial({ color: modelObj.body, metalness: 0.45, roughness: 0.28 });
+        const trimMat = new THREE.MeshStandardMaterial({ color: modelObj.trim, metalness: 0.35, roughness: 0.35 });
+        const glassMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, roughness: 0.1 });
+        const tireMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.85 });
+        const rimMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.7 });
+
+        const rig = new THREE.Group();
+        root.add(rig);
+
+        const wheels = [];
+        const addWheel = (wx, wy, wz, rad, w) => {
+            const wg = new THREE.Group();
+            wg.position.set(wx, wy, wz);
+            const t = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, w, 14), tireMat);
+            t.rotation.x = Math.PI / 2; t.castShadow = true; wg.add(t);
+            const r = new THREE.Mesh(new THREE.BoxGeometry(rad * 1.1, rad * 0.3, w + 0.04), rimMat);
+            wg.add(r);
+            rig.add(wg);
+            wheels.push(wg);
+        };
+
+        if (modelObj.id === 'monster') {
+            // Xe địa hình hầm hố bánh cực to
+            const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.82, 1.48), bodyMat);
+            chassis.position.y = 0.92; chassis.castShadow = true; rig.add(chassis);
+            const cab = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.65, 1.28), glassMat);
+            cab.position.set(-0.15, 1.58, 0); rig.add(cab);
+            const roofBar = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 1.1), trimMat);
+            roofBar.position.set(0.35, 1.98, 0); rig.add(roofBar);
+            [[0.9, 0.56, 0.86], [0.9, 0.56, -0.86], [-0.9, 0.56, 0.86], [-0.9, 0.56, -0.86]].forEach(w => addWheel(...w, 0.56, 0.36));
+        } else if (modelObj.id === 'cyber') {
+            // Mô tô Cyber gọn gàng, tốc độ
+            const frame = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.6, 0.55), bodyMat);
+            frame.position.y = 0.75; frame.castShadow = true; rig.add(frame);
+            const shield = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.55, 0.52), glassMat);
+            shield.position.set(0.85, 1.1, 0); shield.rotation.z = -0.5; rig.add(shield);
+            const rider = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 10), trimMat);
+            rider.position.set(-0.05, 1.42, 0); rig.add(rider);
+            addWheel(0.95, 0.45, 0, 0.45, 0.24);
+            addWheel(-0.95, 0.45, 0, 0.45, 0.28);
+        } else if (modelObj.id === 'rocket') {
+            // Xe tên lửa phản lực đôi
+            const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.56, 2.8, 12), bodyMat);
+            tube.rotation.z = -Math.PI / 2; tube.position.y = 0.68; tube.castShadow = true; rig.add(tube);
+            const nose = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.95, 12), trimMat);
+            nose.rotation.z = -Math.PI / 2; nose.position.set(1.85, 0.68, 0); rig.add(nose);
+            const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.44, 10, 8), glassMat);
+            canopy.scale.set(1.3, 0.75, 0.85); canopy.position.set(0.15, 1.12, 0); rig.add(canopy);
+            const fin = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.75, 0.12), trimMat);
+            fin.position.set(-1.05, 1.28, 0); rig.add(fin);
+            [[0.95, 0.36, 0.68], [0.95, 0.36, -0.68], [-0.95, 0.36, 0.68], [-0.95, 0.36, -0.68]].forEach(w => addWheel(...w, 0.36, 0.24));
+        } else {
+            // Siêu xe F1 thể thao (mặc định)
+            const body = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.48, 1.18), bodyMat);
+            body.position.y = 0.48; body.castShadow = true; rig.add(body);
+            const nose = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.26, 0.62), trimMat);
+            nose.position.set(1.65, 0.34, 0); rig.add(nose);
+            const cockpit = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 10), glassMat);
+            cockpit.scale.set(1.25, 0.85, 0.9); cockpit.position.set(-0.05, 0.88, 0); rig.add(cockpit);
+            const wing = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.12, 1.48), trimMat);
+            wing.position.set(-1.32, 1.05, 0); rig.add(wing);
+            [[1.02, 0.36, 0.72], [1.02, 0.36, -0.72], [-1.02, 0.4, 0.75], [-1.02, 0.4, -0.75]].forEach((w, i) => addWheel(...w, i < 2 ? 0.36 : 0.4, 0.28));
+        }
+
+        // Đèn pha sáng phía trước (+X)
+        [-0.36, 0.36].forEach(hz => {
+            const hl = new THREE.Mesh(new THREE.SphereGeometry(0.11, 6, 6), new THREE.MeshBasicMaterial({ color: 0xfef9c3 }));
+            hl.position.set(1.42, 0.56, hz); rig.add(hl);
+        });
+
+        // Luồng lửa Nitro đôi ở đuôi xe (-X)
+        const nitroGrp = new THREE.Group();
+        [-0.25, 0.25].forEach(nz => {
+            const fl = new THREE.Mesh(new THREE.ConeGeometry(0.24, 1.65, 8), new THREE.MeshBasicMaterial({ color: modelObj.nitro }));
+            fl.rotation.z = Math.PI / 2;
+            fl.position.set(-2.1, 0.52, nz);
+            nitroGrp.add(fl);
+        });
+        nitroGrp.visible = false;
+        rig.add(nitroGrp);
+
+        // Vòng sao choáng khi bị trượt vũng dầu / trúng tên lửa
+        const dizzy = new THREE.Group();
+        dizzy.position.set(0, 2.0, 0);
+        for (let k = 0; k < 4; k++) {
+            const ang = (k / 4) * Math.PI * 2;
+            const st = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+            st.position.set(Math.cos(ang) * 0.65, 0, Math.sin(ang) * 0.65); dizzy.add(st);
+        }
+        dizzy.visible = false;
+        rig.add(dizzy);
+
+        return { root, rig, wheels, nitroGrp, dizzy };
+    }
+
+    function launchTurboRacing3DMatch() {
+        cleanup3DGames();
+        unlockIOSAudioSession(false);
+
+        const humanCount = raceDraft.playerCount || 1;
+        const targetDist = raceDraft.trackSteps || 4;
+        const racers = [];
+
+        for (let i = 0; i < humanCount; i++) {
+            const name = ($('rcName_' + i)?.value || `Tay Đua ${i + 1}`).trim();
+            const age = parseInt($('rcAge_' + i)?.value, 10) || 9;
+            const carIdx = parseInt($('rcCar_' + i)?.value, 10) || (i % TURBO_CAR_MODELS.length);
+            const grp = getAgeGroupByAge(age);
+            racers.push({
+                idx: racers.length, name, age, ageGroup: grp.id, levelShort: grp.short,
+                model: TURBO_CAR_MODELS[carIdx], isBot: false,
+                progress: 0, x: -13.5, tactic: 'nitro', finished: false
+            });
+        }
+        // Nếu 1 người chơi -> thêm 2 siêu xe Bot 3D để đường đua 3 làn siêu kịch tính!
+        if (humanCount === 1) {
+            const usedId = racers[0].model.id;
+            const botModels = TURBO_CAR_MODELS.filter(m => m.id !== usedId).slice(0, 2);
+            ['Bot Tia Chớp', 'Bot Bão Tố'].forEach((bName, bi) => {
+                racers.push({
+                    idx: racers.length, name: bName, age: racers[0].age, ageGroup: racers[0].ageGroup, levelShort: 'AI Bot',
+                    model: botModels[bi], isBot: true,
+                    progress: 0, x: -13.5, tactic: 'nitro', finished: false
+                });
+            });
+        }
+
+        const totalRacers = racers.length;
+        racers.forEach((rc, i) => {
+            rc.laneZ = (i - (totalRacers - 1) / 2) * 3.3;
+        });
+
+        const area = $('gameArea');
+        area.innerHTML = `
+            <div class="space-y-3">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <div id="racePlayersBar" class="flex flex-wrap gap-1.5"></div>
+                    <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                        ${renderGameMusicControlsHTML()}
+                        <button type="button" onclick="race3D?.vp?.resetCamera()" class="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-950 rounded-xl text-xs font-black btn-bounce">🎥 Góc nhìn</button>
+                        <button type="button" onclick="startTurboRacing3D()" class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-black btn-bounce">⚙️ Đổi xe</button>
+                    </div>
+                </div>
+
+                <div id="turboRace3DStage" class="stage-3d-wrap" style="border-color:#f59e0b;">
+                    <div class="hud-3d-top">
+                        <div id="rcHudLeft" class="hud-3d-pill text-amber-300">🏁 Đích Grand Prix: ${targetDist} chặng</div>
+                        <div class="hud-3d-pill text-sky-200">✋ Kéo màn hình xoay 3D</div>
+                        <div id="rcHudRight" class="hud-3d-pill text-emerald-300">🔥 Nitro • 🚀 Tên Lửa</div>
+                    </div>
+                    <div id="rcBanner3D" class="hud-3d-banner">🏎️ 3... 2... 1... XUẤT PHÁT!! Chọn chiến thuật & trả lời đúng để bứt tốc!</div>
+                </div>
+
+                <div id="raceControlBox" class="bg-amber-50/75 p-3.5 md:p-4 rounded-2xl border-2 border-amber-300"></div>
+            </div>
+        `;
+
+        const vp = create3DViewport($('turboRace3DStage'), {
+            skyColor: 0x38bdf8, fogColor: 0xbae6fd, fogNear: 36, fogFar: 94,
+            hemiSky: 0xffffff, hemiGround: 0x15803d, hemiInt: 1.0, sunColor: 0xfef08a, sunInt: 1.2,
+            dist: totalRacers >= 4 ? 26.5 : 23.0, pitch: 0.42, yaw: 0.14, lookX: -1, lookY: 1.4
+        });
+        if (!vp) return;
+        const THREE = window.THREE;
+
+        // Thảm cỏ 2 bên + Đường nhựa Asphalt 3D nhiều làn + Lề đỏ trắng
+        const grass = new THREE.Mesh(new THREE.BoxGeometry(66, 1.2, 42), new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.9 }));
+        grass.position.y = -0.6; grass.receiveShadow = true; vp.scene.add(grass);
+
+        const roadWidth = Math.max(12.5, totalRacers * 3.5 + 2.2);
+        const road = new THREE.Mesh(new THREE.BoxGeometry(36, 0.18, roadWidth), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.78 }));
+        road.position.y = 0; road.receiveShadow = true; vp.scene.add(road);
+
+        // Vạch kẻ làn đường chạy lùi tạo cảm giác tốc độ!
+        const dashLines = [];
+        const dashMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+        for (let i = 0; i < totalRacers - 1; i++) {
+            const lz = (i - (totalRacers - 2) / 2) * 3.3;
+            for (let dx = -16; dx <= 15; dx += 3.2) {
+                const dash = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.05, 0.14), dashMat);
+                dash.position.set(dx, 0.11, lz);
+                vp.scene.add(dash);
+                dashLines.push(dash);
+            }
+        }
+
+        // Lề đường sọc đỏ - trắng & Hàng cây ven đường
+        const halfRoad = roadWidth / 2;
+        for (let cx = -16; cx <= 16; cx += 2) {
+            const cMat = new THREE.MeshStandardMaterial({ color: (Math.abs(cx) % 4 === 0) ? 0xef4444 : 0xffffff });
+            [-halfRoad - 0.35, halfRoad + 0.35].forEach(cz => {
+                const curb = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.24, 0.55), cMat);
+                curb.position.set(cx, 0.12, cz); vp.scene.add(curb);
+            });
+        }
+
+        // Khán đài + Hàng cây xanh 2 bên đường đua
+        const trunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f });
+        const leafMat = new THREE.MeshStandardMaterial({ color: 0x15803d });
+        for (let tx = -15; tx <= 15; tx += 6) {
+            [-halfRoad - 3.2, halfRoad + 3.2].forEach(tz => {
+                const tr = new THREE.Group();
+                const tk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.25, 1.3, 6), trunkMat); tk.position.y = 0.65; tr.add(tk);
+                const lf = new THREE.Mesh(new THREE.ConeGeometry(1.0, 2.5, 7), leafMat); lf.position.y = 2.2; lf.castShadow = true; tr.add(lf);
+                tr.position.set(tx, 0, tz); vp.scene.add(tr);
+            });
+        }
+
+        // Cổng Vạch Đích Ca-Rô 3D (x = 13.5) + Cúp Vàng 3D ở cuối đường đua
+        [-halfRoad - 0.6, halfRoad + 0.6].forEach(pz => {
+            const p = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 5.4, 8), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
+            p.position.set(13.5, 2.7, pz); vp.scene.add(p);
+        });
+        const gantry = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.0, roadWidth + 1.8), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
+        gantry.position.set(13.5, 5.2, 0); vp.scene.add(gantry);
+        for (let zi = -Math.floor(halfRoad); zi <= Math.floor(halfRoad); zi += 1.6) {
+            const sq = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.45, 0.8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+            sq.position.set(13.5, 5.42, zi); vp.scene.add(sq);
+            const sq2 = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.45, 0.8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+            sq2.position.set(13.5, 4.98, zi + 0.8); vp.scene.add(sq2);
+        }
+
+        // Quả tên lửa 3D dùng để bắn làm chậm đối thủ dẫn đầu!
+        const homingRocket = new THREE.Mesh(
+            new THREE.ConeGeometry(0.26, 1.45, 8),
+            new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xf97316, emissiveIntensity: 0.9 })
+        );
+        homingRocket.rotation.z = -Math.PI / 2;
+        homingRocket.visible = false;
+        vp.scene.add(homingRocket);
+
+        // Dựng các Siêu Xe 3D lên vạch xuất phát
+        racers.forEach(rc => {
+            rc.car = buildTurboCar3D(THREE, rc.model);
+            rc.car.root.position.set(rc.x, 0.1, rc.laneZ);
+            vp.scene.add(rc.car.root);
+        });
+
+        let activeAnim = null;
+        let qTimerIv = null;
+
+        vp.setUpdate((dt, t) => {
+            // Vạch kẻ đường trôi nhẹ tạo cảm giác tốc độ!
+            const scrollSpd = activeAnim ? 16 : 6;
+            dashLines.forEach(d => {
+                d.position.x -= dt * scrollSpd;
+                if (d.position.x < -17) d.position.x = 16;
+            });
+
+            racers.forEach((rc, i) => {
+                const c = rc.car;
+                const wSpd = (activeAnim && activeAnim.rIdx === i) ? 24 : 9;
+                c.wheels.forEach(w => { w.rotation.z -= dt * wSpd; });
+                if (c.nitroGrp.visible) c.nitroGrp.scale.x = 0.8 + Math.sin(t * 32) * 0.35;
+                if (c.dizzy.visible) c.dizzy.rotation.y += dt * 7;
+                if (!activeAnim || activeAnim.rIdx !== i) {
+                    c.rig.position.y = Math.sin(t * 14 + i) * 0.03;
+                }
+            });
+
+            if (activeAnim) {
+                activeAnim.age += dt;
+                const u = Math.min(1, activeAnim.age / activeAnim.dur);
+                activeAnim.onTick(u, dt, t);
+                if (u >= 1) {
+                    const cb = activeAnim.onDone;
+                    activeAnim = null;
+                    cb && cb();
+                }
+            }
+        });
+
+        race3D = {
+            vp, THREE, racers, targetDist, homingRocket,
+            turnIdx: 0, phase: 'choose', curQuestion: null, usedQuestions: new Set(), winner: null,
+            setAnim(a) { activeAnim = a; },
+            clearQTimer() { clearInterval(qTimerIv); qTimerIv = null; },
+            setQTimer(iv) { clearInterval(qTimerIv); qTimerIv = iv; }
+        };
+
+        active3DGame = {
+            cleanup() {
+                race3D?.clearQTimer();
+                vp.cleanup();
+                race3D = null;
+            }
+        };
+
+        if (window.GameMusic) window.GameMusic.start('jingle');
+        updateTurboRaceBar();
+        renderTurboRaceControls();
+    }
+
+    function updateTurboRaceBar() {
+        if (!race3D) return;
+        const bar = $('racePlayersBar');
+        if (!bar) return;
+        bar.innerHTML = race3D.racers.map((rc, i) => {
+            const isCur = i === race3D.turnIdx && race3D.phase !== 'won';
+            const pct = Math.min(100, Math.round((rc.progress / race3D.targetDist) * 100));
+            const cls = race3D.winner?.idx === i ? 'bg-emerald-600 text-white border-yellow-300'
+                : isCur ? 'bg-amber-500 text-slate-950 border-white ring-2 ring-amber-300'
+                : 'bg-white text-slate-800 border-slate-300';
+            return `<span class="px-2.5 py-1 rounded-full border-2 font-black text-[11px] ${cls}">${rc.model.icon} ${esc(rc.name)}: ${pct}%</span>`;
+        }).join('');
+    }
+
+    function renderTurboRaceControls() {
+        if (!race3D) return;
+        const g = race3D;
+        const box = $('raceControlBox');
+        if (!box) return;
+        g.clearQTimer();
+
+        if (g.phase === 'won' && g.winner) {
+            const ranked = [...g.racers].sort((a, b) => b.progress - a.progress);
+            box.innerHTML = `
+                <div class="text-center space-y-3">
+                    <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 text-white shadow-lg">
+                        <div class="text-xs font-black uppercase tracking-widest">🏆 NHÀ VÔ ĐỊCH TURBO GRAND PRIX 3D 🏆</div>
+                        <div class="text-xl md:text-2xl font-black text-yellow-200 mt-1">${g.winner.model.icon} ${esc(g.winner.name)} ĐÃ CÁN ĐÍCH ĐẦU TIÊN & GIÀNH CÚP VÀNG!! 🏁🎉</div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-${Math.min(3, ranked.length)} gap-2 text-xs font-bold">
+                        ${ranked.map((r, ri) => `
+                            <div class="p-2.5 rounded-xl border-2 ${ri === 0 ? 'bg-amber-50 border-amber-400 text-amber-950' : 'bg-white border-slate-200 text-slate-700'}">
+                                <div class="font-black">${['🥇', '🥈', '🥉', '4️⃣'][ri]} ${r.model.icon} ${esc(r.name)}</div>
+                                <div>Tiến độ: ${Math.min(100, Math.round(r.progress / g.targetDist * 100))}%</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <button type="button" onclick="launchTurboRacing3DMatch()" class="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🔥 Đua Vòng Mới!</button>
+                        <button type="button" onclick="startTurboRacing3D()" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-xs md:text-sm rounded-xl btn-bounce">⚙️ Đổi xe / số người</button>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        const cur = g.racers[g.turnIdx];
+        if (g.phase === 'choose') {
+            if (cur.isBot) {
+                box.innerHTML = `<div class="text-center py-4 font-black text-indigo-700 animate-pulse">${cur.model.icon} <b>${esc(cur.name)}</b> đang rồ ga tăng tốc trên đường đua...</div>`;
+                g.vp.addTimer(() => runTurboBotTurn(cur), 900);
+                return;
+            }
+            box.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap justify-between items-center gap-2 text-xs font-black">
+                        <span class="px-3 py-1 rounded-full bg-red-600 text-white">${cur.model.icon} Lượt: ${esc(cur.name)} (${cur.age}t • ${esc(cur.levelShort)})</span>
+                        <span class="text-amber-900">Tiến độ: ${Math.round(cur.progress / g.targetDist * 100)}% • Chọn chiến thuật:</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="race3D.racers[race3D.turnIdx].tactic='nitro';renderTurboRaceControls()" class="p-2.5 rounded-xl border-2 font-black text-xs btn-bounce ${cur.tactic === 'nitro' ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white border-yellow-300 shadow' : 'bg-white text-slate-700 border-slate-200'}">
+                            🔥 BẬT NITRO TĂNG TỐC<div class="text-[10px] font-bold opacity-90">Phóng cực xa (+1.2 chặng)</div>
+                        </button>
+                        <button type="button" onclick="race3D.racers[race3D.turnIdx].tactic='rocket';renderTurboRaceControls()" class="p-2.5 rounded-xl border-2 font-black text-xs btn-bounce ${cur.tactic === 'rocket' ? 'bg-gradient-to-r from-rose-500 to-orange-600 text-white border-yellow-300 shadow' : 'bg-white text-slate-700 border-slate-200'}">
+                            🚀 BẮN TÊN LỬA + TIẾN<div class="text-[10px] font-bold opacity-90">Làm xoay đối thủ & vượt lên!</div>
+                        </button>
+                    </div>
+                    <button type="button" onclick="openTurboRaceQuestion()" class="w-full py-3 bg-gradient-to-r from-red-500 via-orange-500 to-amber-500 hover:from-red-600 hover:to-amber-600 text-white font-black text-sm md:text-base rounded-2xl shadow-lg btn-bounce">
+                        🏁 ĐẠP GA — MỞ CÂU HỎI TĂNG TỐC NGAY!
+                    </button>
+                </div>
+            `;
+            return;
+        }
+
+        if (g.phase === 'question') {
+            const q = g.curQuestion;
+            if (q?.audio) setTimeout(() => speakOneShot(q.audio, 0.85), 250);
+            const durSec = q?.isSpeaking ? 24 : 15;
+
+            box.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap justify-between items-center gap-2 bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-black">
+                        <span>${cur.model.icon} ${esc(cur.name)} — ${cur.tactic === 'rocket' ? '🚀 Bắn Tên Lửa + Bứt Tốc' : '🔥 Bật Nitro Siêu Tốc'}</span>
+                        <span class="text-yellow-300">Đúng → Tăng tốc! Sai → Cán vũng dầu xoay 360°!</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="flex-1 h-3.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div id="rcTimerBar" class="arena-timer-ring h-full bg-emerald-500" style="width:100%"></div>
+                        </div>
+                        <span id="rcTimerTxt" class="font-black text-xs text-rose-600 min-w-[54px] text-right">⏱️ ${durSec}s</span>
+                    </div>
+                    ${q?.iconBig ? `<div class="text-center text-5xl">${q.iconBig}</div>` : ''}
+                    ${q?.audio ? `<div class="text-center"><button type="button" data-a="${esc(q.audio)}" onclick="speakOneShot(this.dataset.a, 0.85)" class="px-4 py-1.5 bg-amber-400 text-amber-950 font-black rounded-xl text-xs btn-bounce">🔊 Nghe lại Audio</button></div>` : ''}
+                    ${q?.passage ? `<div class="p-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">${esc(q.passage)}</div>` : ''}
+                    <div class="text-sm md:text-base font-black text-slate-800 text-center">${esc(q?.q || '')}</div>
+                    ${q?.isSpeaking
+                        ? renderGameSpeakingPanel(q, 'race', 'answerTurboRaceQuestion(__OK__, false)')
+                        : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${(q?.opts || []).map((opt, oi) => `
+                                <button type="button" onclick="answerTurboRaceQuestion(${oi}, false)" class="p-3 rounded-xl border-2 border-amber-300 bg-white hover:bg-amber-50 hover:border-amber-500 text-left text-xs md:text-sm font-black text-slate-800 shadow-sm btn-bounce">
+                                    <span class="inline-block w-6 h-6 rounded-full bg-amber-500 text-white text-center leading-6 font-black mr-1.5 text-xs">${['A', 'B', 'C', 'D'][oi]}</span>
+                                    ${esc(opt)}
+                                </button>
+                            `).join('')}
+                        </div>`}
+                </div>
+            `;
+
+            let t0 = Date.now();
+            const totalMs = durSec * 1000;
+            g.setQTimer(setInterval(() => {
+                if (!race3D || race3D.phase !== 'question') { g.clearQTimer(); return; }
+                if (window.__inGameSpeakingBusy) { t0 += 150; return; }
+                const leftMs = Math.max(0, totalMs - (Date.now() - t0));
+                const leftS = Math.ceil(leftMs / 1000);
+                if ($('rcTimerBar')) {
+                    $('rcTimerBar').style.width = (leftMs / totalMs * 100) + '%';
+                    $('rcTimerBar').style.backgroundColor = leftS <= 5 ? '#ef4444' : leftS <= 9 ? '#f59e0b' : '#10b981';
+                }
+                if ($('rcTimerTxt')) $('rcTimerTxt').textContent = `⏱️ ${leftS}s`;
+                if (leftMs <= 0) answerTurboRaceQuestion(-1, true);
+            }, 150));
+        }
+    }
+
+    function openTurboRaceQuestion() {
+        if (!race3D) return;
+        const g = race3D;
+        const cur = g.racers[g.turnIdx];
+        g.curQuestion = generate3DBattleQuestion(cur.ageGroup, g.usedQuestions, { allowSpeaking: true });
+        g.phase = 'question';
+        g.vp.focusOn(cur.x + 2, 1.4, cur.laneZ, 17, 0.2);
+        renderTurboRaceControls();
+    }
+
+    function answerTurboRaceQuestion(optIdx, timedOut) {
+        if (!race3D || race3D.phase !== 'question') return;
+        const g = race3D;
+        g.clearQTimer();
+        const cur = g.racers[g.turnIdx];
+        const q = g.curQuestion;
+        const correct = !timedOut && q && (q.isSpeaking ? optIdx === 1 : optIdx === q.ans);
+        g.phase = 'animating';
+
+        $('raceControlBox').innerHTML = `
+            <div class="text-center py-3 font-black ${correct ? 'text-emerald-700' : 'text-rose-600'}">
+                ${correct ? '🔥 CHÍNH XÁC! Rồ ga bật Nitro lao vút về phía trước!' : (timedOut ? '⏰ Hết giờ! Xe bị trượt vũng dầu xoay vòng!' : '❌ Chưa đúng rồi! Xe cán vũng dầu xoay 360°!')}
+                <div class="text-xs text-slate-600 mt-1">💡 ${esc(q?.exp || '')}</div>
+            </div>`;
+        executeTurboCarTurn3D(cur, correct);
+    }
+
+    function runTurboBotTurn(bot) {
+        if (!race3D) return;
+        bot.tactic = Math.random() < 0.7 ? 'nitro' : 'rocket';
+        const botOk = Math.random() < 0.62;
+        executeTurboCarTurn3D(bot, botOk);
+    }
+
+    function executeTurboCarTurn3D(cur, isSuccess) {
+        if (!race3D) return;
+        const g = race3D;
+        const THREE = g.THREE;
+
+        if (isSuccess) {
+            sfxEngineRev3D();
+            const stepGain = cur.tactic === 'nitro' ? 1.18 : 0.92;
+            const startX = cur.x;
+            cur.progress = Math.min(g.targetDist, cur.progress + stepGain);
+            const targetX = -13.5 + (cur.progress / g.targetDist) * 27.0;
+            cur.car.nitroGrp.visible = true;
+            cur.car.dizzy.visible = false;
+
+            // Nếu chọn chiến thuật Tên Lửa -> tìm đối thủ dẫn đầu để bắn làm chậm!
+            let targetRival = null;
+            if (cur.tactic === 'rocket') {
+                const rivals = g.racers.filter(r => r.idx !== cur.idx);
+                if (rivals.length) {
+                    targetRival = rivals.reduce((a, b) => b.progress > a.progress ? b : a);
+                }
+            }
+            const rivalStartX = targetRival ? targetRival.x : 0;
+            const rivalEndX = targetRival ? Math.max(-13.5, rivalStartX - 2.6) : 0;
+            if (targetRival) {
+                targetRival.progress = Math.max(0, targetRival.progress - 0.35);
+                g.homingRocket.visible = true;
+                g.homingRocket.position.set(startX + 1.5, 1.0, cur.laneZ);
+            }
+
+            if ($('rcBanner3D')) {
+                $('rcBanner3D').textContent = targetRival
+                    ? `🚀 ${cur.name} PHÓNG TÊN LỬA TRÚNG ${targetRival.name} & VỌT LÊN!! 🔥`
+                    : `🔥 ${cur.name} BẬT NITRO SIÊU TỐC BỎ XA ĐỐI THỦ!! 💨`;
+            }
+
+            let rocketHit = false;
+            g.setAnim({
+                rIdx: cur.idx, age: 0, dur: 1.25,
+                onTick(u) {
+                    cur.x = startX + (targetX - startX) * u;
+                    cur.car.root.position.set(cur.x, 0.1, cur.laneZ);
+                    cur.car.rig.rotation.z = Math.sin(u * Math.PI) * 0.08;
+                    g.vp.spawnBurst(new THREE.Vector3(cur.x - 1.8, 0.5, cur.laneZ), { count: 2, colors: [cur.model.nitro, 0xfef08a, 0xffffff], size: 0.2, speed: 3.5, gravity: -4, shape: 'sphere', emissive: true, life: 0.35, bounce: 0 });
+
+                    if (targetRival) {
+                        if (u < 0.52) {
+                            const rk = u / 0.52;
+                            const rp = new THREE.Vector3().lerpVectors(new THREE.Vector3(startX + 1.5, 1.0, cur.laneZ), new THREE.Vector3(rivalStartX, 0.9, targetRival.laneZ), rk);
+                            rp.y += Math.sin(rk * Math.PI) * 2.2;
+                            g.homingRocket.position.copy(rp);
+                        } else {
+                            if (!rocketHit) {
+                                rocketHit = true;
+                                g.homingRocket.visible = false;
+                                sfxExplosion3D();
+                                g.vp.shake(0.85, 0.4);
+                                targetRival.car.dizzy.visible = true;
+                                g.vp.spawnBurst(new THREE.Vector3(rivalStartX, 1.0, targetRival.laneZ), { count: 26, colors: [0xf97316, 0xfacc15, 0xef4444], size: 0.3, speed: 7, gravity: -10, shape: 'octa', emissive: true, life: 0.9, bounce: 0 });
+                            }
+                            const dk = (u - 0.52) / 0.48;
+                            targetRival.x = rivalStartX + (rivalEndX - rivalStartX) * dk;
+                            targetRival.car.root.position.set(targetRival.x, 0.1, targetRival.laneZ);
+                            targetRival.car.rig.rotation.y = dk * Math.PI * 2;
+                        }
+                    }
+                },
+                onDone() {
+                    if (!race3D) return;
+                    cur.car.nitroGrp.visible = false;
+                    cur.car.rig.rotation.z = 0;
+                    if (targetRival) { targetRival.car.rig.rotation.y = 0; }
+                    updateTurboRaceBar();
+
+                    if (cur.progress >= g.targetDist) {
+                        g.phase = 'won';
+                        g.winner = cur;
+                        g.vp.focusOn(13.5, 2.2, cur.laneZ, 16, 0.25);
+                        g.vp.launchFireworks(13.5, 7.5, 0, 8);
+                        sfxFanfare();
+                        if ($('rcBanner3D')) $('rcBanner3D').textContent = `🏆🏁 ${cur.name.toUpperCase()} CÁN ĐÍCH VÔ ĐỊCH GRAND PRIX 3D!! 🎉`;
+                        if (!cur.isBot) {
+                            sessionTracker.gamesPlayed = (sessionTracker.gamesPlayed || 0) + 1;
+                            sessionTracker.scoreEarned = (sessionTracker.scoreEarned || 0) + 40;
+                            updateSessionUI();
+                            burst(...ctr(), WIN, 28);
+                        }
+                        renderTurboRaceControls();
+                        return;
+                    }
+                    g.turnIdx = (g.turnIdx + 1) % g.racers.length;
+                    g.phase = 'choose';
+                    g.vp.resetCamera();
+                    updateTurboRaceBar();
+                    renderTurboRaceControls();
+                }
+            });
+        } else {
+            // CÁN VŨNG DẦU -> XOAY MÒNG MÒNG 360° & BỐC KHÓI ĐEN!
+            sfxTireScreech3D();
+            g.vp.shake(0.75, 0.35);
+            cur.car.dizzy.visible = true;
+            if ($('rcBanner3D')) $('rcBanner3D').textContent = `🛢️💨 ÔI KHÔNG! ${cur.name} cán vũng dầu xoay vòng 360° mất tốc độ!`;
+
+            g.setAnim({
+                rIdx: cur.idx, age: 0, dur: 1.15,
+                onTick(u) {
+                    cur.car.rig.rotation.y = u * Math.PI * 4;
+                    if (Math.random() < 0.7) {
+                        g.vp.spawnBurst(new THREE.Vector3(cur.x, 0.85, cur.laneZ), { count: 2, colors: [0x1e293b, 0x64748b, 0xfacc15], size: 0.22, speed: 3.5, gravity: 2, shape: 'sphere', life: 0.55, bounce: 0 });
+                    }
+                },
+                onDone() {
+                    if (!race3D) return;
+                    cur.car.rig.rotation.y = 0;
+                    g.turnIdx = (g.turnIdx + 1) % g.racers.length;
+                    g.phase = 'choose';
+                    g.vp.resetCamera();
+                    updateTurboRaceBar();
+                    renderTurboRaceControls();
+                }
+            });
+        }
+    }
+
+
     // ==================== 16. LUYỆN HỘI THOẠI VỚI AI — 100 TÌNH HUỐNG CUỘC SỐNG ====================
     const CONV_CATEGORIES = [
         { id: 'all', icon: '🌈', name: 'Tất cả' },
@@ -12275,15 +13271,33 @@
         return window.CONVERSATIONS_100;
     }
 
+    let shuffledConvOrderIds = [];
     let convFilterCat = 'all';
     let convFilterLevel = 'all';
     let activeConvObj = null;
+    let activeConvStarted = false; // Bắt buộc có bước bấm "▶️ Bắt Đầu Nói Chuyện"
     let activeConvTurnIdx = 0;
     let activeConvMessages = [];
     let activeConvTurnScores = [];
     let activeConvDone = false;
+    let pendingCorrectionHold = null; // Lưu trạng thái sửa lỗi khi học viên nói/viết sai cần sửa
+    let chatInputMode = store.get('magicChatInputMode') || 'speak'; // 'speak' | 'write'
     let chatMicCtl = null;
     let chatBusy = false;
+
+    function ensureShuffledConvOrder(forceReshuffle = false) {
+        const list = getConversations100();
+        if (forceReshuffle || !shuffledConvOrderIds.length || shuffledConvOrderIds.length !== list.length) {
+            shuffledConvOrderIds = shuf(list.map(c => c.id));
+        }
+        return shuffledConvOrderIds.map(id => list.find(c => c.id === id)).filter(Boolean);
+    }
+
+    window.shuffleConversationOrder = function (notify = true) {
+        ensureShuffledConvOrder(true);
+        renderConversationList();
+        if (notify) showToast('🔀 Đã trộn lẫn ngẫu nhiên 100 tình huống hội thoại!', 'success');
+    };
 
     let chatPrefs = (() => {
         try {
@@ -12319,17 +13333,49 @@
         if ($('convProgressBar')) $('convProgressBar').style.width = `${Math.min(100, Math.round((doneCount / Math.max(1, total)) * 100))}%`;
     }
 
+    function setChatInputMode(mode) {
+        chatInputMode = mode === 'write' ? 'write' : 'speak';
+        store.set('magicChatInputMode', chatInputMode);
+        const spBtn = $('chatTabSpeakBtn');
+        const wrBtn = $('chatTabWriteBtn');
+        const spPan = $('chatSpeakModePanel');
+        const wrPan = $('chatWriteModePanel');
+        if (spBtn && wrBtn) {
+            if (chatInputMode === 'speak') {
+                spBtn.className = 'py-2.5 px-3 rounded-xl font-black text-xs md:text-sm transition-all btn-bounce bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow';
+                wrBtn.className = 'py-2.5 px-3 rounded-xl font-black text-xs md:text-sm transition-all btn-bounce bg-white text-slate-600 hover:text-indigo-700';
+            } else {
+                wrBtn.className = 'py-2.5 px-3 rounded-xl font-black text-xs md:text-sm transition-all btn-bounce bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow';
+                spBtn.className = 'py-2.5 px-3 rounded-xl font-black text-xs md:text-sm transition-all btn-bounce bg-white text-slate-600 hover:text-pink-600';
+            }
+        }
+        if (spPan) spPan.classList.toggle('hid', chatInputMode !== 'speak');
+        if (wrPan) wrPan.classList.toggle('hid', chatInputMode !== 'write');
+        if (chatInputMode === 'write') {
+            abortChatMicIfActive();
+            setTimeout(() => $('chatTextInput')?.focus(), 50);
+        }
+    }
+
+    function resetChatMicBtnVisual() {
+        if ($('chatMicStatusRow')) $('chatMicStatusRow').classList.add('hid');
+        const btn = $('chatMicBtn');
+        if (btn) {
+            btn.disabled = false;
+            btn.className = 'w-full min-h-[72px] md:min-h-[82px] px-5 py-4 bg-gradient-to-r from-pink-500 via-rose-500 to-orange-500 hover:from-pink-600 hover:via-rose-600 hover:to-orange-600 text-white font-black rounded-2xl shadow-xl border-4 border-pink-200 flex items-center justify-center gap-3 btn-bounce';
+        }
+        if ($('chatMicBtnIcon')) $('chatMicBtnIcon').textContent = '🎙️';
+        if ($('chatMicBtnTitle')) $('chatMicBtnTitle').textContent = 'BẤM ĐỂ NÓI TIẾNG ANH';
+        if ($('chatMicBtnSub')) $('chatMicBtnSub').textContent = 'AI tự động nghe, sửa lỗi ngữ pháp & gợi ý câu thông dụng';
+    }
+
     function abortChatMicIfActive() {
         if (chatMicCtl) {
             const c = chatMicCtl;
             chatMicCtl = null;
             try { c.kill(); } catch (e) {}
         }
-        if ($('chatMicStatusRow')) $('chatMicStatusRow').classList.add('hid');
-        if ($('chatMicBtn')) {
-            $('chatMicBtn').textContent = '🎙️ Bấm Nói Tiếng Anh';
-            $('chatMicBtn').className = 'w-full sm:w-auto px-4 py-2.5 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce shrink-0';
-        }
+        resetChatMicBtnVisual();
     }
 
     function getRecommendedConvLevelForAge() {
@@ -12344,12 +13390,15 @@
         const age = getKidAge(currentKidId);
         const g = getActiveAgeGroup();
         if ($('chatAgeBadge')) $('chatAgeBadge').textContent = `${g.icon} ${age ? age + ' tuổi • ' : ''}${g.short}`;
+        const ordered = ensureShuffledConvOrder(false);
         updateHomeConvProgressPill();
+        setChatInputMode(chatInputMode);
         renderChatOptionButtons();
         renderConversationList();
         if (!activeConvObj) {
+            const doneMap = getKidConvProgress(currentKidId);
             const recLv = getRecommendedConvLevelForAge();
-            const first = getConversations100().find(c => c.lv === recLv) || getConversations100()[0];
+            const first = ordered.find(c => c.lv === recLv && !doneMap[c.id]) || ordered.find(c => !doneMap[c.id]) || ordered[0];
             if (first) selectConversationScenario(first.id, false);
         }
     }
@@ -12368,12 +13417,13 @@
         setToggle('btnChatShowHints', chatPrefs.showHints, '💡 Gợi ý: Hiện', '💡 Gợi ý: Ẩn');
         if ($('chatAiEnginePill')) {
             const liveGemini = chatPrefs.useGemini && chatPrefs.geminiKey;
-            $('chatAiEnginePill').textContent = liveGemini ? '✨ Gemini AI Tự Do' : '🤖 AI Nhập Vai 100 Tình Huống';
+            $('chatAiEnginePill').textContent = liveGemini ? '✨ Gemini AI Tự Do' : '🤖 AI Nhập Vai';
             $('chatAiEnginePill').className = liveGemini
                 ? 'px-2.5 py-1 rounded-full bg-purple-600 text-white font-black'
                 : 'px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 font-black';
         }
-        if ($('aiChatHints')) $('aiChatHints').classList.toggle('hid', !chatPrefs.showHints || activeConvDone);
+        if ($('aiChatHints')) $('aiChatHints').classList.toggle('hid', !activeConvStarted || !chatPrefs.showHints || activeConvDone);
+        if ($('chatComposerCard')) $('chatComposerCard').classList.toggle('hid', !activeConvStarted || activeConvDone);
     }
 
     function toggleChatOption(key) {
@@ -12384,12 +13434,11 @@
     }
 
     function renderConversationList() {
-        const list = getConversations100();
+        const list = ensureShuffledConvOrder(false);
         const doneMap = getKidConvProgress(currentKidId);
         const q = ($('convSearchInput')?.value || '').trim().toLowerCase();
         const recLv = getRecommendedConvLevelForAge();
 
-        // Category pills
         if ($('convCatPills')) {
             $('convCatPills').innerHTML = CONV_CATEGORIES.map(c => {
                 const cnt = c.id === 'all' ? list.length : list.filter(x => x.cat === c.id).length;
@@ -12397,7 +13446,6 @@
             }).join('');
         }
 
-        // Level & status pills
         const lvPills = [
             { id: 'all', label: 'Tất cả' },
             { id: 'age', label: `🎯 Hợp tuổi (${recLv})` },
@@ -12427,7 +13475,7 @@
         });
 
         if ($('convMatchCount')) {
-            $('convMatchCount').textContent = `Hiển thị ${filtered.length} / ${list.length} tình huống`;
+            $('convMatchCount').textContent = `Hiển thị ${filtered.length} / ${list.length} tình huống (đã trộn lẫn tự động)`;
         }
 
         const box = $('convListBox');
@@ -12437,7 +13485,7 @@
             const isAct = activeConvObj && activeConvObj.id === s.id;
             const done = doneMap[s.id];
             return `
-                <button type="button" onclick="selectConversationScenario('${s.id}', true)" class="conv-card w-full p-2.5 rounded-2xl border-2 text-left flex items-center justify-between gap-2 ${isAct ? 'active' : done ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white'}">
+                <button type="button" onclick="selectConversationScenario('${s.id}', false)" class="conv-card w-full p-2.5 rounded-2xl border-2 text-left flex items-center justify-between gap-2 ${isAct ? 'active' : done ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white'}">
                     <div class="flex items-center gap-2 min-w-0">
                         <span class="text-xl shrink-0">${s.ic}</span>
                         <div class="min-w-0">
@@ -12455,32 +13503,68 @@
     }
 
     function pickRandomConversation() {
-        const list = getConversations100();
+        const list = ensureShuffledConvOrder(false);
         const doneMap = getKidConvProgress(currentKidId);
-        const todo = list.filter(s => !doneMap[s.id]);
-        const chosen = pick(todo.length ? todo : list);
-        selectConversationScenario(chosen.id, true);
-        showToast(`🎲 Đã chọn tình huống #${chosen.num}: ${chosen.titleVi}!`, 'success');
+        const todo = list.filter(s => !doneMap[s.id] && (!activeConvObj || s.id !== activeConvObj.id));
+        const pool = todo.length ? todo : list.filter(s => !activeConvObj || s.id !== activeConvObj.id);
+        const chosen = pick(pool.length ? pool : list);
+        selectConversationScenario(chosen.id, false);
+        showToast(`🎲 Đã trộn sang tình huống #${chosen.num}: ${chosen.titleVi} — Bấm "Bắt Đầu Nói Chuyện"!`, 'success');
     }
 
     function nextConversationScenario() {
-        const list = getConversations100();
-        if (!activeConvObj) return selectConversationScenario(list[0].id, true);
-        const idx = list.findIndex(s => s.id === activeConvObj.id);
-        const next = list[(idx + 1) % list.length];
-        selectConversationScenario(next.id, true);
+        const ordered = ensureShuffledConvOrder(false);
+        if (!activeConvObj) return selectConversationScenario(ordered[0].id, false);
+        const idx = ordered.findIndex(s => s.id === activeConvObj.id);
+        const next = ordered[(idx + 1) % ordered.length];
+        selectConversationScenario(next.id, false);
     }
 
-    function selectConversationScenario(id, autoSpeakFirst = true) {
+    // CHỌN TÌNH HUỐNG -> HIỂN THỊ MÀN HÌNH CHUẨN BỊ CÓ NÚT "▶️ BẮT ĐẦU NÓI CHUYỆN"
+    function selectConversationScenario(id, autoStartNow = false) {
         abortChatMicIfActive();
         stopAudio();
-        const s = getConversations100().find(x => x.id === id) || getConversations100()[0];
+        const s = getConversations100().find(x => x.id === id) || ensureShuffledConvOrder(false)[0];
         if (!s) return;
 
         activeConvObj = s;
+        activeConvStarted = false;
         activeConvTurnIdx = 0;
         activeConvTurnScores = [];
         activeConvDone = false;
+        pendingCorrectionHold = null;
+        chatBusy = false;
+        activeConvMessages = [];
+
+        $('convSummaryCard')?.classList.add('hid');
+        $('aiChatCorrectionCard')?.classList.add('hid');
+        if ($('chatTextInput')) $('chatTextInput').value = '';
+
+        renderConversationHeaderAndPhrases();
+        renderConversationList();
+        renderChatOptionButtons();
+        renderAiChatMessages();
+
+        if (autoStartNow) {
+            beginActiveConversation();
+        } else {
+            talk(`Đã chọn tình huống #${s.num}: ${s.titleVi}! Xem nhanh mẫu câu rồi bấm "▶️ Bắt Đầu Nói Chuyện" nhé! 💬`);
+        }
+    }
+
+    // BƯỚC ẤN BẮT ĐẦU NÓI CHUYỆN VỚI AI!
+    function beginActiveConversation() {
+        if (!activeConvObj) return;
+        unlockIOSAudioSession(false);
+        abortChatMicIfActive();
+        stopAudio();
+
+        const s = activeConvObj;
+        activeConvStarted = true;
+        activeConvTurnIdx = 0;
+        activeConvTurnScores = [];
+        activeConvDone = false;
+        pendingCorrectionHold = null;
         chatBusy = false;
 
         const firstTurn = s.turns[0];
@@ -12492,22 +13576,21 @@
         }];
 
         $('convSummaryCard')?.classList.add('hid');
-        if ($('chatTextInput')) $('chatTextInput').value = '';
-        renderConversationHeaderAndPhrases();
-        renderConversationList();
+        $('aiChatCorrectionCard')?.classList.add('hid');
+        setChatInputMode(chatInputMode);
+        renderChatOptionButtons();
         renderAiChatMessages();
         renderAiChatHints();
-        renderChatOptionButtons();
 
-        if (autoSpeakFirst && chatPrefs.autoSpeak) {
+        if (chatPrefs.autoSpeak) {
             speakOneShot(firstTurn.ai, parseFloat($('speedSlider')?.value) || 0.85);
         }
-        talk(`Tình huống #${s.num}: ${s.titleVi}! Hãy nghe AI nói rồi bấm Micro trả lời nhé! 💬`);
+        talk(`Bắt đầu nói chuyện! Nghe ${s.aiRole} hỏi rồi bấm nút NÓI to màu hồng bên dưới nhé! 🎙️`);
     }
 
     function restartCurrentConversation() {
         if (!activeConvObj) return;
-        selectConversationScenario(activeConvObj.id, true);
+        selectConversationScenario(activeConvObj.id, false);
     }
 
     function renderConversationHeaderAndPhrases() {
@@ -12516,7 +13599,7 @@
         const catObj = CONV_CATEGORIES.find(c => c.id === s.cat) || CONV_CATEGORIES[0];
         if ($('convHeaderCard')) {
             $('convHeaderCard').innerHTML = `
-                <div class="flex flex-wrap justify-between items-start gap-2">
+                <div class="flex flex-wrap justify-between items-center gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <span class="text-4xl bg-white w-12 h-12 rounded-2xl border-2 border-indigo-200 flex items-center justify-center shadow-sm shrink-0">${s.aiAv}</span>
                         <div class="min-w-0">
@@ -12532,7 +13615,7 @@
             `;
         }
         if ($('convKeyPhrasesBar')) {
-            $('convKeyPhrasesBar').innerHTML = '<span class="text-[11px] font-black text-purple-800">🔑 Mẫu câu nên dùng (chạm để nghe):</span>' +
+            $('convKeyPhrasesBar').innerHTML = '<span class="text-[11px] font-black text-purple-800">🔑 Mẫu câu thông dụng (chạm để nghe):</span>' +
                 (s.phrases || []).map(([en, vi]) => `
                     <button type="button" data-p="${esc(en)}" onclick="speakOneShot(this.dataset.p, 0.82)" class="px-2.5 py-1 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-900 font-black text-[11px] btn-bounce" title="${esc(vi)}">
                         🔊 ${esc(en)} <span class="font-semibold text-slate-500">(${esc(vi)})</span>
@@ -12546,17 +13629,45 @@
         if (!box || !activeConvObj) return;
         const s = activeConvObj;
 
+        // MÀN HÌNH CHỜ: BẮT BUỘC ẤN "▶️ BẮT ĐẦU NÓI CHUYỆN"
+        if (!activeConvStarted) {
+            box.innerHTML = `
+                <div class="h-full min-h-[240px] flex flex-col items-center justify-center text-center p-4 space-y-4">
+                    <div class="relative">
+                        <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-indigo-100 to-pink-100 border-4 border-indigo-300 flex items-center justify-center text-5xl shadow-md">${s.aiAv}</div>
+                        <span class="absolute -bottom-2 -right-2 text-2xl bg-white rounded-full p-1 shadow">${s.ic}</span>
+                    </div>
+                    <div class="space-y-1 max-w-md">
+                        <div class="text-xs font-black uppercase tracking-wider text-teal-700">Tình huống #${s.num} • ${s.turns.length} lượt giao tiếp</div>
+                        <h4 class="text-lg md:text-xl font-black text-indigo-950">${esc(s.titleVi)}</h4>
+                        <p class="text-xs md:text-sm font-bold text-slate-600">AI sẽ nhập vai <b>${esc(s.aiRole)}</b>. Nhiệm vụ của bạn: <b>${esc(s.goalVi)}</b>.</p>
+                        <p class="text-[11px] font-bold text-purple-700">💡 Có thể chọn <b>Nói qua Micro</b> hoặc <b>Gõ chữ</b> — nếu sai AI sẽ sửa lỗi & gợi ý câu thông dụng ngay!</p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-2.5 w-full max-w-md">
+                        <button type="button" onclick="beginActiveConversation()" class="flex-1 min-w-[210px] py-4 px-6 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 hover:from-emerald-600 hover:to-cyan-700 text-white font-black text-base md:text-lg rounded-2xl shadow-xl border-4 border-emerald-200 btn-bounce">
+                            ▶️ BẮT ĐẦU NÓI CHUYỆN
+                        </button>
+                        <button type="button" onclick="pickRandomConversation()" class="py-3.5 px-4 bg-white hover:bg-pink-50 border-2 border-pink-300 text-pink-700 font-black text-xs md:text-sm rounded-2xl shadow-sm btn-bounce">
+                            🎲 Đổi bài khác
+                        </button>
+                    </div>
+                </div>
+            `;
+            if ($('chatTurnProgressTxt')) $('chatTurnProgressTxt').textContent = '⏳ Bấm Bắt Đầu';
+            return;
+        }
+
         box.innerHTML = activeConvMessages.map((m, idx) => {
             if (m.role === 'ai') {
                 return `
-                    <div class="flex items-start gap-2 max-w-[92%]">
-                        <span class="text-2xl w-9 h-9 rounded-full bg-indigo-100 border-2 border-indigo-300 flex items-center justify-center shrink-0 mt-0.5">${s.aiAv}</span>
-                        <div class="chat-bubble-ai p-3 space-y-1">
-                            <div class="flex items-center justify-between gap-2 text-[10px] font-black text-indigo-600">
+                    <div class="flex items-start gap-2.5 max-w-[94%]">
+                        <span class="text-2xl w-10 h-10 rounded-full bg-indigo-100 border-2 border-indigo-300 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">${s.aiAv}</span>
+                        <div class="chat-bubble-ai p-3.5 space-y-1.5">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-black text-indigo-600">
                                 <span>${esc(s.aiRole)}</span>
                                 <div class="flex gap-1">
-                                    <button type="button" data-t="${esc(m.en)}" onclick="speakOneShot(this.dataset.t, parseFloat($('speedSlider')?.value)||0.85)" class="px-2 py-0.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 btn-bounce">🔊 Nghe</button>
-                                    <button type="button" data-t="${esc(m.en)}" onclick="speakOneShot(this.dataset.t, 0.7)" class="px-2 py-0.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 btn-bounce">🐢 Chậm</button>
+                                    <button type="button" data-t="${esc(m.en)}" onclick="speakOneShot(this.dataset.t, parseFloat($('speedSlider')?.value)||0.85)" class="px-2.5 py-0.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 btn-bounce">🔊 Nghe</button>
+                                    <button type="button" data-t="${esc(m.en)}" onclick="speakOneShot(this.dataset.t, 0.7)" class="px-2.5 py-0.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 btn-bounce">🐢 Chậm</button>
                                 </div>
                             </div>
                             <div class="text-sm md:text-base font-black text-slate-800 leading-snug">${esc(m.en)}</div>
@@ -12565,17 +13676,39 @@
                     </div>
                 `;
             } else {
-                const scoreCls = m.score >= 85 ? 'bg-emerald-100 text-emerald-800' : m.score >= 65 ? 'bg-amber-100 text-amber-900' : 'bg-rose-100 text-rose-700';
+                const scoreCls = m.score >= 85 ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : m.score >= 68 ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-rose-100 text-rose-800 border-rose-300';
+                const hasFix = m.hasError || (m.errorNotes && m.errorNotes.length);
                 return `
-                    <div class="flex flex-col items-end gap-1 ml-auto max-w-[90%]">
-                        <div class="chat-bubble-user p-3 space-y-1">
+                    <div class="flex flex-col items-end gap-1.5 ml-auto max-w-[94%]">
+                        <div class="chat-bubble-user p-3.5 space-y-1">
                             <div class="text-sm md:text-base font-black leading-snug">${esc(m.en)}</div>
                             ${m.audioUrl ? `<audio controls playsinline webkit-playsinline preload="auto" src="${m.audioUrl}" class="mt-1.5 !min-h-[34px]"></audio>` : ''}
                         </div>
                         ${m.feedbackVi ? `
-                            <div class="flex flex-wrap items-center justify-end gap-1.5 text-[11px] font-bold">
-                                <span class="px-2 py-0.5 rounded-full font-black ${scoreCls}">⭐ ${m.score}%</span>
-                                <span class="bg-white border border-slate-200 text-slate-700 px-2.5 py-0.5 rounded-xl">${esc(m.feedbackVi)}</span>
+                            <div class="w-full max-w-[440px] rounded-2xl border-2 p-2.5 text-left text-xs space-y-1.5 ${hasFix ? 'bg-rose-50/90 border-rose-200' : 'bg-emerald-50/80 border-emerald-200'}">
+                                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                                    <span class="px-2 py-0.5 rounded-full border font-black text-[11px] ${scoreCls}">⭐ ${m.score}%</span>
+                                    <span class="font-black ${hasFix ? 'text-rose-800' : 'text-emerald-800'} flex-1">${esc(m.feedbackVi)}</span>
+                                </div>
+                                ${m.errorNotes && m.errorNotes.length ? `
+                                    <div class="text-[11px] font-bold text-rose-700 bg-white/80 rounded-xl p-2 border border-rose-100 space-y-0.5">
+                                        ${m.errorNotes.map(n => `<div>🛠️ ${esc(n)}</div>`).join('')}
+                                    </div>` : ''}
+                                ${m.correctedEn && m.correctedEn.toLowerCase() !== m.en.toLowerCase() ? `
+                                    <div class="flex items-center justify-between gap-2 bg-white rounded-xl px-2.5 py-1.5 border border-emerald-300">
+                                        <span class="text-[11.5px] font-black text-emerald-800">✅ Câu chuẩn: "${esc(m.correctedEn)}"</span>
+                                        <button type="button" data-c="${esc(m.correctedEn)}" onclick="speakOneShot(this.dataset.c, 0.8)" class="px-2 py-0.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 rounded-lg text-[11px] font-black shrink-0 btn-bounce">🔊 Nghe</button>
+                                    </div>` : ''}
+                                ${m.commonSuggestions && m.commonSuggestions.length ? `
+                                    <div class="pt-0.5 space-y-1">
+                                        <div class="text-[10.5px] font-black text-indigo-800">💡 Câu thông dụng người bản xứ hay nói:</div>
+                                        ${m.commonSuggestions.slice(0, 2).map(sg => `
+                                            <div class="flex items-center justify-between gap-1.5 bg-white/90 rounded-lg px-2 py-1 border border-indigo-100 text-[11px]">
+                                                <span class="font-bold text-slate-700"><b>"${esc(sg.en)}"</b>${sg.vi ? ` <span class="text-slate-500 font-semibold">(${esc(sg.vi)})</span>` : ''}</span>
+                                                <button type="button" data-s="${esc(sg.en)}" onclick="speakOneShot(this.dataset.s, 0.82)" class="px-1.5 py-0.5 bg-indigo-100 text-indigo-800 rounded font-black shrink-0 btn-bounce">🔊</button>
+                                            </div>
+                                        `).join('')}
+                                    </div>` : ''}
                             </div>
                         ` : ''}
                     </div>
@@ -12583,7 +13716,7 @@
             }
         }).join('') + (chatBusy ? `
             <div class="flex items-center gap-2">
-                <span class="text-2xl w-9 h-9 rounded-full bg-indigo-100 border-2 border-indigo-300 flex items-center justify-center shrink-0">${s.aiAv}</span>
+                <span class="text-2xl w-10 h-10 rounded-full bg-indigo-100 border-2 border-indigo-300 flex items-center justify-center shrink-0">${s.aiAv}</span>
                 <div class="chat-bubble-ai px-4 py-2.5 conv-typing"><span></span><span></span><span></span></div>
             </div>` : '');
 
@@ -12594,10 +13727,109 @@
         }
     }
 
+    function renderAiChatCorrectionBanner() {
+        const box = $('aiChatCorrectionCard');
+        if (!box) return;
+        if (!pendingCorrectionHold) {
+            box.classList.add('hid');
+            box.innerHTML = '';
+            return;
+        }
+        const h = pendingCorrectionHold;
+        box.classList.remove('hid');
+        box.innerHTML = `
+            <div class="p-3.5 rounded-2xl bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 border-3 border-rose-300 shadow-md space-y-2.5">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="text-xs md:text-sm font-black text-rose-800">🛠️ SỬA LỖI NHANH TRƯỚC KHI TIẾP TỤC (Điểm: ${h.score}%)</span>
+                    <button type="button" onclick="continueAfterCorrection()" class="px-3 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-[11px] rounded-xl btn-bounce">⏭️ Bỏ qua & Tiếp tục</button>
+                </div>
+                ${h.errorNotes.length ? `<div class="text-xs font-bold text-rose-700 space-y-0.5">${h.errorNotes.map(e => `<div>• ${esc(e)}</div>`).join('')}</div>` : ''}
+                ${h.correctedEn ? `
+                    <div class="bg-white rounded-xl p-2.5 border-2 border-emerald-400 flex flex-wrap items-center justify-between gap-2">
+                        <div class="text-xs md:text-sm font-black text-emerald-900">✅ Câu sửa chuẩn: "${esc(h.correctedEn)}"</div>
+                        <div class="flex gap-1.5">
+                            <button type="button" data-c="${esc(h.correctedEn)}" onclick="speakOneShot(this.dataset.c, 0.78)" class="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-950 font-black text-xs rounded-lg btn-bounce">🔊 Nghe mẫu</button>
+                            <button type="button" data-c="${esc(h.correctedEn)}" onclick="retryWithSuggestedSentence(this.dataset.c)" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs rounded-lg btn-bounce">✨ Dùng câu chuẩn</button>
+                        </div>
+                    </div>` : ''}
+                <div class="space-y-1.5">
+                    <div class="text-[11px] font-black text-indigo-900">💬 Hoặc chọn / luyện nói theo các câu thông dụng này:</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        ${(h.commonSuggestions || []).map(sg => `
+                            <div class="bg-white border border-indigo-200 rounded-xl p-2 flex items-center justify-between gap-2 text-xs">
+                                <div class="min-w-0">
+                                    <div class="font-black text-slate-800">"${esc(sg.en)}"</div>
+                                    ${sg.vi ? `<div class="text-[10.5px] font-bold text-slate-500">${esc(sg.vi)}</div>` : ''}
+                                </div>
+                                <div class="flex gap-1 shrink-0">
+                                    <button type="button" data-s="${esc(sg.en)}" onclick="speakOneShot(this.dataset.s, 0.8)" class="px-2 py-1 bg-indigo-100 text-indigo-800 rounded-lg font-black btn-bounce">🔊</button>
+                                    <button type="button" data-s="${esc(sg.en)}" onclick="retryWithSuggestedSentence(this.dataset.s)" class="px-2 py-1 bg-teal-600 text-white rounded-lg font-black btn-bounce">Dùng</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <button type="button" onclick="retrySpeakCurrentTurn()" class="flex-1 py-2.5 bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🎙️ Nói Lại Câu Vừa Rồi</button>
+                    <button type="button" onclick="retryWriteCurrentTurn()" class="flex-1 py-2.5 bg-indigo-600 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce">⌨️ Sửa Bằng Cách Gõ</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function retrySpeakCurrentTurn() {
+        if (!pendingCorrectionHold) return;
+        // Xóa tin nhắn lỗi vừa gửi để người học nói lại sạch sẽ
+        if (activeConvMessages.length && activeConvMessages[activeConvMessages.length - 1].role === 'user') {
+            activeConvMessages.pop();
+            activeConvTurnScores.pop();
+        }
+        pendingCorrectionHold = null;
+        renderAiChatCorrectionBanner();
+        renderAiChatMessages();
+        setChatInputMode('speak');
+        toggleAiChatVoiceInput();
+    }
+
+    function retryWriteCurrentTurn() {
+        if (!pendingCorrectionHold) return;
+        const prefill = pendingCorrectionHold.correctedEn || pendingCorrectionHold.originalEn || '';
+        if (activeConvMessages.length && activeConvMessages[activeConvMessages.length - 1].role === 'user') {
+            activeConvMessages.pop();
+            activeConvTurnScores.pop();
+        }
+        pendingCorrectionHold = null;
+        renderAiChatCorrectionBanner();
+        renderAiChatMessages();
+        setChatInputMode('write');
+        if ($('chatTextInput')) {
+            $('chatTextInput').value = prefill;
+            $('chatTextInput').focus();
+        }
+    }
+
+    function retryWithSuggestedSentence(sentence) {
+        if (pendingCorrectionHold && activeConvMessages.length && activeConvMessages[activeConvMessages.length - 1].role === 'user') {
+            activeConvMessages.pop();
+            activeConvTurnScores.pop();
+        }
+        pendingCorrectionHold = null;
+        renderAiChatCorrectionBanner();
+        handleUserChatSubmission(sentence, '');
+    }
+
+    function continueAfterCorrection() {
+        if (!pendingCorrectionHold || !activeConvObj) return;
+        const hold = pendingCorrectionHold;
+        pendingCorrectionHold = null;
+        renderAiChatCorrectionBanner();
+        advanceBuiltInAiReply(hold.turnObj);
+    }
+
     function renderAiChatHints(customHints = null) {
         const box = $('aiChatHints');
         if (!box || !activeConvObj) return;
-        if (activeConvDone || !chatPrefs.showHints) {
+        if (!activeConvStarted || activeConvDone || !chatPrefs.showHints) {
             box.classList.add('hid');
             return;
         }
@@ -12606,20 +13838,29 @@
         const hints = (Array.isArray(customHints) && customHints.length) ? customHints : (turn?.hints || []);
         box.innerHTML = `
             <div class="flex justify-between items-center text-[11px] font-black text-amber-900">
-                <span>💡 Gợi ý câu trả lời tự nhiên (nghe mẫu rồi tự nói, hoặc bấm gửi nhanh):</span>
+                <span>💡 Gợi ý câu thông dụng cho lượt này (chạm 🔊 nghe mẫu để nói theo, hoặc chọn "Điền / Gửi"):</span>
             </div>
-            <div class="flex flex-col sm:flex-row gap-1.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 ${hints.map(h => `
-                    <div class="flex-1 bg-white border border-amber-300 rounded-xl p-2 flex items-center justify-between gap-2 text-xs">
+                    <div class="bg-white border border-amber-300 rounded-xl p-2 flex items-center justify-between gap-2 text-xs">
                         <span class="font-bold text-slate-800">"${esc(h)}"</span>
                         <div class="flex gap-1 shrink-0">
                             <button type="button" data-h="${esc(h)}" onclick="speakOneShot(this.dataset.h, 0.8)" class="px-2 py-1 bg-amber-100 hover:bg-amber-200 text-amber-950 rounded-lg font-black text-[11px] btn-bounce" title="Nghe phát âm mẫu">🔊</button>
-                            <button type="button" data-h="${esc(h)}" onclick="handleUserChatSubmission(this.dataset.h, '')" class="px-2 py-1 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg font-black text-[11px] btn-bounce" title="Dùng câu này">Dùng</button>
+                            <button type="button" data-h="${esc(h)}" onclick="fillHintIntoWriteBox(this.dataset.h)" class="px-2 py-1 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 rounded-lg font-black text-[11px] btn-bounce" title="Điền vào ô viết để chỉnh sửa">✏️</button>
+                            <button type="button" data-h="${esc(h)}" onclick="handleUserChatSubmission(this.dataset.h, '')" class="px-2 py-1 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg font-black text-[11px] btn-bounce" title="Gửi câu này ngay">Gửi</button>
                         </div>
                     </div>
                 `).join('')}
             </div>
         `;
+    }
+
+    function fillHintIntoWriteBox(text) {
+        setChatInputMode('write');
+        if ($('chatTextInput')) {
+            $('chatTextInput').value = text;
+            $('chatTextInput').focus();
+        }
     }
 
     function repeatLastAiMessage(rate = 0.72) {
@@ -12628,16 +13869,29 @@
     }
 
     function sendAiChatText() {
+        if (!activeConvStarted) return showToast('Hãy bấm nút "▶️ Bắt Đầu Nói Chuyện" trước nhé!', 'warning');
         const inp = $('chatTextInput');
         if (!inp) return;
         const text = inp.value.trim();
-        if (!text) return showToast('Hãy nói qua Micro hoặc gõ câu tiếng Anh của bạn!', 'warning');
+        if (!text) return showToast('Hãy gõ câu tiếng Anh của bạn vào ô trước khi gửi!', 'warning');
         inp.value = '';
+        if (pendingCorrectionHold) {
+            if (activeConvMessages.length && activeConvMessages[activeConvMessages.length - 1].role === 'user') {
+                activeConvMessages.pop();
+                activeConvTurnScores.pop();
+            }
+            pendingCorrectionHold = null;
+            renderAiChatCorrectionBanner();
+        }
         handleUserChatSubmission(text, '');
     }
 
     async function toggleAiChatVoiceInput() {
         unlockIOSAudioSession(false);
+        if (!activeConvStarted) {
+            beginActiveConversation();
+            return;
+        }
         if (chatBusy) return;
         if (chatMicCtl) {
             chatMicCtl.stop();
@@ -12646,6 +13900,15 @@
         if (activeConvDone) {
             showToast('Tình huống này đã xong! Bấm "🔄 Làm lại" hoặc "⏭️ Tình huống kế tiếp" nhé!', 'warning');
             return;
+        }
+        if (pendingCorrectionHold) {
+            if (activeConvMessages.length && activeConvMessages[activeConvMessages.length - 1].role === 'user') {
+                activeConvMessages.pop();
+                activeConvTurnScores.pop();
+            }
+            pendingCorrectionHold = null;
+            renderAiChatCorrectionBanner();
+            renderAiChatMessages();
         }
 
         abortActiveMic();
@@ -12658,16 +13921,15 @@
         const cdu = makeCountdownUI($('chatMicCd'));
 
         statusRow.classList.remove('hid');
-        btn.textContent = '⏹️ Xong rồi (Chấm ngay)';
-        btn.className = 'w-full sm:w-auto px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce shrink-0';
+        btn.className = 'w-full min-h-[72px] md:min-h-[82px] px-5 py-4 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white font-black rounded-2xl shadow-xl border-4 border-yellow-300 flex items-center justify-center gap-3 animate-pulse btn-bounce';
+        if ($('chatMicBtnIcon')) $('chatMicBtnIcon').textContent = '⏹️';
+        if ($('chatMicBtnTitle')) $('chatMicBtnTitle').textContent = 'ĐANG THU ÂM — BẤM KHI NÓI XONG';
+        if ($('chatMicBtnSub')) $('chatMicBtnSub').textContent = 'Hãy nói to, rõ câu tiếng Anh của bạn vào Micro...';
 
-        // Nếu người dùng chọn chế độ ASR trực tiếp trên máy hỗ trợ (và không phải WebView iOS)
         if (preferredMicEngine === 'asr' && getSpeechRecClass() && !IS_INAPP) {
             msgEl.innerHTML = '<i class="mic-live-dot"></i>Đang bật Micro... Hãy nói câu trả lời tiếng Anh của bạn!';
             const ctl = startSpeechListener({
-                maxMs: 14000,
-                manual: false,
-                extend: true,
+                maxMs: 14000, manual: false, extend: true,
                 onReady: () => { cdu.show(); },
                 onTick: (l, t, e) => cdu.tick(l, t, e),
                 onText: t => {
@@ -12685,17 +13947,14 @@
                 if ($('chatTextInput')) $('chatTextInput').value = '';
                 handleUserChatSubmission(r.text.trim(), '');
             } else {
-                showToast('🙉 Chưa nghe rõ giọng nói, bạn thử nói to hơn hoặc gõ nhé!', 'warning');
+                showToast('🙉 Chưa nghe rõ giọng nói, bạn thử nói to hơn hoặc chuyển sang ⌨️ Viết nhé!', 'warning');
             }
             return;
         }
 
-        // Chế độ mặc định: Thu âm PCM WAV (tương thích 100% iPhone / iPad / Android / PC) + AI Whisper
-        msgEl.innerHTML = '<i class="mic-live-dot"></i>Nghe tiếng <b>"ting"</b> rồi nói câu tiếng Anh của bạn, xong bấm <b>⏹️ Xong rồi</b>!';
+        msgEl.innerHTML = '<i class="mic-live-dot"></i>Nghe tiếng <b>"ting"</b> rồi nói câu tiếng Anh của bạn, xong bấm <b>⏹️ Đang thu âm</b> để chấm!';
         const ctl = startAudioRecorder({
-            maxMs: 14000,
-            manual: false,
-            extend: true,
+            maxMs: 14000, manual: false, extend: true,
             onTick: (l, t, e) => {
                 if (!cdu.started) { cdu.started = true; cdu.show(); }
                 cdu.tick(l, t, e);
@@ -12709,22 +13968,21 @@
 
         if (!r.ok) {
             abortChatMicIfActive();
-            showToast('Lỗi Micro! Kiểm tra quyền Micrô hoặc mở bằng Safari.', 'error');
+            showToast('Lỗi Micro! Kiểm tra quyền Micrô hoặc chuyển sang ⌨️ Chế độ Viết.', 'error');
             return;
         }
-        if (r.voicedMs < 320 || !r.pcm16k || !r.pcm16k.length) {
+        if (r.voicedMs < 300 || !r.pcm16k || !r.pcm16k.length) {
             abortChatMicIfActive();
             showToast('🙉 Micro chưa thu được tiếng nói rõ, hãy đưa gần miệng và nói to hơn nhé!', 'warning');
             return;
         }
 
         btn.disabled = true;
-        msgEl.innerHTML = '🤖 AI Whisper đang nghe câu bạn vừa nói... <span id="chatWspPct"></span>';
+        msgEl.innerHTML = '🤖 AI Whisper đang nhận diện & kiểm tra lỗi câu bạn vừa nói... <span id="chatWspPct"></span>';
         try {
             const text = await transcribeAudioWithWhisper(r.pcm16k, pct => {
                 if ($('chatWspPct') && pct < 100) $('chatWspPct').textContent = `(${pct}%)`;
             });
-            btn.disabled = false;
             abortChatMicIfActive();
             if (!text || !text.trim()) {
                 showToast('🙉 Chưa nhận rõ từ tiếng Anh, bạn thử nói chậm rõ hơn nhé!', 'warning');
@@ -12732,60 +13990,118 @@
             }
             handleUserChatSubmission(text.trim(), r.url || '');
         } catch (err) {
-            btn.disabled = false;
             abortChatMicIfActive();
-            showToast('⚠️ Chưa tải được AI Whisper (kiểm tra mạng Wi-Fi/4G) — bạn có thể gõ câu trả lời nhé!', 'warning');
+            showToast('⚠️ Chưa tải được AI Whisper (kiểm tra mạng Wi-Fi/4G) — bạn có thể chuyển sang ⌨️ Chế độ Viết!', 'warning');
         }
     }
 
-    // Đánh giá câu trả lời hội thoại bằng bộ phân tích ngữ nghĩa & ngữ pháp tích hợp sẵn (Offline-First!)
-    function evaluateBuiltInChatReply(userText, turnObj) {
+    // Bộ phân tích lỗi ngữ pháp, diễn đạt & tạo câu gợi ý thông dụng chuẩn người bản xứ
+    function evaluateBuiltInChatReply(userText, turnObj, convObj) {
         const raw = String(userText || '').trim();
         const low = raw.toLowerCase();
         const words = normalizeWords(raw);
 
-        // Kiểm tra xem học viên có đang xin AI nhắc lại không
         if (/\b(repeat|again|pardon|sorry what|say that again|slowly|didn't hear|can't hear)\b/i.test(low) && words.length <= 7) {
             return { isRepeatRequest: true };
         }
 
-        // Kiểm tra lỗi ngữ pháp phổ biến để góp ý nhẹ nhàng
-        let grammarTip = '';
-        if (/\bi am agree\b/i.test(low)) grammarTip = 'Mẹo ngữ pháp: nói "I agree" (không cần "am").';
-        else if (/\bhe don't\b|\bshe don't\b|\bit don't\b/i.test(low)) grammarTip = `Mẹo ngữ pháp: với he/she/it dùng "doesn't" nhé.`;
-        else if (/\bi want go\b|\bi want eat\b|\bi want buy\b/i.test(low)) grammarTip = 'Mẹo ngữ pháp: dùng "want to + động từ" (VD: want to go).';
-        else if (/\bhow much it\b/i.test(low)) grammarTip = 'Mẹo ngữ pháp: hỏi giá dùng "How much is it?" hoặc "How much does it cost?".';
-        else if (/\bshe have\b|\bhe have\b/i.test(low)) grammarTip = 'Mẹo ngữ pháp: với he/she dùng "has" nhé.';
+        const errorNotes = [];
+        let fixed = raw;
+        let hasGrammarError = false;
 
-        // Tính điểm khớp ý định (keywords) + khớp câu mẫu gợi ý
+        const rules = [
+            [/\bi\s*(am|'m)\s+agree\b/gi, 'I agree', 'Không dùng "am" trước động từ "agree" → nói "I agree".'],
+            [/\bi\s*(am|'m)\s+(like|want|need|know|love|have|go)\b/gi, 'I $2', 'Không dùng "am" trước động từ thường (like/want/need/have/go).'],
+            [/\b(want|need|would like)\s+(go|eat|buy|drink|order|book|see|try|visit|take|play|learn|stay|check)\b/gi, '$1 to $2', 'Cấu trúc đúng là "want/need + to + động từ" (VD: want to go).'],
+            [/\b(he|she|it)\s+don't\b/gi, "$1 doesn't", 'Với chủ ngữ he/she/it dùng "doesn\'t" thay vì "don\'t".'],
+            [/\b(he|she|it)\s+have\b/gi, '$1 has', 'Với chủ ngữ he/she/it chia "have" thành "has".'],
+            [/\b(he|she|it)\s+go\b/gi, '$1 goes', 'Với he/she/it động từ "go" chia thành "goes".'],
+            [/\bi\s+(no|not)\s+(like|want|know|have|need|understand)\b/gi, "I don't $2", 'Câu phủ định hiện tại đơn dùng "I don\'t + động từ" (không dùng "I no/not").'],
+            [/\bhow much (it|this|that)\b/gi, 'how much $1 is', 'Hỏi giá chuẩn: "How much is it?" hoặc "How much does it cost?".'],
+            [/\bhow much cost\b/gi, 'how much does it cost', 'Hỏi giá cần trợ động từ: "How much does it cost?".'],
+            [/\bthanks you\b/gi, 'thank you', 'Nói "Thank you" hoặc "Thanks" (không ghép "Thanks you").'],
+            [/\bi very (like|love|enjoy)\b/gi, 'I really $1', 'Thay "very like" bằng "really like" hoặc "like ... very much".'],
+            [/\bgo to home\b/gi, 'go home', 'Trước "home" không cần giới từ "to" → "go home".'],
+            [/\blisten music\b/gi, 'listen to music', 'Cụm chuẩn là "listen to music" (có giới từ "to").'],
+            [/\bwait (me|you|him|her)\b/gi, 'wait for $1', 'Động từ "wait" đi với giới từ "for" → "wait for me/you".'],
+            [/\b(open|close) the light\b/gi, 'turn on/off the light', 'Bật/tắt đèn tiếng Anh dùng "turn on / turn off the light".'],
+            [/\b(\d+)\s+year old\b/gi, '$1 years old', 'Từ 2 tuổi trở lên dùng số nhiều "years old".'],
+            [/\b(a|an)\s+(water|information|advice|luggage|bread|money)\b/gi, 'some $2', 'Danh từ không đếm được dùng "some" thay vì "a/an".']
+        ];
+
+        rules.forEach(([re, rep, tip]) => {
+            if (re.test(fixed)) {
+                hasGrammarError = true;
+                errorNotes.push(tip);
+                fixed = fixed.replace(re, rep);
+            }
+        });
+
+        // Chuẩn hóa chữ hoa đầu câu & đại từ "I"
+        fixed = fixed.replace(/\bi\b/g, 'I').trim();
+        if (fixed) fixed = fixed[0].toUpperCase() + fixed.slice(1);
+        if (fixed && !/[.!?]$/.test(fixed)) {
+            fixed += /^(what|where|when|who|why|how|can|could|do|does|did|is|are|may|would|will)\b/i.test(fixed) ? '?' : '.';
+        }
+
+        // Chấm điểm khớp ý định + khớp câu mẫu gợi ý
         const kws = turnObj.kw || [];
-        const kwHits = kws.filter(k => words.some(w => wordSimilarity(w, cleanToken(k)) >= 0.78)).length;
-        const hintBest = Math.max(...(turnObj.hints || ['']).map(h => scoreSentenceMatch(h, [raw]).pct), 0);
+        const kwHits = kws.filter(k => words.some(w => wordSimilarity(w, cleanToken(k)) >= 0.76)).length;
+        const hintScores = (turnObj.hints || []).map(h => ({ h, pct: scoreSentenceMatch(h, [raw]).pct }));
+        const bestHintObj = hintScores.sort((a, b) => b.pct - a.pct)[0] || { h: '', pct: 0 };
 
-        let score = 58;
+        const politeShort = /\b(yes|no|sure|okay|ok|please|thanks|thank you|great|fine|good|sorry|hello|hi|bye)\b/i.test(low);
+        let score = 52;
         if (kwHits >= 2) score = Math.max(score, 86 + Math.min(12, words.length));
         else if (kwHits === 1) score = Math.max(score, 76 + Math.min(12, words.length));
-        else if (words.length >= 5) score = Math.max(score, 70);
-        score = Math.max(score, hintBest);
-        if (grammarTip) score = Math.min(score, 88);
-        if (words.length <= 1) score = Math.min(score, 62);
-        score = Math.max(45, Math.min(100, Math.round(score)));
+        else if (words.length >= 5 && politeShort) score = Math.max(score, 74);
+        else if (words.length >= 4) score = Math.max(score, 66);
+
+        score = Math.max(score, bestHintObj.pct);
+        if (hasGrammarError) score = Math.min(score, 70);
+        if (words.length <= 2 && !politeShort && bestHintObj.pct < 70) {
+            score = Math.min(score, 55);
+            errorNotes.push('Câu trả lời còn hơi ngắn hoặc chưa đúng trọng tâm câu hỏi — hãy nói thành câu đầy đủ hơn nhé!');
+        }
+        score = Math.max(40, Math.min(100, Math.round(score)));
+
+        // Tạo 2–3 câu gợi ý thông dụng người bản xứ hay nói
+        const commonSuggestions = [];
+        const seenSug = new Set();
+        const pushSug = (en, vi = '') => {
+            const k = String(en || '').trim().toLowerCase();
+            if (!k || seenSug.has(k)) return;
+            seenSug.add(k);
+            commonSuggestions.push({ en: String(en).trim(), vi });
+        };
+        (turnObj.hints || []).forEach(h => pushSug(h, 'Cách nói tự nhiên, thông dụng nhất'));
+        (convObj?.phrases || []).slice(0, 2).forEach(([en, vi]) => pushSug(en, vi));
+
+        const needsCorrection = hasGrammarError || score < 70;
+        const correctedEn = hasGrammarError ? fixed : (score < 70 && bestHintObj.h ? bestHintObj.h : fixed);
 
         let feedbackVi = '';
-        if (grammarTip) {
-            feedbackVi = grammarTip;
+        if (hasGrammarError) {
+            feedbackVi = 'Phát hiện lỗi ngữ pháp nhỏ — xem câu sửa chuẩn & câu thông dụng bên dưới nhé!';
         } else if (score >= 90) {
-            feedbackVi = 'Tuyệt vời! Phản xạ tự nhiên và rất đúng ngữ cảnh! 🌟';
-        } else if (score >= 76) {
-            feedbackVi = 'Rất tốt! Bạn diễn đạt rõ ý rồi! 👏';
+            feedbackVi = 'Xuất sắc! Bạn giao tiếp rất tự nhiên và chuẩn xác! 🌟';
+        } else if (score >= 72) {
+            feedbackVi = 'Rất tốt! Đúng ý rồi — tham khảo thêm câu thông dụng bên dưới để nói hay hơn nữa! 👏';
         } else {
-            const sample = turnObj.hints?.[0] || '';
-            feedbackVi = `Khá ổn! Bạn có thể nói đầy đủ hơn như: "${sample}" 💡`;
+            feedbackVi = 'Câu trả lời chưa thật rõ ý hoặc còn ngắn — thử sửa theo gợi ý thông dụng bên dưới nhé! 💡';
         }
-        return { isRepeatRequest: false, score, feedbackVi };
+
+        return {
+            isRepeatRequest: false,
+            score,
+            hasError: needsCorrection,
+            correctedEn,
+            errorNotes,
+            commonSuggestions: commonSuggestions.slice(0, 3),
+            feedbackVi
+        };
     }
 
-    // Chế độ nâng cao (tùy chọn): Gọi Gemini API tự do nếu phụ huynh đã nhập API key
     async function callOptionalGeminiRoleplay(convObj, userText) {
         const age = getKidAge(currentKidId) || 10;
         const grp = getActiveAgeGroup();
@@ -12801,7 +14117,11 @@ Reply ONLY with valid JSON (no markdown code fences):
 {
   "replyEn": "Natural, friendly in-character reply in 1-2 short English sentences matching learner age.",
   "replyVi": "Accurate natural Vietnamese translation of replyEn.",
-  "feedbackVi": "Very short encouraging Vietnamese feedback (max 18 words), gently correcting 1 grammar/word tip if needed.",
+  "feedbackVi": "Short encouraging Vietnamese feedback (max 20 words).",
+  "hasError": false,
+  "correctedEn": "Polished natural version of learner's sentence if it had any grammar/word error, else empty string.",
+  "errorNotes": ["Short Vietnamese explanation of grammar/word fix if any"],
+  "commonSuggestions": [{"en": "Natural everyday alternative 1", "vi": "Nghĩa tiếng Việt"}, {"en": "Natural everyday alternative 2", "vi": "Nghĩa tiếng Việt"}],
   "score": 88,
   "hints": ["Short natural English reply suggestion 1 for learner's next turn", "Short suggestion 2"],
   "done": ${activeConvTurnIdx + 1 >= 4 ? 'true' : 'false'}
@@ -12825,53 +14145,9 @@ Reply ONLY with valid JSON (no markdown code fences):
         return parsed;
     }
 
-    async function handleUserChatSubmission(userText, audioUrl = '') {
-        if (!activeConvObj || activeConvDone || chatBusy) return;
+    function advanceBuiltInAiReply(curTurn) {
+        if (!activeConvObj) return;
         const s = activeConvObj;
-        const curTurn = s.turns[Math.min(activeConvTurnIdx, s.turns.length - 1)];
-
-        // 1. Chế độ Gemini AI Tự Do (nếu đã bật & có API key)
-        if (chatPrefs.useGemini && chatPrefs.geminiKey) {
-            chatBusy = true;
-            activeConvMessages.push({ role: 'user', en: userText, audioUrl, score: 0, feedbackVi: '' });
-            renderAiChatMessages();
-            try {
-                const res = await callOptionalGeminiRoleplay(s, userText);
-                const lastUser = activeConvMessages[activeConvMessages.length - 1];
-                lastUser.score = Math.max(40, Math.min(100, parseInt(res.score, 10) || 85));
-                lastUser.feedbackVi = res.feedbackVi || 'Phản hồi rất tự nhiên! 🌟';
-                activeConvTurnScores.push(lastUser.score);
-                activeConvTurnIdx++;
-                chatBusy = false;
-
-                activeConvMessages.push({ role: 'ai', en: res.replyEn, vi: res.replyVi || '' });
-                if (res.done || activeConvTurnIdx >= s.turns.length) {
-                    finishActiveConversation();
-                } else {
-                    renderAiChatMessages();
-                    renderAiChatHints(res.hints);
-                }
-                if (chatPrefs.autoSpeak) speakOneShot(res.replyEn, parseFloat($('speedSlider')?.value) || 0.85);
-                return;
-            } catch (e) {
-                chatBusy = false;
-                activeConvMessages.pop();
-                showToast('⚠️ Gemini API không phản hồi — tự động chuyển về AI Nhập Vai tích hợp sẵn!', 'warning');
-            }
-        }
-
-        // 2. Chế độ AI Nhập Vai Tích Hợp Sẵn (Nhanh, miễn phí 100%, hoạt động mọi lúc)
-        const ev = evaluateBuiltInChatReply(userText, curTurn);
-        if (ev.isRepeatRequest) {
-            activeConvMessages.push({ role: 'user', en: userText, audioUrl, score: 95, feedbackVi: 'Rất tốt! Hỏi lại lịch sự khi chưa nghe rõ! 👏' });
-            activeConvMessages.push({ role: 'ai', en: 'Of course! Let me say that slowly: ' + curTurn.ai, vi: 'Tất nhiên rồi! Để tôi nói chậm lại nhé: ' + curTurn.vi });
-            renderAiChatMessages();
-            speakOneShot(curTurn.ai, 0.7);
-            return;
-        }
-
-        activeConvMessages.push({ role: 'user', en: userText, audioUrl, score: ev.score, feedbackVi: ev.feedbackVi });
-        activeConvTurnScores.push(ev.score);
         chatBusy = true;
         renderAiChatMessages();
 
@@ -12897,12 +14173,98 @@ Reply ONLY with valid JSON (no markdown code fences):
                 renderAiChatHints();
                 if (chatPrefs.autoSpeak) speakOneShot(nextTurn.ai, parseFloat($('speedSlider')?.value) || 0.85);
             }
-        }, 520);
+        }, 480);
+    }
+
+    async function handleUserChatSubmission(userText, audioUrl = '') {
+        if (!activeConvObj || !activeConvStarted || activeConvDone || chatBusy) return;
+        const s = activeConvObj;
+        const curTurn = s.turns[Math.min(activeConvTurnIdx, s.turns.length - 1)];
+
+        // 1. Chế độ Gemini AI Tự Do (nếu đã bật & có API key)
+        if (chatPrefs.useGemini && chatPrefs.geminiKey) {
+            chatBusy = true;
+            activeConvMessages.push({ role: 'user', en: userText, audioUrl, score: 0, feedbackVi: '' });
+            renderAiChatMessages();
+            try {
+                const res = await callOptionalGeminiRoleplay(s, userText);
+                const lastUser = activeConvMessages[activeConvMessages.length - 1];
+                lastUser.score = Math.max(40, Math.min(100, parseInt(res.score, 10) || 85));
+                lastUser.feedbackVi = res.feedbackVi || 'Phản hồi rất tự nhiên! 🌟';
+                lastUser.hasError = !!res.hasError;
+                lastUser.correctedEn = res.correctedEn || '';
+                lastUser.errorNotes = Array.isArray(res.errorNotes) ? res.errorNotes : [];
+                lastUser.commonSuggestions = Array.isArray(res.commonSuggestions) ? res.commonSuggestions : [];
+                activeConvTurnScores.push(lastUser.score);
+                activeConvTurnIdx++;
+                chatBusy = false;
+
+                activeConvMessages.push({ role: 'ai', en: res.replyEn, vi: res.replyVi || '' });
+                if (res.done || activeConvTurnIdx >= s.turns.length) {
+                    finishActiveConversation();
+                } else {
+                    renderAiChatMessages();
+                    renderAiChatHints(res.hints);
+                }
+                if (chatPrefs.autoSpeak) speakOneShot(res.replyEn, parseFloat($('speedSlider')?.value) || 0.85);
+                return;
+            } catch (e) {
+                chatBusy = false;
+                activeConvMessages.pop();
+                showToast('⚠️ Gemini API không phản hồi — tự động chuyển về AI Nhập Vai tích hợp sẵn!', 'warning');
+            }
+        }
+
+        // 2. Chế độ AI Nhập Vai Tích Hợp Sẵn (có Sửa lỗi & Câu gợi ý thông dụng)
+        const ev = evaluateBuiltInChatReply(userText, curTurn, s);
+        if (ev.isRepeatRequest) {
+            activeConvMessages.push({ role: 'user', en: userText, audioUrl, score: 95, feedbackVi: 'Rất tốt! Hỏi lại lịch sự khi chưa nghe rõ! 👏' });
+            activeConvMessages.push({ role: 'ai', en: 'Of course! Let me say that slowly: ' + curTurn.ai, vi: 'Tất nhiên rồi! Để tôi nói chậm lại nhé: ' + curTurn.vi });
+            renderAiChatMessages();
+            speakOneShot(curTurn.ai, 0.7);
+            return;
+        }
+
+        activeConvMessages.push({
+            role: 'user',
+            en: userText,
+            audioUrl,
+            score: ev.score,
+            feedbackVi: ev.feedbackVi,
+            hasError: ev.hasError,
+            correctedEn: ev.correctedEn,
+            errorNotes: ev.errorNotes,
+            commonSuggestions: ev.commonSuggestions
+        });
+        activeConvTurnScores.push(ev.score);
+        renderAiChatMessages();
+
+        // Nếu phát hiện lỗi ngữ pháp hoặc điểm < 70% -> hiện hộp Sửa Lỗi & Gợi Ý Thông Dụng cho phép sửa ngay hoặc tiếp tục!
+        if (ev.hasError) {
+            pendingCorrectionHold = {
+                originalEn: userText,
+                score: ev.score,
+                correctedEn: ev.correctedEn,
+                errorNotes: ev.errorNotes,
+                commonSuggestions: ev.commonSuggestions,
+                turnObj: curTurn
+            };
+            renderAiChatCorrectionBanner();
+            sfx(320, 0.14);
+            talk('🛠️ Có thể nói chuẩn hơn nữa! Xem câu sửa & gợi ý thông dụng để thử lại hoặc bấm Tiếp tục nhé!');
+            return;
+        }
+
+        pendingCorrectionHold = null;
+        renderAiChatCorrectionBanner();
+        advanceBuiltInAiReply(curTurn);
     }
 
     function finishActiveConversation() {
         if (!activeConvObj) return;
         activeConvDone = true;
+        pendingCorrectionHold = null;
+        renderAiChatCorrectionBanner();
         const avg = activeConvTurnScores.length
             ? Math.round(activeConvTurnScores.reduce((a, b) => a + b, 0) / activeConvTurnScores.length)
             : 85;
@@ -12913,6 +14275,7 @@ Reply ONLY with valid JSON (no markdown code fences):
         sessionTracker.sentencesPassed = (sessionTracker.sentencesPassed || 0) + 2;
         sessionTracker.scoreEarned = (sessionTracker.scoreEarned || 0) + pts;
         updateSessionUI();
+        renderChatOptionButtons();
         renderAiChatMessages();
         renderAiChatHints();
 
@@ -12925,8 +14288,8 @@ Reply ONLY with valid JSON (no markdown code fences):
                     <div class="text-2xl md:text-3xl font-black text-yellow-200">${stars} Điểm hội thoại: ${avg}% (+${pts}đ Nhiệm vụ)</div>
                     <p class="text-xs font-bold text-emerald-50">Bạn đã hoàn thành ${Object.keys(getKidConvProgress(currentKidId)).length} / 100 tình huống giao tiếp thực tế!</p>
                     <div class="flex flex-wrap justify-center gap-2 pt-1">
-                        <button type="button" onclick="nextConversationScenario()" class="px-4 py-2 bg-yellow-300 hover:bg-yellow-200 text-teal-950 font-black text-xs rounded-xl shadow btn-bounce">➡️ Tình huống tiếp theo</button>
-                        <button type="button" onclick="pickRandomConversation()" class="px-4 py-2 bg-white text-teal-800 font-black text-xs rounded-xl shadow btn-bounce">🎲 Tình huống ngẫu nhiên</button>
+                        <button type="button" onclick="nextConversationScenario()" class="px-4 py-2 bg-yellow-300 hover:bg-yellow-200 text-teal-950 font-black text-xs rounded-xl shadow btn-bounce">➡️ Tình huống tiếp theo (Auto trộn)</button>
+                        <button type="button" onclick="pickRandomConversation()" class="px-4 py-2 bg-white text-teal-800 font-black text-xs rounded-xl shadow btn-bounce">🎲 Chọn ngẫu nhiên</button>
                         <button type="button" onclick="restartCurrentConversation()" class="px-4 py-2 bg-white/20 hover:bg-white/30 text-white font-black text-xs rounded-xl btn-bounce">🔄 Luyện lại</button>
                     </div>
                 </div>
