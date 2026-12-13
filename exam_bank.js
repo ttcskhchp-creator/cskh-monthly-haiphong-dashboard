@@ -1,7 +1,7 @@
 /**
  * =====================================================================
- *  KHO BÀI THI, BÀI NGHE - ĐỌC, TỰ LUẬN & GAME THEO LỨA TUỔI (exam_bank.js)
- *  Đặt cùng thư mục với index.html (hoặc nạp trực tiếp từ nút "Nạp kho đề .js").
+ *  KHO BÀI THI, BÀI NGHE - ĐỌC, TỰ LUẬN & GAME THEO LỨA TUỔI (exam_bank.js v3.0)
+ *  Đặt cùng thư mục với index.html (hoặc nạp/gộp trực tiếp từ nút "🧩 Kho & Soạn Bài").
  *
  *  Cấu trúc 4 nhóm tuổi chuẩn:
  *    - 'kids'   : 4–7 tuổi   (Mầm Non & Tiểu Học Nhỏ • Starters)
@@ -9,13 +9,13 @@
  *    - 'teen'   : 12–15 tuổi (THCS • TOEIC 300–480)
  *    - 'adult'  : 16+ tuổi   (THPT & Người Lớn • TOEIC 480–650+)
  *
- *  Bạn có thể tự do thêm bài đọc vào STORIES, câu hỏi vào MCQ_BANK / ESSAY_BANK,
- *  hoặc thêm chủ đề / từ vựng vào GAME_TOPICS mà không cần sửa index.html.
+ *  Bạn có thể sửa file này hoặc dùng Trình Soạn Bài trực tiếp trên web,
+ *  sau đó bấm "📦 Đóng gói 1 file index.html" để up lên thay thế bất cứ lúc nào.
  * =====================================================================
  */
 window.EXAM_BANK = {
-  "version": "2.0",
-  "updatedAt": "2026-12-12",
+  "version": "3.0",
+  "updatedAt": "2026-12-13",
   "AGE_GROUPS": [
     {
       "id": "kids",
@@ -2038,6 +2038,1318 @@ window.EXAM_BANK = {
           "exp": "Bài nghe nói: 'Because hotel rooms near the convention center fill up rapidly.'"
         }
       ]
+    },
+    {
+      "id": "k_rain",
+      "ageGroup": "kids",
+      "topic": "daily",
+      "level": "4–7 tuổi",
+      "icon": "☔",
+      "title": "A Rainy Day Walk",
+      "text": "Look outside! Gray clouds cover the sky and soft rain begins to fall. Mia puts on her yellow raincoat and red boots. She holds a big blue umbrella over her head. Splash, splash! She jumps in a little puddle near the gate. When the sun comes back, a bright rainbow shines in the sky.",
+      "keyVocab": [
+        {
+          "w": "rain",
+          "vi": "cơn mưa",
+          "ic": "🌧️",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "boots",
+          "vi": "đôi ủng",
+          "ic": "🥾",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "umbrella",
+          "vi": "cái ô / dù",
+          "ic": "☂️",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "yellow",
+          "vi": "màu vàng",
+          "ic": "🟡",
+          "pos": "Tính từ"
+        },
+        {
+          "w": "rainbow",
+          "vi": "cầu vồng",
+          "ic": "🌈",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "sun",
+          "vi": "mặt trời",
+          "ic": "☀️",
+          "pos": "Danh từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "What color is Mia's raincoat?",
+          "opts": [
+            "Yellow",
+            "Green",
+            "Purple",
+            "Black"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'Mia puts on her yellow raincoat and red boots.'"
+        },
+        {
+          "q": "What does Mia hold over her head?",
+          "opts": [
+            "A blue umbrella",
+            "A pink hat",
+            "A big book",
+            "A toy ball"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'She holds a big blue umbrella over her head.'"
+        },
+        {
+          "q": "What shines in the sky when the sun comes back?",
+          "opts": [
+            "A bright rainbow",
+            "A white kite",
+            "A tiny star",
+            "A gray cloud"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối nói: 'a bright rainbow shines in the sky.'"
+        }
+      ]
+    },
+    {
+      "id": "k_puppy",
+      "ageGroup": "kids",
+      "topic": "story",
+      "level": "4–7 tuổi",
+      "icon": "🐶",
+      "title": "Bobo the Brave Puppy",
+      "text": "Bobo is a small brown puppy with floppy ears. He lives in a cozy wooden house in the yard. Every afternoon, Bobo waits by the front door for his best friend Ben. When Ben comes home from school, Bobo wags his tail and barks happily. They play fetch with a green stick until dinner time.",
+      "keyVocab": [
+        {
+          "w": "puppy",
+          "vi": "chó con",
+          "ic": "🐶",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "brown",
+          "vi": "màu nâu",
+          "ic": "🟤",
+          "pos": "Tính từ"
+        },
+        {
+          "w": "door",
+          "vi": "cánh cửa",
+          "ic": "🚪",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "tail",
+          "vi": "cái đuôi",
+          "ic": "🐕",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "friend",
+          "vi": "người bạn",
+          "ic": "🤝",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "dinner",
+          "vi": "bữa tối",
+          "ic": "🍽️",
+          "pos": "Danh từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "What color is Bobo the puppy?",
+          "opts": [
+            "Brown",
+            "White",
+            "Gray",
+            "Blue"
+          ],
+          "ans": 0,
+          "exp": "Câu đầu nói: 'Bobo is a small brown puppy with floppy ears.'"
+        },
+        {
+          "q": "Where does Bobo wait for Ben?",
+          "opts": [
+            "By the front door",
+            "On the school bus",
+            "Inside the kitchen",
+            "At the beach"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'Bobo waits by the front door for his best friend Ben.'"
+        },
+        {
+          "q": "What do Ben and Bobo play with?",
+          "opts": [
+            "A green stick",
+            "A red kite",
+            "A blue drum",
+            "A yellow cup"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối nói: 'They play fetch with a green stick until dinner time.'"
+        }
+      ]
+    },
+    {
+      "id": "k_beach",
+      "ageGroup": "kids",
+      "topic": "travel",
+      "level": "4–7 tuổi",
+      "icon": "🏖️",
+      "title": "Building a Sandcastle",
+      "text": "Today our family visits the sunny beach. The sea water is blue and warm. I bring my pink bucket and a small shovel. My brother and I build a tall sandcastle near the waves. We put five white shells on top like a crown. After swimming, we eat sweet cold ice cream under a big umbrella.",
+      "keyVocab": [
+        {
+          "w": "beach",
+          "vi": "bãi biển",
+          "ic": "🏖️",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "sea",
+          "vi": "biển cả",
+          "ic": "🌊",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "bucket",
+          "vi": "cái xô",
+          "ic": "🪣",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "shell",
+          "vi": "vỏ sò",
+          "ic": "🐚",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "swim",
+          "vi": "bơi lội",
+          "ic": "🏊",
+          "pos": "Động từ"
+        },
+        {
+          "w": "ice",
+          "vi": "đá / kem lạnh",
+          "ic": "🍦",
+          "pos": "Danh từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "What color is the bucket?",
+          "opts": [
+            "Pink",
+            "Black",
+            "Green",
+            "Brown"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'I bring my pink bucket and a small shovel.'"
+        },
+        {
+          "q": "How many white shells do they put on top?",
+          "opts": [
+            "Five",
+            "Two",
+            "Eight",
+            "One"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'We put five white shells on top like a crown.'"
+        },
+        {
+          "q": "What do they eat after swimming?",
+          "opts": [
+            "Cold ice cream",
+            "Hot soup",
+            "Bread and jam",
+            "Apple pie"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối nói: 'After swimming, we eat sweet cold ice cream.'"
+        }
+      ]
+    },
+    {
+      "id": "k_stars",
+      "ageGroup": "kids",
+      "topic": "science",
+      "level": "4–7 tuổi",
+      "icon": "🌙",
+      "title": "Counting Stars at Night",
+      "text": "When the sun goes down, the night sky turns dark blue. A big round moon shines softly above the trees. Little silver stars twinkle like tiny lamps in space. I sit on the balcony with Grandpa and count them: one, two, three, ten! Grandpa tells me a fun story about a friendly astronaut flying in a rocket.",
+      "keyVocab": [
+        {
+          "w": "moon",
+          "vi": "mặt trăng",
+          "ic": "🌙",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "star",
+          "vi": "ngôi sao",
+          "ic": "⭐",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "night",
+          "vi": "ban đêm",
+          "ic": "🌌",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "rocket",
+          "vi": "tên lửa",
+          "ic": "🚀",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "story",
+          "vi": "câu chuyện",
+          "ic": "📖",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "lamp",
+          "vi": "ngọn đèn",
+          "ic": "💡",
+          "pos": "Danh từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "What shines softly above the trees at night?",
+          "opts": [
+            "A big round moon",
+            "A bright orange sun",
+            "A red balloon",
+            "A yellow kite"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'A big round moon shines softly above the trees.'"
+        },
+        {
+          "q": "Who sits on the balcony with the child?",
+          "opts": [
+            "Grandpa",
+            "Sister",
+            "Doctor",
+            "Teacher"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'I sit on the balcony with Grandpa and count them.'"
+        },
+        {
+          "q": "What is Grandpa's story about?",
+          "opts": [
+            "An astronaut flying in a rocket",
+            "A bear in the forest",
+            "A boat on the river",
+            "A chef in a kitchen"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối nói: 'a fun story about a friendly astronaut flying in a rocket.'"
+        }
+      ]
+    },
+    {
+      "id": "j_bakery",
+      "ageGroup": "junior",
+      "topic": "daily",
+      "level": "8–11 tuổi",
+      "icon": "🥐",
+      "title": "The Smell of Fresh Bread",
+      "text": "Every Sunday morning at six o'clock, Uncle Tom wakes up early to open his small corner bakery. He mixes flour, milk, and sweet butter to bake warm bread and crispy croissants. By seven-thirty, the delicious smell fills the whole street and neighbors line up outside the glass window. Uncle Tom always saves two honey muffins for the children walking to the park.",
+      "keyVocab": [
+        {
+          "w": "bakery",
+          "vi": "tiệm bánh",
+          "ic": "🥐",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "butter",
+          "vi": "bơ",
+          "ic": "🧈",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "neighbor",
+          "vi": "hàng xóm",
+          "ic": "🏘️",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "honey",
+          "vi": "mật ong",
+          "ic": "🍯",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "street",
+          "vi": "con phố",
+          "ic": "🛣️",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "bread",
+          "vi": "bánh mì",
+          "ic": "🍞",
+          "pos": "Danh từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "What time does Uncle Tom wake up on Sunday mornings?",
+          "opts": [
+            "At six o'clock",
+            "At nine o'clock",
+            "At noon",
+            "At five in the evening"
+          ],
+          "ans": 0,
+          "exp": "Câu đầu nói: 'Every Sunday morning at six o'clock, Uncle Tom wakes up early.'"
+        },
+        {
+          "q": "What happens by seven-thirty?",
+          "opts": [
+            "Neighbors line up outside the window",
+            "The bakery closes for the day",
+            "It starts to snow",
+            "The park opens"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'By seven-thirty, the delicious smell fills the whole street and neighbors line up.'"
+        },
+        {
+          "q": "What does Uncle Tom save for the children?",
+          "opts": [
+            "Two honey muffins",
+            "Three cheese pizzas",
+            "Cold lemon juice",
+            "A basket of apples"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối nói: 'Uncle Tom always saves two honey muffins for the children.'"
+        }
+      ]
+    },
+    {
+      "id": "j_soccer",
+      "ageGroup": "junior",
+      "topic": "story",
+      "level": "8–11 tuổi",
+      "icon": "⚽",
+      "title": "The School Soccer Match",
+      "text": "Last Friday afternoon, our primary school held an exciting soccer match on the green field. Both teams wore bright jerseys and cheered loudly before the whistle blew. In the second half, our goalkeeper made a fantastic save to stop a fast kick. With only two minutes left, Khoa passed the ball to Minh, who scored the winning goal! Everyone hugged and celebrated good teamwork.",
+      "keyVocab": [
+        {
+          "w": "soccer",
+          "vi": "bóng đá",
+          "ic": "⚽",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "field",
+          "vi": "sân cỏ",
+          "ic": "🏟️",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "whistle",
+          "vi": "cái còi",
+          "ic": "📣",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "score",
+          "vi": "ghi bàn / điểm số",
+          "ic": "🥅",
+          "pos": "Động từ"
+        },
+        {
+          "w": "teamwork",
+          "vi": "tinh thần đồng đội",
+          "ic": "🤝",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "pass",
+          "vi": "chuyền bóng",
+          "ic": "🏃",
+          "pos": "Động từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "When was the school soccer match held?",
+          "opts": [
+            "Last Friday afternoon",
+            "Monday morning",
+            "Sunday night",
+            "Wednesday noon"
+          ],
+          "ans": 0,
+          "exp": "Câu đầu nói: 'Last Friday afternoon, our primary school held an exciting soccer match.'"
+        },
+        {
+          "q": "Who made a fantastic save in the second half?",
+          "opts": [
+            "The goalkeeper",
+            "The coach",
+            "The math teacher",
+            "The referee"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'our goalkeeper made a fantastic save to stop a fast kick.'"
+        },
+        {
+          "q": "Who scored the winning goal?",
+          "opts": [
+            "Minh",
+            "Khoa",
+            "Nam",
+            "Leo"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'Khoa passed the ball to Minh, who scored the winning goal!'"
+        }
+      ]
+    },
+    {
+      "id": "j_museum",
+      "ageGroup": "junior",
+      "topic": "travel",
+      "level": "8–11 tuổi",
+      "icon": "🦕",
+      "title": "Dinosaur Day at the Museum",
+      "text": "Our fourth-grade class took a yellow bus to the Natural History Museum yesterday. Inside the main hall stood a giant dinosaur skeleton taller than a two-story house! Our friendly guide explained how dinosaurs walked the earth millions of years ago. We drew sketches in our notebooks and visited the gift shop to buy shiny rock magnets before heading back to school.",
+      "keyVocab": [
+        {
+          "w": "museum",
+          "vi": "bảo tàng",
+          "ic": "🏛️",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "dinosaur",
+          "vi": "khủng long",
+          "ic": "🦕",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "giant",
+          "vi": "khổng lồ",
+          "ic": "🦖",
+          "pos": "Tính từ"
+        },
+        {
+          "w": "guide",
+          "vi": "hướng dẫn viên",
+          "ic": "🧑‍🏫",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "notebook",
+          "vi": "quyển vở",
+          "ic": "📓",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "earth",
+          "vi": "Trái Đất",
+          "ic": "🌍",
+          "pos": "Danh từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "How did the class travel to the museum?",
+          "opts": [
+            "By yellow bus",
+            "By train",
+            "By bicycle",
+            "By boat"
+          ],
+          "ans": 0,
+          "exp": "Câu đầu nói: 'Our fourth-grade class took a yellow bus to the Natural History Museum.'"
+        },
+        {
+          "q": "What stood inside the main hall?",
+          "opts": [
+            "A giant dinosaur skeleton",
+            "A wooden ship",
+            "A space rocket",
+            "A golden statue"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'Inside the main hall stood a giant dinosaur skeleton.'"
+        },
+        {
+          "q": "What did the students buy at the gift shop?",
+          "opts": [
+            "Shiny rock magnets",
+            "Chocolate cakes",
+            "Toy airplanes",
+            "Comic books"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối nói: 'visited the gift shop to buy shiny rock magnets.'"
+        }
+      ]
+    },
+    {
+      "id": "j_garden",
+      "ageGroup": "junior",
+      "topic": "science",
+      "level": "8–11 tuổi",
+      "icon": "🌻",
+      "title": "Growing Sunflowers at Home",
+      "text": "In April, Mai planted six tiny sunflower seeds in clay pots on her sunny balcony. She watered the soil every morning and measured the green stems with a plastic ruler each week. After one month, the plants grew taller than her shoulder! When the big bright yellow petals finally opened, busy honeybees came to visit the flowers every morning.",
+      "keyVocab": [
+        {
+          "w": "seed",
+          "vi": "hạt giống",
+          "ic": "🌱",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "soil",
+          "vi": "đất trồng",
+          "ic": "🪴",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "ruler",
+          "vi": "thước kẻ",
+          "ic": "📏",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "balcony",
+          "vi": "ban công",
+          "ic": "🏡",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "measure",
+          "vi": "đo đạc",
+          "ic": "📐",
+          "pos": "Động từ"
+        },
+        {
+          "w": "bee",
+          "vi": "con ong",
+          "ic": "🐝",
+          "pos": "Danh từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "How many sunflower seeds did Mai plant?",
+          "opts": [
+            "Six",
+            "Two",
+            "Ten",
+            "Four"
+          ],
+          "ans": 0,
+          "exp": "Câu đầu nói: 'Mai planted six tiny sunflower seeds in clay pots.'"
+        },
+        {
+          "q": "What did Mai use to measure the green stems?",
+          "opts": [
+            "A plastic ruler",
+            "A long rope",
+            "A wooden pencil",
+            "A paper map"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'measured the green stems with a plastic ruler each week.'"
+        },
+        {
+          "q": "Who visited the yellow flowers every morning?",
+          "opts": [
+            "Busy honeybees",
+            "White rabbits",
+            "Small frogs",
+            "Gray ducks"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối nói: 'busy honeybees came to visit the flowers every morning.'"
+        }
+      ]
+    },
+    {
+      "id": "t_library_app",
+      "ageGroup": "teen",
+      "topic": "science",
+      "level": "12–15 tuổi • TOEIC 300–480",
+      "icon": "📱",
+      "title": "Smart Digital School Library",
+      "text": "Starting this semester, students can use the new SmartRead mobile app to search our school library catalog from home. Instead of waiting in line at the front desk, readers simply scan the barcode on a book to check it out in seconds. The app also sends a friendly reminder two days before the due date so students avoid paying late fees. If a popular novel is currently borrowed, you can place a free online hold.",
+      "keyVocab": [
+        {
+          "w": "catalog",
+          "vi": "danh mục sách",
+          "ic": "📚",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "reminder",
+          "vi": "lời nhắc nhở",
+          "ic": "🔔",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "barcode",
+          "vi": "mã vạch",
+          "ic": "🏷️",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "semester",
+          "vi": "học kỳ",
+          "ic": "🗓️",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "novel",
+          "vi": "tiểu thuyết",
+          "ic": "📖",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "avoid",
+          "vi": "tránh khỏi",
+          "ic": "🛡️",
+          "pos": "Động từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "How can students check out a book using the SmartRead app?",
+          "opts": [
+            "By scanning the barcode on the book",
+            "By writing a paper letter",
+            "By calling the principal",
+            "By paying a cash deposit"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'readers simply scan the barcode on a book to check it out in seconds.'"
+        },
+        {
+          "q": "When does the app send a reminder?",
+          "opts": [
+            "Two days before the due date",
+            "One month after borrowing",
+            "Every Sunday midnight",
+            "Only when a book is lost"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'sends a friendly reminder two days before the due date.'"
+        },
+        {
+          "q": "What can a student do if a popular novel is already borrowed?",
+          "opts": [
+            "Place a free online hold",
+            "Buy the book at the cafeteria",
+            "Wait until next year",
+            "Ask for a different app"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối nói: 'you can place a free online hold.'"
+        }
+      ]
+    },
+    {
+      "id": "t_festival",
+      "ageGroup": "teen",
+      "topic": "travel",
+      "level": "12–15 tuổi • TOEIC 300–480",
+      "icon": "🏮",
+      "title": "Lantern Festival in Hoi An",
+      "text": "On the fourteenth night of every lunar month, the ancient town of Hoi An turns off its electric street lamps and lights up with thousands of colorful silk lanterns. Visitors stroll along the quiet river bank, listen to traditional folk music, and taste local specialties such as Cao Lau noodles. Small paper boats carrying glowing candles float gently down the water, creating a peaceful and unforgettable atmosphere.",
+      "keyVocab": [
+        {
+          "w": "lantern",
+          "vi": "đèn lồng",
+          "ic": "🏮",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "ancient",
+          "vi": "cổ kính",
+          "ic": "🏛️",
+          "pos": "Tính từ"
+        },
+        {
+          "w": "visitor",
+          "vi": "du khách",
+          "ic": "🧳",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "traditional",
+          "vi": "truyền thống",
+          "ic": "🎶",
+          "pos": "Tính từ"
+        },
+        {
+          "w": "peaceful",
+          "vi": "yên bình",
+          "ic": "🌿",
+          "pos": "Tính từ"
+        },
+        {
+          "w": "candle",
+          "vi": "ngọn nến",
+          "ic": "🕯️",
+          "pos": "Danh từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "When does Hoi An hold its Lantern Festival?",
+          "opts": [
+            "On the 14th night of every lunar month",
+            "Every Monday morning",
+            "Only on January 1st",
+            "Once every two years"
+          ],
+          "ans": 0,
+          "exp": "Câu đầu nói: 'On the fourteenth night of every lunar month.'"
+        },
+        {
+          "q": "What does the town turn off during the festival?",
+          "opts": [
+            "Electric street lamps",
+            "River boats",
+            "Music speakers",
+            "Hotel kitchens"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'turns off its electric street lamps and lights up with thousands of colorful silk lanterns.'"
+        },
+        {
+          "q": "What floats gently down the river?",
+          "opts": [
+            "Small paper boats carrying glowing candles",
+            "Plastic bottles",
+            "Wooden bicycles",
+            "Big cruise ships"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối nói: 'Small paper boats carrying glowing candles float gently down the water.'"
+        }
+      ]
+    },
+    {
+      "id": "t_cooking",
+      "ageGroup": "teen",
+      "topic": "daily",
+      "level": "12–15 tuổi • TOEIC 300–480",
+      "icon": "🍳",
+      "title": "Weekend Cooking Workshop for Teens",
+      "text": "The City Youth Center is hosting a fun Saturday cooking class for teenagers aged twelve to fifteen. Chef Hung will teach participants how to prepare three healthy meals using fresh local vegetables and simple kitchen tools. All ingredients, aprons, and recipe booklets are included in the modest registration fee. Because kitchen space is limited to sixteen seats, interested students should sign up before Thursday evening.",
+      "keyVocab": [
+        {
+          "w": "ingredient",
+          "vi": "nguyên liệu",
+          "ic": "🥗",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "recipe",
+          "vi": "công thức nấu ăn",
+          "ic": "📖",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "prepare",
+          "vi": "chuẩn bị / chế biến",
+          "ic": "🍳",
+          "pos": "Động từ"
+        },
+        {
+          "w": "participant",
+          "vi": "người tham gia",
+          "ic": "🧑‍🍳",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "limited",
+          "vi": "có giới hạn",
+          "ic": "📌",
+          "pos": "Tính từ"
+        },
+        {
+          "w": "vegetable",
+          "vi": "rau củ",
+          "ic": "🥦",
+          "pos": "Danh từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "How many healthy meals will Chef Hung teach?",
+          "opts": [
+            "Three",
+            "One",
+            "Six",
+            "Ten"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'teach participants how to prepare three healthy meals.'"
+        },
+        {
+          "q": "What is included in the registration fee?",
+          "opts": [
+            "Ingredients, aprons, and recipe booklets",
+            "A new electric oven",
+            "Free bus tickets for a year",
+            "A restaurant uniform"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'All ingredients, aprons, and recipe booklets are included.'"
+        },
+        {
+          "q": "Why should students sign up before Thursday evening?",
+          "opts": [
+            "Kitchen space is limited to 16 seats",
+            "The center closes on Friday",
+            "Vegetables are free on Thursday",
+            "Chef Hung travels on Sunday"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối: 'Because kitchen space is limited to sixteen seats.'"
+        }
+      ]
+    },
+    {
+      "id": "t_weather_sci",
+      "ageGroup": "teen",
+      "topic": "science",
+      "level": "12–15 tuổi • TOEIC 300–480",
+      "icon": "🌦️",
+      "title": "How Weather Satellites Protect Cities",
+      "text": "Modern weather satellites orbit high above the earth and send live cloud images to meteorologists every ten minutes. By tracking wind speed, air pressure, and ocean temperatures, scientists can forecast heavy storms several days in advance. Early warnings give coastal cities and fishermen valuable time to secure boats, prepare emergency supplies, and move families to safe shelters before bad weather arrives.",
+      "keyVocab": [
+        {
+          "w": "satellite",
+          "vi": "vệ tinh",
+          "ic": "🛰️",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "forecast",
+          "vi": "dự báo thời tiết",
+          "ic": "🌦️",
+          "pos": "Động từ"
+        },
+        {
+          "w": "pressure",
+          "vi": "áp suất",
+          "ic": "🌡️",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "warning",
+          "vi": "cảnh báo",
+          "ic": "⚠️",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "coastal",
+          "vi": "ven biển",
+          "ic": "🌊",
+          "pos": "Tính từ"
+        },
+        {
+          "w": "shelter",
+          "vi": "nơi trú ẩn",
+          "ic": "🏠",
+          "pos": "Danh từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "How often do weather satellites send live cloud images?",
+          "opts": [
+            "Every ten minutes",
+            "Once a week",
+            "Once every two days",
+            "Every six hours"
+          ],
+          "ans": 0,
+          "exp": "Câu đầu: 'send live cloud images to meteorologists every ten minutes.'"
+        },
+        {
+          "q": "What do scientists track to forecast heavy storms?",
+          "opts": [
+            "Wind speed, air pressure, and ocean temperatures",
+            "Traffic lights and train speeds",
+            "Tree height and bird songs",
+            "River depth only"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'tracking wind speed, air pressure, and ocean temperatures.'"
+        },
+        {
+          "q": "How do early warnings help coastal cities and fishermen?",
+          "opts": [
+            "They give time to secure boats and move to safe shelters",
+            "They stop the rain completely",
+            "They make the ocean warmer",
+            "They build new satellites"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối: 'give coastal cities and fishermen valuable time to secure boats... and move families to safe shelters.'"
+        }
+      ]
+    },
+    {
+      "id": "a_eport",
+      "ageGroup": "adult",
+      "topic": "work",
+      "level": "16+ tuổi • TOEIC 480–650+",
+      "icon": "📲",
+      "title": "Electronic Delivery Orders & Customs Sync",
+      "text": "To eliminate paper bottlenecks at busy seaports, logistics operators are transitioning from printed delivery orders to fully electronic documentation. When customs clearance systems synchronize directly with the terminal ePort via real-time APIs, cargo owners can pay handling fees online and receive instant gate release codes. As a result, trucks no longer queue at administrative counters, saving both fuel costs and hours of waiting time.",
+      "keyVocab": [
+        {
+          "w": "customs",
+          "vi": "hải quan",
+          "ic": "🛃",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "clearance",
+          "vi": "thông quan",
+          "ic": "✅",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "synchronize",
+          "vi": "đồng bộ hóa",
+          "ic": "🔄",
+          "pos": "Động từ"
+        },
+        {
+          "w": "cargo",
+          "vi": "hàng hóa vận tải",
+          "ic": "📦",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "document",
+          "vi": "chứng từ / tài liệu",
+          "ic": "📄",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "instant",
+          "vi": "tức thì",
+          "ic": "⚡",
+          "pos": "Tính từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "How do customs systems connect with the terminal ePort?",
+          "opts": [
+            "Via real-time APIs",
+            "By mailing paper folders",
+            "Through weekly fax reports",
+            "By manual phone calls"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'synchronize directly with the terminal ePort via real-time APIs.'"
+        },
+        {
+          "q": "What do cargo owners receive after paying handling fees online?",
+          "opts": [
+            "Instant gate release codes",
+            "Free container repairs",
+            "A printed passport",
+            "A discount on fuel"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'pay handling fees online and receive instant gate release codes.'"
+        },
+        {
+          "q": "What is one major benefit of removing paper bottlenecks?",
+          "opts": [
+            "Trucks save fuel costs and hours of waiting time",
+            "Ports hire double the counter staff",
+            "Ships travel without schedules",
+            "Fees are paid only in cash"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối: 'saving both fuel costs and hours of waiting time.'"
+        }
+      ]
+    },
+    {
+      "id": "a_hybrid",
+      "ageGroup": "adult",
+      "topic": "work",
+      "level": "16+ tuổi • TOEIC 480–650+",
+      "icon": "🏢",
+      "title": "Flexible Hybrid Workplace Policy",
+      "text": "Effective next month, Horizon Consulting will introduce a flexible hybrid schedule for all full-time staff. Employees will collaborate in the main office on Tuesdays, Wednesdays, and Thursdays while having the option to work remotely on Mondays and Fridays. To maintain high productivity, department leads must schedule major client workshops during core in-office days and ensure every remote worker has secure cloud access.",
+      "keyVocab": [
+        {
+          "w": "policy",
+          "vi": "chính sách",
+          "ic": "📜",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "flexible",
+          "vi": "linh hoạt",
+          "ic": "🤸",
+          "pos": "Tính từ"
+        },
+        {
+          "w": "collaborate",
+          "vi": "phối hợp / cộng tác",
+          "ic": "🤝",
+          "pos": "Động từ"
+        },
+        {
+          "w": "remote",
+          "vi": "từ xa",
+          "ic": "💻",
+          "pos": "Tính từ"
+        },
+        {
+          "w": "productivity",
+          "vi": "năng suất",
+          "ic": "📈",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "secure",
+          "vi": "an toàn / bảo mật",
+          "ic": "🔒",
+          "pos": "Tính từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "Which days can employees choose to work remotely?",
+          "opts": [
+            "Mondays and Fridays",
+            "Tuesdays and Thursdays",
+            "Wednesdays only",
+            "Saturdays and Sundays"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'having the option to work remotely on Mondays and Fridays.'"
+        },
+        {
+          "q": "When should department leads schedule major client workshops?",
+          "opts": [
+            "During core in-office days",
+            "On Sunday evenings",
+            "During lunch breaks only",
+            "On remote workdays"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'schedule major client workshops during core in-office days.'"
+        },
+        {
+          "q": "What must be ensured for every remote worker?",
+          "opts": [
+            "Secure cloud access",
+            "A company car",
+            "Free office parking",
+            "A printed handbook"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối: 'ensure every remote worker has secure cloud access.'"
+        }
+      ]
+    },
+    {
+      "id": "a_supplier",
+      "ageGroup": "adult",
+      "topic": "work",
+      "level": "16+ tuổi • TOEIC 480–650+",
+      "icon": "🤝",
+      "title": "Negotiating an Annual Supplier Contract",
+      "text": "Before renewing our annual packaging contract, the procurement team compared proposals from four regional suppliers. Although Apex Packaging offered the lowest unit price, their delivery lead time exceeded two weeks. In contrast, Pacific Box guaranteed forty-eight-hour restocking and agreed to offer an eight percent volume rebate for quarterly orders. After reviewing quality samples, management decided to sign a two-year agreement with Pacific Box.",
+      "keyVocab": [
+        {
+          "w": "contract",
+          "vi": "hợp đồng",
+          "ic": "📑",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "supplier",
+          "vi": "nhà cung cấp",
+          "ic": "🏭",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "proposal",
+          "vi": "bản đề xuất / báo giá",
+          "ic": "📋",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "negotiate",
+          "vi": "đàm phán",
+          "ic": "🤝",
+          "pos": "Động từ"
+        },
+        {
+          "w": "quarterly",
+          "vi": "hàng quý",
+          "ic": "📅",
+          "pos": "Tính từ"
+        },
+        {
+          "w": "agreement",
+          "vi": "thỏa thuận",
+          "ic": "✍️",
+          "pos": "Danh từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "Why did management NOT choose Apex Packaging despite the lowest price?",
+          "opts": [
+            "Their delivery lead time exceeded two weeks",
+            "They refused to send proposals",
+            "They only sold food items",
+            "They had no regional warehouse"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'Although Apex Packaging offered the lowest unit price, their delivery lead time exceeded two weeks.'"
+        },
+        {
+          "q": "What restocking speed did Pacific Box guarantee?",
+          "opts": [
+            "Forty-eight hours",
+            "Two weeks",
+            "One month",
+            "Ten days"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'Pacific Box guaranteed forty-eight-hour restocking.'"
+        },
+        {
+          "q": "How long is the agreement signed with Pacific Box?",
+          "opts": [
+            "Two years",
+            "Six months",
+            "Five years",
+            "Three months"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối: 'decided to sign a two-year agreement with Pacific Box.'"
+        }
+      ]
+    },
+    {
+      "id": "a_greenport",
+      "ageGroup": "adult",
+      "topic": "science",
+      "level": "16+ tuổi • TOEIC 480–650+",
+      "icon": "🌿",
+      "title": "Green Port Initiatives & Electric Cranes",
+      "text": "Maritime authorities across Southeast Asia are accelerating green port programs to cut carbon footprints without slowing cargo throughput. At modern container berths, diesel yard cranes are steadily being replaced by electric rubber-tired gantries powered by clean grid electricity. Additionally, shore-power connections allow berthed vessels to shut off auxiliary engines during loading operations, dramatically lowering both exhaust emissions and harbor noise.",
+      "keyVocab": [
+        {
+          "w": "maritime",
+          "vi": "hàng hải",
+          "ic": "⚓",
+          "pos": "Tính từ"
+        },
+        {
+          "w": "throughput",
+          "vi": "sản lượng thông qua",
+          "ic": "📊",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "berth",
+          "vi": "cầu bến cảng",
+          "ic": "🚢",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "crane",
+          "vi": "cần cẩu",
+          "ic": "🏗️",
+          "pos": "Danh từ"
+        },
+        {
+          "w": "electric",
+          "vi": "chạy điện",
+          "ic": "⚡",
+          "pos": "Tính từ"
+        },
+        {
+          "w": "vessel",
+          "vi": "tàu biển",
+          "ic": "🛳️",
+          "pos": "Danh từ"
+        }
+      ],
+      "listeningQuestions": [
+        {
+          "q": "What is replacing diesel yard cranes at modern container berths?",
+          "opts": [
+            "Electric rubber-tired gantries",
+            "Steam-powered locomotives",
+            "Manual wooden lifts",
+            "Gasoline delivery vans"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'diesel yard cranes are steadily being replaced by electric rubber-tired gantries.'"
+        },
+        {
+          "q": "What do shore-power connections allow berthed vessels to do?",
+          "opts": [
+            "Shut off auxiliary engines during loading",
+            "Double their sailing speed",
+            "Skip customs inspection",
+            "Load containers without cranes"
+          ],
+          "ans": 0,
+          "exp": "Bài nghe nói: 'allow berthed vessels to shut off auxiliary engines during loading operations.'"
+        },
+        {
+          "q": "Besides exhaust emissions, what else is reduced by shore-power?",
+          "opts": [
+            "Harbor noise",
+            "Container weight",
+            "Cargo volume",
+            "Berth length"
+          ],
+          "ans": 0,
+          "exp": "Câu cuối: 'dramatically lowering both exhaust emissions and harbor noise.'"
+        }
+      ]
     }
   ],
   "MCQ_BANK": [
@@ -2494,6 +3806,233 @@ window.EXAM_BANK = {
       ],
       "ans": 0,
       "exp": "Đoạn văn nêu rõ: 'cutting average turnaround time by 25%'."
+    },
+    {
+      "ageGroup": "kids",
+      "topic": "weather",
+      "part": "Thời tiết",
+      "q": "☔ We carry an ______ when it rains.",
+      "opts": [
+        "umbrella",
+        "eraser",
+        "apple",
+        "chair"
+      ],
+      "ans": 0,
+      "exp": "Khi trời mưa chúng ta mang theo ô/dù (umbrella)."
+    },
+    {
+      "ageGroup": "kids",
+      "topic": "animals",
+      "part": "Nghe & Chọn",
+      "audio": "The baby panda is black and white.",
+      "q": "🎧 Nghe câu và chọn con vật được nhắc tới:",
+      "opts": [
+        "Panda 🐼",
+        "Lion 🦁",
+        "Frog 🐸",
+        "Duck 🦆"
+      ],
+      "ans": 0,
+      "exp": "Câu nghe được: 'The baby panda is black and white.'"
+    },
+    {
+      "ageGroup": "kids",
+      "topic": "space",
+      "part": "Bầu trời đêm",
+      "q": "🌙 We can see the moon and bright ______ at night.",
+      "opts": [
+        "stars",
+        "cakes",
+        "shoes",
+        "buses"
+      ],
+      "ans": 0,
+      "exp": "Ban đêm có mặt trăng và những ngôi sao (stars)."
+    },
+    {
+      "ageGroup": "kids",
+      "topic": "daily",
+      "part": "Động từ hành động",
+      "q": "🐟 A fish can ______ in the blue water.",
+      "opts": [
+        "swim",
+        "fly",
+        "drive",
+        "cook"
+      ],
+      "ans": 0,
+      "exp": "Cá có thể bơi (swim) trong nước."
+    },
+    {
+      "ageGroup": "junior",
+      "topic": "daily",
+      "part": "Từ vựng địa điểm",
+      "q": "🥐 Uncle Tom bakes fresh bread and muffins at his ______.",
+      "opts": [
+        "bakery",
+        "hospital",
+        "airport",
+        "stadium"
+      ],
+      "ans": 0,
+      "exp": "Tiệm bánh mì là 'bakery'."
+    },
+    {
+      "ageGroup": "junior",
+      "topic": "sports",
+      "part": "Thể thao",
+      "q": "⚽ Our ______ stopped the ball and saved the match!",
+      "opts": [
+        "goalkeeper",
+        "librarian",
+        "pilot",
+        "farmer"
+      ],
+      "ans": 0,
+      "exp": "Thủ môn bắt bóng trong tiếng Anh là 'goalkeeper'."
+    },
+    {
+      "ageGroup": "junior",
+      "topic": "science",
+      "part": "Nghe phản xạ",
+      "audio": "How tall did the sunflowers grow?",
+      "q": "🎧 Nghe câu hỏi và chọn câu trả lời hợp lý:",
+      "opts": [
+        "Taller than Mai's shoulder.",
+        "At six o'clock on Sunday.",
+        "In a yellow school bus."
+      ],
+      "ans": 0,
+      "exp": "'How tall' hỏi chiều cao -> trả lời 'Taller than Mai's shoulder.'"
+    },
+    {
+      "ageGroup": "junior",
+      "topic": "travel",
+      "part": "Đọc hiểu ngắn",
+      "passage": "The Natural History Museum opens at 9:00 AM daily. Children under 10 enter for free when accompanied by a parent.",
+      "q": "Who can enter the museum for free?",
+      "opts": [
+        "Children under 10 with a parent",
+        "All bus drivers",
+        "Only teachers on Mondays",
+        "Everyone after 5 PM"
+      ],
+      "ans": 0,
+      "exp": "Thông báo nêu: 'Children under 10 enter for free when accompanied by a parent.'"
+    },
+    {
+      "ageGroup": "teen",
+      "topic": "science",
+      "part": "Part 5 • Từ vựng công nghệ",
+      "q": "Simply scan the ______ on the book to borrow it with the mobile app.",
+      "opts": [
+        "barcode",
+        "weather",
+        "blanket",
+        "lantern"
+      ],
+      "ans": 0,
+      "exp": "'Scan the barcode' = quét mã vạch."
+    },
+    {
+      "ageGroup": "teen",
+      "topic": "travel",
+      "part": "Part 5 • Tính từ",
+      "q": "Hoi An is famous for its ______ streets lit by colorful silk lanterns.",
+      "opts": [
+        "ancient",
+        "hungry",
+        "noisy",
+        "heavy"
+      ],
+      "ans": 0,
+      "exp": "'Ancient streets' = những con phố cổ kính."
+    },
+    {
+      "ageGroup": "teen",
+      "topic": "science",
+      "part": "Part 2 • Nghe phản xạ",
+      "audio": "How often do weather satellites send cloud images?",
+      "q": "🎧 Nghe câu hỏi và chọn câu trả lời chính xác:",
+      "opts": [
+        "Every ten minutes.",
+        "High above the ocean.",
+        "Yes, it is sunny today."
+      ],
+      "ans": 0,
+      "exp": "Câu hỏi 'How often' hỏi tần suất -> 'Every ten minutes.'"
+    },
+    {
+      "ageGroup": "teen",
+      "topic": "daily",
+      "part": "Part 7 • Đọc hiểu Thông báo",
+      "passage": "Teen Cooking Class: All ingredients and aprons are provided. Seats are limited to 16 students, so please register before Thursday.",
+      "q": "What do students need to do before Thursday?",
+      "opts": [
+        "Register for the class",
+        "Buy their own aprons",
+        "Bring 16 vegetables",
+        "Clean the youth center"
+      ],
+      "ans": 0,
+      "exp": "Thông báo nêu: 'please register before Thursday.'"
+    },
+    {
+      "ageGroup": "adult",
+      "topic": "work",
+      "part": "Part 5 • Logistics & Hải quan",
+      "q": "Real-time API integration helps ______ customs clearance data with the port ePort.",
+      "opts": [
+        "synchronize",
+        "apologize",
+        "memorize",
+        "criticize"
+      ],
+      "ans": 0,
+      "exp": "'Synchronize data' = đồng bộ hóa dữ liệu."
+    },
+    {
+      "ageGroup": "adult",
+      "topic": "work",
+      "part": "Part 5 • Từ vựng hợp đồng",
+      "q": "Pacific Box offered an 8% volume ______ for quarterly packaging orders.",
+      "opts": [
+        "rebate",
+        "shelter",
+        "lantern",
+        "ticket"
+      ],
+      "ans": 0,
+      "exp": "'Volume rebate' = chiết khấu theo sản lượng mua hàng."
+    },
+    {
+      "ageGroup": "adult",
+      "topic": "work",
+      "part": "Part 2 • Nghe phản xạ",
+      "audio": "When does the new hybrid workplace policy take effect?",
+      "q": "🎧 Nghe câu hỏi và chọn câu trả lời phù hợp:",
+      "opts": [
+        "Starting on the first Monday of next month.",
+        "In Conference Room B.",
+        "About thirty laptops."
+      ],
+      "ans": 0,
+      "exp": "Câu hỏi 'When' hỏi thời điểm áp dụng -> 'Starting on the first Monday of next month.'"
+    },
+    {
+      "ageGroup": "adult",
+      "topic": "science",
+      "part": "Part 5 • Ngữ pháp chuyên ngành",
+      "q": "Shore-power connections allow berthed vessels ______ off auxiliary engines while loading.",
+      "opts": [
+        "to shut",
+        "shutting",
+        "shut",
+        "shuts"
+      ],
+      "ans": 0,
+      "exp": "Cấu trúc chuẩn: 'allow + O + to V' (cho phép ai/cái gì làm gì) -> 'to shut'."
     }
   ],
   "ESSAY_BANK": [
@@ -2724,6 +4263,142 @@ window.EXAM_BANK = {
         "efficiency"
       ],
       "exp": "Sau danh từ 'terminal' tạo cụm danh từ 'terminal efficiency' (hiệu suất khai thác cảng)."
+    },
+    {
+      "ageGroup": "kids",
+      "type": "fill",
+      "part": "Tự luận • Từ vựng thời tiết",
+      "q": "Điền từ tiếng Anh đúng: 'Mia holds a big blue ______. (cái ô / dù ☂️)'",
+      "placeholder": "Gõ 1 từ tiếng Anh...",
+      "answers": [
+        "umbrella"
+      ],
+      "exp": "Cái ô trong tiếng Anh là 'umbrella'."
+    },
+    {
+      "ageGroup": "kids",
+      "type": "reorder",
+      "part": "Tự luận • Xếp câu",
+      "q": "Sắp xếp thành câu đúng: [ is / moon / The / big ]",
+      "placeholder": "Gõ câu hoàn chỉnh...",
+      "answers": [
+        "The moon is big",
+        "The moon is big."
+      ],
+      "exp": "Câu đúng: 'The moon is big.' (Mặt trăng thì to)."
+    },
+    {
+      "ageGroup": "kids",
+      "type": "translate",
+      "part": "Tự luận • Viết cụm từ",
+      "q": "Viết bằng tiếng Anh: 'một chú chó con màu nâu' (gợi ý: a ... puppy)",
+      "placeholder": "a ... puppy",
+      "answers": [
+        "a brown puppy",
+        "one brown puppy"
+      ],
+      "exp": "Màu sắc đứng trước danh từ: 'a brown puppy'."
+    },
+    {
+      "ageGroup": "junior",
+      "type": "fill",
+      "part": "Tự luận • Chia thì quá khứ",
+      "q": "Chia động từ trong ngoặc ở quá khứ đơn: 'Yesterday, our class (visit) ______ the dinosaur museum.'",
+      "placeholder": "Quá khứ của visit...",
+      "answers": [
+        "visited"
+      ],
+      "exp": "Động từ có quy tắc thêm -ed: 'visited'."
+    },
+    {
+      "ageGroup": "junior",
+      "type": "reorder",
+      "part": "Tự luận • Sắp xếp câu",
+      "q": "Sắp xếp thành câu hoàn chỉnh: [ fresh / bakes / Uncle Tom / bread / morning / every ]",
+      "placeholder": "Gõ câu hoàn chỉnh...",
+      "answers": [
+        "Uncle Tom bakes fresh bread every morning",
+        "Uncle Tom bakes fresh bread every morning."
+      ],
+      "exp": "Câu đúng: 'Uncle Tom bakes fresh bread every morning.'"
+    },
+    {
+      "ageGroup": "junior",
+      "type": "fill",
+      "part": "Tự luận • Từ vựng khoa học",
+      "q": "Điền từ tiếng Anh có nghĩa 'hạt giống 🌱': 'Mai planted six tiny sunflower ______ in clay pots.'",
+      "placeholder": "Gõ từ số nhiều...",
+      "answers": [
+        "seeds"
+      ],
+      "exp": "Số lượng 'six' nên dùng danh từ số nhiều 'seeds'."
+    },
+    {
+      "ageGroup": "teen",
+      "type": "fill",
+      "part": "Tự luận • Ngữ pháp V-ing",
+      "q": "Chia dạng đúng của động từ: 'Students receive reminders to avoid (pay) ______ late fees.'",
+      "placeholder": "Dạng đúng của pay...",
+      "answers": [
+        "paying"
+      ],
+      "exp": "Cấu trúc 'avoid + V-ing' (tránh làm việc gì) -> 'paying'."
+    },
+    {
+      "ageGroup": "teen",
+      "type": "rewrite",
+      "part": "Tự luận • Từ loại",
+      "q": "Điền dạng tính từ của 'peace' (yên bình): 'Floating lanterns create a ______ atmosphere in Hoi An.'",
+      "placeholder": "Tính từ của peace...",
+      "answers": [
+        "peaceful"
+      ],
+      "exp": "Tính từ bổ nghĩa cho danh từ 'atmosphere' là 'peaceful'."
+    },
+    {
+      "ageGroup": "teen",
+      "type": "reorder",
+      "part": "Tự luận • Sắp xếp câu",
+      "q": "Sắp xếp thành câu hoàn chỉnh: [ can / satellites / heavy / forecast / storms / Weather ]",
+      "placeholder": "Gõ câu hoàn chỉnh...",
+      "answers": [
+        "Weather satellites can forecast heavy storms",
+        "Weather satellites can forecast heavy storms."
+      ],
+      "exp": "Câu đúng: 'Weather satellites can forecast heavy storms.'"
+    },
+    {
+      "ageGroup": "adult",
+      "type": "fill",
+      "part": "Tự luận • Cấu trúc TOEIC",
+      "q": "Chia dạng đúng của động từ: 'Shore-power systems allow vessels (turn) ______ off engines at the berth.'",
+      "placeholder": "Dạng đúng của turn...",
+      "answers": [
+        "to turn"
+      ],
+      "exp": "Cấu trúc 'allow + O + to V' -> 'to turn'."
+    },
+    {
+      "ageGroup": "adult",
+      "type": "fill",
+      "part": "Tự luận • Cụm từ công sở",
+      "q": "Điền 2 từ mang nghĩa 'kết quả là / do đó': '______ a ______, trucks no longer wait at paper counters.'",
+      "placeholder": "Gõ 3 từ (As a ...)",
+      "answers": [
+        "As a result"
+      ],
+      "exp": "'As a result' = kết quả là, do đó."
+    },
+    {
+      "ageGroup": "adult",
+      "type": "rewrite",
+      "part": "Tự luận • Từ loại TOEIC",
+      "q": "Điền dạng danh từ của 'productive' (năng suất): 'Hybrid schedules aim to maintain high employee ______.'",
+      "placeholder": "Danh từ của productive...",
+      "answers": [
+        "productivity"
+      ],
+      "exp": "Sau tính từ 'high' và danh từ 'employee' cần danh từ 'productivity' (năng suất)."
     }
   ],
   "GAME_TOPICS": [
@@ -4593,6 +6268,379 @@ window.EXAM_BANK = {
           "maxAge": 99
         }
       ]
+    },
+    {
+      "id": "space",
+      "icon": "🚀",
+      "name": "Space & Planets",
+      "vi": "Vũ trụ",
+      "color": "#4338ca",
+      "words": [
+        {
+          "w": "sun",
+          "vi": "mặt trời",
+          "ic": "☀️",
+          "minAge": 4,
+          "maxAge": 15
+        },
+        {
+          "w": "moon",
+          "vi": "mặt trăng",
+          "ic": "🌙",
+          "minAge": 4,
+          "maxAge": 15
+        },
+        {
+          "w": "star",
+          "vi": "ngôi sao",
+          "ic": "⭐",
+          "minAge": 4,
+          "maxAge": 99
+        },
+        {
+          "w": "rocket",
+          "vi": "tên lửa",
+          "ic": "🚀",
+          "minAge": 4,
+          "maxAge": 99
+        },
+        {
+          "w": "earth",
+          "vi": "Trái Đất",
+          "ic": "🌍",
+          "minAge": 5,
+          "maxAge": 99
+        },
+        {
+          "w": "planet",
+          "vi": "hành tinh",
+          "ic": "🪐",
+          "minAge": 6,
+          "maxAge": 99
+        },
+        {
+          "w": "comet",
+          "vi": "sao chổi",
+          "ic": "☄️",
+          "minAge": 8,
+          "maxAge": 99
+        },
+        {
+          "w": "galaxy",
+          "vi": "thiên hà",
+          "ic": "🌌",
+          "minAge": 9,
+          "maxAge": 99
+        },
+        {
+          "w": "orbit",
+          "vi": "quỹ đạo",
+          "ic": "🛰️",
+          "minAge": 10,
+          "maxAge": 99
+        },
+        {
+          "w": "gravity",
+          "vi": "trọng lực",
+          "ic": "🧲",
+          "minAge": 11,
+          "maxAge": 99
+        },
+        {
+          "w": "astronaut",
+          "vi": "phi hành gia",
+          "ic": "👨‍🚀",
+          "minAge": 8,
+          "maxAge": 99
+        },
+        {
+          "w": "satellite",
+          "vi": "vệ tinh",
+          "ic": "🛰️",
+          "minAge": 11,
+          "maxAge": 99
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "icon": "🌦️",
+      "name": "Weather & Seasons",
+      "vi": "Thời tiết",
+      "color": "#0284c7",
+      "words": [
+        {
+          "w": "rain",
+          "vi": "cơn mưa",
+          "ic": "🌧️",
+          "minAge": 4,
+          "maxAge": 15
+        },
+        {
+          "w": "wind",
+          "vi": "cơn gió",
+          "ic": "💨",
+          "minAge": 4,
+          "maxAge": 15
+        },
+        {
+          "w": "snow",
+          "vi": "tuyết rơi",
+          "ic": "❄️",
+          "minAge": 4,
+          "maxAge": 99
+        },
+        {
+          "w": "fog",
+          "vi": "sương mù",
+          "ic": "🌫️",
+          "minAge": 5,
+          "maxAge": 99
+        },
+        {
+          "w": "storm",
+          "vi": "cơn bão",
+          "ic": "⛈️",
+          "minAge": 6,
+          "maxAge": 99
+        },
+        {
+          "w": "spring",
+          "vi": "mùa xuân",
+          "ic": "🌸",
+          "minAge": 5,
+          "maxAge": 99
+        },
+        {
+          "w": "summer",
+          "vi": "mùa hè",
+          "ic": "☀️",
+          "minAge": 5,
+          "maxAge": 99
+        },
+        {
+          "w": "autumn",
+          "vi": "mùa thu",
+          "ic": "🍂",
+          "minAge": 7,
+          "maxAge": 99
+        },
+        {
+          "w": "winter",
+          "vi": "mùa đông",
+          "ic": "⛄",
+          "minAge": 5,
+          "maxAge": 99
+        },
+        {
+          "w": "thunder",
+          "vi": "tiếng sấm",
+          "ic": "⚡",
+          "minAge": 8,
+          "maxAge": 99
+        },
+        {
+          "w": "forecast",
+          "vi": "dự báo thời tiết",
+          "ic": "🌦️",
+          "minAge": 11,
+          "maxAge": 99
+        },
+        {
+          "w": "typhoon",
+          "vi": "bão nhiệt đới",
+          "ic": "🌀",
+          "minAge": 12,
+          "maxAge": 99
+        }
+      ]
+    },
+    {
+      "id": "subjects",
+      "icon": "🧪",
+      "name": "School Subjects",
+      "vi": "Môn học",
+      "color": "#7c3aed",
+      "words": [
+        {
+          "w": "art",
+          "vi": "mỹ thuật",
+          "ic": "🎨",
+          "minAge": 4,
+          "maxAge": 15
+        },
+        {
+          "w": "math",
+          "vi": "toán học",
+          "ic": "➕",
+          "minAge": 4,
+          "maxAge": 99
+        },
+        {
+          "w": "music",
+          "vi": "âm nhạc",
+          "ic": "🎵",
+          "minAge": 4,
+          "maxAge": 99
+        },
+        {
+          "w": "science",
+          "vi": "khoa học",
+          "ic": "🔬",
+          "minAge": 6,
+          "maxAge": 99
+        },
+        {
+          "w": "history",
+          "vi": "lịch sử",
+          "ic": "🏛️",
+          "minAge": 7,
+          "maxAge": 99
+        },
+        {
+          "w": "english",
+          "vi": "tiếng Anh",
+          "ic": "🔤",
+          "minAge": 5,
+          "maxAge": 99
+        },
+        {
+          "w": "biology",
+          "vi": "sinh học",
+          "ic": "🧬",
+          "minAge": 11,
+          "maxAge": 99
+        },
+        {
+          "w": "physics",
+          "vi": "vật lý",
+          "ic": "⚛️",
+          "minAge": 11,
+          "maxAge": 99
+        },
+        {
+          "w": "geography",
+          "vi": "địa lý",
+          "ic": "🗺️",
+          "minAge": 9,
+          "maxAge": 99
+        },
+        {
+          "w": "chemistry",
+          "vi": "hóa học",
+          "ic": "🧪",
+          "minAge": 12,
+          "maxAge": 99
+        },
+        {
+          "w": "literature",
+          "vi": "văn học",
+          "ic": "📚",
+          "minAge": 12,
+          "maxAge": 99
+        },
+        {
+          "w": "economics",
+          "vi": "kinh tế học",
+          "ic": "📈",
+          "minAge": 15,
+          "maxAge": 99
+        }
+      ]
+    },
+    {
+      "id": "countries",
+      "icon": "🌍",
+      "name": "Countries & Trips",
+      "vi": "Quốc gia",
+      "color": "#05966e",
+      "words": [
+        {
+          "w": "map",
+          "vi": "bản đồ",
+          "ic": "🗺️",
+          "minAge": 4,
+          "maxAge": 15
+        },
+        {
+          "w": "flag",
+          "vi": "lá cờ",
+          "ic": "🚩",
+          "minAge": 4,
+          "maxAge": 15
+        },
+        {
+          "w": "vietnam",
+          "vi": "Việt Nam",
+          "ic": "🇻🇳",
+          "minAge": 4,
+          "maxAge": 99
+        },
+        {
+          "w": "japan",
+          "vi": "Nhật Bản",
+          "ic": "🇯🇵",
+          "minAge": 5,
+          "maxAge": 99
+        },
+        {
+          "w": "france",
+          "vi": "nước Pháp",
+          "ic": "🇫🇷",
+          "minAge": 6,
+          "maxAge": 99
+        },
+        {
+          "w": "korea",
+          "vi": "Hàn Quốc",
+          "ic": "🇰🇷",
+          "minAge": 6,
+          "maxAge": 99
+        },
+        {
+          "w": "island",
+          "vi": "hòn đảo",
+          "ic": "🏝️",
+          "minAge": 6,
+          "maxAge": 99
+        },
+        {
+          "w": "capital",
+          "vi": "thủ đô",
+          "ic": "🏛️",
+          "minAge": 9,
+          "maxAge": 99
+        },
+        {
+          "w": "passport",
+          "vi": "hộ chiếu",
+          "ic": "🛂",
+          "minAge": 9,
+          "maxAge": 99
+        },
+        {
+          "w": "luggage",
+          "vi": "hành lý",
+          "ic": "🧳",
+          "minAge": 9,
+          "maxAge": 99
+        },
+        {
+          "w": "souvenir",
+          "vi": "quà lưu niệm",
+          "ic": "🎁",
+          "minAge": 11,
+          "maxAge": 99
+        },
+        {
+          "w": "embassy",
+          "vi": "đại sứ quán",
+          "ic": "🏢",
+          "minAge": 14,
+          "maxAge": 99
+        }
+      ]
     }
-  ]
+  ],
+  "packTimestamp": 1797126400000
 };
