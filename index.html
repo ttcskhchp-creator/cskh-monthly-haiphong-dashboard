@@ -1252,7 +1252,7 @@
         <!-- ==================== TAB 6: ĐẤU TRƯỜNG ĐỌ ĐIỂM (2-3 BẠN CÙNG PHÒNG) ==================== -->
         <section data-tab-panel="arena" class="hid space-y-4">
             <div class="bg-gradient-to-r from-rose-600 via-orange-500 to-amber-500 text-white px-4 py-3 rounded-2xl shadow flex flex-wrap justify-between items-center gap-2 text-xs md:text-sm font-black">
-                <span>⚔️ ĐẤU TRƯỜNG ĐỌ ĐIỂM ANIMAL — 2 hoặc 3 Bạn Cùng Vào Phòng • Đấu Võ 🥊 / Chạy Thi 🏃</span>
+                <span>⚔️ ĐẤU TRƯỜNG 3D ANIMAL — Võ Nghệ Từng Loài 🥋 & Chạy Thi Xe Đạp 🚲 / Xe Máy 🏍️ / Tên Lửa 🚀</span>
                 <span id="arenaMyAgeBadge" class="bg-white/20 px-2.5 py-0.5 rounded-full text-xs"></span>
             </div>
 
@@ -2778,16 +2778,22 @@
             sharedTTSAudio.pause();
             sharedTTSAudio.currentTime = 0;
         } catch (e) {}
+        if (window.GameMusic) window.GameMusic.resumeAfterAudio('tts');
         highlightSpeakingWord(-1);
         if ($('playBtn')) $('playBtn').innerHTML = '▶️ Đọc To';
     }
 
     function playGoogleTTSFallback(clean, rate, onEndCb) {
-        sharedTTSAudio.onended = () => { onEndCb && onEndCb(); };
-        sharedTTSAudio.onerror = () => { onEndCb && onEndCb(); };
+        if (window.GameMusic) window.GameMusic.suspendForAudio('tts');
+        const finish = () => {
+            if (window.GameMusic) window.GameMusic.resumeAfterAudio('tts');
+            onEndCb && onEndCb();
+        };
+        sharedTTSAudio.onended = finish;
+        sharedTTSAudio.onerror = finish;
         sharedTTSAudio.src = `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=en&q=${encodeURIComponent(clean)}`;
         sharedTTSAudio.playbackRate = Math.max(0.6, Math.min(1.4, rate));
-        sharedTTSAudio.play().catch(() => { onEndCb && onEndCb(); });
+        sharedTTSAudio.play().catch(finish);
     }
 
     // Phát 1 cụm từ / câu đồng bộ trực tiếp trong sự kiện chạm (tương thích 100% iPhone & iPad)
@@ -2796,6 +2802,7 @@
         stopAudio();
         const clean = String(text || '').trim();
         if (!clean) return;
+        if (window.GameMusic) window.GameMusic.suspendForAudio('tts');
         const rate = rateOverride || parseFloat($('speedSlider').value) || 0.85;
         const per = pickPersona();
 
@@ -2809,9 +2816,14 @@
                 u.rate = rate;
                 let started = false;
                 u.onstart = () => { started = true; clearTimeout(ttsWatchdogTimer); };
+                u.onend = () => {
+                    clearTimeout(ttsWatchdogTimer);
+                    if (window.GameMusic) window.GameMusic.resumeAfterAudio('tts');
+                };
                 u.onerror = () => {
                     clearTimeout(ttsWatchdogTimer);
                     if (!started) playGoogleTTSFallback(clean, rate);
+                    else if (window.GameMusic) window.GameMusic.resumeAfterAudio('tts');
                 };
                 // Gọi speak() TRỰC TIẾP không qua setTimeout để iOS Safari không chặn tiếng
                 speechSynthesis.speak(u);
@@ -3929,6 +3941,7 @@
     function startSpeechListener(o) {
         abortActiveMic();
         try { stopAudio(); } catch (e) {}
+        if (window.GameMusic) window.GameMusic.suspendForAudio('mic');
 
         const SRClass = getSpeechRecClass();
         let rec = null, done = false, ready = false, stopping = false;
@@ -3952,6 +3965,7 @@
                 }
             } catch (e) {}
             if (activeMicCtl === ctl) activeMicCtl = null;
+            if (window.GameMusic) window.GameMusic.resumeAfterAudio('mic');
             const t = fullText();
             const durationMs = tStart ? (Date.now() - tStart) : 0;
             const fastFail = !stopping && !t && durationMs < 1500;
@@ -4071,6 +4085,7 @@
     // Engine 2: Thu âm PCM thuần WebAudio (Tương thích 100% iPhone / iPad Safari, không phụ thuộc MediaRecorder MP4)
     // Ghi trực tiếp Float32 PCM -> tạo file WAV phát lại mượt mà + chuyển 16kHz trực tiếp cho AI Whisper
     function startAudioRecorder(o) {
+        if (window.GameMusic) window.GameMusic.suspendForAudio('mic');
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) {
             return { promise: Promise.resolve({ ok: false, err: 'unsupported' }), stop() {}, kill() {} };
@@ -4106,10 +4121,10 @@
                     try {
                         stream = await navigator.mediaDevices.getUserMedia({ audio: true });
                     } catch (e2) {
-                        return { ok: false, err: /NotAllowed|Security/.test(e2.name) ? 'not-allowed' : 'audio-capture' };
+                        { if (window.GameMusic) window.GameMusic.resumeAfterAudio('mic'); return { ok: false, err: /NotAllowed|Security/.test(e2.name) ? 'not-allowed' : 'audio-capture' }; }
                     }
                 } else {
-                    return { ok: false, err: /NotAllowed|Security/.test(e1?.name) ? 'not-allowed' : 'audio-capture' };
+                    { if (window.GameMusic) window.GameMusic.resumeAfterAudio('mic'); return { ok: false, err: /NotAllowed|Security/.test(e1?.name) ? 'not-allowed' : 'audio-capture' }; }
                 }
             }
 
@@ -4169,7 +4184,10 @@
 
                     // Phát âm báo kết thúc & ép iOS trả tuyến âm thanh từ tai nghe thoại về loa ngoài
                     playMicChime('stop');
-                    setTimeout(() => unlockIOSAudioSession(true), 180);
+                    setTimeout(() => {
+                        unlockIOSAudioSession(true);
+                        if (window.GameMusic) window.GameMusic.resumeAfterAudio('mic');
+                    }, 220);
 
                     // Gộp toàn bộ các khung PCM đã thu
                     const merged = new Float32Array(totalSamples);
@@ -6113,6 +6131,8 @@
         });
         if (tabName === 'write' && !writeWordsQueue.length) initWritingPractice('story');
         if (tabName !== 'play') cleanup3DGames();
+        if (tabName !== 'arena' && typeof cleanupArena3DStage === 'function') cleanupArena3DStage();
+        if (tabName !== 'play' && tabName !== 'arena' && window.GameMusic) { window.GameMusic._arenaStarted = false; window.GameMusic.stop(); }
         if (tabName !== 'chat') abortChatMicIfActive();
         if (tabName === 'play') renderGameTopicsGrid();
         if (tabName === 'chat') initAiConversationTab();
@@ -6271,7 +6291,7 @@
         { id: 'speed', icon: '⚡', label: 'Siêu Tốc Độ', pts: 15, color: '#fbbf24' },
         { id: 'grammar', icon: '🧠', label: 'Ngữ Pháp Chuẩn', pts: 10, color: '#a78bfa' },
         { id: 'gold', icon: '💎', label: 'Câu Hỏi Vàng x2', pts: 20, color: '#34d399' },
-        { id: 'lucky', icon: '🍀', label: 'Bất Ngờ Thú Vị', pts: 15, color: '#fb923c' }
+        { id: 'speak', icon: '🗣️', label: 'Speaking (Nói)', pts: 20, color: '#ec4899' }
     ];
 
     const ARENA_QUOTES = {
@@ -6413,6 +6433,9 @@
 
     // Sinh 1 câu hỏi chuẩn trình độ độ tuổi (từ EXAM_BANK: MCQ + Game Topics + Listening)
     function generateAgeMatchedArenaQuestion(ageGroupId, category) {
+        if (category && category.id === 'speak' && typeof generateSpeakingBattleQuestion === 'function') {
+            return generateSpeakingBattleQuestion(ageGroupId, category);
+        }
         const bank = getBank();
         const ageForWords = ageGroupId === 'kids' ? 6 : ageGroupId === 'junior' ? 9 : ageGroupId === 'teen' ? 13 : 18;
 
@@ -6724,6 +6747,8 @@
 
     function leaveArenaRoom() {
         cleanupArenaSubscriptions();
+        if (typeof cleanupArena3DStage === 'function') cleanupArena3DStage();
+        if (window.GameMusic) { window.GameMusic._arenaStarted = false; window.GameMusic.stop(); }
         arenaRoom = null;
         arenaLastRenderedSignature = '';
         $('arenaActiveView').classList.add('hid');
@@ -6830,7 +6855,7 @@
         const cat = arenaRoom.wheelCategory || ARENA_WHEEL_SLICES[0];
         const elapsedSec = Math.min(15, Math.max(0, (Date.now() - (arenaRoom.questionStartedAt || Date.now())) / 1000));
         const timeLeftSec = Math.max(0, Math.ceil(15 - elapsedSec));
-        const correct = !timedOut && q && optIdx === q.ans;
+        const correct = !timedOut && q && (q.isSpeaking ? optIdx === 1 : optIdx === q.ans);
         const speedBonus = correct ? Math.min(5, Math.ceil(timeLeftSec / 3)) : 0;
         const ptsEarned = correct ? (cat.pts + speedBonus) : 0;
 
@@ -6895,9 +6920,11 @@
             actionType = isFight ? 'punch' : 'trip';
             const wNames = winners.map(w => `${w.animal} ${w.name}`).join(' & ');
             const lNames = losers.map(l => `${l.animal} ${l.name}`).join(', ');
+            const wMove = (typeof getAnimalSignatureMove === 'function' && winners[0]) ? getAnimalSignatureMove(winners[0].animal) : { name: 'Cú Đấm Siêu Cấp' };
+            const wVeh = (typeof getRaceVehicleForPlayer === 'function' && winners[0]) ? getRaceVehicleForPlayer(winners[0]) : { icon: '🚀', name: 'Tên Lửa' };
             headline = isFight
-                ? `🥊 BỐP!! ${wNames} tung cú đấm làm ${lNames} TÍM MẮT quay vòng vòng! 💥`
-                : `🏃💨 VÙ!! ${wNames} bứt tốc bỏ xa khiến ${lNames} VẤP VỎ CHUỐI TÉ NGÃ! 🍌💥`;
+                ? `🥋 ${wNames} tung tuyệt chiêu "${wMove.name}" làm ${lNames} TÍM MẮT quay vòng vòng! 💥`
+                : `${wVeh.icon} VÙ!! ${wNames} cưỡi ${wVeh.name} bỏ xa khiến ${lNames} VẤP VỎ CHUỐI TÉ NGÃ! 🍌💥`;
 
             winners.forEach(w => {
                 w.visualState = isFight ? 'attack' : 'sprint';
@@ -7055,56 +7082,8 @@
     }
 
     function renderArenaStageVisuals(r) {
-        const box = $('arenaStageContainer');
-        if (!box) return;
-
-        if (r.mode === 'fight') {
-            box.innerHTML = `
-                <div class="arena-ring rounded-3xl p-4 md:p-5 shadow-md">
-                    <div class="flex justify-between items-center text-xs font-black text-amber-950 mb-3 relative z-10">
-                        <span>🥊 SÀN VÕ ĐÀI ANIMAL</span>
-                        <span>${r.roundEvent ? esc(r.roundEvent.headline) : 'Ai trả lời nhanh & đúng sẽ tung cú đấm sang đối thủ! 💥'}</span>
-                    </div>
-                    <div class="flex flex-wrap justify-around items-end gap-4 min-h-[165px] py-2 relative z-10">
-                        ${r.players.map((p, idx) => `
-                            ${idx > 0 ? '<div class="text-2xl md:text-3xl font-black text-rose-600 drop-shadow self-center">VS</div>' : ''}
-                            ${renderAnimalSpriteHTML(p, true)}
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-        } else {
-            box.innerHTML = `
-                <div class="arena-track rounded-3xl p-4 shadow-md">
-                    <div class="flex justify-between items-center text-xs font-black text-emerald-950 mb-2">
-                        <span>🏃 ĐƯỜNG ĐUA CHẠY THI VỀ ĐÍCH (Đích: ${r.targetScore}đ 🏁)</span>
-                        <span class="text-rose-700">${r.roundEvent ? esc(r.roundEvent.headline) : 'Trả lời đúng bứt tốc, trả lời sai vấp vỏ chuối! 🍌'}</span>
-                    </div>
-                    <div class="relative rounded-2xl bg-emerald-50/70 border-2 border-emerald-300 px-3 py-1 overflow-hidden">
-                        <div class="finish-line" title="Vạch Đích"></div>
-                        ${r.players.map(p => {
-                            const pct = Math.min(82, Math.round((p.score / Math.max(1, r.targetScore)) * 82));
-                            const isTrip = p.visualState === 'trip';
-                            const isSprint = p.visualState === 'sprint' || p.visualState === 'win';
-                            return `
-                                <div class="race-lane">
-                                    <div style="left: ${pct}%; transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);" class="absolute flex items-center gap-1.5 z-10">
-                                        <div class="relative ${isTrip ? 'arena-trip-fall' : isSprint ? 'arena-sprint' : ''}">
-                                            <span class="text-4xl drop-shadow">${p.animal}</span>
-                                            ${isTrip ? '<span class="absolute -bottom-1 -right-2 text-lg">🍌</span><span class="absolute -top-3 left-1 text-sm">💫</span>' : ''}
-                                            ${isSprint ? '<span class="absolute top-2 -left-5 text-lg">💨</span>' : ''}
-                                        </div>
-                                        <div class="bg-white/95 px-2 py-0.5 rounded-xl border border-emerald-300 shadow-sm text-[10px] font-black text-slate-800 whitespace-nowrap">
-                                            ${esc(p.name)} (${p.score}đ)
-                                            ${p.quote ? `<div class="text-[9.5px] text-rose-600 max-w-[155px] truncate">${esc(p.quote)}</div>` : ''}
-                                        </div>
-                                    </div>
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
-                </div>
-            `;
+        if (typeof renderArena3DStage === 'function') {
+            renderArena3DStage(r);
         }
     }
 
@@ -7284,24 +7263,28 @@
 
                     <div class="text-base md:text-lg font-black text-slate-800 text-center">${esc(q?.q || '')}</div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        ${(q?.opts || []).map((opt, oi) => `
-                            <button type="button" onclick="submitArenaAnswer('${esc(activeP.id)}', ${oi}, false)" class="p-3.5 rounded-2xl border-3 border-indigo-200 bg-indigo-50/50 hover:bg-indigo-100 hover:border-indigo-500 text-left text-sm md:text-base font-black text-slate-800 shadow-sm btn-bounce">
-                                <span class="inline-block w-7 h-7 rounded-full bg-indigo-600 text-white text-center leading-7 font-black mr-2 text-xs">${['A', 'B', 'C', 'D'][oi]}</span>
-                                ${esc(opt)}
-                            </button>
-                        `).join('')}
-                    </div>
+                    ${q?.isSpeaking
+                        ? renderGameSpeakingPanel(q, 'arena', `submitArenaAnswer('${esc(activeP.id)}', __OK__, false)`)
+                        : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${(q?.opts || []).map((opt, oi) => `
+                                <button type="button" onclick="submitArenaAnswer('${esc(activeP.id)}', ${oi}, false)" class="p-3.5 rounded-2xl border-3 border-indigo-200 bg-indigo-50/50 hover:bg-indigo-100 hover:border-indigo-500 text-left text-sm md:text-base font-black text-slate-800 shadow-sm btn-bounce">
+                                    <span class="inline-block w-7 h-7 rounded-full bg-indigo-600 text-white text-center leading-7 font-black mr-2 text-xs">${['A', 'B', 'C', 'D'][oi]}</span>
+                                    ${esc(opt)}
+                                </button>
+                            `).join('')}
+                        </div>`}
                 </div>
             `;
 
-            // Khởi chạy đồng hồ 15 giây
-            const startAt = r.questionStartedAt || Date.now();
+            // Khởi chạy đồng hồ (15s trắc nghiệm / 24s Speaking, tự đóng băng khi đang nói Micro!)
+            let startAt = r.questionStartedAt || Date.now();
+            const durMs = q?.isSpeaking ? 24000 : 15000;
             arenaQuestionTimerIv = setInterval(() => {
                 if (!arenaRoom || arenaRoom.status !== 'question') { clearInterval(arenaQuestionTimerIv); return; }
-                const leftMs = Math.max(0, 15000 - (Date.now() - startAt));
+                if (window.__inGameSpeakingBusy) { startAt += 150; return; }
+                const leftMs = Math.max(0, durMs - (Date.now() - startAt));
                 const leftSec = Math.ceil(leftMs / 1000);
-                const pct = Math.max(0, (leftMs / 15000) * 100);
+                const pct = Math.max(0, (leftMs / durMs) * 100);
                 const bar = $('arenaTimerBar'), txt = $('arenaTimerTxt');
                 if (bar) {
                     bar.style.width = pct + '%';
@@ -7730,6 +7713,9 @@
 
     function cleanup3DGames() {
         clearInterval(raidPollIv); raidPollIv = null;
+        window.__inGameSpeakingBusy = false;
+        abortActiveMic();
+        if (window.GameMusic) { window.GameMusic._arenaStarted = false; window.GameMusic.stop(); }
         if (raidCloudChannel && db) {
             try { db.removeChannel(raidCloudChannel); } catch (e) {}
             raidCloudChannel = null;
@@ -7825,9 +7811,409 @@
         } catch (e) {}
     }
 
-    // Sinh câu hỏi tiếng Anh đúng trình độ tuổi cho các game 3D (tránh lặp trong cùng trận)
-    function generate3DBattleQuestion(ageGroupId, usedSet) {
-        const cats = ARENA_WHEEL_SLICES;
+    // =================================================================================================
+    //  BỘ PHÁT NHẠC NỀN GAME TRẺ EM TIẾNG ANH (WEBAUDIO SYNTH) — TỰ ĐỘNG TẮT KHI NGHE & NÓI SPEAKING!
+    // =================================================================================================
+    const GAME_SONGS = [
+        {
+            id: 'jingle', icon: '🎄', name: 'Jingle Bells', tempo: 175,
+            notes: [
+                [659,1],[659,1],[659,2],[659,1],[659,1],[659,2],[659,1],[784,1],[523,1.5],[587,0.5],[659,4],
+                [698,1],[698,1],[698,1.5],[698,0.5],[698,1],[659,1],[659,1],[659,0.5],[659,0.5],[659,1],[587,1],[587,1],[659,1],[587,2],[784,2],
+                [659,1],[659,1],[659,2],[659,1],[659,1],[659,2],[659,1],[784,1],[523,1.5],[587,0.5],[659,4],
+                [698,1],[698,1],[698,1.5],[698,0.5],[698,1],[659,1],[659,1],[659,0.5],[659,0.5],[784,1],[784,1],[698,1],[587,1],[523,4]
+            ]
+        },
+        {
+            id: 'babyshark', icon: '🦈', name: 'Baby Shark', tempo: 148,
+            notes: [
+                [587,2],[659,2],[784,1],[784,1],[784,1],[784,0.5],[784,0.5],[784,1],[784,1],
+                [587,1],[659,1],[784,1],[784,1],[784,1],[784,0.5],[784,0.5],[784,1],[784,1],
+                [587,1],[659,1],[784,1],[784,1],[784,1],[784,0.5],[784,0.5],[784,1],[784,1],
+                [784,1],[784,1],[740,3],[0,1]
+            ]
+        },
+        {
+            id: 'twinkle', icon: '⭐', name: 'Twinkle Twinkle', tempo: 155,
+            notes: [
+                [523,1],[523,1],[784,1],[784,1],[880,1],[880,1],[784,2],
+                [698,1],[698,1],[659,1],[659,1],[587,1],[587,1],[523,2],
+                [784,1],[784,1],[698,1],[698,1],[659,1],[659,1],[587,2],
+                [784,1],[784,1],[698,1],[698,1],[659,1],[659,1],[587,2],
+                [523,1],[523,1],[784,1],[784,1],[880,1],[880,1],[784,2],
+                [698,1],[698,1],[659,1],[659,1],[587,1],[587,1],[523,2]
+            ]
+        },
+        {
+            id: 'wheels', icon: '🚌', name: 'Wheels on the Bus', tempo: 162,
+            notes: [
+                [392,1],[523,1],[523,0.5],[523,0.5],[523,1],[659,1],[784,1],[659,1],[523,2],
+                [587,1],[587,1],[587,2],[494,1],[440,1],[392,2],
+                [392,1],[523,1],[523,0.5],[523,0.5],[523,1],[659,1],[784,1],[659,1],[523,2],
+                [587,1],[392,1],[392,1],[523,3]
+            ]
+        },
+        {
+            id: 'macdonald', icon: '🏡', name: 'Old MacDonald', tempo: 168,
+            notes: [
+                [523,1],[523,1],[523,1],[392,1],[440,1],[440,1],[392,2],
+                [659,1],[659,1],[587,1],[587,1],[523,3],[392,1],
+                [523,1],[523,1],[523,1],[392,1],[440,1],[440,1],[392,2],
+                [659,1],[659,1],[587,1],[587,1],[523,3],[0,1]
+            ]
+        },
+        {
+            id: 'happy', icon: '😊', name: "If You're Happy", tempo: 170,
+            notes: [
+                [392,0.5],[392,0.5],[523,1],[523,1],[523,1],[523,1],[523,1],[523,1],[494,0.5],[523,0.5],[587,3],
+                [392,0.5],[392,0.5],[587,1],[587,1],[587,1],[587,1],[587,1],[587,1],[523,0.5],[587,0.5],[659,3],
+                [659,0.5],[659,0.5],[698,1],[698,1],[698,1],[698,1],[698,1],[440,1],[440,1],[698,1],[659,1],[659,1],[659,1],[587,0.5],[523,0.5],[587,1],[587,1],[523,3]
+            ]
+        }
+    ];
+
+    window.GameMusic = (() => {
+        let enabled = store.get('magicGameMusicOff') !== '1';
+        let songId = store.get('magicGameSong') || 'jingle';
+        let playing = false;
+        let stepIdx = 0;
+        let timer = null;
+        let activeOscs = [];
+        const suspendReasons = new Set();
+
+        function killOscs() {
+            activeOscs.forEach(o => { try { o.stop(); o.disconnect(); } catch (e) {} });
+            activeOscs = [];
+        }
+
+        function refreshBtns() {
+            document.querySelectorAll('.gm-mute-btn').forEach(btn => {
+                const pausedByVoice = suspendReasons.size > 0;
+                btn.textContent = !enabled ? '🔇 Nhạc: Tắt' : (pausedByVoice ? '🔕 Tạm tắt (Nghe/Nói)' : '🎵 Nhạc: Bật');
+                btn.className = 'gm-mute-btn px-2.5 py-1 rounded-xl text-[11px] font-black btn-bounce ' +
+                    (!enabled ? 'bg-slate-200 text-slate-600' : pausedByVoice ? 'bg-amber-200 text-amber-900' : 'bg-pink-500 text-white shadow-sm');
+            });
+            document.querySelectorAll('.gm-song-sel').forEach(sel => { sel.value = songId; });
+        }
+
+        function scheduleNext() {
+            if (!playing || !enabled || suspendReasons.size > 0) return;
+            const song = GAME_SONGS.find(s => s.id === songId) || GAME_SONGS[0];
+            const [freq, beats] = song.notes[stepIdx % song.notes.length];
+            stepIdx = (stepIdx + 1) % song.notes.length;
+            const beatMs = 60000 / (song.tempo || 160);
+            const durMs = Math.max(90, beats * beatMs);
+
+            if (freq > 0) {
+                try {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) {
+                        const c = sharedAudioCtx && sharedAudioCtx.state !== 'closed' ? sharedAudioCtx : (sfx.c || (sfx.c = new AC()));
+                        if (c.state === 'suspended') c.resume().catch(() => {});
+                        const now = c.currentTime;
+                        const durSec = Math.max(0.08, durMs / 1000 * 0.86);
+                        const o = c.createOscillator(), g = c.createGain();
+                        o.type = 'triangle';
+                        o.frequency.setValueAtTime(freq, now);
+                        g.gain.setValueAtTime(0.001, now);
+                        g.gain.linearRampToValueAtTime(0.052, now + 0.018);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + durSec);
+                        o.connect(g); g.connect(c.destination);
+                        o.start(now); o.stop(now + durSec + 0.02);
+                        activeOscs.push(o);
+                        o.onended = () => { activeOscs = activeOscs.filter(x => x !== o); };
+
+                        if (stepIdx % 2 === 1) {
+                            const ob = c.createOscillator(), gb = c.createGain();
+                            ob.type = 'sine';
+                            ob.frequency.setValueAtTime(freq * 0.5, now);
+                            gb.gain.setValueAtTime(0.001, now);
+                            gb.gain.linearRampToValueAtTime(0.022, now + 0.02);
+                            gb.gain.exponentialRampToValueAtTime(0.001, now + durSec);
+                            ob.connect(gb); gb.connect(c.destination);
+                            ob.start(now); ob.stop(now + durSec + 0.02);
+                            activeOscs.push(ob);
+                            ob.onended = () => { activeOscs = activeOscs.filter(x => x !== ob); };
+                        }
+                    }
+                } catch (e) {}
+            }
+            timer = setTimeout(scheduleNext, durMs);
+        }
+
+        return {
+            start(defaultSong) {
+                if (defaultSong && !store.get('magicGameSongPickedByUser')) songId = defaultSong;
+                playing = true;
+                clearTimeout(timer); timer = null;
+                killOscs();
+                stepIdx = 0;
+                refreshBtns();
+                if (enabled && suspendReasons.size === 0) scheduleNext();
+            },
+            stop() {
+                playing = false;
+                clearTimeout(timer); timer = null;
+                killOscs();
+                refreshBtns();
+            },
+            toggleMute() {
+                enabled = !enabled;
+                store.set('magicGameMusicOff', enabled ? '0' : '1');
+                clearTimeout(timer); timer = null;
+                killOscs();
+                refreshBtns();
+                if (playing && enabled && suspendReasons.size === 0) scheduleNext();
+            },
+            setSong(id) {
+                songId = id;
+                store.set('magicGameSong', id);
+                store.set('magicGameSongPickedByUser', '1');
+                clearTimeout(timer); timer = null;
+                killOscs();
+                stepIdx = 0;
+                refreshBtns();
+                if (playing && enabled && suspendReasons.size === 0) scheduleNext();
+            },
+            suspendForAudio(reason = 'voice') {
+                suspendReasons.add(reason);
+                clearTimeout(timer); timer = null;
+                killOscs();
+                refreshBtns();
+            },
+            resumeAfterAudio(reason = 'voice') {
+                suspendReasons.delete(reason);
+                refreshBtns();
+                if (playing && enabled && suspendReasons.size === 0 && !timer) {
+                    timer = setTimeout(scheduleNext, 350);
+                }
+            },
+            getSongId() { return songId; },
+            isEnabled() { return enabled; }
+        };
+    })();
+
+    function renderGameMusicControlsHTML() {
+        const cur = window.GameMusic ? window.GameMusic.getSongId() : 'jingle';
+        const on = window.GameMusic ? window.GameMusic.isEnabled() : true;
+        return `
+            <div class="inline-flex flex-wrap items-center gap-1 bg-white/90 px-2 py-1 rounded-2xl border-2 border-pink-200 shadow-sm">
+                <button type="button" onclick="window.GameMusic.toggleMute()" class="gm-mute-btn px-2.5 py-1 rounded-xl text-[11px] font-black btn-bounce ${on ? 'bg-pink-500 text-white shadow-sm' : 'bg-slate-200 text-slate-600'}">
+                    ${on ? '🎵 Nhạc: Bật' : '🔇 Nhạc: Tắt'}
+                </button>
+                <select onchange="window.GameMusic.setSong(this.value)" class="gm-song-sel border border-pink-200 rounded-xl px-2 py-1 text-[11px] font-black text-pink-900 bg-pink-50/70 outline-none">
+                    ${GAME_SONGS.map(s => `<option value="${s.id}" ${s.id === cur ? 'selected' : ''}>${s.icon} ${esc(s.name)}</option>`).join('')}
+                </select>
+            </div>
+        `;
+    }
+
+    // =================================================================================================
+    //  HỆ THỐNG CÂU HỎI SPEAKING (PHẢI NÓI TIẾNG ANH QUA MICRO) DÙNG CHUNG CHO TẤT CẢ GAME 3D & ĐẤU TRƯỜNG
+    // =================================================================================================
+    const SPEAKING_GAME_PROMPTS = {
+        kids: [
+            { en: 'I love my happy cat', vi: 'Tôi yêu chú mèo vui vẻ của tôi', ic: '🐱' },
+            { en: 'The sun is yellow', vi: 'Mặt trời màu vàng', ic: '☀️' },
+            { en: 'I like red apples', vi: 'Tôi thích táo đỏ', ic: '🍎' },
+            { en: 'The fish can swim fast', vi: 'Con cá có thể bơi nhanh', ic: '🐟' },
+            { en: 'I see a big shark', vi: 'Tôi thấy một con cá mập to', ic: '🦈' },
+            { en: 'Let us play together', vi: 'Chúng ta hãy chơi cùng nhau', ic: '🎉' },
+            { en: 'My blue boat is fast', vi: 'Chiếc thuyền xanh của tôi rất nhanh', ic: '🚤' },
+            { en: 'Good morning my friend', vi: 'Chào buổi sáng bạn của tôi', ic: '🌅' },
+            { en: 'Open the magic box', vi: 'Mở chiếc hộp phép thuật ra', ic: '🎁' },
+            { en: 'I am brave and strong', vi: 'Tôi dũng cảm và mạnh mẽ', ic: '💪' }
+        ],
+        junior: [
+            { en: 'Swim faster to the sunny island', vi: 'Bơi nhanh hơn về phía hòn đảo nắng', ic: '🏝️' },
+            { en: 'We need fire and fresh spices', vi: 'Chúng ta cần lửa và gia vị tươi', ic: '🔥' },
+            { en: 'Our team will rescue the princess', vi: 'Đội chúng ta sẽ giải cứu công chúa', ic: '👸' },
+            { en: 'Watch out for the hungry shark', vi: 'Cẩn thận con cá mập đói bụng', ic: '🦈' },
+            { en: 'Let us find the pirate treasure', vi: 'Hãy đi tìm kho báu hải tặc nào', ic: '💎' },
+            { en: 'Fire the golden cannon right now', vi: 'Bắn khẩu pháo vàng ngay bây giờ', ic: '💣' },
+            { en: 'The friendly dragon flies to the castle', vi: 'Chú rồng thân thiện bay về lâu đài', ic: '🐉' },
+            { en: 'A helicopter will take us home', vi: 'Chiếc trực thăng sẽ đưa chúng ta về nhà', ic: '🚁' },
+            { en: 'I practice English every single day', vi: 'Tôi luyện tập tiếng Anh mỗi ngày', ic: '📚' },
+            { en: 'Never give up and try your best', vi: 'Đừng bao giờ bỏ cuộc và hãy cố hết sức', ic: '🏆' }
+        ],
+        teen: [
+            { en: 'We must reach the island before sunset', vi: 'Chúng ta phải tới hòn đảo trước hoàng hôn', ic: '🌅' },
+            { en: 'Please check the fuel before sailing out', vi: 'Vui lòng kiểm tra nhiên liệu trước khi ra khơi', ic: '⛽' },
+            { en: 'Our team worked together to defeat the dragon', vi: 'Đội chúng tôi đã hợp lực đánh bại con rồng', ic: '🐉' },
+            { en: 'Light the campfire and prepare the spices', vi: 'Nhóm lửa trại lên và chuẩn bị gia vị', ic: '🔥' },
+            { en: 'The rescue helicopter is flying back to the city', vi: 'Trực thăng cứu hộ đang bay về thành phố', ic: '🚁' },
+            { en: 'Good communication helps us solve every challenge', vi: 'Giao tiếp tốt giúp chúng ta vượt mọi thử thách', ic: '🤝' },
+            { en: 'Check in at the airport two hours early', vi: 'Làm thủ tục sân bay sớm hai tiếng', ic: '✈️' },
+            { en: 'Launch the royal fireworks above the castle', vi: 'Bắn pháo hoa hoàng gia trên bầu trời lâu đài', ic: '🎆' }
+        ],
+        adult: [
+            { en: 'The vessel will arrive right on schedule today', vi: 'Con tàu sẽ cập bến đúng lịch trình hôm nay', ic: '🚢' },
+            { en: 'We look forward to receiving your feedback soon', vi: 'Chúng tôi mong sớm nhận được phản hồi của bạn', ic: '📧' },
+            { en: 'All safety equipment has been checked and confirmed', vi: 'Tất cả thiết bị an toàn đã được kiểm tra xác nhận', ic: '🦺' },
+            { en: 'Our team finished the project ahead of the deadline', vi: 'Nhóm chúng tôi hoàn thành dự án trước hạn chót', ic: '📊' },
+            { en: 'The helicopter is ready to depart for the city', vi: 'Trực thăng đã sẵn sàng cất cánh về thành phố', ic: '🚁' },
+            { en: 'Clear coordination improves overall terminal efficiency', vi: 'Phối hợp rõ ràng giúp nâng cao hiệu suất cảng', ic: '⚡' },
+            { en: 'Let us celebrate our victory with grand fireworks', vi: 'Hãy ăn mừng chiến thắng bằng pháo hoa rực rỡ', ic: '🎆' }
+        ]
+    };
+
+    window.__inGameSpeakingBusy = false;
+    window.__inGameSpeakingTarget = '';
+    window.__inGameSpeakingCbExpr = '';
+
+    function generateSpeakingBattleQuestion(ageGroupId, category = null, customPrompt = null) {
+        const pool = SPEAKING_GAME_PROMPTS[ageGroupId] || SPEAKING_GAME_PROMPTS.junior;
+        const item = customPrompt || pick(pool);
+        return {
+            isSpeaking: true,
+            part: category ? `${category.icon} ${category.label}` : '🗣️ Thử Thách Speaking (Phải Nói)',
+            iconBig: item.ic || '🗣️',
+            targetText: item.en,
+            viHint: item.vi,
+            q: `🎙️ ĐỌC TO CÂU TIẾNG ANH SAU ĐỂ KÍCH HOẠT HÀNH ĐỘNG:`,
+            exp: `Câu mẫu: "${item.en}" (${item.vi}).`,
+            ans: 1,
+            opts: []
+        };
+    }
+
+    function renderGameSpeakingPanel(q, ctxTag, callbackExprWithToken) {
+        window.__inGameSpeakingTarget = q.targetText || '';
+        window.__inGameSpeakingCbExpr = callbackExprWithToken;
+        return `
+            <div class="p-3.5 rounded-2xl bg-gradient-to-br from-pink-50 via-purple-50 to-indigo-50 border-2 border-pink-300 text-center space-y-2.5">
+                <div class="inline-block px-3 py-0.5 rounded-full bg-pink-600 text-white text-[10.5px] font-black">🗣️ CÂU HỎI SPEAKING • TỰ TẮT NHẠC KHI NGHE & NÓI</div>
+                <div class="text-base md:text-xl font-black text-indigo-950 italic">"${esc(q.targetText)}"</div>
+                ${q.viHint ? `<div class="text-xs font-bold text-slate-600">🇻🇳 ${esc(q.viHint)}</div>` : ''}
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button type="button" data-sp="${esc(q.targetText)}" onclick="speakOneShot(this.dataset.sp, 0.8)" class="px-4 py-2 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black text-xs rounded-xl shadow btn-bounce">🔊 Nghe Mẫu (Tắt nhạc)</button>
+                    <button type="button" id="inGameSpeakBtn_${ctxTag}" onclick="runInGameSpeakingMic('${ctxTag}')" class="px-5 py-2.5 bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white font-black text-xs md:text-sm rounded-xl shadow-lg btn-bounce">🎙️ BẤM NÓI NGAY</button>
+                </div>
+                <div id="inGameSpeakStatus_${ctxTag}" class="text-xs font-bold text-indigo-700 min-h-[18px]">Bấm 🎙️ để nói to câu tiếng Anh trên (nhạc nền sẽ tự tắt hoàn toàn khi nói)!</div>
+                <div class="mic-lv max-w-xs mx-auto hid" id="inGameSpeakLvWrap_${ctxTag}"><i id="inGameSpeakLv_${ctxTag}"></i></div>
+            </div>
+        `;
+    }
+
+    let inGameSpeakCtl = null;
+    async function runInGameSpeakingMic(ctxTag) {
+        unlockIOSAudioSession(false);
+        if (inGameSpeakCtl) {
+            inGameSpeakCtl.stop();
+            return;
+        }
+        const btn = $('inGameSpeakBtn_' + ctxTag);
+        const stEl = $('inGameSpeakStatus_' + ctxTag);
+        const lvWrap = $('inGameSpeakLvWrap_' + ctxTag);
+        const lvBar = $('inGameSpeakLv_' + ctxTag);
+        const target = window.__inGameSpeakingTarget || '';
+        const cbExpr = window.__inGameSpeakingCbExpr || '';
+        if (!target || !cbExpr) return;
+
+        window.__inGameSpeakingBusy = true;
+        if (window.GameMusic) window.GameMusic.suspendForAudio('mic');
+        abortActiveMic();
+        try { stopAudio(); } catch (e) {}
+
+        if (btn) {
+            btn.textContent = '⏹️ XONG RỒI (CHẤM NGAY)';
+            btn.className = 'px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white font-black text-xs md:text-sm rounded-xl shadow-lg btn-bounce';
+        }
+        if (lvWrap) lvWrap.classList.remove('hid');
+
+        const finishGrade = (heardText) => {
+            window.__inGameSpeakingBusy = false;
+            inGameSpeakCtl = null;
+            if (window.GameMusic) window.GameMusic.resumeAfterAudio('mic');
+            const sc = scoreSentenceMatch(target, [heardText]);
+            const passPct = target.split(/\s+/).length <= 4 ? 52 : 58;
+            const passed = sc.pct >= passPct;
+            if (stEl) {
+                stEl.innerHTML = passed
+                    ? `<span class="text-emerald-700 font-black">✅ NÓI CHUẨN ${sc.pct}%! AI nghe: "${esc(heardText)}" 🎉</span>`
+                    : `<span class="text-rose-600 font-black">❌ Mới khớp ${sc.pct}% (AI nghe: "${esc(heardText || 'chưa rõ')}").</span>`;
+            }
+            const execCode = cbExpr.replace(/__OK__/g, passed ? '1' : '0');
+            setTimeout(() => { try { (new Function(execCode))(); } catch (e) { console.error(e); } }, 550);
+        };
+
+        if (preferredMicEngine === 'asr' && getSpeechRecClass() && !IS_INAPP) {
+            if (stEl) stEl.innerHTML = '<span class="text-emerald-700 font-black"><i class="mic-live-dot"></i>Đang nghe... Hãy đọc to câu tiếng Anh!</span>';
+            const ctl = startSpeechListener({
+                maxMs: 11000, manual: false, extend: true,
+                onText: t => { if (stEl) stEl.innerHTML = `<i class="mic-live-dot"></i>Đang nghe: <i>"${esc(t)}"</i>`; }
+            });
+            inGameSpeakCtl = ctl;
+            const r = await ctl.promise;
+            inGameSpeakCtl = null;
+            if (lvWrap) lvWrap.classList.add('hid');
+            finishGrade(r.text || '');
+            return;
+        }
+
+        if (stEl) stEl.innerHTML = '<span class="text-emerald-700 font-black"><i class="mic-live-dot"></i>Nghe tiếng "ting" rồi đọc to câu trên, xong bấm ⏹️ Xong rồi!</span>';
+        const ctl = startAudioRecorder({
+            maxMs: 11000, manual: false, extend: true,
+            onLevel: v => { if (lvBar) lvBar.style.width = Math.round(v * 100) + '%'; }
+        });
+        inGameSpeakCtl = ctl;
+        const r = await ctl.promise;
+        inGameSpeakCtl = null;
+        if (lvWrap) lvWrap.classList.add('hid');
+
+        if (!r.ok) {
+            window.__inGameSpeakingBusy = false;
+            if (window.GameMusic) window.GameMusic.resumeAfterAudio('mic');
+            if (btn) {
+                btn.textContent = '🎙️ BẤM NÓI NGAY';
+                btn.className = 'px-5 py-2.5 bg-gradient-to-r from-pink-500 to-rose-600 text-white font-black text-xs md:text-sm rounded-xl shadow-lg btn-bounce';
+            }
+            if (stEl) stEl.innerHTML = `<span class="text-rose-600">${MIC_HELP[r.err] || 'Lỗi Micro! Kiểm tra quyền Micro rồi bấm lại.'}</span>`;
+            return;
+        }
+        if (r.voicedMs < 280 || !r.pcm16k || !r.pcm16k.length) {
+            window.__inGameSpeakingBusy = false;
+            if (window.GameMusic) window.GameMusic.resumeAfterAudio('mic');
+            if (btn) {
+                btn.textContent = '🎙️ THỬ NÓI LẠI';
+                btn.className = 'px-5 py-2.5 bg-gradient-to-r from-pink-500 to-rose-600 text-white font-black text-xs md:text-sm rounded-xl shadow-lg btn-bounce';
+            }
+            if (stEl) stEl.innerHTML = '<span class="text-amber-700 font-black">🙉 Micro chưa nghe rõ tiếng, bấm lại và nói to gần máy hơn nhé!</span>';
+            return;
+        }
+
+        if (btn) btn.disabled = true;
+        if (stEl) stEl.innerHTML = '🤖 AI Whisper đang chấm giọng nói của bạn... <b id="igWspPct"></b>';
+        try {
+            const heard = await transcribeAudioWithWhisper(r.pcm16k, pct => {
+                if ($('igWspPct') && pct < 100) $('igWspPct').textContent = pct + '%';
+            });
+            if (btn) btn.disabled = false;
+            finishGrade(heard || '');
+        } catch (err) {
+            if (btn) btn.disabled = false;
+            window.__inGameSpeakingBusy = false;
+            if (window.GameMusic) window.GameMusic.resumeAfterAudio('mic');
+            if (stEl) stEl.innerHTML = '<span class="text-rose-600">⚠️ AI Whisper chưa tải xong (kiểm tra mạng Wi-Fi/4G) rồi thử bấm nói lại!</span>';
+        }
+    }
+
+    // Sinh câu hỏi tiếng Anh đúng trình độ tuổi cho các game 3D (có xen kẽ câu Speaking!)
+    function generate3DBattleQuestion(ageGroupId, usedSet, opts = {}) {
+        const forceSpeaking = !!opts.forceSpeaking;
+        const allowSpeaking = opts.allowSpeaking !== false;
+        if (forceSpeaking || (allowSpeaking && Math.random() < 0.34)) {
+            for (let attempt = 0; attempt < 8; attempt++) {
+                const sq = generateSpeakingBattleQuestion(ageGroupId, null, opts.customPrompt || null);
+                const sig = 'SP|' + sq.targetText;
+                if (!usedSet || !usedSet.has(sig)) {
+                    if (usedSet) usedSet.add(sig);
+                    return sq;
+                }
+            }
+            return generateSpeakingBattleQuestion(ageGroupId, null, opts.customPrompt || null);
+        }
+        const cats = ARENA_WHEEL_SLICES.filter(c => c.id !== 'speak');
         for (let attempt = 0; attempt < 12; attempt++) {
             const cat = pick(cats);
             const q = generateAgeMatchedArenaQuestion(ageGroupId, cat);
@@ -7839,6 +8225,428 @@
         }
         return generateAgeMatchedArenaQuestion(ageGroupId, pick(cats));
     }
+
+    // =================================================================================================
+    //  CHUYỂN THỂ GAME ĐẤU TRƯỜNG SANG 3D (VÕ NGHỆ ĐẶC TRƯNG 10 LOÀI VẬT & XE ĐẠP / XE MÁY / TÊN LỬA CHẠY THI!)
+    // =================================================================================================
+    const ANIMAL_MARTIAL_ARTS = {
+        '🦁': { name: 'Sư Tử Hống & Vồ Lửa', style: 'roar_pounce', color: 0xf59e0b, body: 0xd97706, accent: 0x92400e },
+        '🐯': { name: 'Bạch Hổ Liên Hoàn Cước', style: 'flip_kick', color: 0xf97316, body: 0xea580c, accent: 0x1e293b },
+        '🐼': { name: 'Kung Fu Lăn Bụng Thần Chưởng', style: 'kungfu_roll', color: 0x22c55e, body: 0xf8fafc, accent: 0x0f172a },
+        '🐰': { name: 'Thỏ Ngọc Phi Cước Bật Cao', style: 'high_jump', color: 0xf472b6, body: 0xfef2f2, accent: 0xf9a8d4 },
+        '🦊': { name: 'Cửu Vĩ Quật Đuôi Lửa', style: 'tail_spin', color: 0xef4444, body: 0xea580c, accent: 0xffffff },
+        '🦖': { name: 'Bạo Long Phun Lửa & Quật Đuôi', style: 'fire_breath', color: 0x16a34a, body: 0x15803d, accent: 0xfacc15 },
+        '🐶': { name: 'Corgi Xoáy Lốc Xung Phong', style: 'whirlwind', color: 0xfbbf24, body: 0xd97706, accent: 0xfef3c7 },
+        '🐱': { name: 'Miêu Trảo Cào Tia Chớp', style: 'claw_slash', color: 0x38bdf8, body: 0x94a3b8, accent: 0xf8fafc },
+        '🐸': { name: 'Thần Ếch Búng Sóng Nước', style: 'water_leap', color: 0x06b6d4, body: 0x22c55e, accent: 0xbef264 },
+        '🦄': { name: 'Kỳ Lân Sừng Cầu Vồng', style: 'rainbow_beam', color: 0xc084fc, body: 0xfdf4ff, accent: 0xf472b6 }
+    };
+
+    const RACE_VEHICLES_META = [
+        { id: 'bike', icon: '🚲', name: 'Xe Đạp 3D', color: 0x0ea5e9 },
+        { id: 'moto', icon: '🏍️', name: 'Xe Máy 3D', color: 0xef4444 },
+        { id: 'rocket', icon: '🚀', name: 'Tên Lửa 3D', color: 0xf59e0b }
+    ];
+
+    let arenaRaceToolPref = 'auto';
+    let arena3D = null;
+
+    function getAnimalSignatureMove(animalIc) {
+        return ANIMAL_MARTIAL_ARTS[animalIc] || ANIMAL_MARTIAL_ARTS['🦁'];
+    }
+
+    function getRaceVehicleForPlayer(p) {
+        if (arenaRaceToolPref !== 'auto') {
+            return RACE_VEHICLES_META.find(v => v.id === arenaRaceToolPref) || RACE_VEHICLES_META[0];
+        }
+        const st = p?.streak || 0;
+        if (st >= 3) return RACE_VEHICLES_META[2];
+        if (st >= 2) return RACE_VEHICLES_META[1];
+        return RACE_VEHICLES_META[0];
+    }
+
+    window.setArenaRaceToolPref = function (pref) {
+        arenaRaceToolPref = pref;
+        if (arenaRoom) renderArena3DStage(arenaRoom);
+    };
+
+    function cleanupArena3DStage() {
+        if (arena3D) {
+            try { arena3D.vp.cleanup(); } catch (e) {}
+            arena3D = null;
+        }
+    }
+
+    function buildArenaAnimal3D(THREE, animalIc) {
+        const info = getAnimalSignatureMove(animalIc);
+        const root = new THREE.Group();
+        const bodyMat = new THREE.MeshStandardMaterial({ color: info.body, roughness: 0.5 });
+        const accentMat = new THREE.MeshStandardMaterial({ color: info.accent, roughness: 0.55 });
+        const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
+        const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+
+        const rig = new THREE.Group();
+        root.add(rig);
+
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.66, 12, 10), bodyMat);
+        body.scale.set(1.0, 1.15, 0.9); body.position.y = 0.85; body.castShadow = true; rig.add(body);
+        const belly = new THREE.Mesh(new THREE.SphereGeometry(0.45, 10, 10), accentMat);
+        belly.position.set(0.32, 0.8, 0); rig.add(belly);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.52, 12, 12), bodyMat);
+        head.position.set(0.08, 1.72, 0); head.castShadow = true; rig.add(head);
+
+        [-0.22, 0.22].forEach(ez => {
+            const ew = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), whiteMat); ew.position.set(0.52, 1.82, ez); rig.add(ew);
+            const ep = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 6), eyeMat); ep.position.set(0.6, 1.82, ez); rig.add(ep);
+        });
+
+        if (animalIc === '🦁') {
+            const mane = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.18, 8, 16), accentMat);
+            mane.rotation.y = Math.PI / 2; mane.position.set(0.02, 1.72, 0); rig.add(mane);
+        } else if (animalIc === '🐰') {
+            [-0.2, 0.2].forEach(ez => {
+                const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.85, 8), bodyMat);
+                ear.position.set(0, 2.45, ez); rig.add(ear);
+            });
+        } else if (animalIc === '🦄') {
+            const horn = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.82, 8), new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xf59e0b, emissiveIntensity: 0.7 }));
+            horn.position.set(0.45, 2.32, 0); horn.rotation.z = -0.5; rig.add(horn);
+        } else if (animalIc === '🦖') {
+            for (let k = 0; k < 4; k++) {
+                const sp = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.35, 5), accentMat);
+                sp.position.set(-0.48 - k * 0.12, 1.55 - k * 0.25, 0); sp.rotation.z = 0.9; rig.add(sp);
+            }
+            const tail = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.45, 8), bodyMat);
+            tail.rotation.z = Math.PI / 2; tail.position.set(-0.95, 0.65, 0); rig.add(tail);
+        } else if (animalIc === '🦊') {
+            const fTail = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.35, 8), bodyMat);
+            fTail.rotation.z = 1.05; fTail.position.set(-0.85, 0.85, 0); rig.add(fTail);
+            [-0.24, 0.24].forEach(ez => {
+                const ear = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.42, 6), bodyMat);
+                ear.position.set(0, 2.25, ez); rig.add(ear);
+            });
+        } else {
+            [-0.28, 0.28].forEach(ez => {
+                const ear = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), animalIc === '🐼' ? accentMat : bodyMat);
+                ear.position.set(0, 2.2, ez); rig.add(ear);
+            });
+        }
+
+        const armL = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 8), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+        armL.position.set(0.55, 1.02, 0.55); rig.add(armL);
+        const armR = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 8), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+        armR.position.set(0.55, 1.02, -0.55); rig.add(armR);
+
+        [-0.28, 0.28].forEach(lz => {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.55, 8), bodyMat);
+            leg.position.set(0, 0.28, lz); rig.add(leg);
+        });
+
+        const blackEye = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.055, 6, 14), new THREE.MeshBasicMaterial({ color: 0x6b21a8 }));
+        blackEye.rotation.y = Math.PI / 2; blackEye.position.set(0.58, 1.82, 0.22); blackEye.visible = false; rig.add(blackEye);
+
+        const starRing = new THREE.Group(); starRing.position.set(0.05, 2.65, 0);
+        for (let k = 0; k < 4; k++) {
+            const ang = (k / 4) * Math.PI * 2;
+            const st = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+            st.position.set(Math.cos(ang) * 0.55, 0, Math.sin(ang) * 0.55); starRing.add(st);
+        }
+        starRing.visible = false; rig.add(starRing);
+
+        const vehicles = {};
+        const wheelGeo = new THREE.TorusGeometry(0.36, 0.07, 8, 16);
+        const wheelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b });
+
+        // 1. 🚲 Xe Đạp 3D
+        const bike = new THREE.Group();
+        const bw1 = new THREE.Mesh(wheelGeo, wheelMat); bw1.position.set(0.68, 0.36, 0); bike.add(bw1);
+        const bw2 = new THREE.Mesh(wheelGeo, wheelMat); bw2.position.set(-0.68, 0.36, 0); bike.add(bw2);
+        const bFrame = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.12, 0.14), new THREE.MeshStandardMaterial({ color: 0x0ea5e9 }));
+        bFrame.position.set(0, 0.56, 0); bike.add(bFrame);
+        const bBar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.72, 6), new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }));
+        bBar.rotation.x = Math.PI / 2; bBar.position.set(0.58, 0.95, 0); bike.add(bBar);
+        bike.visible = false; root.add(bike);
+        vehicles.bike = { group: bike, wheels: [bw1, bw2] };
+
+        // 2. 🏍️ Xe Máy 3D
+        const moto = new THREE.Group();
+        const mw1 = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.12, 8, 16), wheelMat); mw1.position.set(0.85, 0.42, 0); moto.add(mw1);
+        const mw2 = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.12, 8, 16), wheelMat); mw2.position.set(-0.85, 0.42, 0); moto.add(mw2);
+        const mBody = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.52, 0.58), new THREE.MeshStandardMaterial({ color: 0xef4444, metalness: 0.4, roughness: 0.3 }));
+        mBody.position.set(0, 0.68, 0); moto.add(mBody);
+        const mLight = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+        mLight.position.set(0.88, 0.92, 0); moto.add(mLight);
+        moto.visible = false; root.add(moto);
+        vehicles.moto = { group: moto, wheels: [mw1, mw2] };
+
+        // 3. 🚀 Tên Lửa Phản Lực 3D
+        const rocket = new THREE.Group();
+        const rTube = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.45, 2.2, 12), new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.45, roughness: 0.25 }));
+        rTube.rotation.z = -Math.PI / 2; rTube.position.set(0, 0.62, 0); rocket.add(rTube);
+        const rNose = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.82, 12), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+        rNose.rotation.z = -Math.PI / 2; rNose.position.set(1.5, 0.62, 0); rocket.add(rNose);
+        const rFlame = new THREE.Mesh(new THREE.ConeGeometry(0.36, 1.35, 10), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+        rFlame.rotation.z = Math.PI / 2; rFlame.position.set(-1.68, 0.62, 0); rocket.add(rFlame);
+        rocket.visible = false; root.add(rocket);
+        vehicles.rocket = { group: rocket, flame: rFlame };
+
+        return { root, rig, armL, armR, blackEye, starRing, vehicles };
+    }
+
+    function renderArena3DStage(r) {
+        const box = $('arenaStageContainer');
+        if (!box) return;
+
+        if (window.GameMusic && !window.GameMusic._arenaStarted) {
+            window.GameMusic._arenaStarted = true;
+            window.GameMusic.start('macdonald');
+        }
+
+        const rosterSig = `${r.code}|${r.mode}|${r.players.map(p => p.id + p.animal).join(',')}`;
+        const needRebuild = !arena3D || arena3D.rosterSig !== rosterSig || !$('arena3DCanvasHost');
+
+        if (needRebuild) {
+            cleanupArena3DStage();
+            const isFight = r.mode === 'fight';
+            box.innerHTML = `
+                <div class="space-y-2">
+                    <div class="flex flex-wrap justify-between items-center gap-2 bg-white px-3 py-2 rounded-2xl border-2 border-amber-300 text-xs font-black">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-amber-900">${isFight ? '🥋 VÕ ĐÀI THÚ CƯNG 3D (Võ Nghệ Từng Loài)' : '🏁 ĐƯỜNG ĐUA 3D (Xe Đạp 🚲 • Xe Máy 🏍️ • Tên Lửa 🚀)'}</span>
+                            ${!isFight ? `
+                                <div class="inline-flex flex-wrap gap-1">
+                                    ${[['auto','🎲 Tự nâng cấp'],['bike','🚲 Xe đạp'],['moto','🏍️ Xe máy'],['rocket','🚀 Tên lửa']].map(([k, lbl]) => `
+                                        <button type="button" onclick="setArenaRaceToolPref('${k}')" class="px-2 py-0.5 rounded-lg text-[10.5px] font-black btn-bounce ${arenaRaceToolPref === k ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'}">${lbl}</button>
+                                    `).join('')}
+                                </div>` : ''}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${renderGameMusicControlsHTML()}
+                            <button type="button" onclick="arena3D?.vp?.resetCamera()" class="px-2.5 py-1 bg-sky-100 hover:bg-sky-200 text-sky-900 rounded-xl text-[11px] font-black btn-bounce">🎥 Góc nhìn</button>
+                        </div>
+                    </div>
+
+                    <div id="arena3DCanvasHost" class="stage-3d-wrap" style="border-color:${isFight ? '#f59e0b' : '#22c55e'};">
+                        <div class="hud-3d-top">
+                            <div class="hud-3d-pill">${isFight ? '🥊 Võ Đài 3D' : `🏁 Đích: ${r.targetScore}đ`}</div>
+                            <div class="hud-3d-pill text-amber-300">✋ Kéo màn hình xoay 3D</div>
+                        </div>
+                        <div id="arenaBanner3D" class="hud-3d-banner">${r.roundEvent ? esc(r.roundEvent.headline) : (isFight ? '🥋 Trả lời nhanh & đúng để tung tuyệt chiêu võ nghệ đặc trưng của loài vật!' : '🚀 Trả lời đúng cưỡi Xe Đạp / Xe Máy / Tên Lửa bứt tốc về đích!')}</div>
+                    </div>
+                    <div id="arenaQuotesRow" class="flex flex-wrap justify-center gap-2"></div>
+                </div>
+            `;
+
+            const vp = create3DViewport($('arena3DCanvasHost'), {
+                skyColor: isFight ? 0x1e1b4b : 0x7dd3fc,
+                fogColor: isFight ? 0x312e81 : 0xbae6fd,
+                fogNear: 30, fogFar: 75,
+                dist: isFight ? 17.5 : 22.5,
+                pitch: isFight ? 0.34 : 0.42,
+                yaw: isFight ? 0 : 0.08,
+                lookY: 1.5
+            });
+            if (!vp) return;
+            const THREE = window.THREE;
+
+            if (isFight) {
+                const floor = new THREE.Mesh(new THREE.BoxGeometry(16, 1.2, 12), new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.7 }));
+                floor.position.y = -0.6; floor.receiveShadow = true; vp.scene.add(floor);
+                const matCenter = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 3.8, 0.08, 28), new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5 }));
+                matCenter.position.y = 0.02; vp.scene.add(matCenter);
+                const postColors = [0xef4444, 0x3b82f6, 0x10b981, 0xf59e0b];
+                [[-7.5, -5.5], [7.5, -5.5], [-7.5, 5.5], [7.5, 5.5]].forEach(([px, pz], idx) => {
+                    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 3.2, 8), new THREE.MeshStandardMaterial({ color: postColors[idx] }));
+                    post.position.set(px, 1.6, pz); vp.scene.add(post);
+                });
+                [0.9, 1.7, 2.5].forEach((ry, ri) => {
+                    const rMat = new THREE.MeshBasicMaterial({ color: ri === 1 ? 0xffffff : 0xdc2626 });
+                    [[-5.5, 15], [5.5, 15]].forEach(([rz, len]) => {
+                        const rope = new THREE.Mesh(new THREE.BoxGeometry(len, 0.09, 0.09), rMat);
+                        rope.position.set(0, ry, rz); vp.scene.add(rope);
+                    });
+                    [[-7.5, 11], [7.5, 11]].forEach(([rx, len]) => {
+                        const rope = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, len), rMat);
+                        rope.position.set(rx, ry, 0); vp.scene.add(rope);
+                    });
+                });
+            } else {
+                const grass = new THREE.Mesh(new THREE.BoxGeometry(44, 1, 26), new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.9 }));
+                grass.position.y = -0.55; vp.scene.add(grass);
+                const track = new THREE.Mesh(new THREE.BoxGeometry(28, 0.16, 13.5), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.85 }));
+                track.position.y = 0; track.receiveShadow = true; vp.scene.add(track);
+                [-4.5, -1.5, 1.5, 4.5].forEach(lz => {
+                    const line = new THREE.Mesh(new THREE.BoxGeometry(27.6, 0.05, 0.14), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+                    line.position.set(0, 0.09, lz); vp.scene.add(line);
+                });
+                [-6.4, 6.4].forEach(pz => {
+                    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 5.2, 8), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+                    pole.position.set(12, 2.6, pz); vp.scene.add(pole);
+                });
+                const arch = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.85, 13.4), new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.4 }));
+                arch.position.set(12, 5.0, 0); vp.scene.add(arch);
+            }
+
+            const actors = {};
+            const n = r.players.length;
+            r.players.forEach((p, idx) => {
+                const m = buildArenaAnimal3D(THREE, p.animal);
+                if (isFight) {
+                    const bx = n === 2 ? (idx === 0 ? -4.2 : 4.2) : (idx === 0 ? -4.8 : idx === 1 ? 0 : 4.8);
+                    const bz = n === 3 && idx === 1 ? -2.2 : 0.6;
+                    m.root.position.set(bx, 0, bz);
+                    m.root.rotation.y = bx <= 0 ? 0 : Math.PI;
+                    actors[p.id] = { mesh: m, basePos: new THREE.Vector3(bx, 0, bz), curX: bx, animal: p.animal };
+                } else {
+                    const lz = (idx - (n - 1) / 2) * 3.4;
+                    m.root.position.set(-11.5, 0.08, lz);
+                    m.root.rotation.y = 0;
+                    actors[p.id] = { mesh: m, basePos: new THREE.Vector3(-11.5, 0.08, lz), curX: -11.5, targetX: -11.5, laneZ: lz, animal: p.animal };
+                }
+                vp.scene.add(m.root);
+            });
+
+            let showdownAnim = null;
+
+            vp.setUpdate((dt, t) => {
+                Object.entries(actors).forEach(([pid, act], i) => {
+                    const m = act.mesh;
+                    if (m.starRing.visible) m.starRing.rotation.y += dt * 6;
+                    if (!showdownAnim) {
+                        const baseLift = (!isFight && (m.vehicles.rocket.group.visible ? 0.95 : (m.vehicles.bike.group.visible || m.vehicles.moto.group.visible) ? 0.62 : 0)) || 0;
+                        m.rig.position.y = baseLift + Math.abs(Math.sin(t * 4 + i)) * 0.12;
+                        m.armL.position.x = 0.55 + Math.sin(t * 6 + i) * 0.08;
+                        m.armR.position.x = 0.55 - Math.sin(t * 6 + i) * 0.08;
+                    }
+                    if (!isFight && typeof act.targetX === 'number') {
+                        act.curX += (act.targetX - act.curX) * 0.07;
+                        m.root.position.x = act.curX;
+                        Object.values(m.vehicles).forEach(v => {
+                            if (v.group.visible && v.wheels) v.wheels.forEach(w => { w.rotation.z -= dt * 10; });
+                            if (v.group.visible && v.flame) v.flame.scale.x = 0.8 + Math.sin(t * 28) * 0.35;
+                        });
+                    }
+                });
+
+                if (showdownAnim) {
+                    showdownAnim.age += dt;
+                    const u = Math.min(1, showdownAnim.age / showdownAnim.dur);
+                    showdownAnim.onTick(u, dt, t);
+                    if (u >= 1) {
+                        showdownAnim.onDone && showdownAnim.onDone();
+                        showdownAnim = null;
+                    }
+                }
+            });
+
+            arena3D = {
+                vp, THREE, rosterSig, isFight, actors,
+                lastEventAt: 0,
+                triggerAnim(a) { showdownAnim = a; }
+            };
+        }
+
+        if (!arena3D) return;
+        const { vp, THREE, actors, isFight } = arena3D;
+
+        if ($('arenaBanner3D') && r.roundEvent?.headline) {
+            $('arenaBanner3D').textContent = r.roundEvent.headline;
+        }
+        if ($('arenaQuotesRow')) {
+            $('arenaQuotesRow').innerHTML = r.players.filter(p => p.quote).map(p => `
+                <div class="arena-bubble"><b>${p.animal} ${esc(p.name)}:</b> "${esc(p.quote)}"</div>
+            `).join('');
+        }
+
+        r.players.forEach(p => {
+            const act = actors[p.id];
+            if (!act) return;
+            const m = act.mesh;
+            const injured = p.visualState === 'blackeye' || p.visualState === 'trip';
+            m.blackEye.visible = p.visualState === 'blackeye';
+            m.starRing.visible = injured;
+
+            if (!isFight) {
+                const pct = Math.min(1, (p.score || 0) / Math.max(1, r.targetScore || 50));
+                act.targetX = -11.5 + pct * 22.8;
+                const veh = getRaceVehicleForPlayer(p);
+                const showVeh = (p.score > 0 || p.visualState === 'sprint' || arenaRaceToolPref !== 'auto') && p.visualState !== 'trip';
+                Object.entries(m.vehicles).forEach(([vid, vObj]) => {
+                    vObj.group.visible = showVeh && vid === veh.id;
+                });
+                m.rig.rotation.z = p.visualState === 'trip' ? -1.25 : 0;
+            }
+        });
+
+        if (r.roundEvent && r.roundEvent.at && r.roundEvent.at !== arena3D.lastEventAt) {
+            arena3D.lastEventAt = r.roundEvent.at;
+            const winners = r.players.filter(p => p.visualState === 'attack' || p.visualState === 'sprint');
+            const losers = r.players.filter(p => p.visualState === 'blackeye' || p.visualState === 'trip');
+
+            if (isFight && winners.length) {
+                const w = winners[0];
+                const wAct = actors[w.id];
+                const lAct = losers[0] ? actors[losers[0].id] : null;
+                const move = getAnimalSignatureMove(w.animal);
+                const startPos = wAct.basePos.clone();
+                const targetPos = lAct ? lAct.basePos.clone() : new THREE.Vector3(0, 0, 0);
+                let burstDone = false;
+
+                arena3D.triggerAnim({
+                    age: 0, dur: 1.25,
+                    onTick(u) {
+                        const rush = u < 0.5 ? (u * 2) : ((1 - u) * 2);
+                        const cur = new THREE.Vector3().lerpVectors(startPos, targetPos, rush * 0.72);
+                        wAct.mesh.root.position.set(cur.x, 0, cur.z);
+
+                        if (move.style === 'high_jump' || move.style === 'water_leap') {
+                            wAct.mesh.rig.position.y = Math.sin(u * Math.PI) * 3.4;
+                        } else if (move.style === 'flip_kick' || move.style === 'kungfu_roll') {
+                            wAct.mesh.rig.position.y = Math.sin(u * Math.PI) * 2.1;
+                            wAct.mesh.rig.rotation.z = -u * Math.PI * 4;
+                        } else if (move.style === 'tail_spin' || move.style === 'whirlwind') {
+                            wAct.mesh.rig.rotation.y = u * Math.PI * 6;
+                        } else {
+                            wAct.mesh.rig.position.y = Math.sin(u * Math.PI) * 1.4;
+                            wAct.mesh.armL.position.x = 0.55 + Math.sin(u * 20) * 0.45;
+                        }
+
+                        if (u > 0.46 && !burstDone) {
+                            burstDone = true;
+                            vp.shake(0.95, 0.4);
+                            vp.spawnBurst(targetPos.clone().add(new THREE.Vector3(0, 1.4, 0)), {
+                                count: 32, colors: [move.color, 0xfef08a, 0xffffff, 0xef4444],
+                                size: 0.3, speed: 8.5, gravity: -11, shape: 'octa', emissive: true, life: 0.95, bounce: 0
+                            });
+                            if (lAct) lAct.mesh.rig.rotation.z = -0.55;
+                        }
+                    },
+                    onDone() {
+                        wAct.mesh.root.position.copy(wAct.basePos);
+                        wAct.mesh.rig.position.y = 0;
+                        wAct.mesh.rig.rotation.set(0, 0, 0);
+                        if (lAct) lAct.mesh.rig.rotation.z = 0;
+                    }
+                });
+            } else if (!isFight) {
+                winners.forEach(w => {
+                    const act = actors[w.id];
+                    if (act) {
+                        const veh = getRaceVehicleForPlayer(w);
+                        const cols = veh.id === 'rocket' ? [0xf97316, 0xfef08a, 0xef4444] : veh.id === 'moto' ? [0x94a3b8, 0xfef08a] : [0x38bdf8, 0xffffff];
+                        vp.spawnBurst(new THREE.Vector3(act.curX - 1.2, 0.8, act.laneZ), { count: 24, colors: cols, size: 0.25, speed: 6.5, gravity: -6, shape: 'sphere', emissive: true, life: 0.9, bounce: 0 });
+                    }
+                });
+                losers.forEach(l => {
+                    const act = actors[l.id];
+                    if (act) {
+                        vp.spawnBurst(new THREE.Vector3(act.curX, 0.5, act.laneZ), { count: 16, colors: [0xfacc15, 0xfef08a], size: 0.2, speed: 5, gravity: -12, shape: 'box', life: 0.8, bounce: 0.4 });
+                    }
+                });
+            }
+        }
+    }
+
 
     // Bộ dựng Viewport 3D Three.js dùng chung (có kéo xoay góc nhìn, rung màn hình, hạt & pháo hoa 3D)
     function create3DViewport(container, opts = {}) {
@@ -8397,6 +9205,7 @@
                         <span class="px-3 py-1 rounded-full bg-rose-600 text-white font-black text-xs">🔴 ${esc(p2.name)} (<span id="csHp1">5/5</span>)</span>
                     </div>
                     <div class="flex gap-1.5">
+                        ${renderGameMusicControlsHTML()}
                         <button type="button" onclick="castleGame?.vp?.resetCamera()" class="px-2.5 py-1 bg-sky-100 hover:bg-sky-200 text-sky-800 rounded-xl text-xs font-black btn-bounce">🎥 Góc nhìn</button>
                         <button type="button" onclick="startCastleSiege3D()" class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-black btn-bounce">⚙️ Đổi đội</button>
                     </div>
@@ -8566,6 +9375,7 @@
             }
         };
 
+        if (window.GameMusic) window.GameMusic.start('wheels');
         updateCastleHudCounts();
         renderCastleControlBox();
     }
@@ -8643,24 +9453,28 @@
                     ${q?.audio ? `<div class="text-center"><button type="button" data-a="${esc(q.audio)}" onclick="speakOneShot(this.dataset.a, 0.85)" class="px-4 py-1.5 bg-amber-400 text-amber-950 font-black rounded-xl text-xs btn-bounce">🔊 Nghe lại Audio</button></div>` : ''}
                     ${q?.passage ? `<div class="p-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">${esc(q.passage)}</div>` : ''}
                     <div class="text-sm md:text-base font-black text-slate-800 text-center">${esc(q?.q || '')}</div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        ${(q?.opts || []).map((opt, oi) => `
-                            <button type="button" onclick="answerCastleShot(${oi}, false)" class="p-3 rounded-xl border-2 border-indigo-200 bg-white hover:bg-indigo-50 hover:border-indigo-500 text-left text-xs md:text-sm font-black text-slate-800 shadow-sm btn-bounce">
-                                <span class="inline-block w-6 h-6 rounded-full bg-indigo-600 text-white text-center leading-6 font-black mr-1.5 text-xs">${['A', 'B', 'C', 'D'][oi]}</span>
-                                ${esc(opt)}
-                            </button>
-                        `).join('')}
-                    </div>
+                    ${q?.isSpeaking
+                        ? renderGameSpeakingPanel(q, 'castle', 'answerCastleShot(__OK__, false)')
+                        : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${(q?.opts || []).map((opt, oi) => `
+                                <button type="button" onclick="answerCastleShot(${oi}, false)" class="p-3 rounded-xl border-2 border-indigo-200 bg-white hover:bg-indigo-50 hover:border-indigo-500 text-left text-xs md:text-sm font-black text-slate-800 shadow-sm btn-bounce">
+                                    <span class="inline-block w-6 h-6 rounded-full bg-indigo-600 text-white text-center leading-6 font-black mr-1.5 text-xs">${['A', 'B', 'C', 'D'][oi]}</span>
+                                    ${esc(opt)}
+                                </button>
+                            `).join('')}
+                        </div>`}
                 </div>
             `;
 
-            const t0 = Date.now();
+            let t0 = Date.now();
+            const durMs = q?.isSpeaking ? 24000 : 15000;
             g.setQTimer(setInterval(() => {
                 if (!castleGame || castleGame.phase !== 'question') { g.clearQTimer(); return; }
-                const leftMs = Math.max(0, 15000 - (Date.now() - t0));
+                if (window.__inGameSpeakingBusy) { t0 += 150; return; }
+                const leftMs = Math.max(0, durMs - (Date.now() - t0));
                 const leftS = Math.ceil(leftMs / 1000);
                 if ($('csTimerBar')) {
-                    $('csTimerBar').style.width = (leftMs / 15000 * 100) + '%';
+                    $('csTimerBar').style.width = (leftMs / durMs * 100) + '%';
                     $('csTimerBar').style.backgroundColor = leftS <= 5 ? '#ef4444' : leftS <= 9 ? '#f59e0b' : '#10b981';
                 }
                 if ($('csTimerTxt')) $('csTimerTxt').textContent = `⏱️ ${leftS}s`;
@@ -8732,7 +9546,7 @@
         const g = castleGame;
         g.clearQTimer();
         const q = g.curQuestion;
-        const correct = !timedOut && q && optIdx === q.ans;
+        const correct = !timedOut && q && (q.isSpeaking ? optIdx === 1 : optIdx === q.ans);
         g.phase = 'animating';
         $('csControlBox').innerHTML = `
             <div class="text-center py-3 font-black ${correct ? 'text-emerald-700' : 'text-rose-600'}">
@@ -9340,6 +10154,7 @@
                         <span class="px-3 py-1 rounded-full bg-emerald-600 text-white font-black text-xs">👸 Tiến độ giải cứu: <span id="rdPerfectStat">0/${totalQ}</span></span>
                     </div>
                     <div class="flex gap-1.5">
+                        ${renderGameMusicControlsHTML()}
                         <button type="button" onclick="raidState?.vp?.resetCamera()" class="px-2.5 py-1 bg-purple-100 hover:bg-purple-200 text-purple-900 rounded-xl text-xs font-black btn-bounce">🎥 Góc nhìn</button>
                         <button type="button" onclick="startMagicRaid3D()" class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-black btn-bounce">⚙️ Đổi đội</button>
                     </div>
@@ -9417,10 +10232,31 @@
         hostages.root.rotation.y = -Math.PI / 2.2;
         vp.scene.add(hostages.root);
 
+        // Dựng Lâu Đài Hoàng Gia 3D ở chân trời xa (sẽ hiện rõ khi cả đoàn cưỡi Rồng bay về!)
+        const royalCastle = buildCastle3D(THREE, 0xec4899, 0x7c3aed, 0xfacc15, 1);
+        royalCastle.root.position.set(22, 0.2, -5.5);
+        royalCastle.root.scale.setScalar(0.95);
+        royalCastle.cannon.visible = false;
+        royalCastle.root.visible = false;
+        vp.scene.add(royalCastle.root);
+
+        // Đám mây thần nối dây vàng sau lưng Rồng để kéo Công Chúa & Người Dân bay về Lâu Đài!
+        const cloudChariot = new THREE.Group();
+        const chMat = new THREE.MeshStandardMaterial({ color: 0xfef9c3, emissive: 0xfacc15, emissiveIntensity: 0.35, roughness: 0.5 });
+        [[0,0,0,2.2],[-1.6,-0.1,0.4,1.4],[1.6,-0.1,-0.3,1.4]].forEach(([cx,cy,cz,r]) => {
+            const sp = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), chMat);
+            sp.scale.set(1.2, 0.42, 1.0); sp.position.set(cx, cy, cz); cloudChariot.add(sp);
+        });
+        const towRope = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 4.6, 6), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+        towRope.rotation.z = Math.PI / 2; towRope.position.set(3.2, 0.7, 0); cloudChariot.add(towRope);
+        cloudChariot.visible = false;
+        vp.scene.add(cloudChariot);
+
         // Biến hoạt ảnh phép thuật & giải cứu
         let activeSpellAnims = [];
         let bossHitFlash = { witch: 0, dragon: 0 };
         let rescuedMode = false;
+        let dragonFlight = null;
 
         vp.setUpdate((dt, t) => {
             arenaRing.rotation.z += dt * 0.28;
@@ -9460,14 +10296,44 @@
                 }
             }
 
-            // Công Chúa & Người Dân: trước khi giải cứu thì nhún nhẹ cầu cứu; sau khi giải cứu tiến ra giữa nhảy ăn mừng!
-            if (rescuedMode) {
-                hostages.root.position.x += (2.5 - hostages.root.position.x) * 0.04;
-                hostages.root.position.z += (0 - hostages.root.position.z) * 0.04;
-                hostages.princess.position.y = Math.abs(Math.sin(t * 6.5)) * 0.65;
-                hostages.princess.rotation.y += dt * 2.4;
+            // Đoạn kết: Cưỡi Rồng Vàng kéo theo Công Chúa & Người Dân bay lượn 3D về Lâu Đài Hoàng Gia!
+            if (dragonFlight) {
+                dragonFlight.age += dt;
+                const u = Math.min(1, dragonFlight.age / dragonFlight.dur);
+                const dx = -8 + u * 23.5;
+                const dy = 5.2 + Math.sin(u * Math.PI * 2) * 1.45;
+                const dz = -1.2 - u * 3.0;
+                dragon.group.visible = true;
+                dragon.group.rotation.y = Math.PI;
+                dragon.group.position.set(dx, dy, dz);
+                const flap = Math.sin(t * 7.5) * 0.72;
+                dragon.leftWingPivot.rotation.x = flap;
+                dragon.rightWingPivot.rotation.x = -flap;
+
+                heroMeshes.forEach((hm, i) => {
+                    hm.group.position.set(dx - 0.6 + i * 0.85, dy + 0.95, dz + (i - 1) * 0.45);
+                });
+
+                cloudChariot.visible = true;
+                cloudChariot.position.set(dx - 5.2, dy - 0.45, dz);
+                hostages.root.position.set(dx - 5.2, dy - 0.15, dz);
+                hostages.princess.position.y = Math.abs(Math.sin(t * 6)) * 0.3;
+                hostages.villagers.forEach((v, i) => { v.position.y = Math.abs(Math.sin(t * 6 + i)) * 0.25; });
+
+                if (Math.random() < 0.6) {
+                    vp.spawnBurst(new THREE.Vector3(dx - 2.5, dy, dz), { count: 2, colors: [0xfacc15, 0xf472b6, 0x38bdf8], size: 0.2, speed: 2.5, gravity: -2, shape: 'sphere', emissive: true, life: 0.55, bounce: 0 });
+                }
+                vp.focusOn(dx - 1.5, dy - 0.4, dz, 19.5, 0.15);
+
+                if (u >= 1 && !dragonFlight.arrived) {
+                    dragonFlight.arrived = true;
+                    dragonFlight.onArrive && dragonFlight.onArrive();
+                }
+            } else if (rescuedMode) {
+                hostages.princess.position.y = Math.abs(Math.sin(t * 6.5)) * 0.55;
+                hostages.princess.rotation.y += dt * 2.2;
                 hostages.villagers.forEach((v, i) => {
-                    v.position.y = Math.abs(Math.sin(t * 6.5 + i * 1.1)) * 0.55;
+                    v.position.y = Math.abs(Math.sin(t * 6.5 + i * 1.1)) * 0.45;
                 });
             } else {
                 hostages.princess.position.y = Math.sin(t * 3.5) * 0.08;
@@ -9515,9 +10381,13 @@
             qTimerIv: null,
             pushSpellAnim(a) { activeSpellAnims.push(a); },
             flashBoss(who) { bossHitFlash[who] = 0.55; },
+            royalCastle, cloudChariot,
             setRescued() { rescuedMode = true; },
+            startDragonFlight(dur, onArrive) { dragonFlight = { age: 0, dur, arrived: false, onArrive }; },
+            stopDragonFlight() { dragonFlight = null; },
             clearQTimer() { clearInterval(this.qTimerIv); this.qTimerIv = null; }
         };
+        if (window.GameMusic) window.GameMusic.start('twinkle');
 
         active3DGame = {
             cleanup() {
@@ -9557,15 +10427,46 @@
         const hero = rs.heroes[rs.turnIdx % rs.heroes.length];
         const bossName = rs.witch.group.visible ? '🧙‍♀️ Phù Thủy Hắc Ám' : '🐉 Rồng Lửa Khổng Lồ';
 
+        if (rs.phase === 'dragon_flying') {
+            box.innerHTML = `<div class="text-center py-4 font-black text-amber-700 animate-pulse">🐉✨ Cả đội đang cưỡi Thần Long Vàng kéo theo Công Chúa & Người Dân bay vút về Lâu Đài Hoàng Gia!!</div>`;
+            return;
+        }
+
+        if (rs.phase === 'final_fireworks_q') {
+            const q = rs.curQuestion;
+            if (q?.audio) setTimeout(() => speakOneShot(q.audio, 0.85), 250);
+            box.innerHTML = `
+                <div class="space-y-3">
+                    <div class="bg-gradient-to-r from-amber-500 via-pink-600 to-purple-700 text-white px-4 py-2.5 rounded-xl text-xs md:text-sm font-black text-center">
+                        🏰 ĐÃ VỀ TỚI LÂU ĐÀI HOÀNG GIA! TRẢ LỜI ĐÚNG 1 CÂU CUỐI ĐỂ BẮN PHÁO HOA ĐẠI TIỆC 🎆
+                    </div>
+                    ${q?.iconBig ? `<div class="text-center text-5xl">${q.iconBig}</div>` : ''}
+                    <div class="text-sm md:text-base font-black text-slate-800 text-center">${esc(q?.q || '')}</div>
+                    ${q?.isSpeaking
+                        ? renderGameSpeakingPanel(q, 'raid_fw', 'answerRaidFinalFireworks(__OK__)')
+                        : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${(q?.opts || []).map((opt, oi) => `
+                                <button type="button" onclick="answerRaidFinalFireworks(${oi})" class="p-3 rounded-xl border-2 border-amber-300 bg-white hover:bg-amber-50 text-left text-xs md:text-sm font-black text-slate-800 shadow-sm btn-bounce">
+                                    <span class="inline-block w-6 h-6 rounded-full bg-amber-500 text-white text-center leading-6 font-black mr-1.5 text-xs">${['A', 'B', 'C', 'D'][oi]}</span>
+                                    ${esc(opt)}
+                                </button>
+                            `).join('')}
+                        </div>`}
+                </div>
+            `;
+            return;
+        }
+
         if (rs.phase === 'rescued') {
             box.innerHTML = `
                 <div class="text-center space-y-3">
                     <div class="p-4 rounded-2xl bg-gradient-to-r from-pink-500 via-fuchsia-600 to-amber-500 text-white shadow-xl">
-                        <div class="text-xs font-black uppercase tracking-widest">👑 NHIỆM VỤ HOÀN HẢO (${rs.totalQ}/${rs.totalQ} CÂU ĐÚNG) 👑</div>
-                        <div class="text-xl md:text-2xl font-black text-yellow-200 mt-1">🎉 ĐÃ DIỆT PHÙ THỦY & RỒNG — GIẢI CỨU CÔNG CHÚA & NGƯỜI DÂN THÀNH CÔNG! 👸👥</div>
-                        <div class="text-xs font-bold mt-1 italic">👸 Công Chúa: "Cảm ơn ${rs.heroes.map(h => h.icon + ' ' + esc(h.name)).join(' & ')}! Phép thuật tiếng Anh của các bạn quá đỉnh!"</div>
+                        <div class="text-xs font-black uppercase tracking-widest">🎆 ĐẠI TIỆC PHÁO HOA HOÀNG GIA • HOÀN HẢO 100% 🎆</div>
+                        <div class="text-xl md:text-2xl font-black text-yellow-200 mt-1">🐉🏰 ĐÃ CƯỠI RỒNG ĐƯA CÔNG CHÚA & NGƯỜI DÂN VỀ LÂU ĐÀI & BẮN PHÁO HOA RỰC RỠ! 👸👥</div>
+                        <div class="text-xs font-bold mt-1 italic">👸 Công Chúa: "Cảm ơn ${rs.heroes.map(h => h.icon + ' ' + esc(h.name)).join(' & ')}! Phép thuật tiếng Anh của các bạn thật đỉnh!"</div>
                     </div>
                     <div class="flex flex-wrap justify-center gap-2">
+                        <button type="button" onclick="raidState?.vp?.launchFireworks(19, 9.5, -5, 8)" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-500 text-purple-950 font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🎆 Bắn Thêm Pháo Hoa!</button>
                         <button type="button" onclick="startMagicRaid3D()" class="px-5 py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🔥 Chơi Chiến Dịch Mới!</button>
                     </div>
                 </div>
@@ -9639,24 +10540,28 @@
                     ${q?.audio ? `<div class="text-center"><button type="button" data-a="${esc(q.audio)}" onclick="speakOneShot(this.dataset.a, 0.85)" class="px-4 py-1.5 bg-amber-400 text-amber-950 font-black rounded-xl text-xs btn-bounce">🔊 Nghe lại Audio</button></div>` : ''}
                     ${q?.passage ? `<div class="p-2 rounded-xl bg-white border border-purple-200 text-xs font-semibold text-slate-700">${esc(q.passage)}</div>` : ''}
                     <div class="text-sm md:text-base font-black text-slate-800 text-center">${esc(q?.q || '')}</div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        ${(q?.opts || []).map((opt, oi) => `
-                            <button type="button" onclick="submitRaidSpellAnswer(${oi}, false)" class="p-3 rounded-xl border-2 border-purple-200 bg-white hover:bg-purple-50 hover:border-purple-500 text-left text-xs md:text-sm font-black text-slate-800 shadow-sm btn-bounce">
-                                <span class="inline-block w-6 h-6 rounded-full bg-purple-600 text-white text-center leading-6 font-black mr-1.5 text-xs">${['A', 'B', 'C', 'D'][oi]}</span>
-                                ${esc(opt)}
-                            </button>
-                        `).join('')}
-                    </div>
+                    ${q?.isSpeaking
+                        ? renderGameSpeakingPanel(q, 'raid', 'submitRaidSpellAnswer(__OK__, false)')
+                        : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${(q?.opts || []).map((opt, oi) => `
+                                <button type="button" onclick="submitRaidSpellAnswer(${oi}, false)" class="p-3 rounded-xl border-2 border-purple-200 bg-white hover:bg-purple-50 hover:border-purple-500 text-left text-xs md:text-sm font-black text-slate-800 shadow-sm btn-bounce">
+                                    <span class="inline-block w-6 h-6 rounded-full bg-purple-600 text-white text-center leading-6 font-black mr-1.5 text-xs">${['A', 'B', 'C', 'D'][oi]}</span>
+                                    ${esc(opt)}
+                                </button>
+                            `).join('')}
+                        </div>`}
                 </div>
             `;
 
-            const t0 = Date.now();
+            let t0 = Date.now();
+            const durMs = q?.isSpeaking ? 26000 : 20000;
             rs.qTimerIv = setInterval(() => {
                 if (!raidState || raidState.phase !== 'question') { rs.clearQTimer(); return; }
-                const leftMs = Math.max(0, 20000 - (Date.now() - t0));
+                if (window.__inGameSpeakingBusy) { t0 += 150; return; }
+                const leftMs = Math.max(0, durMs - (Date.now() - t0));
                 const leftS = Math.ceil(leftMs / 1000);
                 if ($('rdTimerBar')) {
-                    $('rdTimerBar').style.width = (leftMs / 20000 * 100) + '%';
+                    $('rdTimerBar').style.width = (leftMs / durMs * 100) + '%';
                     $('rdTimerBar').style.backgroundColor = leftS <= 5 ? '#ef4444' : leftS <= 10 ? '#f59e0b' : '#10b981';
                 }
                 if ($('rdTimerTxt')) $('rdTimerTxt').textContent = `⏱️ ${leftS}s`;
@@ -9686,7 +10591,7 @@
         const rs = raidState;
         rs.clearQTimer();
         const q = rs.curQuestion;
-        const correct = !timedOut && q && optIdx === q.ans;
+        const correct = !timedOut && q && (q.isSpeaking ? optIdx === 1 : optIdx === q.ans);
         const heroIdx = rs.turnIdx % rs.heroes.length;
         const hero = rs.heroes[heroIdx];
         const targetBoss = rs.witch.group.visible ? 'witch' : 'dragon';
@@ -9909,7 +10814,7 @@
         }
     }
 
-    // HOẠT ẢNH 3D HỢP LỰC ĐỈNH CAO: PHÁ TAN RỒNG LỬA + VỠ LỒNG PHA LÊ + CÔNG CHÚA & NGƯỜI DÂN CHẠY RA ĂN MỪNG!
+    // HOẠT ẢNH 3D ĐOẠN KẾT: VỠ LỒNG PHA LÊ -> CƯỠI RỒNG VÀNG KÉO THEO CÔNG CHÚA & NGƯỜI DÂN BAY VỀ LÂU ĐÀI -> CÂU CUỐI BẮN PHÁO HOA!
     function runFinalPrincessRescueSequence3D() {
         if (!raidState) return;
         const rs = raidState;
@@ -9919,38 +10824,78 @@
         rs.witch.group.visible = false;
         const cagePos = rs.hostages.root.position.clone().add(new THREE.Vector3(0, 1.8, 0));
 
-        // 1. Vụ nổ ánh sáng vàng tiêu diệt hoàn toàn Rồng Lửa
-        const dragPos = rs.dragon.group.position.clone();
-        vp.spawnBurst(dragPos, { count: 45, colors: [0xfef08a, 0xf97316, 0xf472b6, 0x38bdf8], size: 0.45, speed: 11, gravity: -4, shape: 'octa', emissive: true, life: 1.5, bounce: 0 });
-        rs.dragon.group.visible = false;
-        vp.shake(1.2, 0.55);
+        vp.spawnBurst(rs.dragon.group.position.clone(), { count: 42, colors: [0xfef08a, 0xfacc15, 0x38bdf8, 0xf472b6], size: 0.42, speed: 10, gravity: -3, shape: 'octa', emissive: true, life: 1.4, bounce: 0 });
+        rs.dragon.group.traverse(obj => {
+            if (obj.isMesh && obj.material && obj.material.color) {
+                obj.material = obj.material.clone();
+                obj.material.color.setHex(0xf59e0b);
+                if (obj.material.emissive) { obj.material.emissive.setHex(0xb45309); obj.material.emissiveIntensity = 0.35; }
+            }
+        });
+        vp.shake(1.0, 0.48);
 
-        // 2. Sau 450ms -> Vỡ tan Lồng Pha Lê thành 36 mảnh pha lê lấp lánh văng ra!
         vp.addTimer(() => {
             if (!raidState) return;
             rs.hostages.cage.visible = false;
-            vp.spawnBurst(cagePos, { count: 36, colors: [0xe879f9, 0xfef08a, 0x38bdf8, 0xffffff], size: 0.32, speed: 10, gravity: -14, shape: 'octa', emissive: true, life: 1.6, bounce: 0.5 });
-            rs.setRescued();
-            vp.focusOn(2.5, 2.2, 0, 16.5, 0.12);
-            vp.launchFireworks(2.5, 7.5, 0, 6);
+            rs.royalCastle.root.visible = true;
+            vp.spawnBurst(cagePos, { count: 38, colors: [0xe879f9, 0xfef08a, 0x38bdf8, 0xffffff], size: 0.32, speed: 10, gravity: -14, shape: 'octa', emissive: true, life: 1.6, bounce: 0.5 });
             sfxFanfare();
 
-            if ($('rdCagePill')) $('rdCagePill').textContent = '🎉 CÔNG CHÚA & NGƯỜI DÂN ĐÃ ĐƯỢC GIẢI CỨU!';
-            if ($('rdBanner3D')) $('rdBanner3D').textContent = '👸✨ LỒNG PHA LÊ VỠ TAN! CÔNG CHÚA & NGƯỜI DÂN AN TOÀN RỒI! 🎉';
+            if ($('rdCagePill')) $('rdCagePill').textContent = '🐉 Cưỡi Rồng Vàng kéo Công Chúa về Lâu Đài!';
+            if ($('rdBanner3D')) $('rdBanner3D').textContent = '🐉👸 LỒNG VỠ TAN! CẢ ĐỘI CƯỠI RỒNG KÉO CÔNG CHÚA & NGƯỜI DÂN BAY VỀ LÂU ĐÀI!!';
 
-            rs.phase = 'rescued';
-            sessionTracker.gamesPlayed = (sessionTracker.gamesPlayed || 0) + 1;
-            sessionTracker.scoreEarned = (sessionTracker.scoreEarned || 0) + 40;
-            updateSessionUI();
-            burst(...ctr(), WIN, 30);
+            rs.phase = 'dragon_flying';
             renderRaidControlBox();
+
+            rs.startDragonFlight(3.6, () => {
+                if (!raidState) return;
+                rs.stopDragonFlight();
+                rs.setRescued();
+                rs.dragon.group.position.set(16.5, 5.2, -5.0);
+                rs.hostages.root.position.set(17.5, 0.2, -2.5);
+                rs.heroMeshes.forEach((hm, i) => { hm.group.position.set(14.5 + i * 1.4, 0.2, -2.2); });
+                rs.cloudChariot.visible = false;
+                vp.focusOn(19.5, 4.2, -4.5, 19.5, -0.2);
+
+                const leadHero = rs.heroes[0];
+                rs.curQuestion = generate3DBattleQuestion(leadHero.ageGroup, rs.usedQuestions, { forceSpeaking: true });
+                rs.phase = 'final_fireworks_q';
+                if ($('rdBanner3D')) $('rdBanner3D').textContent = '🏰 ĐÃ VỀ LÂU ĐÀI! Trả lời 1 câu cuối để BẮN PHÁO HOA HOÀNG GIA! 🎆';
+                renderRaidControlBox();
+            });
         }, 480);
     }
 
+    window.answerRaidFinalFireworks = function (optIdx) {
+        if (!raidState || raidState.phase !== 'final_fireworks_q') return;
+        const rs = raidState;
+        const q = rs.curQuestion;
+        const correct = q && (q.isSpeaking ? optIdx === 1 : optIdx === q.ans);
+        if (!correct) {
+            showToast('Chưa đúng rồi! Thử ngay 1 câu cuối khác để khai hỏa Pháo Hoa Hoàng Gia nhé! 🎆', 'warning');
+            const leadHero = rs.heroes[0];
+            rs.curQuestion = generate3DBattleQuestion(leadHero.ageGroup, rs.usedQuestions, { allowSpeaking: true });
+            renderRaidControlBox();
+            return;
+        }
 
+        rs.phase = 'rescued';
+        rs.vp.focusOn(20, 6.2, -5.2, 21, -0.15);
+        rs.vp.launchFireworks(20, 9.5, -5.2, 12);
+        sfxFanfare();
+        if ($('rdCagePill')) $('rdCagePill').textContent = '🎆 ĐẠI TIỆC PHÁO HOA LÂU ĐÀI HOÀNG GIA!';
+        if ($('rdBanner3D')) $('rdBanner3D').textContent = '🎆🎉 BÙM BÙM!! PHÁO HOA 3D RỢP TRỜI CHÀO MỪNG CÔNG CHÚA TRỞ VỀ LÂU ĐÀI!! 🏰';
+
+        sessionTracker.gamesPlayed = (sessionTracker.gamesPlayed || 0) + 1;
+        sessionTracker.scoreEarned = (sessionTracker.scoreEarned || 0) + 50;
+        updateSessionUI();
+        burst(...ctr(), WIN, 34);
+        renderRaidControlBox();
+    };
 
     // =================================================================================================
-    //  GAME 3D #3: 🏊‍♂️🦈🚤 BƠI THOÁT CÁ MẬP & VÁC THUYỀN SĂN LẠI 3D (1, 2, 3, HOẶC 4 NGƯỜI CHƠI)
+    //  GAME 3D #3: 🏊‍♂️🦈🔥🏴‍☠️🚁 ĐẠI PHIÊU LƯU ĐẠI DƯƠNG 3D (1–4 NGƯỜI):
+    //  Bơi Né Cá Mập -> Vác Thuyền Săn Cá Mập -> Nướng Trên Đảo (Lửa + Gia Vị) -> Đấu Kiếm & Bắn Tàu Hải Tặc -> Kho Báu + Trực Thăng Về Thành Phố!
     // =================================================================================================
     const SHARK_SWIMMER_SKINS = [
         { id: 'coral', name: 'Đỏ San Hô', icon: '🔴', suit: 0xef4444, cap: 0xfef08a, boat: 0xef4444 },
@@ -10045,6 +10990,10 @@
         } catch (e) {}
     }
 
+    function sfxSwordClash3D() {
+        [1400, 1950, 1150, 1780].forEach((f, i) => setTimeout(() => sfx(f, 0.06), i * 65));
+    }
+
     function sfxHarpoonFire3D() {
         [440, 680, 960].forEach((f, i) => setTimeout(() => sfx(f, 0.08), i * 50));
     }
@@ -10065,13 +11014,13 @@
             <div class="bg-gradient-to-br from-cyan-950 via-sky-900 to-blue-950 text-white rounded-2xl p-4 md:p-5 border-2 border-cyan-300 space-y-4">
                 <div class="flex flex-wrap justify-between items-center gap-2">
                     <div>
-                        <h4 class="text-lg md:text-xl font-black text-cyan-200">🏊‍♂️🦈 BƠI THOÁT CÁ MẬP & VÁC THUYỀN SĂN LẠI 3D!</h4>
+                        <h4 class="text-lg md:text-xl font-black text-cyan-200">🏊‍♂️🦈🏴‍☠️🚁 ĐẠI PHIÊU LƯU CÁ MẬP & HẢI TẶC 3D!</h4>
                         <p class="text-xs font-bold text-sky-100 leading-relaxed">
-                            Chơi được <b>1, 2, 3 hoặc 4 người</b>! <b>Chặng 1:</b> Bơi giữa đại dương bị cá mập đuổi sát lưng — trả lời đúng để <b>⚡ tăng tốc về bờ</b>, sai <b>2 lần</b> bị cá mập ăn thịt!<br>
-                            <b>Chặng 2:</b> Về đích lên bờ <b>🚣 vác thuyền ra khơi săn lại cá mập</b> — đúng <b>2 câu</b> bắt sống cá mập 🏆; sai là <b>⛽ thuyền hết xăng chìm</b> & cá mập gọi cả đàn tới ăn thịt!
+                            Chơi <b>1–4 người</b> qua đủ <b>5 hồi 3D kịch tính</b> (có cả câu <b>🗣️ Speaking phải nói</b> & nhạc vui tự tắt khi nói):<br>
+                            1️⃣ Bơi thoát cá mập (sai 2 lần bị ăn) ➡️ 2️⃣ Vác thuyền săn cá mập (đúng 2 câu thắng / sai thuyền hết xăng chìm gọi đàn) ➡️ 3️⃣ Lôi về đảo nướng (hỏi lấy <b>🔥 Lửa</b> & <b>🧂 Gia vị</b>) ➡️ 4️⃣ Qua đêm <b>🏴‍☠️ Hải Tặc</b> cướp (đấu kiếm + thuyền chiến bắn tàu, sai bị ném cho cá mập ăn!) ➡️ 5️⃣ Lấy <b>💎 Kho Báu</b> & <b>🚁 Trực Thăng</b> đón về Thành Phố!
                         </p>
                     </div>
-                    <span class="px-3 py-1 rounded-full bg-cyan-500 text-slate-950 text-xs font-black">3D 1–4 Người ✨</span>
+                    <span class="px-3 py-1 rounded-full bg-cyan-400 text-slate-950 text-xs font-black">5 Hồi 3D • 1–4 Người</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
@@ -10084,16 +11033,16 @@
                         </div>
                     </div>
                     <div class="bg-white/10 p-3 rounded-2xl border border-white/20">
-                        <div class="font-black text-amber-300 mb-1.5">🏝️ Độ dài đường bơi về đảo:</div>
+                        <div class="font-black text-amber-300 mb-1.5">🏝️ Độ dài chặng bơi về đảo:</div>
                         <div class="grid grid-cols-2 gap-1.5">
-                            <button type="button" onclick="sharkDraft.swimSteps=3;renderSharkLobby()" class="py-2 rounded-xl font-black border-2 btn-bounce ${sharkDraft.swimSteps === 3 ? 'bg-emerald-400 border-white text-slate-950 shadow' : 'bg-white/10 border-white/20 text-sky-100'}">⚡ 3 chặng (Nhanh)</button>
-                            <button type="button" onclick="sharkDraft.swimSteps=4;renderSharkLobby()" class="py-2 rounded-xl font-black border-2 btn-bounce ${sharkDraft.swimSteps === 4 ? 'bg-emerald-400 border-white text-slate-950 shadow' : 'bg-white/10 border-white/20 text-sky-100'}">🌊 4 chặng (Gay cấn)</button>
+                            <button type="button" onclick="sharkDraft.swimSteps=2;renderSharkLobby()" class="py-2 rounded-xl font-black border-2 btn-bounce ${sharkDraft.swimSteps === 2 ? 'bg-emerald-400 border-white text-slate-950 shadow' : 'bg-white/10 border-white/20 text-sky-100'}">⚡ 2 chặng (Nhanh)</button>
+                            <button type="button" onclick="sharkDraft.swimSteps=3;renderSharkLobby()" class="py-2 rounded-xl font-black border-2 btn-bounce ${sharkDraft.swimSteps === 3 ? 'bg-emerald-400 border-white text-slate-950 shadow' : 'bg-white/10 border-white/20 text-sky-100'}">🌊 3 chặng (Chuẩn)</button>
                         </div>
                     </div>
                 </div>
 
                 <div class="bg-white/10 p-3.5 rounded-2xl border border-white/20 space-y-2.5">
-                    <div class="text-xs font-black text-yellow-200">🏊 Thiết lập ${sharkDraft.playerCount} người chơi (Câu hỏi tự khớp đúng tuổi từng người):</div>
+                    <div class="text-xs font-black text-yellow-200">🏊 Thiết lập ${sharkDraft.playerCount} người chơi (Câu hỏi & Speaking khớp đúng độ tuổi):</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 ${sharkDraft.playerCount >= 3 ? 'lg:grid-cols-' + sharkDraft.playerCount : ''} gap-2">
                         ${Array.from({ length: sharkDraft.playerCount }, (_, idx) => {
                             const defKid = idx === 0 ? me : (others[idx - 1] || null);
@@ -10112,14 +11061,13 @@
                         }).join('')}
                     </div>
                     <button type="button" onclick="launchSharkEscape3DMatch()" class="w-full py-3.5 bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-400 hover:from-cyan-300 hover:to-amber-300 text-slate-950 font-black text-base rounded-2xl shadow-lg btn-bounce">
-                        🌊 NHẢY XUỐNG BIỂN — BẮT ĐẦU THOÁT CÁ MẬP 3D!
+                        🌊 NHẢY XUỐNG BIỂN — BẮT ĐẦU PHIÊU LƯU 3D!
                     </button>
                 </div>
             </div>
         `;
     }
 
-    // Dựng mô hình Vận động viên bơi 3D (có tay quạt nước, chân đạp, kính lặn & hào quang tăng tốc)
     function buildSwimmer3D(THREE, skinObj) {
         const root = new THREE.Group();
         const suitMat = new THREE.MeshStandardMaterial({ color: skinObj.suit, roughness: 0.45 });
@@ -10127,70 +11075,46 @@
         const capMat = new THREE.MeshStandardMaterial({ color: skinObj.cap, roughness: 0.35 });
         const goggleMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x38bdf8, emissiveIntensity: 0.5 });
 
-        // Nhóm thân nằm ngang khi bơi về +X (có thể dựng đứng khi lên bờ vác thuyền!)
         const poseGrp = new THREE.Group();
         root.add(poseGrp);
 
         const torso = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.44, 0.58), suitMat);
-        torso.castShadow = true;
-        poseGrp.add(torso);
-
+        torso.castShadow = true; poseGrp.add(torso);
         const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 12), skinMat);
-        head.position.set(0.78, 0.1, 0);
-        poseGrp.add(head);
-
+        head.position.set(0.78, 0.1, 0); poseGrp.add(head);
         const cap = new THREE.Mesh(new THREE.SphereGeometry(0.34, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), capMat);
-        cap.position.set(0.76, 0.14, 0);
-        poseGrp.add(cap);
-
+        cap.position.set(0.76, 0.14, 0); poseGrp.add(cap);
         const goggles = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, 0.44), goggleMat);
-        goggles.position.set(1.02, 0.12, 0);
-        poseGrp.add(goggles);
+        goggles.position.set(1.02, 0.12, 0); poseGrp.add(goggles);
 
         const armGeo = new THREE.BoxGeometry(0.78, 0.16, 0.16);
-        const armL = new THREE.Group();
-        armL.position.set(0.4, 0.06, 0.36);
-        const armLMesh = new THREE.Mesh(armGeo, skinMat);
-        armLMesh.position.x = 0.3;
-        armL.add(armLMesh);
+        const armL = new THREE.Group(); armL.position.set(0.4, 0.06, 0.36);
+        const armLMesh = new THREE.Mesh(armGeo, skinMat); armLMesh.position.x = 0.3; armL.add(armLMesh);
         poseGrp.add(armL);
 
-        const armR = new THREE.Group();
-        armR.position.set(0.4, 0.06, -0.36);
-        const armRMesh = new THREE.Mesh(armGeo, skinMat);
-        armRMesh.position.x = 0.3;
-        armR.add(armRMesh);
+        const armR = new THREE.Group(); armR.position.set(0.4, 0.06, -0.36);
+        const armRMesh = new THREE.Mesh(armGeo, skinMat); armRMesh.position.x = 0.3; armR.add(armRMesh);
+        const heroSword = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.11, 0.14), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.85, metalness: 0.6 }));
+        heroSword.position.set(1.05, 0.1, 0); heroSword.visible = false;
+        armR.add(heroSword);
         poseGrp.add(armR);
 
         const legGeo = new THREE.BoxGeometry(0.85, 0.18, 0.18);
-        const legL = new THREE.Group();
-        legL.position.set(-0.55, 0, 0.17);
-        const legLMesh = new THREE.Mesh(legGeo, skinMat);
-        legLMesh.position.x = -0.4;
-        legL.add(legLMesh);
-        poseGrp.add(legL);
+        const legL = new THREE.Group(); legL.position.set(-0.55, 0, 0.17);
+        const legLMesh = new THREE.Mesh(legGeo, skinMat); legLMesh.position.x = -0.4; legL.add(legLMesh); poseGrp.add(legL);
+        const legR = new THREE.Group(); legR.position.set(-0.55, 0, -0.17);
+        const legRMesh = new THREE.Mesh(legGeo, skinMat); legRMesh.position.x = -0.4; legR.add(legRMesh); poseGrp.add(legR);
 
-        const legR = new THREE.Group();
-        legR.position.set(-0.55, 0, -0.17);
-        const legRMesh = new THREE.Mesh(legGeo, skinMat);
-        legRMesh.position.x = -0.4;
-        legR.add(legRMesh);
-        poseGrp.add(legR);
-
-        // Vòng hào quang tăng tốc
         const boostRing = new THREE.Mesh(
             new THREE.TorusGeometry(0.72, 0.07, 8, 18),
             new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.85 })
         );
-        boostRing.rotation.y = Math.PI / 2;
-        boostRing.position.set(0, 0.1, 0);
-        boostRing.visible = false;
+        boostRing.rotation.y = Math.PI / 2; boostRing.position.set(0, 0.1, 0); boostRing.visible = false;
         poseGrp.add(boostRing);
 
-        return { root, poseGrp, armL, armR, legL, legR, boostRing };
+        return { root, poseGrp, armL, armR, legL, legR, boostRing, heroSword };
     }
 
-    // Dựng mô hình Cá Mập Đại Dương 3D (có vây lưng, đuôi vẫy, hàm răng nhọn đóng mở đớp mồi & lưới vàng bắt giữ)
     function buildShark3D(THREE, scale = 1.0) {
         const root = new THREE.Group();
         const bodyMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.42, metalness: 0.12 });
@@ -10199,108 +11123,56 @@
         const mouthMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.6 });
         const toothMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2 });
 
-        // Thân cá mập (hướng đầu về +X)
         const body = new THREE.Mesh(new THREE.SphereGeometry(1.0, 14, 12), bodyMat);
-        body.scale.set(2.35, 0.78, 0.82);
-        body.castShadow = true;
-        root.add(body);
-
+        body.scale.set(2.35, 0.78, 0.82); body.castShadow = true; root.add(body);
         const belly = new THREE.Mesh(new THREE.SphereGeometry(0.92, 12, 10), bellyMat);
-        belly.scale.set(2.0, 0.45, 0.72);
-        belly.position.set(0.15, -0.32, 0);
-        root.add(belly);
-
-        // Mõm nhọn trên
+        belly.scale.set(2.0, 0.45, 0.72); belly.position.set(0.15, -0.32, 0); root.add(belly);
         const snout = new THREE.Mesh(new THREE.ConeGeometry(0.68, 1.35, 10), bodyMat);
-        snout.rotation.z = -Math.PI / 2;
-        snout.position.set(2.45, 0.16, 0);
-        root.add(snout);
-
-        // Vây lưng cao cắt mặt nước
+        snout.rotation.z = -Math.PI / 2; snout.position.set(2.45, 0.16, 0); root.add(snout);
         const dorsal = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.45, 4), darkMat);
-        dorsal.position.set(0.1, 1.15, 0);
-        dorsal.rotation.z = 0.28;
-        dorsal.scale.set(1.2, 1, 0.35);
-        root.add(dorsal);
-
-        // Hai vây ngực 2 bên
+        dorsal.position.set(0.1, 1.15, 0); dorsal.rotation.z = 0.28; dorsal.scale.set(1.2, 1, 0.35); root.add(dorsal);
         [-1, 1].forEach(side => {
             const fin = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.25, 4), darkMat);
-            fin.position.set(0.45, -0.18, side * 0.95);
-            fin.rotation.x = side * 1.15;
-            fin.rotation.z = 0.3;
-            fin.scale.set(0.9, 1, 0.3);
-            root.add(fin);
+            fin.position.set(0.45, -0.18, side * 0.95); fin.rotation.x = side * 1.15; fin.rotation.z = 0.3; fin.scale.set(0.9, 1, 0.3); root.add(fin);
         });
-
-        // Mắt cá mập hung dữ phát sáng vàng
         [-0.45, 0.45].forEach(ez => {
             const eye = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
-            eye.position.set(1.72, 0.28, ez);
-            root.add(eye);
+            eye.position.set(1.72, 0.28, ez); root.add(eye);
             const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 6), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
-            pupil.position.set(1.81, 0.28, ez * 1.04);
-            root.add(pupil);
+            pupil.position.set(1.81, 0.28, ez * 1.04); root.add(pupil);
         });
 
-        // Hàm dưới bản lề có răng nhọn (mở rộng để đớp!)
-        const jawPivot = new THREE.Group();
-        jawPivot.position.set(1.35, -0.18, 0);
-        const jaw = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.28, 0.78), mouthMat);
-        jaw.position.set(0.5, -0.1, 0);
-        jawPivot.add(jaw);
+        const jawPivot = new THREE.Group(); jawPivot.position.set(1.35, -0.18, 0);
+        const jaw = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.28, 0.78), mouthMat); jaw.position.set(0.5, -0.1, 0); jawPivot.add(jaw);
         for (let i = 0; i < 4; i++) {
             [-0.28, 0.28].forEach(tz => {
                 const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.22, 4), toothMat);
-                tooth.position.set(0.22 + i * 0.22, 0.1, tz);
-                jawPivot.add(tooth);
+                tooth.position.set(0.22 + i * 0.22, 0.1, tz); jawPivot.add(tooth);
             });
         }
         root.add(jawPivot);
-
-        // Răng hàm trên
         for (let i = 0; i < 4; i++) {
             [-0.28, 0.28].forEach(tz => {
                 const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.22, 4), toothMat);
-                tooth.rotation.z = Math.PI;
-                tooth.position.set(1.62 + i * 0.22, -0.05, tz);
-                root.add(tooth);
+                tooth.rotation.z = Math.PI; tooth.position.set(1.62 + i * 0.22, -0.05, tz); root.add(tooth);
             });
         }
 
-        // Đuôi cá mập vẫy mạnh
-        const tailPivot = new THREE.Group();
-        tailPivot.position.set(-2.1, 0, 0);
-        const tailShaft = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.3, 8), bodyMat);
-        tailShaft.rotation.z = Math.PI / 2;
-        tailShaft.position.x = -0.5;
-        tailPivot.add(tailShaft);
-        const tailUp = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.45, 4), darkMat);
-        tailUp.position.set(-1.15, 0.5, 0);
-        tailUp.rotation.z = 0.55;
-        tailUp.scale.set(0.8, 1, 0.25);
-        tailPivot.add(tailUp);
-        const tailDown = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.95, 4), darkMat);
-        tailDown.position.set(-1.05, -0.38, 0);
-        tailDown.rotation.z = 2.55;
-        tailDown.scale.set(0.8, 1, 0.25);
-        tailPivot.add(tailDown);
+        const tailPivot = new THREE.Group(); tailPivot.position.set(-2.1, 0, 0);
+        const tailShaft = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.3, 8), bodyMat); tailShaft.rotation.z = Math.PI / 2; tailShaft.position.x = -0.5; tailPivot.add(tailShaft);
+        const tailUp = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.45, 4), darkMat); tailUp.position.set(-1.15, 0.5, 0); tailUp.rotation.z = 0.55; tailUp.scale.set(0.8, 1, 0.25); tailPivot.add(tailUp);
+        const tailDown = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.95, 4), darkMat); tailDown.position.set(-1.05, -0.38, 0); tailDown.rotation.z = 2.55; tailDown.scale.set(0.8, 1, 0.25); tailPivot.add(tailDown);
         root.add(tailPivot);
 
-        // Lưới Hoàng Kim 3D (hiện khi bắt sống cá mập!)
         const captureNet = new THREE.Mesh(
             new THREE.SphereGeometry(2.35, 14, 10),
             new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.75, wireframe: true })
         );
-        captureNet.scale.set(1.35, 0.72, 0.75);
-        captureNet.visible = false;
-        root.add(captureNet);
-
+        captureNet.scale.set(1.35, 0.72, 0.75); captureNet.visible = false; root.add(captureNet);
         root.scale.setScalar(scale);
-        return { root, jawPivot, tailPivot, captureNet };
+        return { root, body, bodyMat, jawPivot, tailPivot, captureNet };
     }
 
-    // Dựng mô hình Thuyền Săn Cá Mập 3D (mũi tàu, súng bắn lưới, động cơ đuôi + chân vịt quay & thuyền trưởng)
     function buildHuntingBoat3D(THREE, skinObj) {
         const root = new THREE.Group();
         const hullMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
@@ -10308,49 +11180,123 @@
         const woodMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.8 });
         const metalMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.65, roughness: 0.3 });
 
-        // Thân thuyền hướng mũi về -X (lao từ đảo bên phải ra biển bên trái săn cá mập!)
-        const hull = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.65, 1.35), hullMat);
-        hull.position.y = 0.35; hull.castShadow = true; root.add(hull);
-
-        const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.66, 0.22, 1.39), stripeMat);
-        stripe.position.y = 0.52; root.add(stripe);
-
+        const hull = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.65, 1.35), hullMat); hull.position.y = 0.35; hull.castShadow = true; root.add(hull);
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.66, 0.22, 1.39), stripeMat); stripe.position.y = 0.52; root.add(stripe);
         const bow = new THREE.Mesh(new THREE.ConeGeometry(0.92, 1.25, 4), stripeMat);
-        bow.rotation.z = Math.PI / 2;
-        bow.rotation.x = Math.PI / 4;
-        bow.position.set(-1.92, 0.38, 0);
-        bow.scale.set(1, 1, 0.72);
-        root.add(bow);
-
-        const deck = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.14, 1.12), woodMat);
-        deck.position.y = 0.68; root.add(deck);
-
-        // Súng bắn lưới / lao săn cá mập ở mũi thuyền
-        const harpoon = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 1.25, 8), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.6 }));
-        harpoon.rotation.z = Math.PI / 2;
-        harpoon.position.set(-1.55, 1.05, 0);
-        root.add(harpoon);
-
-        // Động cơ gắn đuôi (chỗ bốc khói đen khi hết xăng!)
-        const motor = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.65, 0.45), metalMat);
-        motor.position.set(1.45, 0.55, 0);
-        root.add(motor);
+        bow.rotation.z = Math.PI / 2; bow.rotation.x = Math.PI / 4; bow.position.set(-1.92, 0.38, 0); bow.scale.set(1, 1, 0.72); root.add(bow);
+        const deck = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.14, 1.12), woodMat); deck.position.y = 0.68; root.add(deck);
+        const harpoon = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.15, 1.35, 8), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.6 }));
+        harpoon.rotation.z = Math.PI / 2; harpoon.position.set(-1.55, 1.05, 0); root.add(harpoon);
+        const motor = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.65, 0.45), metalMat); motor.position.set(1.45, 0.55, 0); root.add(motor);
         const prop = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.55, 0.14), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
-        prop.position.set(1.72, 0.22, 0);
-        root.add(prop);
+        prop.position.set(1.72, 0.22, 0); root.add(prop);
 
-        // Người lái thuyền đứng bên trong
         const captain = new THREE.Group();
-        const cBody = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 0.85, 8), stripeMat);
-        cBody.position.y = 1.12; captain.add(cBody);
-        const cHead = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 10), new THREE.MeshStandardMaterial({ color: 0xfde68a }));
-        cHead.position.y = 1.72; captain.add(cHead);
-        const cHat = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.12, 10), new THREE.MeshStandardMaterial({ color: skinObj.cap }));
-        cHat.position.y = 1.98; captain.add(cHat);
-        captain.position.x = 0.15;
-        root.add(captain);
+        const cBody = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 0.85, 8), stripeMat); cBody.position.y = 1.12; captain.add(cBody);
+        const cHead = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 10), new THREE.MeshStandardMaterial({ color: 0xfde68a })); cHead.position.y = 1.72; captain.add(cHead);
+        const cHat = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.12, 10), new THREE.MeshStandardMaterial({ color: skinObj.cap })); cHat.position.y = 1.98; captain.add(cHat);
+        captain.position.x = 0.15; root.add(captain);
 
         return { root, prop, captain, motor };
+    }
+
+    function buildIslandCampfire3D(THREE) {
+        const g = new THREE.Group();
+        const logMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.9 });
+        for (let i = 0; i < 4; i++) {
+            const log = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 2.2, 6), logMat);
+            log.rotation.z = Math.PI / 2; log.rotation.y = (i / 4) * Math.PI; log.position.y = 0.16; g.add(log);
+        }
+        const flameGrp = new THREE.Group();
+        const f1 = new THREE.Mesh(new THREE.ConeGeometry(0.65, 1.65, 8), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+        f1.position.y = 0.85; flameGrp.add(f1);
+        const f2 = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.25, 7), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+        f2.position.y = 0.72; flameGrp.add(f2);
+        const fireLight = new THREE.PointLight(0xf97316, 2.2, 14);
+        fireLight.position.y = 1.5; flameGrp.add(fireLight);
+        flameGrp.visible = false; g.add(flameGrp);
+
+        const poleMat = new THREE.MeshStandardMaterial({ color: 0x92400e });
+        [-1.3, 1.3].forEach(pz => {
+            const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 1.8, 6), poleMat);
+            p.position.set(0, 0.9, pz); g.add(p);
+        });
+        const spit = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.8, 6), new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.6 }));
+        spit.rotation.x = Math.PI / 2; spit.position.y = 1.65; g.add(spit);
+        g.visible = false;
+        return { group: g, flameGrp };
+    }
+
+    function buildPirateAssets3D(THREE) {
+        const ship = new THREE.Group();
+        const darkWood = new THREE.MeshStandardMaterial({ color: 0x3b1d0a, roughness: 0.85 });
+        const blackSail = new THREE.MeshStandardMaterial({ color: 0x0f172a, side: THREE.DoubleSide });
+        const hull = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.55, 2.7), darkWood); hull.position.y = 0.75; hull.castShadow = true; ship.add(hull);
+        const bow = new THREE.Mesh(new THREE.ConeGeometry(1.85, 2.2, 4), darkWood);
+        bow.rotation.z = -Math.PI / 2; bow.rotation.x = Math.PI / 4; bow.position.set(3.8, 0.85, 0); bow.scale.set(1, 1, 0.72); ship.add(bow);
+        const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 6.2, 8), darkWood); mast.position.set(0.2, 3.8, 0); ship.add(mast);
+        const sail = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.0), blackSail); sail.position.set(0.45, 4.3, 0); sail.rotation.y = Math.PI / 2; ship.add(sail);
+        const skull = new THREE.Mesh(new THREE.SphereGeometry(0.46, 10, 10), new THREE.MeshBasicMaterial({ color: 0xf8fafc })); skull.position.set(0.55, 4.4, 0); skull.scale.set(0.2, 1, 0.9); ship.add(skull);
+        const flag = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.75), new THREE.MeshBasicMaterial({ color: 0xdc2626, side: THREE.DoubleSide }));
+        flag.position.set(-0.55, 6.65, 0); ship.add(flag);
+        ship.visible = false;
+
+        const pirate = new THREE.Group();
+        const pCoat = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.46, 1.15, 8), new THREE.MeshStandardMaterial({ color: 0x991b1b }));
+        pCoat.position.y = 0.62; pirate.add(pCoat);
+        const pHead = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 10), new THREE.MeshStandardMaterial({ color: 0xfde68a }));
+        pHead.position.y = 1.45; pirate.add(pHead);
+        const pHat = new THREE.Mesh(new THREE.ConeGeometry(0.58, 0.45, 3), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
+        pHat.position.y = 1.88; pirate.add(pHat);
+        const pArm = new THREE.Group(); pArm.position.set(0.42, 1.05, 0.25);
+        const pSword = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.12, 0.14), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 }));
+        pSword.position.set(0.65, 0.1, 0); pArm.add(pSword);
+        pirate.add(pArm); pirate.visible = false;
+
+        const chest = new THREE.Group();
+        const cBase = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.85, 0.95), new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.7 }));
+        cBase.position.y = 0.42; chest.add(cBase);
+        const cTrim = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.18, 1.02), new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.5, metalness: 0.6 }));
+        cTrim.position.y = 0.82; chest.add(cTrim);
+        const goldHeap = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.85, metalness: 0.5 }));
+        goldHeap.scale.set(1.1, 0.55, 0.8); goldHeap.position.y = 0.98; chest.add(goldHeap);
+        chest.visible = false;
+
+        return { ship, pirate, pArm, chest };
+    }
+
+    function buildHelicopterAndCity3D(THREE) {
+        const heli = new THREE.Group();
+        const bodyMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.3, metalness: 0.35 });
+        const glassMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.55, roughness: 0.1 });
+        const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e293b });
+
+        const cabin = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.5, 1.75), bodyMat); cabin.castShadow = true; heli.add(cabin);
+        const nose = new THREE.Mesh(new THREE.SphereGeometry(0.92, 12, 10), glassMat); nose.position.set(1.45, 0.05, 0); nose.scale.set(1, 0.82, 0.92); heli.add(nose);
+        const tailBoom = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.32, 3.2, 8), bodyMat); tailBoom.rotation.z = Math.PI / 2; tailBoom.position.set(-2.9, 0.25, 0); heli.add(tailBoom);
+        [-0.72, 0.72].forEach(sz => {
+            const skid = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.12, 0.14), darkMat); skid.position.set(0.2, -1.05, sz); heli.add(skid);
+        });
+        const mainRotor = new THREE.Group(); mainRotor.position.set(0, 1.05, 0);
+        mainRotor.add(new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.08, 0.24), darkMat));
+        mainRotor.add(new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.08, 6.8), darkMat));
+        heli.add(mainRotor);
+        const tailRotor = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.35, 0.16), darkMat);
+        tailRotor.position.set(-4.4, 0.35, 0.28); heli.add(tailRotor);
+        heli.visible = false;
+
+        const city = new THREE.Group(); city.position.set(27.5, 0, -14);
+        const bldColors = [0x38bdf8, 0x818cf8, 0xf472b6, 0x34d399, 0xfbbf24, 0x60a5fa];
+        for (let i = 0; i < 10; i++) {
+            const h = 4.2 + (i % 4) * 2.4;
+            const bld = new THREE.Mesh(
+                new THREE.BoxGeometry(1.9, h, 1.9),
+                new THREE.MeshStandardMaterial({ color: 0x334155, emissive: bldColors[i % bldColors.length], emissiveIntensity: 0.32 })
+            );
+            bld.position.set((i - 4.5) * 2.2, h / 2 - 0.5, (i % 2) * 2.4); city.add(bld);
+        }
+        city.visible = false;
+        return { heli, mainRotor, tailRotor, city };
     }
 
     function launchSharkEscape3DMatch() {
@@ -10368,111 +11314,70 @@
             const laneZ = count === 1 ? 0 : ((i - (count - 1) / 2) * 3.8);
             players.push({
                 idx: i, name, age, ageGroup: grp.id, levelShort: grp.short, skin, laneZ,
-                stage: 'swim', // 'swim' | 'hunt' | 'won' | 'eaten'
-                swimStep: 0,
-                swimWrong: 0,
-                huntHits: 0,
-                fuel: 100,
-                x: -11.5,
-                sharkX: -16.2,
-                eatenReason: ''
+                stage: 'swim',
+                swimStep: 0, swimWrong: 0, huntHits: 0, fuel: 100,
+                x: -11.5, sharkX: -16.2, eatenReason: ''
             });
         }
 
         const area = $('gameArea');
         area.innerHTML = `
             <div class="space-y-3">
-                <!-- Thanh trạng thái 1–4 người chơi -->
                 <div class="flex flex-wrap justify-between items-center gap-2">
                     <div id="sharkPlayersBar" class="flex flex-wrap gap-1.5"></div>
-                    <div class="flex gap-1.5 shrink-0">
+                    <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                        ${renderGameMusicControlsHTML()}
                         <button type="button" onclick="sharkGame?.vp?.resetCamera()" class="px-2.5 py-1 bg-cyan-100 hover:bg-cyan-200 text-cyan-900 rounded-xl text-xs font-black btn-bounce">🎥 Góc nhìn</button>
                         <button type="button" onclick="startSharkEscape3D()" class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-black btn-bounce">⚙️ Đổi đội</button>
                     </div>
                 </div>
 
-                <!-- Sân khấu Đại Dương 3D Three.js -->
                 <div id="shark3DStage" class="stage-3d-wrap" style="border-color:#22d3ee;">
                     <div class="hud-3d-top">
-                        <div id="sharkHudLeft" class="hud-3d-pill text-cyan-200">🏊 Chặng 1: Bơi về bờ đảo!</div>
+                        <div id="sharkHudLeft" class="hud-3d-pill text-cyan-200">🏊 Hồi 1: Bơi về bờ đảo!</div>
                         <div id="sharkHudMid" class="hud-3d-pill text-amber-300">✋ Kéo màn hình xoay 3D</div>
                         <div id="sharkHudRight" class="hud-3d-pill text-rose-300">🦈 Sai 2 lần khi bơi = Bị ăn thịt!</div>
                     </div>
-                    <div id="sharkBanner3D" class="hud-3d-banner">🌊 Cuộc đua thoát khỏi Cá Mập 3D bắt đầu!!</div>
+                    <div id="sharkBanner3D" class="hud-3d-banner">🌊 Cuộc phiêu lưu thoát Cá Mập & Hải Tặc 3D bắt đầu!!</div>
                 </div>
 
-                <!-- Bảng câu hỏi & điều khiển lượt -->
                 <div id="sharkControlBox" class="bg-cyan-50/70 p-3.5 md:p-4 rounded-2xl border-2 border-cyan-300"></div>
             </div>
         `;
 
         const vp = create3DViewport($('shark3DStage'), {
-            skyColor: 0x38bdf8, fogColor: 0x7dd3fc, fogNear: 34, fogFar: 86,
+            skyColor: 0x38bdf8, fogColor: 0x7dd3fc, fogNear: 34, fogFar: 92,
             hemiSky: 0xe0f2fe, hemiGround: 0x0369a1, hemiInt: 1.0, sunColor: 0xfef08a, sunInt: 1.15,
             dist: count >= 3 ? 25.5 : 21.5, pitch: 0.42, yaw: 0.08, lookX: -1, lookY: 1.2
         });
         if (!vp) return;
         const THREE = window.THREE;
 
-        // Đại dương 3D xanh sâu + lớp mặt nước gợn sóng
-        const deepSea = new THREE.Mesh(
-            new THREE.BoxGeometry(72, 2.2, 46),
-            new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.65 })
-        );
-        deepSea.position.y = -1.6;
-        vp.scene.add(deepSea);
+        const deepSea = new THREE.Mesh(new THREE.BoxGeometry(84, 2.2, 52), new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.65 }));
+        deepSea.position.y = -1.6; vp.scene.add(deepSea);
 
-        const seaGeo = new THREE.PlaneGeometry(72, 46, 28, 18);
-        const seaMat = new THREE.MeshStandardMaterial({
+        const seaGeo = new THREE.PlaneGeometry(84, 52, 28, 18);
+        const seaMesh = new THREE.Mesh(seaGeo, new THREE.MeshStandardMaterial({
             color: 0x06b6d4, emissive: 0x0e7490, emissiveIntensity: 0.22,
             roughness: 0.22, metalness: 0.18, transparent: true, opacity: 0.88, flatShading: true
-        });
-        const seaMesh = new THREE.Mesh(seaGeo, seaMat);
-        seaMesh.rotation.x = -Math.PI / 2;
-        seaMesh.position.y = 0;
-        seaMesh.receiveShadow = true;
-        vp.scene.add(seaMesh);
+        }));
+        seaMesh.rotation.x = -Math.PI / 2; seaMesh.receiveShadow = true; vp.scene.add(seaMesh);
         const seaBaseZ = Float32Array.from(seaGeo.attributes.position.array);
 
-        // Phao đánh dấu làn bơi & Vạch đích gần bờ đảo (x = 8.8)
-        const finishLineBar = new THREE.Mesh(
-            new THREE.BoxGeometry(0.35, 0.22, 18),
-            new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.6 })
-        );
-        finishLineBar.position.set(8.6, 0.08, 0);
-        vp.scene.add(finishLineBar);
+        const nightMoon = new THREE.Mesh(new THREE.SphereGeometry(2.2, 14, 14), new THREE.MeshBasicMaterial({ color: 0xfef9c3 }));
+        nightMoon.position.set(16, 15, -22); nightMoon.visible = false; vp.scene.add(nightMoon);
 
-        for (let bx = -12; bx <= 8; bx += 4) {
-            [-8.8, 8.8].forEach(bz => {
-                const buoy = new THREE.Mesh(
-                    new THREE.SphereGeometry(0.32, 8, 8),
-                    new THREE.MeshStandardMaterial({ color: bx === 8 ? 0xfacc15 : 0xef4444 })
-                );
-                buoy.position.set(bx, 0.15, bz);
-                vp.scene.add(buoy);
-            });
-        }
+        const finishLineBar = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.22, 18), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.6 }));
+        finishLineBar.position.set(8.6, 0.08, 0); vp.scene.add(finishLineBar);
 
-        // Bờ Đảo Đích (x = 13.8): bãi cát vàng + thảm cỏ + 2 cây dừa 3D
-        const islandGrp = new THREE.Group();
-        islandGrp.position.set(14.2, 0, 0);
-        const sand = new THREE.Mesh(
-            new THREE.CylinderGeometry(6.8, 8.8, 1.8, 18),
-            new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.92 })
-        );
-        sand.position.y = 0.25; sand.scale.set(0.85, 1, 1.55); sand.receiveShadow = true;
-        islandGrp.add(sand);
-        const grassCap = new THREE.Mesh(
-            new THREE.CylinderGeometry(4.5, 5.6, 0.55, 16),
-            new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.85 })
-        );
-        grassCap.position.set(1.2, 1.2, 0); grassCap.scale.set(0.8, 1, 1.45);
-        islandGrp.add(grassCap);
+        const islandGrp = new THREE.Group(); islandGrp.position.set(14.2, 0, 0);
+        const sand = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 8.8, 1.8, 18), new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.92 }));
+        sand.position.y = 0.25; sand.scale.set(0.85, 1, 1.55); sand.receiveShadow = true; islandGrp.add(sand);
+        const grassCap = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 5.6, 0.55, 16), new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.85 }));
+        grassCap.position.set(1.2, 1.2, 0); grassCap.scale.set(0.8, 1, 1.45); islandGrp.add(grassCap);
 
-        // 2 Cây dừa 3D trên đảo
         [[-5.5], [5.5]].forEach(([pz]) => {
-            const palm = new THREE.Group();
-            palm.position.set(1.5, 1.35, pz);
+            const palm = new THREE.Group(); palm.position.set(1.5, 1.35, pz);
             const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.34, 4.4, 7), new THREE.MeshStandardMaterial({ color: 0x92400e }));
             trunk.position.y = 2.1; trunk.rotation.z = -0.14; palm.add(trunk);
             const frondMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.7 });
@@ -10480,15 +11385,25 @@
                 const ang = (k / 6) * Math.PI * 2;
                 const fr = new THREE.Mesh(new THREE.ConeGeometry(0.45, 2.3, 4), frondMat);
                 fr.position.set(0.35 + Math.cos(ang) * 0.9, 4.25, Math.sin(ang) * 0.9);
-                fr.rotation.z = -Math.PI / 2.2;
-                fr.rotation.y = -ang;
-                palm.add(fr);
+                fr.rotation.z = -Math.PI / 2.2; fr.rotation.y = -ang; palm.add(fr);
             }
             islandGrp.add(palm);
         });
         vp.scene.add(islandGrp);
 
-        // Dựng cho mỗi người chơi: 1 Vận động viên 3D + 1 Cá Mập 3D riêng làn + 1 Thuyền Săn 3D đậu sẵn trên bãi cát đảo + 1 Phao nổi khi bị ăn thịt
+        const campfire = buildIslandCampfire3D(THREE);
+        campfire.group.position.set(14.4, 1.45, 0);
+        vp.scene.add(campfire.group);
+
+        const pirateAssets = buildPirateAssets3D(THREE);
+        vp.scene.add(pirateAssets.ship);
+        vp.scene.add(pirateAssets.pirate);
+        vp.scene.add(pirateAssets.chest);
+
+        const heliCity = buildHelicopterAndCity3D(THREE);
+        vp.scene.add(heliCity.heli);
+        vp.scene.add(heliCity.city);
+
         players.forEach(p => {
             p.swimmer = buildSwimmer3D(THREE, p.skin);
             p.swimmer.root.position.set(p.x, 0.2, p.laneZ);
@@ -10500,59 +11415,48 @@
 
             p.boat = buildHuntingBoat3D(THREE, p.skin);
             p.boat.root.position.set(11.4, 0.95, p.laneZ);
-            p.boat.captain.visible = false; // chưa lên thuyền
+            p.boat.captain.visible = false;
             vp.scene.add(p.boat.root);
 
-            // Phao cứu sinh nổi lên mặt nước nếu bị cá mập ăn thịt
-            p.remnant = new THREE.Mesh(
-                new THREE.TorusGeometry(0.48, 0.15, 8, 16),
-                new THREE.MeshStandardMaterial({ color: p.skin.suit, emissive: 0xffffff, emissiveIntensity: 0.15 })
-            );
-            p.remnant.rotation.x = Math.PI / 2;
-            p.remnant.position.set(p.x, 0.15, p.laneZ);
-            p.remnant.visible = false;
+            p.remnant = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.15, 8, 16), new THREE.MeshStandardMaterial({ color: p.skin.suit }));
+            p.remnant.rotation.x = Math.PI / 2; p.remnant.position.set(p.x, 0.15, p.laneZ); p.remnant.visible = false;
             vp.scene.add(p.remnant);
         });
 
-        // Đàn 6 con Cá Mập Viện Binh (ẩn sẵn, trồi lên bao vây ăn thịt khi thuyền hết xăng chìm!)
         const packSharks = Array.from({ length: 6 }, () => {
-            const sh = buildShark3D(THREE, 0.78);
-            sh.root.visible = false;
-            vp.scene.add(sh.root);
-            return sh;
+            const sh = buildShark3D(THREE, 0.78); sh.root.visible = false; vp.scene.add(sh.root); return sh;
         });
-
-        // Quả đạn lưới/lao vàng 3D & Vòng sóng gọi đàn cá mập
         const harpoonBolt = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.14, 0.22, 1.8, 8),
+            new THREE.CylinderGeometry(0.16, 0.24, 1.8, 8),
             new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xf59e0b, emissiveIntensity: 0.95 })
         );
-        harpoonBolt.rotation.z = Math.PI / 2;
-        harpoonBolt.visible = false;
-        vp.scene.add(harpoonBolt);
+        harpoonBolt.rotation.z = Math.PI / 2; harpoonBolt.visible = false; vp.scene.add(harpoonBolt);
 
-        const callWave = new THREE.Mesh(
-            new THREE.RingGeometry(0.8, 1.25, 24),
-            new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide, transparent: true, opacity: 0.8 })
-        );
-        callWave.rotation.x = -Math.PI / 2;
-        callWave.visible = false;
-        vp.scene.add(callWave);
+        const callWave = new THREE.Mesh(new THREE.RingGeometry(0.8, 1.25, 24), new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide, transparent: true, opacity: 0.8 }));
+        callWave.rotation.x = -Math.PI / 2; callWave.visible = false; vp.scene.add(callWave);
 
         let activeAnim = null;
         let qTimerIv = null;
 
         vp.setUpdate((dt, t) => {
-            // Sóng biển 3D nhấp nhô nhẹ
             const posAttr = seaGeo.attributes.position;
             for (let i = 0; i < posAttr.count; i++) {
-                const bx = seaBaseZ[i * 3];
-                const by = seaBaseZ[i * 3 + 1];
+                const bx = seaBaseZ[i * 3], by = seaBaseZ[i * 3 + 1];
                 posAttr.setZ(i, Math.sin(bx * 0.35 + t * 2.4) * 0.16 + Math.cos(by * 0.4 + t * 1.9) * 0.12);
             }
             posAttr.needsUpdate = true;
 
-            // Hoạt ảnh cơ bản của từng người chơi, cá mập và thuyền
+            if (campfire.flameGrp.visible) {
+                campfire.flameGrp.scale.set(1 + Math.sin(t * 16) * 0.12, 1 + Math.cos(t * 19) * 0.18, 1);
+            }
+            if (heliCity.heli.visible) {
+                heliCity.mainRotor.rotation.y += dt * 26;
+                heliCity.tailRotor.rotation.x += dt * 30;
+            }
+            if (pirateAssets.ship.visible && (!activeAnim || activeAnim.type !== 'sink_pirate')) {
+                pirateAssets.ship.position.y = 0.08 + Math.sin(t * 2.8) * 0.12;
+            }
+
             players.forEach((p, idx) => {
                 if (p.swimmer.root.visible && p.stage === 'swim') {
                     const fast = (activeAnim && activeAnim.pIdx === idx && activeAnim.type === 'turbo') ? 19 : 9.5;
@@ -10562,22 +11466,17 @@
                     p.swimmer.legR.rotation.z = -Math.sin(t * fast * 1.2) * 0.45;
                     p.swimmer.root.position.y = 0.22 + Math.sin(t * 4.5 + idx) * 0.08;
                 }
-                if (p.shark.root.visible) {
+                if (p.shark.root.visible && (p.stage === 'swim' || p.stage === 'hunt')) {
                     const tailSpd = (activeAnim && activeAnim.pIdx === idx) ? 14 : 7.5;
                     p.shark.tailPivot.rotation.y = Math.sin(t * tailSpd + idx) * 0.5;
                     if (!activeAnim || activeAnim.pIdx !== idx) {
                         p.shark.jawPivot.rotation.z = -0.14 - Math.abs(Math.sin(t * 3 + idx)) * 0.22;
                     }
-                    if (p.stage === 'won') {
-                        p.shark.root.position.y = 1.65 + Math.sin(t * 4) * 0.2;
-                        p.shark.root.rotation.y += dt * 2.2;
-                    }
                 }
-                if (p.boat.root.visible && p.stage === 'hunt') {
+                if (p.boat.root.visible && (p.stage === 'hunt' || p.stage === 'pirate_cannon')) {
                     p.boat.prop.rotation.x += dt * 16;
                     if (!activeAnim || activeAnim.pIdx !== idx || activeAnim.type !== 'sink_pack') {
                         p.boat.root.position.y = 0.08 + Math.sin(t * 4 + idx) * 0.09;
-                        p.boat.root.rotation.z = Math.sin(t * 3.2 + idx) * 0.05;
                     }
                 }
                 if (p.remnant.visible) {
@@ -10586,7 +11485,6 @@
                 }
             });
 
-            // Xử lý các hoạt ảnh kịch tính 3D
             if (activeAnim) {
                 activeAnim.age += dt;
                 const u = Math.min(1, activeAnim.age / activeAnim.dur);
@@ -10600,16 +11498,24 @@
         });
 
         sharkGame = {
-            vp, THREE,
-            players,
-            targetSwimSteps,
-            packSharks,
-            harpoonBolt,
-            callWave,
-            turnIdx: 0,
-            phase: 'intro',
-            curQuestion: null,
-            usedQuestions: new Set(),
+            vp, THREE, players, targetSwimSteps, packSharks, harpoonBolt, callWave,
+            campfire, pirateAssets, heliCity, nightMoon,
+            turnIdx: 0, phase: 'intro', curQuestion: null, usedQuestions: new Set(),
+            setSkyMode(mode) {
+                if (mode === 'night') {
+                    vp.scene.background = new THREE.Color(0x0f172a);
+                    vp.scene.fog = new THREE.Fog(0x1e293b, 32, 86);
+                    nightMoon.visible = true;
+                } else if (mode === 'dawn') {
+                    vp.scene.background = new THREE.Color(0xfdba74);
+                    vp.scene.fog = new THREE.Fog(0xfed7aa, 34, 96);
+                    nightMoon.visible = false;
+                } else {
+                    vp.scene.background = new THREE.Color(0x38bdf8);
+                    vp.scene.fog = new THREE.Fog(0x7dd3fc, 34, 92);
+                    nightMoon.visible = false;
+                }
+            },
             setAnim(a) { activeAnim = a; },
             clearQTimer() { clearInterval(qTimerIv); qTimerIv = null; },
             setQTimer(iv) { clearInterval(qTimerIv); qTimerIv = iv; }
@@ -10623,6 +11529,7 @@
             }
         };
 
+        if (window.GameMusic) window.GameMusic.start('babyshark');
         updateSharkPlayersBar();
         startNextSharkPlayerTurn(true);
     }
@@ -10635,24 +11542,23 @@
         if (!sharkGame) return;
         const bar = $('sharkPlayersBar');
         if (!bar) return;
+        const labels = {
+            swim: p => `🏊 ${p.swimStep}/${sharkGame.targetSwimSteps} • Sai ${p.swimWrong}/2`,
+            hunt: p => `🚤 Săn ${p.huntHits}/2 • ⛽${p.fuel}%`,
+            bbq_fire: () => '🔥 Nướng đảo (Lửa)',
+            bbq_spice: () => '🧂 Nướng đảo (Gia vị)',
+            pirate_sword: () => '⚔️ Đấu kiếm Hải Tặc',
+            pirate_cannon: () => '💣 Bắn Tàu Hải Tặc',
+            won: () => '🚁 Về Thành Phố + Kho Báu!',
+            eaten: () => '💀 Bị cá mập ăn thịt'
+        };
         bar.innerHTML = sharkGame.players.map((p, idx) => {
             const isCur = idx === sharkGame.turnIdx && sharkGame.phase !== 'finished';
-            let statusTxt = '';
-            let cls = 'bg-sky-100 text-sky-900 border-sky-300';
-            if (p.stage === 'swim') {
-                statusTxt = `🏊 ${p.swimStep}/${sharkGame.targetSwimSteps} • Sai ${p.swimWrong}/2`;
-                cls = isCur ? 'bg-cyan-600 text-white border-yellow-300 ring-2 ring-yellow-300' : 'bg-sky-50 text-sky-900 border-sky-300';
-            } else if (p.stage === 'hunt') {
-                statusTxt = `🚤 Săn ${p.huntHits}/2 • ⛽${p.fuel}%`;
-                cls = isCur ? 'bg-amber-500 text-slate-950 border-white ring-2 ring-amber-300' : 'bg-amber-50 text-amber-900 border-amber-300';
-            } else if (p.stage === 'won') {
-                statusTxt = '🏆 Săn thành công!';
-                cls = 'bg-emerald-600 text-white border-emerald-300';
-            } else {
-                statusTxt = '💀 Bị ăn thịt';
-                cls = 'bg-rose-700 text-white border-rose-300 opacity-85';
-            }
-            return `<span class="px-2.5 py-1 rounded-full border-2 font-black text-[11px] ${cls}">${p.skin.icon} ${esc(p.name)}: ${statusTxt}</span>`;
+            const cls = p.stage === 'won' ? 'bg-emerald-600 text-white border-emerald-300'
+                : p.stage === 'eaten' ? 'bg-rose-700 text-white border-rose-300 opacity-85'
+                : isCur ? 'bg-cyan-600 text-white border-yellow-300 ring-2 ring-yellow-300'
+                : 'bg-sky-50 text-sky-900 border-sky-300';
+            return `<span class="px-2.5 py-1 rounded-full border-2 font-black text-[11px] ${cls}">${p.skin.icon} ${esc(p.name)}: ${(labels[p.stage] || (() => ''))(p)}</span>`;
         }).join('');
     }
 
@@ -10660,11 +11566,10 @@
         if (!sharkGame) return;
         const g = sharkGame;
         g.clearQTimer();
-        // Ẩn đàn cá mập viện binh của lượt trước (nếu có)
         g.packSharks.forEach(s => { s.root.visible = false; });
         g.callWave.visible = false;
 
-        const alive = g.players.filter(p => p.stage === 'swim' || p.stage === 'hunt');
+        const alive = g.players.filter(p => p.stage !== 'won' && p.stage !== 'eaten');
         if (!alive.length) {
             g.phase = 'finished';
             updateSharkPlayersBar();
@@ -10676,7 +11581,7 @@
             for (let step = 1; step <= g.players.length; step++) {
                 const candIdx = (g.turnIdx + step) % g.players.length;
                 const cand = g.players[candIdx];
-                if (cand.stage === 'swim' || cand.stage === 'hunt') {
+                if (cand.stage !== 'won' && cand.stage !== 'eaten') {
                     g.turnIdx = candIdx;
                     break;
                 }
@@ -10686,145 +11591,128 @@
         const p = g.players[g.turnIdx];
         updateSharkPlayersBar();
 
-        if (p.stage === 'swim') {
-            beginSharkSwimChaseSequence(p);
-        } else if (p.stage === 'hunt') {
-            beginBoatHuntChaseSequence(p);
-        }
+        if (p.stage === 'swim') { g.setSkyMode('day'); beginSharkSwimChaseSequence(p); }
+        else if (p.stage === 'hunt') { g.setSkyMode('day'); beginBoatHuntChaseSequence(p); }
+        else if (p.stage === 'bbq_fire') { g.setSkyMode('day'); openSharkStageQuestion(p); }
+        else if (p.stage === 'bbq_spice') { g.setSkyMode('day'); openSharkStageQuestion(p); }
+        else if (p.stage === 'pirate_sword') { g.setSkyMode('night'); openSharkStageQuestion(p); }
+        else if (p.stage === 'pirate_cannon') { g.setSkyMode('night'); openSharkStageQuestion(p); }
     }
 
-    // CHẶNG 1: Cá mập tăng tốc đuổi sát lưng người bơi -> bật câu hỏi để tăng tốc!
     function beginSharkSwimChaseSequence(p) {
         const g = sharkGame;
         g.phase = 'chasing';
-        if ($('sharkHudLeft')) $('sharkHudLeft').textContent = `🏊 ${p.name} • Chặng 1 (${p.swimStep}/${g.targetSwimSteps})`;
+        if ($('sharkHudLeft')) $('sharkHudLeft').textContent = `🏊 ${p.name} • Hồi 1 Bơi (${p.swimStep}/${g.targetSwimSteps})`;
         if ($('sharkHudRight')) $('sharkHudRight').textContent = `⚠️ Sai ${p.swimWrong}/2 (Sai 2 lần = Bị ăn thịt!)`;
-        setSharkBanner(`🚨 CÁ MẬP ĐANG ĐUỔI KỊP ${p.name.toUpperCase()}!! Chuẩn bị trả lời câu hỏi tăng tốc!`);
+        setSharkBanner(`🚨 CÁ MẬP ĐANG ĐUỔI KỊP ${p.name.toUpperCase()}!! Trả lời nhanh để tăng tốc!`);
 
-        $('sharkControlBox').innerHTML = `
-            <div class="text-center py-4 font-black text-rose-700 animate-pulse">
-                🦈 Cá mập đang lao sát sau lưng ${p.skin.icon} <b>${esc(p.name)}</b>! Chuẩn bị trả lời nhanh để tăng tốc thoát thân...
-            </div>`;
-
+        $('sharkControlBox').innerHTML = `<div class="text-center py-4 font-black text-rose-700 animate-pulse">🦈 Cá mập đang lao sát sau lưng ${p.skin.icon} <b>${esc(p.name)}</b>! Chuẩn bị trả lời tăng tốc...</div>`;
         sfxSharkHeartbeat3D();
         g.vp.focusOn(p.x + 1.2, 1.2, p.laneZ, 15.5, 0.12);
 
-        const startSwimmerX = p.x;
-        const endSwimmerX = Math.min(7.8, p.x + 1.4);
-        const startSharkX = Math.min(p.sharkX, startSwimmerX - 4.8);
-        const closeSharkX = endSwimmerX - 2.35; // áp sát ngay sau chân!
+        const startSwimmerX = p.x, endSwimmerX = Math.min(7.8, p.x + 1.4);
+        const startSharkX = Math.min(p.sharkX, startSwimmerX - 4.8), closeSharkX = endSwimmerX - 2.35;
 
         g.setAnim({
-            type: 'chase',
-            pIdx: p.idx,
-            age: 0,
-            dur: 1.35,
+            type: 'chase', pIdx: p.idx, age: 0, dur: 1.25,
             onTick(u) {
                 p.x = startSwimmerX + (endSwimmerX - startSwimmerX) * u;
                 p.sharkX = startSharkX + (closeSharkX - startSharkX) * u;
                 p.swimmer.root.position.set(p.x, 0.22, p.laneZ);
                 p.shark.root.position.set(p.sharkX, 0.14, p.laneZ);
                 p.shark.jawPivot.rotation.z = -0.25 - Math.abs(Math.sin(u * 14)) * 0.42;
-                if (Math.random() < 0.45) {
-                    g.vp.spawnBurst(new g.THREE.Vector3(p.x - 0.8, 0.2, p.laneZ), { count: 2, colors: [0xe0f2fe, 0x38bdf8], size: 0.14, speed: 2.5, gravity: -9, shape: 'sphere', life: 0.4, bounce: 0 });
-                }
             },
-            onDone() {
-                if (!sharkGame) return;
-                openSharkQuestionModal(p);
-            }
+            onDone() { if (sharkGame) openSharkStageQuestion(p); }
         });
     }
 
-    // CHẶNG 2: Vác thuyền ra khơi đuổi săn lại cá mập!
     function beginBoatHuntChaseSequence(p) {
         const g = sharkGame;
         g.phase = 'boat_chase';
-        if ($('sharkHudLeft')) $('sharkHudLeft').textContent = `🚤 ${p.name} • SĂN CÁ MẬP (${p.huntHits}/2 phát trúng)`;
+        if ($('sharkHudLeft')) $('sharkHudLeft').textContent = `🚤 ${p.name} • Hồi 2 Săn Cá Mập (${p.huntHits}/2)`;
         if ($('sharkHudRight')) $('sharkHudRight').textContent = `⛽ Xăng: ${p.fuel}% (Sai = Hết xăng chìm!)`;
-        setSharkBanner(`🚤 ${p.name.toUpperCase()} đang tăng ga đuổi săn cá mập! Đúng ${2 - p.huntHits} câu nữa là bắt sống!`);
+        setSharkBanner(`🚤 ${p.name.toUpperCase()} tăng ga đuổi săn cá mập! Đúng ${2 - p.huntHits} câu nữa là bắt được!`);
 
-        $('sharkControlBox').innerHTML = `
-            <div class="text-center py-4 font-black text-amber-800 animate-pulse">
-                🚤 ${p.skin.icon} <b>${esc(p.name)}</b> đang rượt đuổi cá mập trên biển! Chuẩn bị khai hỏa lưới săn...
-            </div>`;
-
+        $('sharkControlBox').innerHTML = `<div class="text-center py-4 font-black text-amber-800 animate-pulse">🚤 ${p.skin.icon} <b>${esc(p.name)}</b> đang rượt đuổi cá mập trên biển...</div>`;
         sfxSplash3D();
         g.vp.focusOn((p.x + p.sharkX) * 0.5, 1.4, p.laneZ, 17.5, -0.15);
 
-        const startBoatX = p.x;
-        const endBoatX = Math.max(-5.5, p.x - 1.8);
-        const startSharkX = p.sharkX;
-        const endSharkX = endBoatX - 5.2;
+        const startBoatX = p.x, endBoatX = Math.max(-5.5, p.x - 1.8);
+        const startSharkX = p.sharkX, endSharkX = endBoatX - 5.2;
 
         g.setAnim({
-            type: 'boat_chase',
-            pIdx: p.idx,
-            age: 0,
-            dur: 1.15,
+            type: 'boat_chase', pIdx: p.idx, age: 0, dur: 1.05,
             onTick(u) {
                 p.x = startBoatX + (endBoatX - startBoatX) * u;
                 p.sharkX = startSharkX + (endSharkX - startSharkX) * u;
                 p.boat.root.position.set(p.x, 0.1, p.laneZ);
                 p.shark.root.position.set(p.sharkX, 0.12, p.laneZ);
-                if (Math.random() < 0.55) {
-                    g.vp.spawnBurst(new g.THREE.Vector3(p.x + 1.8, 0.15, p.laneZ), { count: 2, colors: [0xffffff, 0xbae6fd], size: 0.18, speed: 2.5, gravity: -8, shape: 'sphere', life: 0.4, bounce: 0 });
-                }
             },
-            onDone() {
-                if (!sharkGame) return;
-                openSharkQuestionModal(p);
-            }
+            onDone() { if (sharkGame) openSharkStageQuestion(p); }
         });
     }
 
-    function openSharkQuestionModal(p) {
+    function openSharkStageQuestion(p) {
         if (!sharkGame) return;
         const g = sharkGame;
         g.phase = 'question';
-        const q = generate3DBattleQuestion(p.ageGroup, g.usedQuestions);
+
+        const forceSp = (p.stage === 'bbq_fire' || p.stage === 'pirate_sword');
+        const q = generate3DBattleQuestion(p.ageGroup, g.usedQuestions, { allowSpeaking: true, forceSpeaking: forceSp });
         g.curQuestion = q;
         if (q?.audio) setTimeout(() => speakOneShot(q.audio, 0.85), 250);
 
-        const isSwim = p.stage === 'swim';
-        const dangerTxt = isSwim
-            ? (p.swimWrong === 1 ? '☠️ CẢNH BÁO ĐỎ: Đã sai 1 lần — Sai câu này bị cá mập ĂN THỊT NGAY!' : '⚡ Trả lời đúng để TĂNG TỐC thoát cá mập! (Sai 2 lần bị ăn thịt)')
-            : '⛽ CẢNH BÁO: Trả lời đúng bắn lưới săn cá mập! Sai là HẾT XĂNG CHÌM THUYỀN!';
+        const stageBannerMap = {
+            swim: { bg: 'bg-cyan-950', title: `🏊 Hồi 1: Bơi né cá mập (${p.swimStep + 1}/${g.targetSwimSteps})`, warn: p.swimWrong === 1 ? '☠️ Đã sai 1 lần — Sai tiếp bị ăn thịt!' : '⚡ Đúng để tăng tốc! (Sai 2 lần bị ăn)' },
+            hunt: { bg: 'bg-amber-950', title: `🚤 Hồi 2: Vác thuyền săn cá mập (${p.huntHits + 1}/2)`, warn: '⛽ Đúng bắn cá mập! Sai = Hết xăng chìm gọi đàn!' },
+            bbq_fire: { bg: 'bg-orange-900', title: '🔥 Hồi 3A: Nướng Cá Mập — Tìm Lửa', warn: '🗣️ Trả lời/Nói đúng để BẬT LỬA TRẠI 3D nướng cá!' },
+            bbq_spice: { bg: 'bg-yellow-900', title: '🧂 Hồi 3B: Nướng Cá Mập — Lấy Gia Vị', warn: '✨ Trả lời đúng để RẮC GIA VỊ thơm lừng lên cá!' },
+            pirate_sword: { bg: 'bg-slate-950', title: '⚔️ Hồi 4A: Đấu Kiếm Với Hải Tặc Đêm Khuya!', warn: '☠️ Đúng = Đánh bại Hải Tặc! Sai = Bị ném cho cá mập ăn!' },
+            pirate_cannon: { bg: 'bg-rose-950', title: '💣 Hồi 4B: Thuyền Chiến Bắn Tàu Hải Tặc!', warn: '💎 Đúng = Lấy Kho Báu & Trực Thăng đón! Sai = Bị ném xuống biển!' }
+        };
+        const sm = stageBannerMap[p.stage] || stageBannerMap.swim;
+        if ($('sharkHudLeft')) $('sharkHudLeft').textContent = `${p.skin.icon} ${p.name} • ${sm.title}`;
+        if ($('sharkHudRight')) $('sharkHudRight').textContent = sm.warn;
 
+        const durSec = q?.isSpeaking ? 24 : 16;
         $('sharkControlBox').innerHTML = `
             <div class="space-y-3">
-                <div class="flex flex-wrap justify-between items-center gap-2 ${isSwim ? 'bg-cyan-950' : 'bg-amber-950'} text-white px-3.5 py-2 rounded-xl text-xs font-black">
-                    <span>${p.skin.icon} ${esc(p.name)} (${p.age}t • ${esc(p.levelShort)}) — ${isSwim ? `🏊 Chặng bơi ${p.swimStep + 1}/${g.targetSwimSteps}` : `🚤 Săn cá mập ${p.huntHits + 1}/2`}</span>
-                    <span class="text-yellow-300">${dangerTxt}</span>
+                <div class="flex flex-wrap justify-between items-center gap-2 ${sm.bg} text-white px-3.5 py-2 rounded-xl text-xs font-black">
+                    <span>${p.skin.icon} ${esc(p.name)} (${p.age}t) — ${sm.title}</span>
+                    <span class="text-yellow-300">${sm.warn}</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <div class="flex-1 h-3.5 bg-slate-200 rounded-full overflow-hidden">
                         <div id="shTimerBar" class="arena-timer-ring h-full bg-emerald-500" style="width:100%"></div>
                     </div>
-                    <span id="shTimerTxt" class="font-black text-xs text-rose-600 min-w-[54px] text-right">⏱️ 15s</span>
+                    <span id="shTimerTxt" class="font-black text-xs text-rose-600 min-w-[54px] text-right">⏱️ ${durSec}s</span>
                 </div>
                 ${q?.iconBig ? `<div class="text-center text-5xl">${q.iconBig}</div>` : ''}
                 ${q?.audio ? `<div class="text-center"><button type="button" data-a="${esc(q.audio)}" onclick="speakOneShot(this.dataset.a, 0.85)" class="px-4 py-1.5 bg-amber-400 text-amber-950 font-black rounded-xl text-xs btn-bounce">🔊 Nghe lại Audio</button></div>` : ''}
                 ${q?.passage ? `<div class="p-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">${esc(q.passage)}</div>` : ''}
                 <div class="text-sm md:text-base font-black text-slate-800 text-center">${esc(q?.q || '')}</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    ${(q?.opts || []).map((opt, oi) => `
-                        <button type="button" onclick="answerSharkQuestion(${oi}, false)" class="p-3 rounded-xl border-2 border-cyan-300 bg-white hover:bg-cyan-50 hover:border-cyan-600 text-left text-xs md:text-sm font-black text-slate-800 shadow-sm btn-bounce">
-                            <span class="inline-block w-6 h-6 rounded-full bg-cyan-600 text-white text-center leading-6 font-black mr-1.5 text-xs">${['A', 'B', 'C', 'D'][oi]}</span>
-                            ${esc(opt)}
-                        </button>
-                    `).join('')}
-                </div>
+                ${q?.isSpeaking
+                    ? renderGameSpeakingPanel(q, 'shark', 'answerSharkQuestion(__OK__, false)')
+                    : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${(q?.opts || []).map((opt, oi) => `
+                            <button type="button" onclick="answerSharkQuestion(${oi}, false)" class="p-3 rounded-xl border-2 border-cyan-300 bg-white hover:bg-cyan-50 hover:border-cyan-600 text-left text-xs md:text-sm font-black text-slate-800 shadow-sm btn-bounce">
+                                <span class="inline-block w-6 h-6 rounded-full bg-cyan-600 text-white text-center leading-6 font-black mr-1.5 text-xs">${['A', 'B', 'C', 'D'][oi]}</span>
+                                ${esc(opt)}
+                            </button>
+                        `).join('')}
+                    </div>`}
             </div>
         `;
 
-        const t0 = Date.now();
+        let t0 = Date.now();
+        const totalMs = durSec * 1000;
         g.setQTimer(setInterval(() => {
             if (!sharkGame || sharkGame.phase !== 'question') { g.clearQTimer(); return; }
-            const leftMs = Math.max(0, 15000 - (Date.now() - t0));
+            if (window.__inGameSpeakingBusy) { t0 += 150; return; }
+            const leftMs = Math.max(0, totalMs - (Date.now() - t0));
             const leftS = Math.ceil(leftMs / 1000);
             if ($('shTimerBar')) {
-                $('shTimerBar').style.width = (leftMs / 15000 * 100) + '%';
+                $('shTimerBar').style.width = (leftMs / totalMs * 100) + '%';
                 $('shTimerBar').style.backgroundColor = leftS <= 5 ? '#ef4444' : leftS <= 9 ? '#f59e0b' : '#10b981';
             }
             if ($('shTimerTxt')) $('shTimerTxt').textContent = `⏱️ ${leftS}s`;
@@ -10838,47 +11726,52 @@
         g.clearQTimer();
         const p = g.players[g.turnIdx];
         const q = g.curQuestion;
-        const correct = !timedOut && q && optIdx === q.ans;
+        const correct = !timedOut && q && (q.isSpeaking ? optIdx === 1 : optIdx === q.ans);
         g.phase = 'animating';
 
         $('sharkControlBox').innerHTML = `
             <div class="text-center py-3 font-black ${correct ? 'text-emerald-700' : 'text-rose-600'}">
-                ${correct
-                    ? (p.stage === 'swim' ? '⚡ CHÍNH XÁC! Bật tăng tốc bơi bứt phá bỏ xa cá mập!' : '🎯 CHÍNH XÁC! Khai hỏa súng bắn lưới trúng cá mập!')
-                    : (timedOut ? '⏰ Hết 15 giây rồi!!' : '❌ Trả lời chưa đúng rồi!!')}
+                ${correct ? '✅ CHÍNH XÁC! Xem hoạt ảnh 3D hành động ngay!' : (timedOut ? '⏰ Hết thời gian rồi!!' : '❌ Trả lời chưa đúng rồi!!')}
                 <div class="text-xs text-slate-600 mt-1">💡 ${esc(q?.exp || '')}</div>
             </div>`;
 
         if (p.stage === 'swim') {
-            if (correct) runSwimmerTurboBoost3D(p);
-            else runSharkSwimBite3D(p);
-        } else {
-            if (correct) runBoatHarpoonHit3D(p);
-            else runBoatSinkAndSharkPack3D(p);
+            if (correct) runSwimmerTurboBoost3D(p); else runSharkSwimBite3D(p);
+        } else if (p.stage === 'hunt') {
+            if (correct) runBoatHarpoonHit3D(p); else runBoatSinkAndSharkPack3D(p);
+        } else if (p.stage === 'bbq_fire') {
+            if (correct) runIslandFireSuccess3D(p);
+            else {
+                sfx(210, 0.2);
+                setSharkBanner('💨 Tia lửa tắt mất rồi! Trả lời câu khác để nhóm lửa nướng cá nhé!');
+                g.vp.addTimer(() => openSharkStageQuestion(p), 1100);
+            }
+        } else if (p.stage === 'bbq_spice') {
+            if (correct) runIslandSpiceAndNightPirateRaid3D(p);
+            else {
+                sfx(210, 0.2);
+                setSharkBanner('🧂 Chưa mở được hũ gia vị! Thử lại câu khác để rắc gia vị nhé!');
+                g.vp.addTimer(() => openSharkStageQuestion(p), 1100);
+            }
+        } else if (p.stage === 'pirate_sword') {
+            if (correct) runPirateSwordWin3D(p); else runPirateWalkPlankSharkEat3D(p, 'Bị Hải Tặc bắt khi đấu kiếm & ném xuống biển cho cá mập ăn');
+        } else if (p.stage === 'pirate_cannon') {
+            if (correct) runPirateShipSinkAndHelicopterCity3D(p); else runPirateWalkPlankSharkEat3D(p, 'Thua trận đấu pháo với Hải Tặc & bị ném xuống biển cho cá mập ăn');
         }
     }
 
-    // 3D Animation: Người bơi tăng tốc về bờ -> nếu về đích thì LÊN BỜ & VÁC THUYỀN RA KHƠI SĂN LẠI CÁ MẬP!
     function runSwimmerTurboBoost3D(p) {
-        const g = sharkGame;
-        const THREE = g.THREE;
+        const g = sharkGame, THREE = g.THREE;
         p.swimStep++;
         const reachedShore = p.swimStep >= g.targetSwimSteps;
-        const startX = p.x;
-        const targetX = reachedShore ? 9.8 : Math.min(7.4, -10.5 + (p.swimStep / g.targetSwimSteps) * 19.0);
-        const startSharkX = p.sharkX;
-        const pushBackSharkX = Math.max(-17, startSharkX - 3.2);
-
+        const startX = p.x, targetX = reachedShore ? 9.8 : Math.min(7.4, -10.5 + (p.swimStep / g.targetSwimSteps) * 19.0);
+        const startSharkX = p.sharkX, pushBackSharkX = Math.max(-17, startSharkX - 3.2);
         p.swimmer.boostRing.visible = true;
-        sfx(720, 0.1); setTimeout(() => sfx(980, 0.14), 100);
-        sfxSplash3D();
+        sfx(720, 0.1); setTimeout(() => sfx(980, 0.14), 100); sfxSplash3D();
         setSharkBanner(`⚡ ${p.name} TĂNG TỐC CỰC ĐẠI! (${p.swimStep}/${g.targetSwimSteps})`);
 
         g.setAnim({
-            type: 'turbo',
-            pIdx: p.idx,
-            age: 0,
-            dur: 1.05,
+            type: 'turbo', pIdx: p.idx, age: 0, dur: 1.0,
             onTick(u) {
                 p.x = startX + (targetX - startX) * u;
                 p.sharkX = startSharkX + (pushBackSharkX - startSharkX) * u;
@@ -10891,42 +11784,29 @@
                 if (!sharkGame) return;
                 p.swimmer.boostRing.visible = false;
                 updateSharkPlayersBar();
-                if (reachedShore) {
-                    runShoreCarryBoatTransition3D(p);
-                } else {
-                    g.vp.addTimer(() => startNextSharkPlayerTurn(false), 650);
-                }
+                if (reachedShore) runShoreCarryBoatTransition3D(p);
+                else g.vp.addTimer(() => startNextSharkPlayerTurn(false), 600);
             }
         });
     }
 
-    // 3D Animation: Về đích -> Lên bờ cát -> Đứng dậy VÁC THUYỀN lên vai lao ra biển -> Quay đầu săn lại cá mập!
     function runShoreCarryBoatTransition3D(p) {
-        const g = sharkGame;
-        const THREE = g.THREE;
+        const g = sharkGame, THREE = g.THREE;
         setSharkBanner(`🏝️ ${p.name.toUpperCase()} VỀ ĐÍCH LÊN BỜ & VÁC THUYỀN RA KHƠI SĂN LẠI CÁ MẬP!! 🚤`);
         g.vp.focusOn(10.5, 2.0, p.laneZ, 16, -0.2);
         sfxFanfare();
-
-        // Dựng đứng người bơi trên bãi cát để vác thuyền lên đầu!
         p.swimmer.poseGrp.rotation.z = Math.PI / 2;
         p.swimmer.root.position.set(11.4, 1.3, p.laneZ);
 
         g.setAnim({
-            type: 'carry_boat',
-            pIdx: p.idx,
-            age: 0,
-            dur: 1.85,
+            type: 'carry_boat', pIdx: p.idx, age: 0, dur: 1.7,
             onTick(u) {
                 if (u < 0.45) {
-                    // Nhấc bổng thuyền lên vai!
                     const k = u / 0.45;
                     p.boat.root.position.set(11.4, 0.95 + k * 1.45, p.laneZ);
                 } else {
-                    // Vác thuyền chạy từ bờ cát xuống nước!
                     const k = (u - 0.45) / 0.55;
-                    const cx = 11.4 - k * 4.4;
-                    const cy = 2.4 - k * 2.25;
+                    const cx = 11.4 - k * 4.4, cy = 2.4 - k * 2.25;
                     p.swimmer.root.position.set(cx, 1.3 - k * 1.0, p.laneZ);
                     p.boat.root.position.set(cx, cy, p.laneZ);
                 }
@@ -10935,208 +11815,405 @@
                 if (!sharkGame) return;
                 sfxSplash3D();
                 g.vp.spawnBurst(new THREE.Vector3(7.0, 0.3, p.laneZ), { count: 24, colors: [0xffffff, 0x38bdf8, 0xbae6fd], size: 0.28, speed: 6.5, gravity: -12, shape: 'sphere', life: 0.75, bounce: 0 });
-                // Ẩn swimmer nằm, hiện thuyền trưởng đứng trên thuyền và quay đầu cá mập bỏ chạy!
                 p.swimmer.root.visible = false;
                 p.boat.captain.visible = true;
-                p.stage = 'hunt';
-                p.x = 7.0;
-                p.boat.root.position.set(p.x, 0.1, p.laneZ);
-                p.sharkX = -2.2;
-                p.shark.root.position.set(p.sharkX, 0.14, p.laneZ);
-                p.shark.root.rotation.y = Math.PI; // Cá mập quay đầu bỏ chạy sang trái (-X)!
+                p.stage = 'hunt'; p.x = 7.0; p.boat.root.position.set(p.x, 0.1, p.laneZ);
+                p.sharkX = -2.2; p.shark.root.position.set(p.sharkX, 0.14, p.laneZ);
+                p.shark.root.rotation.y = Math.PI;
                 updateSharkPlayersBar();
-                g.vp.addTimer(() => startNextSharkPlayerTurn(false), 750);
+                g.vp.addTimer(() => startNextSharkPlayerTurn(false), 650);
             }
         });
     }
 
-    // 3D Animation: Sai ở Chặng 1 (Sai 1 lần -> suýt bị đớp; Sai 2 lần -> bị cá mập ăn thịt!)
     function runSharkSwimBite3D(p) {
-        const g = sharkGame;
-        const THREE = g.THREE;
+        const g = sharkGame, THREE = g.THREE;
         p.swimWrong++;
         const eaten = p.swimWrong >= 2;
-
-        const startSharkX = p.sharkX;
-        const lungeX = eaten ? p.x + 0.15 : p.x - 1.35;
-        sfxChomp3D();
-        g.vp.shake(eaten ? 1.25 : 0.75, 0.5);
+        const startSharkX = p.sharkX, lungeX = eaten ? p.x + 0.15 : p.x - 1.35;
+        sfxChomp3D(); g.vp.shake(eaten ? 1.25 : 0.75, 0.5);
 
         g.setAnim({
-            type: eaten ? 'eaten_swim' : 'warn_bite',
-            pIdx: p.idx,
-            age: 0,
-            dur: eaten ? 1.35 : 0.95,
+            type: eaten ? 'eaten_swim' : 'warn_bite', pIdx: p.idx, age: 0, dur: eaten ? 1.3 : 0.9,
             onTick(u) {
-                const lungeT = Math.min(1, u * 1.8);
-                p.sharkX = startSharkX + (lungeX - startSharkX) * lungeT;
+                p.sharkX = startSharkX + (lungeX - startSharkX) * Math.min(1, u * 1.8);
                 p.shark.root.position.set(p.sharkX, 0.25 + Math.sin(u * Math.PI) * 0.6, p.laneZ);
-                // Hàm cá mập mở toang rồi ngậm sập cực mạnh!
                 p.shark.jawPivot.rotation.z = u < 0.45 ? -0.95 : -0.05;
                 if (eaten && u > 0.45 && p.swimmer.root.visible) {
                     p.swimmer.root.visible = false;
-                    p.remnant.position.set(p.x, 0.15, p.laneZ);
-                    p.remnant.visible = true;
+                    p.remnant.position.set(p.x, 0.15, p.laneZ); p.remnant.visible = true;
                     g.vp.spawnBurst(new THREE.Vector3(p.x, 0.45, p.laneZ), { count: 34, colors: [0xef4444, 0xfb7185, 0xffffff, 0x38bdf8], size: 0.34, speed: 8.5, gravity: -13, shape: 'sphere', emissive: true, life: 1.05, bounce: 0 });
                 }
             },
             onDone() {
                 if (!sharkGame) return;
                 if (eaten) {
-                    p.stage = 'eaten';
-                    p.eatenReason = 'Bị cá mập ăn thịt khi đang bơi (sai 2 lần)';
+                    p.stage = 'eaten'; p.eatenReason = 'Bị cá mập ăn thịt khi đang bơi (sai 2 lần)';
                     setSharkBanner(`🦈💀 CHOMP!! Cá mập đã ăn thịt ${p.name} rồi!!`);
                     burst(...ctr(), OOPS, 14);
                 } else {
-                    g.vp.spawnBurst(new THREE.Vector3(p.x - 0.5, 0.35, p.laneZ), { count: 18, colors: [0xfef08a, 0xef4444, 0xffffff], size: 0.24, speed: 6, gravity: -10, shape: 'sphere', life: 0.65, bounce: 0 });
-                    setSharkBanner(`😱 SUÝT BỊ ĐỚP! ${p.name} sai 1/2 lần — Sai thêm 1 lần nữa sẽ bị cá mập ăn thịt!`);
+                    setSharkBanner(`😱 SUÝT BỊ ĐỚP! ${p.name} sai 1/2 lần — Sai thêm 1 lần là bị ăn thịt!`);
                 }
                 updateSharkPlayersBar();
-                g.vp.addTimer(() => startNextSharkPlayerTurn(false), 1150);
+                g.vp.addTimer(() => startNextSharkPlayerTurn(false), 1100);
             }
         });
     }
 
-    // 3D Animation: Chặng 2 trả lời ĐÚNG -> Bắn lao/lưới vàng trúng cá mập (Đúng 2 câu = Bắt sống cá mập!)
     function runBoatHarpoonHit3D(p) {
-        const g = sharkGame;
-        const THREE = g.THREE;
+        const g = sharkGame, THREE = g.THREE;
         p.huntHits++;
         const caught = p.huntHits >= 2;
         sfxHarpoonFire3D();
 
         const startPos = new THREE.Vector3(p.x - 1.9, 1.05, p.laneZ);
         const endPos = new THREE.Vector3(p.sharkX, 0.45, p.laneZ);
-        g.harpoonBolt.visible = true;
-        g.harpoonBolt.position.copy(startPos);
+        g.harpoonBolt.visible = true; g.harpoonBolt.position.copy(startPos);
 
         g.setAnim({
-            type: 'harpoon',
-            pIdx: p.idx,
-            age: 0,
-            dur: 0.72,
+            type: 'harpoon', pIdx: p.idx, age: 0, dur: 0.72,
             onTick(u) {
                 const pos = new THREE.Vector3().lerpVectors(startPos, endPos, u);
                 pos.y += Math.sin(u * Math.PI) * 1.6;
                 g.harpoonBolt.position.copy(pos);
-                g.vp.spawnBurst(pos, { count: 2, colors: [0xfacc15, 0xfef08a], size: 0.14, speed: 1.5, gravity: 0, shape: 'sphere', emissive: true, life: 0.3, bounce: 0 });
             },
             onDone() {
                 if (!sharkGame) return;
                 g.harpoonBolt.visible = false;
-                sfxExplosion3D();
-                g.vp.shake(0.95, 0.45);
+                sfxExplosion3D(); g.vp.shake(0.95, 0.45);
                 g.vp.spawnBurst(endPos, { count: 32, colors: [0xfacc15, 0x38bdf8, 0xffffff, 0xf97316], size: 0.32, speed: 8.5, gravity: -11, shape: 'octa', emissive: true, life: 1.0, bounce: 0 });
 
                 if (caught) {
-                    p.stage = 'won';
                     p.shark.captureNet.visible = true;
-                    p.shark.root.position.set(p.x - 3.2, 1.65, p.laneZ);
-                    g.vp.focusOn(p.x - 1.5, 1.8, p.laneZ, 15, 0.25);
-                    g.vp.launchFireworks(p.x - 1.5, 6.5, p.laneZ, 5);
-                    sfxFanfare();
-                    setSharkBanner(`🏆🎉 ${p.name.toUpperCase()} BẮN LƯỚI VÀNG SĂN THÀNH CÔNG CÁ MẬP ĐẠI DƯƠNG!!`);
-                    sessionTracker.gamesPlayed = (sessionTracker.gamesPlayed || 0) + 1;
-                    sessionTracker.scoreEarned = (sessionTracker.scoreEarned || 0) + 40;
-                    updateSessionUI();
-                    burst(...ctr(), WIN, 26);
+                    setSharkBanner(`🎯 BẮT ĐƯỢC CÁ MẬP RỒI! Đang lôi cá mập về hòn đảo nướng!! 🔥`);
+                    runDragSharkToIslandBBQ3D(p);
                 } else {
-                    setSharkBanner(`🎯 PHÁT TRÚNG 1/2! Cá mập bị dính lưới chậm lại rồi — thêm 1 câu đúng nữa là bắt sống!`);
+                    setSharkBanner(`🎯 PHÁT TRÚNG 1/2! Thêm 1 câu đúng nữa là hạ gục cá mập!`);
+                    updateSharkPlayersBar();
+                    g.vp.addTimer(() => startNextSharkPlayerTurn(false), 1000);
                 }
-                updateSharkPlayersBar();
-                g.vp.addTimer(() => startNextSharkPlayerTurn(false), caught ? 2100 : 1100);
             }
         });
     }
 
-    // 3D Animation: Chặng 2 trả lời SAI -> THUYỀN HẾT XĂNG & CHÌM -> CÁ MẬP GỌI ĐÀN 6 CON ĐẾN ĂN THỊT!!
-    function runBoatSinkAndSharkPack3D(p) {
+    function runDragSharkToIslandBBQ3D(p) {
         const g = sharkGame;
-        const THREE = g.THREE;
+        const startBoatX = p.x, startSharkX = p.sharkX;
+        g.campfire.group.visible = true;
+        g.campfire.flameGrp.visible = false;
+        g.vp.focusOn(13.5, 2.2, 0, 14.5, -0.25);
+
+        g.setAnim({
+            type: 'drag_bbq', pIdx: p.idx, age: 0, dur: 1.5,
+            onTick(u) {
+                p.boat.root.position.set(startBoatX + (9.8 - startBoatX) * u, 0.2 + u * 0.4, p.laneZ * (1 - u));
+                p.shark.root.position.set(startSharkX + (14.4 - startSharkX) * u, 0.4 + u * 2.75, p.laneZ * (1 - u));
+            },
+            onDone() {
+                if (!sharkGame) return;
+                p.shark.captureNet.visible = false;
+                p.shark.root.rotation.set(0, Math.PI / 2, 0);
+                p.shark.root.scale.setScalar(0.68);
+                p.shark.root.position.set(14.4, 3.15, 0);
+
+                p.boat.captain.visible = false;
+                p.swimmer.root.visible = true;
+                p.swimmer.poseGrp.rotation.set(0, 0, Math.PI / 2);
+                p.swimmer.root.position.set(12.2, 1.9, 0.8);
+
+                p.stage = 'bbq_fire';
+                setSharkBanner(`🏝️ Đã đặt cá mập lên vỉ nướng! Trả lời câu hỏi để tạo 🔥 LỬA nướng cá!`);
+                updateSharkPlayersBar();
+                openSharkStageQuestion(p);
+            }
+        });
+    }
+
+    function runIslandFireSuccess3D(p) {
+        const g = sharkGame, THREE = g.THREE;
+        g.campfire.flameGrp.visible = true;
+        sfxExplosion3D();
+        g.vp.spawnBurst(new THREE.Vector3(14.4, 2.3, 0), { count: 34, colors: [0xf97316, 0xfef08a, 0xef4444], size: 0.3, speed: 6.5, gravity: 2.5, shape: 'sphere', emissive: true, life: 1.1, bounce: 0 });
+        setSharkBanner('🔥 BÙNG CHÁY RỒI! Giờ trả lời tiếp 1 câu để lấy 🧂 GIA VỊ ướp cá mập nướng!');
+        p.stage = 'bbq_spice';
+        updateSharkPlayersBar();
+        g.vp.addTimer(() => openSharkStageQuestion(p), 1250);
+    }
+
+    function runIslandSpiceAndNightPirateRaid3D(p) {
+        const g = sharkGame, THREE = g.THREE;
+        sfxFanfare();
+        g.vp.spawnBurst(new THREE.Vector3(14.4, 4.4, 0), { count: 38, colors: [0xfacc15, 0xfef08a, 0x4ade80, 0xfb923c], size: 0.2, speed: 4.5, gravity: -9, shape: 'octa', emissive: true, life: 1.3, bounce: 0 });
+        if (p.shark.bodyMat) p.shark.bodyMat.color.setHex(0xb45309);
+        setSharkBanner('🧂✨ Cá mập nướng chín vàng thơm lừng! Trời sắp tối... qua 1 đêm trên đảo! 🌙');
+
+        g.vp.addTimer(() => {
+            if (!sharkGame) return;
+            g.setSkyMode('night');
+            sfxSharkHeartbeat3D();
+            g.pirateAssets.ship.visible = true;
+            g.pirateAssets.ship.position.set(-14, 0.1, -1.2);
+            g.pirateAssets.chest.visible = true;
+            g.pirateAssets.chest.position.set(-14, 1.85, -1.2);
+            g.vp.focusOn(6.5, 2.2, 0, 21, 0.05);
+            setSharkBanner('🌙🏴‍☠️ BÁO ĐỘNG!! QUA 1 ĐÊM TÀU HẢI TẶC ĐẾN CƯỚP ĐẢO!! CHUẨN BỊ ĐẤU KIẾM!! ⚔️');
+
+            g.setAnim({
+                type: 'pirate_arrive', pIdx: p.idx, age: 0, dur: 1.85,
+                onTick(u) {
+                    const sx = -14 + u * 16.5;
+                    g.pirateAssets.ship.position.set(sx, 0.1, -1.2);
+                    g.pirateAssets.chest.position.set(sx - 0.8, 1.75, -1.2);
+                },
+                onDone() {
+                    if (!sharkGame) return;
+                    g.pirateAssets.pirate.visible = true;
+                    g.pirateAssets.pirate.position.set(10.0, 1.55, 0.8);
+                    g.pirateAssets.pirate.rotation.y = 0;
+                    p.swimmer.heroSword.visible = true;
+                    g.vp.focusOn(11.2, 2.2, 0.6, 12.5, 0.1);
+                    p.stage = 'pirate_sword';
+                    updateSharkPlayersBar();
+                    openSharkStageQuestion(p);
+                }
+            });
+        }, 1400);
+    }
+
+    function runPirateSwordWin3D(p) {
+        const g = sharkGame, THREE = g.THREE;
+        sfxSwordClash3D();
+        g.vp.shake(0.85, 0.45);
+        setSharkBanner('⚔️ KENG KENG!! Đấu kiếm đánh bại tên Hải Tặc! Nhảy lên Thuyền Chiến bắn chìm tàu chúng! 💣');
+
+        g.setAnim({
+            type: 'sword_duel', pIdx: p.idx, age: 0, dur: 1.45,
+            onTick(u) {
+                p.swimmer.armR.rotation.z = Math.sin(u * 26) * 1.1;
+                g.pirateAssets.pArm.rotation.z = -Math.sin(u * 26) * 1.1;
+                if (Math.random() < 0.6) {
+                    g.vp.spawnBurst(new THREE.Vector3(11.1, 2.3, 0.8), { count: 4, colors: [0xfef08a, 0x38bdf8, 0xf97316], size: 0.16, speed: 6, gravity: -9, shape: 'octa', emissive: true, life: 0.45, bounce: 0 });
+                }
+                if (u > 0.6) {
+                    const k = (u - 0.6) / 0.4;
+                    g.pirateAssets.pirate.position.set(10.0 - k * 4.5, 1.55 + Math.sin(k * Math.PI) * 2.2 - k * 2.5, 0.8);
+                    g.pirateAssets.pirate.rotation.z = k * 3.5;
+                }
+            },
+            onDone() {
+                if (!sharkGame) return;
+                g.pirateAssets.pirate.visible = false;
+                g.pirateAssets.pirate.rotation.z = 0;
+                p.swimmer.heroSword.visible = false;
+                p.swimmer.root.visible = false;
+                p.boat.root.visible = true;
+                p.boat.captain.visible = true;
+                p.boat.root.position.set(8.8, 0.12, -1.2);
+                p.x = 8.8;
+                g.vp.focusOn(5.5, 2.2, -1.2, 18.5, 0.08);
+                p.stage = 'pirate_cannon';
+                updateSharkPlayersBar();
+                openSharkStageQuestion(p);
+            }
+        });
+    }
+
+    function runPirateShipSinkAndHelicopterCity3D(p) {
+        const g = sharkGame, THREE = g.THREE;
+        sfxCannonFire();
+        const startPos = new THREE.Vector3(p.x - 1.8, 1.1, -1.2);
+        const shipPos = g.pirateAssets.ship.position.clone().add(new THREE.Vector3(0, 1.5, 0));
+        g.harpoonBolt.visible = true; g.harpoonBolt.position.copy(startPos);
+
+        g.setAnim({
+            type: 'sink_pirate', pIdx: p.idx, age: 0, dur: 1.8,
+            onTick(u) {
+                if (u < 0.4) {
+                    const k = u / 0.4;
+                    const cur = new THREE.Vector3().lerpVectors(startPos, shipPos, k);
+                    cur.y += Math.sin(k * Math.PI) * 2.2;
+                    g.harpoonBolt.position.copy(cur);
+                } else {
+                    if (g.harpoonBolt.visible) {
+                        g.harpoonBolt.visible = false;
+                        sfxExplosion3D();
+                        g.vp.shake(1.3, 0.55);
+                        g.vp.spawnBurst(shipPos, { count: 48, colors: [0xf97316, 0xef4444, 0xfacc15, 0x78350f], size: 0.42, speed: 10, gravity: -14, shape: 'box', emissive: true, life: 1.35, bounce: 0.3 });
+                    }
+                    const k = (u - 0.4) / 0.6;
+                    g.pirateAssets.ship.position.y = 0.1 - k * 3.8;
+                    g.pirateAssets.ship.rotation.z = k * 0.75;
+                    g.pirateAssets.chest.position.set(2.5 + k * 10.5, 1.8 + Math.sin(k * Math.PI) * 3.8, -1.2 + k * 1.2);
+                }
+            },
+            onDone() {
+                if (!sharkGame) return;
+                g.pirateAssets.ship.visible = false;
+                g.pirateAssets.ship.rotation.z = 0;
+                g.setSkyMode('dawn');
+                g.heliCity.city.visible = true;
+                g.heliCity.heli.visible = true;
+                g.heliCity.heli.position.set(-14, 9.5, -2);
+                p.boat.captain.visible = false;
+                p.swimmer.root.visible = true;
+                p.swimmer.root.position.set(13.0, 1.9, 0);
+                g.pirateAssets.chest.position.set(13.8, 1.65, 0.8);
+
+                sfxFanfare();
+                setSharkBanner(`💎🚁 LẤY ĐƯỢC KHO BÁU HẢI TẶC! TRỰC THĂNG ĐANG ĐÓN ${p.name.toUpperCase()} BAY VỀ THÀNH PHỐ!! 🏙️`);
+
+                g.setAnim({
+                    type: 'heli_rescue', pIdx: p.idx, age: 0, dur: 4.0,
+                    onTick(u) {
+                        if (u < 0.45) {
+                            const k = u / 0.45;
+                            const hx = -14 + k * 27.5;
+                            const hy = 9.5 - k * 5.6;
+                            g.heliCity.heli.position.set(hx, hy, 0);
+                            g.vp.focusOn(hx * 0.5 + 7, 3.5, 0, 21, 0.1);
+                        } else {
+                            const k = (u - 0.45) / 0.55;
+                            const hx = 13.5 + k * 14.5;
+                            const hy = 3.9 + k * 6.5;
+                            const hz = -k * 12.5;
+                            g.heliCity.heli.position.set(hx, hy, hz);
+                            p.swimmer.root.position.set(hx, hy - 1.2, hz);
+                            g.pirateAssets.chest.position.set(hx, hy - 2.3, hz);
+                            g.vp.focusOn(hx, hy - 0.5, hz, 18.5, -0.2);
+                        }
+                    },
+                    onDone() {
+                        if (!sharkGame) return;
+                        p.stage = 'won';
+                        g.vp.launchFireworks(27.5, 11.5, -13, 8);
+                        setSharkBanner(`🏆🏙️ ${p.name.toUpperCase()} ĐÃ MANG KHO BÁU HẢI TẶC BAY VỀ THÀNH PHỐ AN TOÀN!! HẾT GAME!! 🎉`);
+                        sessionTracker.gamesPlayed = (sessionTracker.gamesPlayed || 0) + 1;
+                        sessionTracker.scoreEarned = (sessionTracker.scoreEarned || 0) + 60;
+                        updateSessionUI();
+                        burst(...ctr(), WIN, 30);
+                        updateSharkPlayersBar();
+                        g.vp.addTimer(() => startNextSharkPlayerTurn(false), 2000);
+                    }
+                });
+            }
+        });
+    }
+
+    function runPirateWalkPlankSharkEat3D(p, reasonText) {
+        const g = sharkGame, THREE = g.THREE;
+        setSharkBanner(`🏴‍☠️💀 ${p.name.toUpperCase()} BỊ HẢI TẶC BẮT & NÉM XUỐNG BIỂN CHO CÁ MẬP ĂN THỊT!! 🦈`);
+        g.vp.focusOn(4.5, 1.5, 0, 17, 0.12);
+        p.swimmer.root.visible = true;
+        p.boat.captain.visible = false;
+
+        const dropX = 4.5, dropZ = 1.4;
+        g.packSharks.forEach((sh, k) => {
+            const ang = (k / g.packSharks.length) * Math.PI * 2;
+            sh.root.visible = true;
+            sh.root.position.set(dropX + Math.cos(ang) * 9, 0.1, dropZ + Math.sin(ang) * 9);
+        });
+        let chomped = false;
+
+        g.setAnim({
+            type: 'plank_eat', pIdx: p.idx, age: 0, dur: 2.1,
+            onTick(u) {
+                if (u < 0.45) {
+                    const k = u / 0.45;
+                    p.swimmer.root.position.set(10.5 - k * 6.0, 2.4 + Math.sin(k * Math.PI) * 3.2 - k * 2.2, dropZ);
+                    p.swimmer.poseGrp.rotation.z = k * 8;
+                } else {
+                    const k = (u - 0.45) / 0.55;
+                    p.swimmer.root.position.set(dropX, 0.15, dropZ);
+                    g.packSharks.forEach((sh, idx) => {
+                        const ang = (idx / g.packSharks.length) * Math.PI * 2 + k * 1.2;
+                        const r = Math.max(0.8, 9 * (1 - k));
+                        const nx = dropX + Math.cos(ang) * r, nz = dropZ + Math.sin(ang) * r;
+                        sh.root.position.set(nx, 0.15, nz);
+                        sh.root.rotation.y = Math.atan2(-(dropZ - nz), dropX - nx);
+                        sh.jawPivot.rotation.z = -0.85 * Math.abs(Math.sin(k * 18));
+                    });
+                    if (k > 0.62 && !chomped) {
+                        chomped = true;
+                        sfxChomp3D(); setTimeout(() => sfxChomp3D(), 200);
+                        g.vp.shake(1.3, 0.55);
+                        p.swimmer.root.visible = false;
+                        p.remnant.position.set(dropX, 0.18, dropZ); p.remnant.visible = true;
+                        g.vp.spawnBurst(new THREE.Vector3(dropX, 0.45, dropZ), { count: 42, colors: [0xef4444, 0xfb7185, 0xffffff, 0x38bdf8], size: 0.36, speed: 9.5, gravity: -13, shape: 'sphere', emissive: true, life: 1.2, bounce: 0 });
+                    }
+                }
+            },
+            onDone() {
+                if (!sharkGame) return;
+                p.stage = 'eaten'; p.eatenReason = reasonText;
+                burst(...ctr(), OOPS, 16);
+                updateSharkPlayersBar();
+                g.vp.addTimer(() => startNextSharkPlayerTurn(false), 1400);
+            }
+        });
+    }
+
+    function runBoatSinkAndSharkPack3D(p) {
+        const g = sharkGame, THREE = g.THREE;
         p.fuel = 0;
         updateSharkPlayersBar();
         if ($('sharkHudRight')) $('sharkHudRight').textContent = '⛽ 0% HẾT XĂNG — THUYỀN ĐANG CHÌM!!';
         setSharkBanner(`⛽💥 THUYỀN CỦA ${p.name.toUpperCase()} HẾT XĂNG & CHÌM! CÁ MẬP ĐANG GỌI CẢ ĐÀN TỚI!! 🦈🦈🦈`);
-
         sfxBoatSputter3D();
         g.vp.focusOn(p.x, 1.2, p.laneZ, 16.5, 0.18);
 
-        // Chuẩn bị vòng sonar gọi đàn tại vị trí cá mập chính
-        g.callWave.visible = true;
-        g.callWave.position.set(p.sharkX, 0.18, p.laneZ);
-        g.callWave.scale.setScalar(1);
-
-        // Đặt 6 con cá mập viện binh bao vây xung quanh con thuyền
+        g.callWave.visible = true; g.callWave.position.set(p.sharkX, 0.18, p.laneZ); g.callWave.scale.setScalar(1);
         const packStarts = g.packSharks.map((sh, k) => {
             const ang = (k / g.packSharks.length) * Math.PI * 2 + 0.3;
-            const rad = 11.5;
-            const sx = p.x + Math.cos(ang) * rad;
-            const sz = p.laneZ + Math.sin(ang) * rad;
-            sh.root.visible = true;
-            sh.root.position.set(sx, -0.35, sz);
+            const sx = p.x + Math.cos(ang) * 11.5, sz = p.laneZ + Math.sin(ang) * 11.5;
+            sh.root.visible = true; sh.root.position.set(sx, -0.35, sz);
             sh.root.rotation.y = Math.atan2(-(p.laneZ - sz), p.x - sx);
             return { sh, sx, sz, ang };
         });
 
         const bossStartX = p.sharkX;
-        p.shark.root.rotation.y = 0; // Cá mập chính quay đầu lại về phía thuyền (+X)!
+        p.shark.root.rotation.y = 0;
         let chompFired = false;
 
         g.setAnim({
-            type: 'sink_pack',
-            pIdx: p.idx,
-            age: 0,
-            dur: 2.8,
+            type: 'sink_pack', pIdx: p.idx, age: 0, dur: 2.6,
             onTick(u) {
-                // Giai đoạn A (0..0.45): Động cơ bốc khói đen, thuyền nghiêng chìm dần & cá mập phát sóng gọi đàn!
                 if (u < 0.48) {
                     const k = u / 0.48;
-                    p.boat.root.position.y = 0.1 - k * 1.35;
-                    p.boat.root.rotation.z = k * 0.65;
-                    p.boat.root.rotation.x = k * 0.4;
+                    p.boat.root.position.y = 0.1 - k * 1.35; p.boat.root.rotation.z = k * 0.65; p.boat.root.rotation.x = k * 0.4;
                     g.callWave.scale.setScalar(1 + k * 7.5);
                     if (Math.random() < 0.65) {
                         g.vp.spawnBurst(new THREE.Vector3(p.x + 1.4, Math.max(0.2, 0.9 - k * 0.9), p.laneZ), { count: 2, colors: [0x1e293b, 0x475569, 0x94a3b8], size: 0.24, speed: 2.8, gravity: 2.5, shape: 'sphere', life: 0.65, bounce: 0 });
                     }
                 } else {
-                    // Giai đoạn B (0.48..1.0): Thuyền chìm hẳn & ĐÀN 7 CON CÁ MẬP lao vọt vào đớp chửng!
                     const k = (u - 0.48) / 0.52;
                     g.callWave.visible = false;
                     p.boat.root.position.y = -1.25 - k * 1.4;
                     p.shark.root.position.set(bossStartX + (p.x - bossStartX) * Math.min(1, k * 1.2), 0.25, p.laneZ);
                     p.shark.jawPivot.rotation.z = -0.85 * Math.abs(Math.sin(k * 16));
-
                     packStarts.forEach(item => {
                         const r = Math.max(1.1, 11.5 * (1 - k));
                         const spinAng = item.ang + k * 1.4;
-                        const nx = p.x + Math.cos(spinAng) * r;
-                        const nz = p.laneZ + Math.sin(spinAng) * r;
+                        const nx = p.x + Math.cos(spinAng) * r, nz = p.laneZ + Math.sin(spinAng) * r;
                         item.sh.root.position.set(nx, 0.16, nz);
                         item.sh.root.rotation.y = Math.atan2(-(p.laneZ - nz), p.x - nx);
                         item.sh.tailPivot.rotation.y = Math.sin(k * 28 + item.ang) * 0.55;
                         item.sh.jawPivot.rotation.z = -0.8 * Math.abs(Math.sin(k * 18 + item.ang));
                     });
-
                     if (k > 0.65 && !chompFired) {
                         chompFired = true;
-                        sfxChomp3D();
-                        setTimeout(() => sfxChomp3D(), 220);
-                        g.vp.shake(1.35, 0.6);
-                        p.boat.root.visible = false;
-                        p.remnant.position.set(p.x, 0.18, p.laneZ);
-                        p.remnant.visible = true;
+                        sfxChomp3D(); setTimeout(() => sfxChomp3D(), 220); g.vp.shake(1.35, 0.6);
+                        p.boat.root.visible = false; p.remnant.position.set(p.x, 0.18, p.laneZ); p.remnant.visible = true;
                         g.vp.spawnBurst(new THREE.Vector3(p.x, 0.45, p.laneZ), { count: 44, colors: [0xef4444, 0xfb7185, 0xffffff, 0x38bdf8], size: 0.36, speed: 9.5, gravity: -13, shape: 'sphere', emissive: true, life: 1.25, bounce: 0 });
                     }
                 }
             },
             onDone() {
                 if (!sharkGame) return;
-                p.stage = 'eaten';
-                p.eatenReason = 'Thuyền hết xăng chìm & bị cả đàn cá mập ăn thịt';
+                p.stage = 'eaten'; p.eatenReason = 'Thuyền hết xăng chìm & bị cả đàn cá mập ăn thịt';
                 setSharkBanner(`🦈🦈🦈 ĐÀN CÁ MẬP ĐÃ ĂN THỊT ${p.name.toUpperCase()} DO THUYỀN HẾT XĂNG CHÌM!!`);
                 burst(...ctr(), OOPS, 16);
                 updateSharkPlayersBar();
-                g.vp.addTimer(() => startNextSharkPlayerTurn(false), 1500);
+                g.vp.addTimer(() => startNextSharkPlayerTurn(false), 1400);
             }
         });
     }
@@ -11145,36 +12222,33 @@
         if (!sharkGame) return;
         const g = sharkGame;
         const winners = g.players.filter(p => p.stage === 'won');
-        const eaten = g.players.filter(p => p.stage === 'eaten');
-        g.vp.resetCamera();
-        if (winners.length) g.vp.launchFireworks(0, 7.5, 0, 5);
+        if (winners.length) g.vp.launchFireworks(26, 11, -12, 6);
 
         $('sharkControlBox').innerHTML = `
             <div class="text-center space-y-3">
                 <div class="p-4 rounded-2xl ${winners.length ? 'bg-gradient-to-r from-emerald-500 via-teal-600 to-cyan-600' : 'bg-gradient-to-r from-rose-600 via-red-600 to-orange-600'} text-white shadow-lg">
-                    <div class="text-xs font-black uppercase tracking-widest">🏁 TỔNG KẾT ĐẠI DƯƠNG 3D 🏁</div>
+                    <div class="text-xs font-black uppercase tracking-widest">🏁 HẾT GAME — TỔNG KẾT ĐẠI PHIÊU LƯU 3D 🏁</div>
                     <div class="text-xl md:text-2xl font-black text-yellow-200 mt-1">
                         ${winners.length
-                            ? `🏆 THỢ SĂN CÁ MẬP: ${winners.map(w => w.skin.icon + ' ' + esc(w.name)).join(' & ')}!! 🚤🦈`
-                            : '🦈 CẢ ĐỘI ĐỀU LÀM MỒI CHO CÁ MẬP RỒI! THỬ LẠI NÀO! 😅'}
+                            ? `🏆 ANH HÙNG MANG KHO BÁU BAY VỀ THÀNH PHỐ: ${winners.map(w => w.skin.icon + ' ' + esc(w.name)).join(' & ')}!! 💎🚁🏙️`
+                            : '🦈 CẢ ĐỘI ĐÃ LÀM MỒI CHO CÁ MẬP RỒI! THỬ LẠI NÀO! 😅'}
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left text-xs font-bold">
                     ${g.players.map(p => `
                         <div class="p-3 rounded-xl border-2 ${p.stage === 'won' ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}">
                             <div class="font-black text-sm">${p.skin.icon} ${esc(p.name)} (${p.age}t)</div>
-                            <div class="mt-0.5">${p.stage === 'won' ? '🏆 Lên bờ vác thuyền & bắt sống cá mập thành công!' : '💀 ' + esc(p.eatenReason)}</div>
+                            <div class="mt-0.5">${p.stage === 'won' ? '🏆 Săn cá mập, nướng đảo, diệt Hải Tặc, đoạt Kho Báu & lên Trực Thăng về Thành Phố!' : '💀 ' + esc(p.eatenReason)}</div>
                         </div>
                     `).join('')}
                 </div>
                 <div class="flex flex-wrap justify-center gap-2">
-                    <button type="button" onclick="launchSharkEscape3DMatch()" class="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🔥 Chơi Lại Trận Mới!</button>
+                    <button type="button" onclick="launchSharkEscape3DMatch()" class="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🔥 Chơi Lại Từ Đầu!</button>
                     <button type="button" onclick="startSharkEscape3D()" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-xs md:text-sm rounded-xl btn-bounce">⚙️ Đổi số người (1–4)</button>
                 </div>
             </div>
         `;
     }
-
 
     // ==================== 16. LUYỆN HỘI THOẠI VỚI AI — 100 TÌNH HUỐNG CUỘC SỐNG ====================
     const CONV_CATEGORIES = [
