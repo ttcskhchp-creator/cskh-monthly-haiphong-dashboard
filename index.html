@@ -842,8 +842,18 @@
                 <span class="px-4 py-2 bg-white text-rose-600 font-black text-xs md:text-sm rounded-2xl shadow">Vào Phòng Ngay ➡️</span>
             </button>
 
-            <!-- 5 Game 3D Mới Nổi Bật (Tất Cả Hỗ Trợ Chế Độ Online Nhiều Máy!) -->
+            <!-- 6 Game 3D Mới Nổi Bật (Tất Cả Hỗ Trợ Chế Độ Online Nhiều Máy!) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <button onclick="open3DGameFromHome('hunt3d')" class="md:col-span-2 p-4 rounded-3xl bg-gradient-to-r from-emerald-700 via-amber-600 to-red-700 text-white shadow-xl border-4 border-lime-300 flex items-center justify-between gap-3 text-left btn-bounce">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="text-4xl shrink-0">🐗🐯🦣🦖</span>
+                        <div class="min-w-0">
+                            <div class="text-sm md:text-base font-black truncate">🏹 ĐẠI CHIẾN SĂN THÚ CỔ ĐẠI 3D — 7 CẢNH & BOSS KHỔNG LỒ (ONLINE 1–4 NGƯỜI)</div>
+                            <div class="text-[11px] font-bold text-lime-100 leading-snug">Lợn Rừng • Hổ Báo • Đàn Bò Rừng • Voi Ma • Khủng Long Bay • Voi Ma Mút Băng Hà • BOSS! Cầm Giáo, Cung, AK, Đại Bác, Gọi Tên Lửa • Cứu Đồng Đội!</div>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1.5 bg-lime-300 text-emerald-950 font-black text-xs rounded-xl shadow shrink-0">MỚI 3D ➡️</span>
+                </button>
                 <button onclick="open3DGameFromHome('apoc3d')" class="md:col-span-2 p-4 rounded-3xl bg-gradient-to-r from-amber-600 via-rose-600 to-purple-700 text-white shadow-xl border-4 border-yellow-300 flex items-center justify-between gap-3 text-left btn-bounce">
                     <div class="flex items-center gap-3 min-w-0">
                         <span class="text-4xl shrink-0">🌋🐊🛸🐉</span>
@@ -1235,6 +1245,16 @@
                     <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-black text-[11px]">☁️ Tất cả Game 3D đều chơi được Online nhiều máy!</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-3">
+                    <button type="button" onclick="startWildHunt3D()" class="md:col-span-2 p-3.5 rounded-2xl bg-gradient-to-r from-emerald-700 via-amber-600 to-red-700 text-white shadow-lg border-2 border-lime-300 flex items-center justify-between gap-2 text-left btn-bounce">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="text-3xl shrink-0">🐗🐯🦣🦖</span>
+                            <div class="min-w-0">
+                                <div class="font-black text-xs md:text-sm truncate">🏹 Đại Chiến Săn Thú Cổ Đại 3D — 7 Cảnh & Boss Khổng Lồ (Online 1–4 Người)</div>
+                                <div class="text-[10.5px] font-bold text-lime-100 leading-snug">Lợn Rừng • Hổ Báo • Đàn Bò Rừng • Voi Ma • Khủng Long Bay • Voi Ma Mút • Boss! Giáo, Cung, AK, Đại Bác, Tên Lửa, Ném Lưới & Cứu Đồng Đội!</div>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 bg-lime-300 text-emerald-950 font-black text-[10px] rounded-xl shrink-0">MỚI 3D</span>
+                    </button>
                     <button type="button" onclick="startApocalypse3D()" class="md:col-span-2 p-3.5 rounded-2xl bg-gradient-to-r from-amber-600 via-rose-600 to-purple-700 text-white shadow-lg border-2 border-yellow-300 flex items-center justify-between gap-2 text-left btn-bounce">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <span class="text-3xl shrink-0">🌋🐊🛸🐉</span>
@@ -8125,6 +8145,7 @@
             else if (kind === 'shark3d') startSharkEscape3D();
             else if (kind === 'race3d') startTurboRacing3D();
             else if (kind === 'apoc3d') startApocalypse3D();
+            else if (kind === 'hunt3d') startWildHunt3D();
             else if (kind === 'folk_sontinh') startFolkloreGame('sontinh');
             else if (kind === 'folk_thachsanh') startFolkloreGame('thachsanh');
             else if (kind === 'folk_antiem') startFolkloreGame('antiem');
@@ -8212,6 +8233,46 @@
             g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
             o.connect(g); g.connect(c.destination);
             o.start(now); o.stop(now + 0.3);
+        } catch (e) {}
+    }
+
+    function sfxAKBurst3D() {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            const c = sfx.c || (sfx.c = new AC());
+            if (c.state === 'suspended') c.resume().catch(() => {});
+            const now = c.currentTime;
+            for (let k = 0; k < 6; k++) {
+                const t0 = now + k * 0.085;
+                const len = Math.floor(c.sampleRate * 0.055);
+                const buf = c.createBuffer(1, len, c.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+                const src = c.createBufferSource(); src.buffer = buf;
+                const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 950;
+                const g = c.createGain(); g.gain.setValueAtTime(0.24, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.055);
+                src.connect(bp); bp.connect(g); g.connect(c.destination);
+                src.start(t0);
+            }
+        } catch (e) {}
+    }
+
+    function sfxMissileWhoosh3D() {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            const c = sfx.c || (sfx.c = new AC());
+            if (c.state === 'suspended') c.resume().catch(() => {});
+            const now = c.currentTime;
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = 'sawtooth';
+            o.frequency.setValueAtTime(920, now);
+            o.frequency.exponentialRampToValueAtTime(160, now + 0.62);
+            g.gain.setValueAtTime(0.14, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+            o.connect(g); g.connect(c.destination);
+            o.start(now); o.stop(now + 0.66);
         } catch (e) {}
     }
 
@@ -16112,6 +16173,1535 @@
                     <button type="button" onclick="apoc3D?.vp?.launchFireworks(0, 9.5, 0, 8)" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-500 text-red-950 font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🎆 Bắn Thêm Pháo Hoa!</button>
                     <button type="button" onclick="launchApocalypse3DMatch()" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🔥 Chơi Lại 6 Chặng!</button>
                     <button type="button" onclick="startApocalypse3D()" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-xs md:text-sm rounded-xl btn-bounce">⚙️ Đổi đội / Online</button>
+                </div>
+            </div>
+        `;
+    }
+
+    // =================================================================================================
+    //  GAME 3D #6: 🐗🐯🐃👻🦖🦣👑 ĐẠI CHIẾN SĂN THÚ CỔ ĐẠI 3D — 7 CẢNH, VŨ KHÍ ĐA DẠNG & CỨU ĐỒNG ĐỘI (ONLINE 1–4 NGƯỜI)
+    // =================================================================================================
+    const HUNT_STAGES = [
+        {
+            id: 'boar', icon: '🐗', name: 'Màn 1: Săn Lợn Rừng Khổng Lồ',
+            envName: 'Rừng Nhiệt Đới Đang Cháy Rừng 🔥',
+            sky: 0x7c2d12, fog: 0x9a3412, ground: 0x3f6212, weather: 'volcanic',
+            fireForest: true, flood: false, snow: false, maxHp: 100,
+            actionHint: 'Trả lời đúng để cả đội tiến lên, ném lưới & khai hỏa hạ gục Lợn Rừng nanh sắc!'
+        },
+        {
+            id: 'tiger_leopard', icon: '🐯🐆', name: 'Màn 2: Săn Hổ & Báo Rừng',
+            envName: 'Hẻm Núi Rừng Rậm Mưa Bão Sấm Sét ⛈️',
+            sky: 0x1e293b, fog: 0x334155, ground: 0x14532d, weather: 'storm',
+            fireForest: false, flood: false, snow: false, maxHp: 100,
+            actionHint: 'Cặp mãnh thú Hổ Vằn & Báo Đốm rất nhanh — cả đội lăn lộn né đòn & phản công!'
+        },
+        {
+            id: 'bison_herd', icon: '🐃🐃', name: 'Màn 3: Săn Đàn Bò Rừng',
+            envName: 'Thảo Nguyên Lũ Lụt & Sấm Sét 🌊⚡',
+            sky: 0x1e3a5f, fog: 0x334155, ground: 0x4d7c0f, weather: 'storm',
+            fireForest: false, flood: true, snow: false, maxHp: 100,
+            actionHint: 'Nước lũ đang dâng cao! Cả đội tung lưới & đại bác chặn đứng Đàn Bò Rừng 3 con!'
+        },
+        {
+            id: 'ghost_elephant', icon: '🐘👻', name: 'Màn 4: Săn Voi Ma Rừng Đêm',
+            envName: 'Đầm Lầy Ma Mị Sấm Sét 👻⚡',
+            sky: 0x1e1b4b, fog: 0x312e81, ground: 0x1e293b, weather: 'storm',
+            fireForest: false, flood: true, snow: false, maxHp: 100,
+            actionHint: 'Voi Ma phát sáng ngà khổng lồ xuất hiện trong đêm bão! Khai hỏa phá tan lớp sương ma!'
+        },
+        {
+            id: 'pterosaur', icon: '🦖🦅', name: 'Màn 5: Săn Khủng Long Bay',
+            envName: 'Núi Lửa Phun Trào & Cháy Rừng 🌋🔥',
+            sky: 0x451a03, fog: 0x7c2d12, ground: 0x44403c, weather: 'volcanic',
+            fireForest: true, flood: false, snow: false, maxHp: 100,
+            actionHint: 'Khủng Long Bay sải cánh khổng lồ lao từ trên trời! Bắn cung, AK hoặc gọi tên lửa đánh hạ!'
+        },
+        {
+            id: 'mammoth', icon: '🦣❄️', name: 'Màn 6: Săn Voi Ma Mút Kỷ Băng Hà',
+            envName: 'Kỷ Băng Hà Tuyết Rơi Gió Bão ❄️🌨️',
+            sky: 0x93c5fd, fog: 0xbae6fd, ground: 0xe2e8f0, weather: 'windy',
+            fireForest: false, flood: false, snow: true, maxHp: 100,
+            actionHint: 'Voi Ma Mút lông xù ngà xoắn khổng lồ giữa bão tuyết! Phối hợp cả đội hạ gục!'
+        },
+        {
+            id: 'mega_boss', icon: '👑🐉', name: 'Màn 7 (BOSS): Quái Thú Cổ Đại Khổng Lồ',
+            envName: 'Đấu Trường Tận Diệt: Cháy Rừng + Bão Sét + Lũ Lụt 🔥⛈️🌊',
+            sky: 0x0f172a, fog: 0x450a0a, ground: 0x292524, weather: 'storm',
+            fireForest: true, flood: true, snow: false, maxHp: 300, isBoss: true,
+            actionHint: 'BOSS KHỔNG LỒ 300 HP! Trả lời chuẩn liên tiếp (3 đòn phối hợp) để hạ gục Chúa Tể Quái Thú!'
+        }
+    ];
+
+    const HUNT_CHARACTERS = [
+        { id: 'tribal', icon: '🪶', name: 'Thợ Săn Bộ Lạc', suit: 0xb45309, accent: 0xef4444, hair: 0x1e293b, desc: 'Mũ lông chim, áo da thú & băng đô chiến binh' },
+        { id: 'archer', icon: '🏹', name: 'Nữ Cung Thủ Rừng', suit: 0x15803d, accent: 0xfacc15, hair: 0x7c2d12, desc: 'Tóc đuôi ngựa dài, áo choàng lá & ống tên lưng' },
+        { id: 'commando', icon: '🎖️', name: 'Đặc Nhiệm AK', suit: 0x334155, accent: 0x22c55e, hair: 0x0f172a, desc: 'Mũ sắt chiến thuật, kính bảo hộ & giáp đặc nhiệm' },
+        { id: 'cannoneer', icon: '💣', name: 'Pháo Thủ Đại Bác', suit: 0x991b1b, accent: 0xf59e0b, hair: 0x451a03, desc: 'Mũ công binh, râu quai nón & giáp vai đồng' },
+        { id: 'commander', icon: '🚀', name: 'Chỉ Huy Tên Lửa', suit: 0x1d4ed8, accent: 0x38bdf8, hair: 0xfacc15, desc: 'Mũ kính visor phát sáng & giáp phản lực vệ tinh' },
+        { id: 'ice_hunter', icon: '❄️', name: 'Thợ Săn Băng Hà', suit: 0x0369a1, accent: 0xf8fafc, hair: 0xe2e8f0, desc: 'Mũ lông thú dày, áo choàng tuyết & găng lông ấm' }
+    ];
+
+    const HUNT_WEAPONS = [
+        { id: 'spear', icon: '🔱', name: 'Giáo Săn', dmg: 100, color: 0xf59e0b, bg: 'linear-gradient(135deg,#d97706,#92400e)' },
+        { id: 'bow', icon: '🏹', name: 'Cung Tên', dmg: 100, color: 0x22c55e, bg: 'linear-gradient(135deg,#16a34a,#166534)' },
+        { id: 'ak', icon: '🔫', name: 'Súng AK', dmg: 100, color: 0xef4444, bg: 'linear-gradient(135deg,#dc2626,#7f1d1d)' },
+        { id: 'cannon', icon: '💣', name: 'Đại Bác', dmg: 100, color: 0xf97316, bg: 'linear-gradient(135deg,#ea580c,#7c2d12)' },
+        { id: 'missile', icon: '🚀', name: 'Gọi Tên Lửa', dmg: 100, color: 0x38bdf8, bg: 'linear-gradient(135deg,#0284c7,#1e3a8a)' }
+    ];
+
+    const HUNT_TACTICS = [
+        { id: 'auto', icon: '🎲', name: 'Tự phối hợp' },
+        { id: 'advance', icon: '🏃‍♂️', name: 'Cùng tiến lên' },
+        { id: 'roll', icon: '🤸', name: 'Cùng lăn lộn' },
+        { id: 'net', icon: '🕸️', name: 'Cùng ném lưới' }
+    ];
+
+    let huntDraft = { playerCount: 2, online: false, myCharIdx: 0, myWeaponId: 'ak', pace: 'fast' };
+    let hunt3D = null;
+
+    function startWildHunt3D() {
+        cleanup3DGames();
+        unlockIOSAudioSession(false);
+        abortActiveMic();
+        renderWildHuntLobby();
+    }
+
+    function renderWildHuntLobby() {
+        const area = $('gameArea');
+        const me = cachedKids.find(k => k.id === currentKidId) || cachedKids[0];
+        const others = cachedKids.filter(k => k.id !== me.id);
+        const oRoom = window.Online3D?.getRoom();
+        const inOnlineLobby = oRoom && oRoom.gameKey === 'hunt3d' && oRoom.status === 'lobby';
+
+        if (inOnlineLobby) {
+            const isHost = oRoom.hostId === me.id;
+            const canStart = oRoom.players.length >= 2;
+            area.innerHTML = `
+                <div class="bg-gradient-to-br from-emerald-950 via-stone-900 to-amber-950 text-white rounded-2xl p-4 md:p-5 border-2 border-lime-400 space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <div>
+                            <div class="text-xs font-black text-lime-300 uppercase">☁️ Phòng Săn Thú Cổ Đại 3D Online (${oRoom.players.length}/${oRoom.maxPlayers})</div>
+                            <div class="text-3xl font-black text-yellow-300 tracking-widest">Mã Phòng: ${esc(oRoom.code)}</div>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="window.Online3D.copyCode('${esc(oRoom.code)}')" class="px-3 py-1.5 bg-lime-400 text-slate-950 font-black text-xs rounded-xl btn-bounce">📋 Copy Mã</button>
+                            <button type="button" onclick="window.Online3D.stop();renderWildHuntLobby()" class="px-3 py-1.5 bg-rose-500 text-white font-black text-xs rounded-xl btn-bounce">🚪 Rời</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-${oRoom.maxPlayers} gap-2">
+                        ${Array.from({ length: oRoom.maxPlayers }, (_, idx) => {
+                            const pl = oRoom.players[idx];
+                            const ch = HUNT_CHARACTERS[(pl?.charIdx ?? idx) % HUNT_CHARACTERS.length];
+                            const wp = HUNT_WEAPONS.find(w => w.id === pl?.weaponId) || HUNT_WEAPONS[idx % HUNT_WEAPONS.length];
+                            return pl ? `
+                                <div class="p-3 rounded-xl border-2 border-lime-400 bg-emerald-900/60 text-center">
+                                    <div class="text-3xl">${ch.icon}</div>
+                                    <div class="font-black text-xs mt-1">${esc(pl.name)} (${pl.age}t)</div>
+                                    <div class="text-[10px] text-lime-200 font-bold">${esc(ch.name)} • ${wp.icon} ${esc(wp.name)}</div>
+                                </div>` : `
+                                <div class="p-3 rounded-xl border-2 border-dashed border-white/25 bg-white/5 text-center text-xs text-lime-200 flex items-center justify-center">⏳ Chờ đồng đội...</div>`;
+                        }).join('')}
+                    </div>
+                    ${canStart ? (isHost
+                        ? `<button type="button" onclick="startWildHuntOnlineMatchNow()" class="w-full py-3.5 bg-gradient-to-r from-lime-400 via-amber-400 to-red-500 text-slate-950 font-black text-base rounded-2xl shadow-xl btn-bounce">🏹 XUẤT QUÂN SĂN THÚ 3D ONLINE (${oRoom.players.length} THỢ SĂN)!</button>`
+                        : `<div class="text-center py-3 bg-white/10 rounded-2xl font-black text-lime-300 animate-pulse">✅ Đã sẵn sàng! Chờ chủ phòng xuất quân...</div>`)
+                        : `<div class="text-center text-xs font-bold text-lime-200">Gửi mã <b>${esc(oRoom.code)}</b> cho bạn ở máy khác cùng hợp sức săn thú & cứu nhau khi trả lời sai!</div>`}
+                </div>`;
+            return;
+        }
+
+        area.innerHTML = `
+            <div class="bg-gradient-to-br from-emerald-950 via-stone-900 to-amber-950 text-white rounded-2xl p-4 md:p-5 border-2 border-lime-400 space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <h4 class="text-lg md:text-xl font-black text-lime-300">🏹🐗🐯🐃👻🦖🦣 ĐẠI CHIẾN SĂN THÚ CỔ ĐẠI 3D — 7 CẢNH & BOSS KHỔNG LỒ!</h4>
+                        <p class="text-xs font-bold text-amber-100 leading-relaxed">
+                            1️⃣ 🐗 Lợn Rừng (Cháy Rừng) ➡️ 2️⃣ 🐯🐆 Hổ Báo (Bão Sét) ➡️ 3️⃣ 🐃 Đàn Bò Rừng (Lũ Lụt) ➡️ 4️⃣ 🐘👻 Voi Ma ➡️ 5️⃣ 🦖 Khủng Long Bay ➡️ 6️⃣ 🦣 Voi Ma Mút (Băng Hà) ➡️ 7️⃣ 👑 BOSS KHỔNG LỒ!<br>
+                            🔱 Giáo • 🏹 Cung • 🔫 Súng AK • 💣 Đại Bác • 🚀 Gọi Tên Lửa • 🕸️ Ném Lưới & <b>🆘 Sai thì đồng đội phải CỨU, sai tiếp bị quái thú tiêu diệt!</b>
+                        </p>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button type="button" onclick="huntDraft.online=false;renderWildHuntLobby()" class="px-3 py-1 rounded-full text-xs font-black btn-bounce ${!huntDraft.online ? 'bg-lime-400 text-slate-950' : 'bg-white/15 text-lime-100'}">📱 Chung 1 Máy</button>
+                        <button type="button" onclick="huntDraft.online=true;if(huntDraft.playerCount<2)huntDraft.playerCount=2;renderWildHuntLobby()" class="px-3 py-1 rounded-full text-xs font-black btn-bounce ${huntDraft.online ? 'bg-emerald-400 text-slate-950' : 'bg-white/15 text-lime-100'}">☁️ Online Nhiều Máy</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/20">
+                        <div class="font-black text-lime-300 mb-1.5">👥 Số thợ săn (${huntDraft.online ? '2–4 bạn Online' : '1–4 bạn'}):</div>
+                        <div class="grid grid-cols-4 gap-1.5">
+                            ${(huntDraft.online ? [2, 3, 4] : [1, 2, 3, 4]).map(n => `
+                                <button type="button" onclick="huntDraft.playerCount=${n};renderWildHuntLobby()" class="py-2 rounded-xl font-black border-2 btn-bounce ${huntDraft.playerCount === n ? 'bg-lime-400 border-white text-slate-950 shadow' : 'bg-white/10 border-white/20 text-lime-100'}">${n} Người</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/20">
+                        <div class="font-black text-amber-300 mb-1.5">⚡ Nhịp độ trận săn:</div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button type="button" onclick="huntDraft.pace='fast';renderWildHuntLobby()" class="py-2 rounded-xl font-black border-2 btn-bounce ${huntDraft.pace === 'fast' ? 'bg-amber-400 border-white text-slate-950' : 'bg-white/10 border-white/20 text-amber-100'}">⚡ Nhanh (1 đòn/màn, Boss 3 đòn)</button>
+                            <button type="button" onclick="huntDraft.pace='hard';renderWildHuntLobby()" class="py-2 rounded-xl font-black border-2 btn-bounce ${huntDraft.pace === 'hard' ? 'bg-rose-500 border-white text-white' : 'bg-white/10 border-white/20 text-amber-100'}">🔥 Kịch tính (2 đòn/màn, Boss 4 đòn)</button>
+                        </div>
+                    </div>
+                </div>
+
+                ${huntDraft.online ? `
+                    <div class="bg-white/10 p-3 rounded-2xl border border-white/20 space-y-2">
+                        <div class="text-xs font-black text-yellow-200">🎭 Chọn Nhân Vật Thợ Săn 3D & Vũ Khí Khởi Đầu Của Bạn:</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                            ${HUNT_CHARACTERS.map((ch, ci) => `
+                                <button type="button" onclick="huntDraft.myCharIdx=${ci};renderWildHuntLobby()" class="p-2 rounded-xl border-2 text-left text-xs font-black btn-bounce ${huntDraft.myCharIdx === ci ? 'bg-lime-400 text-slate-950 border-white shadow' : 'bg-slate-900/70 text-lime-100 border-white/20'}">
+                                    <div>${ch.icon} ${esc(ch.name)}</div>
+                                    <div class="text-[10px] font-bold opacity-80 truncate">${esc(ch.desc)}</div>
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            ${HUNT_WEAPONS.map(wp => `
+                                <button type="button" onclick="huntDraft.myWeaponId='${wp.id}';renderWildHuntLobby()" class="px-2.5 py-1.5 rounded-xl border-2 text-xs font-black btn-bounce ${huntDraft.myWeaponId === wp.id ? 'bg-amber-400 text-slate-950 border-white' : 'bg-slate-900/60 text-white border-white/20'}">${wp.icon} ${esc(wp.name)}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-900">
+                        <div class="bg-white p-3.5 rounded-2xl space-y-2">
+                            <div class="font-black text-sm text-emerald-900">🏟️ Tạo Phòng Săn Thú Online (${huntDraft.playerCount} bạn)</div>
+                            <button type="button" onclick="createWildHuntOnlineRoom()" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-amber-600 text-white font-black text-sm rounded-xl shadow btn-bounce">🚀 Tạo Phòng Online & Lấy Mã</button>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl space-y-2">
+                            <div class="font-black text-sm text-indigo-900">🔑 Nhập Mã Vào Phòng Online</div>
+                            <div class="flex gap-2">
+                                <input id="htOnlineCodeIn" type="text" maxlength="6" inputmode="numeric" placeholder="Mã 4 số..." class="flex-1 min-w-0 text-center font-black tracking-widest py-2 px-3 border-2 border-emerald-300 rounded-xl bg-emerald-50">
+                                <button type="button" onclick="joinWildHuntOnlineRoom($('htOnlineCodeIn').value)" class="px-4 py-2 bg-indigo-600 text-white font-black text-xs rounded-xl btn-bounce">Vào</button>
+                            </div>
+                            <div id="htOpenOnlineList" class="text-xs font-bold text-slate-500">Đang tìm phòng đang mở...</div>
+                        </div>
+                    </div>
+                ` : `
+                    <div class="bg-white/10 p-3.5 rounded-2xl border border-white/20 space-y-2.5">
+                        <div class="text-xs font-black text-yellow-200">🎭 Chọn Nhân Vật, Tuổi & Vũ Khí Cho Đội Săn Thú (${huntDraft.playerCount} người):</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 ${huntDraft.playerCount >= 3 ? 'lg:grid-cols-' + huntDraft.playerCount : ''} gap-2">
+                            ${Array.from({ length: huntDraft.playerCount }, (_, idx) => {
+                                const defKid = idx === 0 ? me : (others[idx - 1] || null);
+                                const defName = defKid ? defKid.name : `Thợ Săn ${idx + 1}`;
+                                const defAge = defKid ? (getKidAge(defKid.id) || 9) : 9;
+                                return `
+                                    <div class="bg-slate-900/75 p-2.5 rounded-xl border border-lime-400/50 space-y-1.5">
+                                        <div class="font-black text-xs text-lime-200">Thợ Săn ${idx + 1}</div>
+                                        <input id="htName_${idx}" type="text" value="${esc(defName)}" placeholder="Tên..." class="w-full rounded-lg px-2.5 py-1.5 text-xs font-black text-slate-900 bg-white">
+                                        <div class="grid grid-cols-3 gap-1">
+                                            <input id="htAge_${idx}" type="number" min="4" max="80" value="${defAge}" class="rounded-lg px-1.5 py-1 text-xs font-black text-slate-900 bg-white text-center" title="Tuổi">
+                                            <select id="htChar_${idx}" class="col-span-2 rounded-lg px-1 py-1 text-[10.5px] font-black text-slate-900 bg-white">
+                                                ${HUNT_CHARACTERS.map((ch, ci) => `<option value="${ci}" ${ci === idx % HUNT_CHARACTERS.length ? 'selected' : ''}>${ch.icon} ${esc(ch.name)}</option>`).join('')}
+                                            </select>
+                                        </div>
+                                        <select id="htWep_${idx}" class="w-full rounded-lg px-1.5 py-1 text-[11px] font-black text-slate-900 bg-amber-50">
+                                            ${HUNT_WEAPONS.map((wp, wi) => `<option value="${wp.id}" ${wi === idx % HUNT_WEAPONS.length ? 'selected' : ''}>Vũ khí: ${wp.icon} ${esc(wp.name)}</option>`).join('')}
+                                        </select>
+                                    </div>`;
+                            }).join('')}
+                        </div>
+                        <button type="button" onclick="launchWildHunt3DMatch()" class="w-full py-3.5 bg-gradient-to-r from-lime-400 via-amber-400 to-red-600 hover:from-lime-300 hover:to-red-500 text-slate-950 font-black text-base rounded-2xl shadow-lg btn-bounce">
+                            🏹 BẮT ĐẦU SĂN THÚ CỔ ĐẠI 3D — 7 CẢNH & BOSS!
+                        </button>
+                    </div>
+                `}
+            </div>
+        `;
+
+        if (huntDraft.online) {
+            window.Online3D.listOpenRooms('hunt3d').then(rooms => {
+                const el = $('htOpenOnlineList');
+                if (!el) return;
+                el.innerHTML = rooms.length ? rooms.map(rm => `
+                    <button type="button" onclick="joinWildHuntOnlineRoom('${esc(rm.code)}')" class="w-full mt-1 p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex justify-between items-center font-black text-emerald-950 btn-bounce">
+                        <span>🏹 ${esc(rm.players[0]?.name || 'Host')} • #${esc(rm.code)} (${rm.players.length}/${rm.maxPlayers})</span>
+                        <span class="px-2 py-0.5 bg-emerald-600 text-white rounded-lg text-[10px]">Vào ➡️</span>
+                    </button>`).join('') : '<span class="italic text-slate-400">Chưa có phòng nào đang chờ. Hãy bấm Tạo Phòng!</span>';
+            });
+        }
+    }
+
+    async function createWildHuntOnlineRoom() {
+        const rm = await window.Online3D.createRoom('hunt3d', Math.max(2, huntDraft.playerCount || 2), getMyOnlinePlayerProfile({ charIdx: huntDraft.myCharIdx || 0, weaponId: huntDraft.myWeaponId || 'ak' }), { pace: huntDraft.pace }, onWildHuntOnlineSync);
+        if (rm) { showToast(`☁️ Đã tạo phòng Săn Thú Online #${rm.code}!`, 'success'); renderWildHuntLobby(); }
+    }
+
+    async function joinWildHuntOnlineRoom(code) {
+        const rm = await window.Online3D.joinRoom('hunt3d', code, getMyOnlinePlayerProfile({ charIdx: huntDraft.myCharIdx || 0, weaponId: huntDraft.myWeaponId || 'ak' }), onWildHuntOnlineSync);
+        if (rm) { showToast(`✅ Đã vào phòng Săn Thú Online #${rm.code}!`, 'success'); renderWildHuntLobby(); }
+    }
+
+    async function startWildHuntOnlineMatchNow() {
+        const rm = window.Online3D.getRoom();
+        if (!rm || rm.players.length < 2) return;
+        rm.status = 'playing';
+        rm.lastAction = null;
+        await window.Online3D.push(rm);
+        launchWildHunt3DMatch(rm);
+    }
+
+    function onWildHuntOnlineSync(rm) {
+        if (!rm || rm.gameKey !== 'hunt3d') return;
+        if (rm.status === 'lobby') { renderWildHuntLobby(); return; }
+        if (rm.status === 'playing' && !hunt3D) { launchWildHunt3DMatch(rm); return; }
+        if (hunt3D && hunt3D.onlineRoom && rm.lastAction && rm.lastAction.seq !== hunt3D.lastPlayedActionSeq) {
+            hunt3D.lastPlayedActionSeq = rm.lastAction.seq;
+            hunt3D.onlineRoom = rm;
+            const act = rm.lastAction;
+            if (act.type === 'answer') {
+                hunt3D.turnIdx = act.turnIdx;
+                if (act.weaponId) {
+                    const h = hunt3D.hunters[act.turnIdx];
+                    if (h) { h.weaponId = act.weaponId; updateHunterWeaponMesh(hunt3D.hunterMeshes[act.turnIdx], act.weaponId); }
+                }
+                if (act.tacticId) hunt3D.selectedTactic = act.tacticId;
+                hunt3D.phase = 'question';
+                hunt3D.curQuestion = { isSpeaking: true, ans: 1, exp: act.exp || '' };
+                answerWildHuntQuestion(act.correct ? 1 : 0, false, true);
+            } else if (act.type === 'revive') {
+                reviveWildHuntTeam(true);
+            }
+        }
+    }
+
+    // ==================== MÔ HÌNH 3D CHI TIẾT 6 NHÂN VẬT THỢ SĂN & 5 LOẠI VŨ KHÍ CẦM TAY ====================
+    function buildDetailedHunter3D(THREE, ch, weaponId = 'ak') {
+        const root = new THREE.Group();
+        const rig = new THREE.Group();
+        root.add(rig);
+
+        const suitMat = new THREE.MeshStandardMaterial({ color: ch.suit, roughness: 0.45, metalness: ch.id === 'commander' || ch.id === 'commando' ? 0.45 : 0.12 });
+        const accMat = new THREE.MeshStandardMaterial({ color: ch.accent, roughness: 0.4, metalness: 0.3 });
+        const hairMat = new THREE.MeshStandardMaterial({ color: ch.hair, roughness: 0.7 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.55 });
+        const bootMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.75 });
+        const woodMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.8 });
+        const steelMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.8, roughness: 0.25 });
+
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.96, 0.56), suitMat);
+        torso.position.y = 1.05; torso.castShadow = true; rig.add(torso);
+        const belt = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.16, 0.6), accMat);
+        belt.position.y = 0.68; rig.add(belt);
+
+        if (ch.id === 'archer' || ch.id === 'ice_hunter') {
+            const cloak = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 1.15), new THREE.MeshStandardMaterial({ color: ch.id === 'ice_hunter' ? 0xf8fafc : ch.suit, side: THREE.DoubleSide, roughness: 0.65 }));
+            cloak.position.set(-0.42, 0.98, 0); cloak.rotation.y = Math.PI / 2; cloak.rotation.z = 0.18; rig.add(cloak);
+            if (ch.id === 'archer') {
+                const quiver = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.1, 0.85, 6), woodMat);
+                quiver.position.set(-0.36, 1.25, 0.18); quiver.rotation.x = 0.25; rig.add(quiver);
+            }
+        } else {
+            const pack = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.62, 0.44), accMat);
+            pack.position.set(-0.48, 1.12, 0); rig.add(pack);
+        }
+
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.36, 12, 12), skinMat);
+        head.position.y = 1.84; head.castShadow = true; rig.add(head);
+        [-0.14, 0.14].forEach(ez => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 6), bootMat);
+            eye.position.set(0.32, 1.88, ez); rig.add(eye);
+            const brow = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.035, 0.12), hairMat);
+            brow.position.set(0.34, 1.98, ez); rig.add(brow);
+        });
+
+        if (ch.id === 'tribal') {
+            const band = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.055, 6, 16), accMat);
+            band.rotation.x = Math.PI / 2; band.position.y = 2.02; rig.add(band);
+            [-0.18, 0, 0.18].forEach((fz, fi) => {
+                const fe = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.55, 4), new THREE.MeshStandardMaterial({ color: fi === 1 ? 0xfacc15 : 0xef4444 }));
+                fe.position.set(-0.18, 2.34, fz); fe.rotation.z = 0.45; rig.add(fe);
+            });
+        } else if (ch.id === 'archer') {
+            const cap = new THREE.Mesh(new THREE.SphereGeometry(0.38, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.55), hairMat);
+            cap.position.y = 1.88; rig.add(cap);
+            const ponytail = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.85, 6), hairMat);
+            ponytail.position.set(-0.42, 1.65, 0); ponytail.rotation.z = 0.45; rig.add(ponytail);
+        } else if (ch.id === 'commando') {
+            const helm = new THREE.Mesh(new THREE.SphereGeometry(0.41, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55), suitMat);
+            helm.position.y = 1.9; rig.add(helm);
+            const goggles = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.13, 0.44), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+            goggles.position.set(0.32, 1.9, 0); rig.add(goggles);
+        } else if (ch.id === 'cannoneer') {
+            const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.38, 0.24, 10), bootMat);
+            hat.position.y = 2.18; rig.add(hat);
+            const beard = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.42, 6), hairMat);
+            beard.rotation.x = Math.PI; beard.position.set(0.26, 1.56, 0); rig.add(beard);
+        } else if (ch.id === 'commander') {
+            const helm = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 10), suitMat);
+            helm.position.y = 1.88; rig.add(helm);
+            const visor = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.18, 0.46), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+            visor.position.set(0.3, 1.9, 0); rig.add(visor);
+            const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.55, 5), accMat);
+            ant.position.set(0, 2.45, 0.28); rig.add(ant);
+        } else {
+            const hood = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.12, 8, 16), accMat);
+            hood.rotation.y = Math.PI / 2; hood.position.set(0.06, 1.88, 0); rig.add(hood);
+        }
+
+        const armL = new THREE.Group(); armL.position.set(0.05, 1.38, 0.42);
+        const alM = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.62, 7), suitMat); alM.position.y = -0.26; armL.add(alM);
+        rig.add(armL);
+
+        const armR = new THREE.Group(); armR.position.set(0.05, 1.38, -0.42);
+        const arM = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.62, 7), suitMat); arM.position.y = -0.26; armR.add(arM);
+        rig.add(armR);
+
+        const legL = new THREE.Group(); legL.position.set(0, 0.58, 0.18);
+        const llM = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.11, 0.56, 7), bootMat); llM.position.y = -0.28; legL.add(llM);
+        rig.add(legL);
+
+        const legR = new THREE.Group(); legR.position.set(0, 0.58, -0.18);
+        const lrM = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.11, 0.56, 7), bootMat); lrM.position.y = -0.28; legR.add(lrM);
+        rig.add(legR);
+
+        // --- 5 LOẠI VŨ KHÍ 3D CẦM TAY ---
+        const weapons = {};
+
+        const wSpear = new THREE.Group();
+        const spShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.7, 6), woodMat); spShaft.rotation.z = Math.PI / 2; spShaft.position.set(0.6, -0.2, 0); wSpear.add(spShaft);
+        const spTip = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.55, 5), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85 })); spTip.rotation.z = -Math.PI / 2; spTip.position.set(2.1, -0.2, 0); wSpear.add(spTip);
+        const spTassel = new THREE.Mesh(new THREE.SphereGeometry(0.12, 6, 6), new THREE.MeshBasicMaterial({ color: 0xef4444 })); spTassel.position.set(1.72, -0.2, 0); wSpear.add(spTassel);
+        armR.add(wSpear); weapons.spear = wSpear;
+
+        const wBow = new THREE.Group();
+        const bArc = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.06, 6, 14, Math.PI), woodMat); bArc.rotation.z = -Math.PI / 2; bArc.position.set(0.45, -0.15, 0); wBow.add(bArc);
+        const bArrow = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.35, 5), new THREE.MeshBasicMaterial({ color: 0xfacc15 })); bArrow.rotation.z = Math.PI / 2; bArrow.position.set(0.95, -0.15, 0); wBow.add(bArrow);
+        armR.add(wBow); weapons.bow = wBow;
+
+        const wAK = new THREE.Group();
+        const akStock = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.18, 0.1), woodMat); akStock.position.set(0.05, -0.22, 0); wAK.add(akStock);
+        const akBody = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.2, 0.12), steelMat); akBody.position.set(0.65, -0.18, 0); wAK.add(akBody);
+        const akMag = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.48, 0.1), steelMat); akMag.position.set(0.78, -0.45, 0); akMag.rotation.z = 0.28; wAK.add(akMag);
+        const akBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.95, 6), steelMat); akBarrel.rotation.z = Math.PI / 2; akBarrel.position.set(1.42, -0.15, 0); wAK.add(akBarrel);
+        const akFlash = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.65, 6), new THREE.MeshBasicMaterial({ color: 0xfef08a })); akFlash.rotation.z = -Math.PI / 2; akFlash.position.set(2.1, -0.15, 0); akFlash.visible = false; wAK.add(akFlash);
+        armR.add(wAK); weapons.ak = wAK;
+
+        const wCannon = new THREE.Group();
+        const cTube = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 1.8, 10), steelMat); cTube.rotation.z = Math.PI / 2 - 0.18; cTube.position.set(0.65, 0.65, -0.95); wCannon.add(cTube);
+        [-0.35, 0.35].forEach(wz => {
+            const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.12, 10), woodMat); wh.rotation.x = Math.PI / 2; wh.position.set(0.35, 0.32, -0.95 + wz); wCannon.add(wh);
+        });
+        rig.add(wCannon); weapons.cannon = wCannon;
+
+        const wMissile = new THREE.Group();
+        const radio = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.42, 0.14), steelMat); radio.position.set(0.4, -0.15, 0); wMissile.add(radio);
+        const rAnt = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.55, 5), new THREE.MeshBasicMaterial({ color: 0x38bdf8 })); rAnt.position.set(0.4, 0.3, 0); wMissile.add(rAnt);
+        const rLed = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), new THREE.MeshBasicMaterial({ color: 0xef4444 })); rLed.position.set(0.4, 0.58, 0); wMissile.add(rLed);
+        armR.add(wMissile); weapons.missile = wMissile;
+
+        const dangerRing = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.1, 8, 22), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+        dangerRing.rotation.x = Math.PI / 2; dangerRing.position.y = 0.25; dangerRing.visible = false; root.add(dangerRing);
+
+        const koStars = new THREE.Group(); koStars.position.set(0, 2.4, 0);
+        for (let k = 0; k < 4; k++) {
+            const ang = (k / 4) * Math.PI * 2;
+            const st = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+            st.position.set(Math.cos(ang) * 0.55, 0, Math.sin(ang) * 0.55); koStars.add(st);
+        }
+        koStars.visible = false; root.add(koStars);
+
+        const hm = { root, rig, armL, armR, legL, legR, weapons, akFlash, dangerRing, koStars };
+        updateHunterWeaponMesh(hm, weaponId);
+        return hm;
+    }
+
+    function updateHunterWeaponMesh(hm, weaponId) {
+        if (!hm || !hm.weapons) return;
+        Object.entries(hm.weapons).forEach(([k, mesh]) => { mesh.visible = (k === weaponId); });
+    }
+
+    // ==================== MÔ HÌNH 3D SIÊU CHI TIẾT 7 LOÀI QUÁI THÚ SĂN BẮN (ĐỦ LÔNG, SỪNG, RĂNG, ĐUÔI, CÁNH!) ====================
+    function buildHuntBeast3D(THREE, stageId) {
+        const root = new THREE.Group();
+        const animParts = { legs: [], wings: [], tails: [], heads: [], subBeasts: [] };
+
+        const addFourLegs = (parent, mat, hoofMat, sx, sz, h, r) => {
+            const legs = [];
+            [[sx, sz], [sx, -sz], [-sx, sz], [-sx, -sz]].forEach(([lx, lz]) => {
+                const lp = new THREE.Group(); lp.position.set(lx, h, lz);
+                const lm = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.85, h, 8), mat); lm.position.y = -h / 2; lp.add(lm);
+                const hoof = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.95, r * 1.1, h * 0.22, 8), hoofMat); hoof.position.y = -h + h * 0.11; lp.add(hoof);
+                parent.add(lp); legs.push(lp);
+            });
+            animParts.legs.push(...legs);
+        };
+
+        if (stageId === 'boar') {
+            const furMat = new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.85 });
+            const bristleMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.9 });
+            const tuskMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.25, metalness: 0.2 });
+            const body = new THREE.Mesh(new THREE.SphereGeometry(1.55, 14, 12), furMat); body.scale.set(1.45, 1.0, 0.95); body.position.y = 1.75; body.castShadow = true; root.add(body);
+            for (let i = 0; i < 7; i++) {
+                const br = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.65, 5), bristleMat);
+                br.position.set(-1.5 + i * 0.52, 3.15 + Math.sin(i * 0.5) * 0.15, 0); root.add(br);
+            }
+            const head = new THREE.Mesh(new THREE.SphereGeometry(1.05, 12, 10), furMat); head.position.set(-2.1, 2.05, 0); root.add(head);
+            const snout = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.62, 0.95, 10), new THREE.MeshStandardMaterial({ color: 0x78350f })); snout.rotation.z = Math.PI / 2; snout.position.set(-3.1, 1.85, 0); root.add(snout);
+            [-0.45, 0.45].forEach(tz => {
+                const tusk = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.1, 6, 12, Math.PI * 0.8), tuskMat);
+                tusk.position.set(-2.95, 1.95, tz); tusk.rotation.y = tz > 0 ? 0.4 : -0.4; tusk.rotation.z = 0.6; root.add(tusk);
+                const ear = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.55, 5), furMat); ear.position.set(-1.75, 2.95, tz * 1.1); root.add(ear);
+                const eye = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), new THREE.MeshBasicMaterial({ color: 0xef4444 })); eye.position.set(-2.72, 2.35, tz * 0.9); root.add(eye);
+            });
+            const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 1.15, 6), bristleMat); tail.rotation.z = -0.9; tail.position.set(2.35, 1.95, 0); root.add(tail); animParts.tails.push(tail);
+            addFourLegs(root, furMat, bristleMat, 1.35, 0.72, 1.25, 0.3);
+        } else if (stageId === 'tiger_leopard') {
+            const buildBigCat = (isTiger, zOff) => {
+                const cat = new THREE.Group(); cat.position.set(isTiger ? 0 : 1.4, 0, zOff);
+                const cMat = new THREE.MeshStandardMaterial({ color: isTiger ? 0xea580c : 0xfbbf24, roughness: 0.55 });
+                const darkMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7 });
+                const bellyMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.6 });
+                const body = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.15, 1.05), cMat); body.position.y = 1.45; body.castShadow = true; cat.add(body);
+                const belly = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.32, 0.96), bellyMat); belly.position.y = 0.95; cat.add(belly);
+                if (isTiger) {
+                    for (let s = 0; s < 5; s++) {
+                        const st = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.18, 1.1), darkMat); st.position.set(-1.0 + s * 0.52, 1.46, 0); cat.add(st);
+                    }
+                } else {
+                    for (let s = 0; s < 10; s++) {
+                        const sp = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 6), darkMat); sp.position.set(-1.0 + (s % 5) * 0.5, 1.35 + (s % 2) * 0.35, s < 5 ? 0.52 : -0.52); cat.add(sp);
+                    }
+                }
+                const head = new THREE.Mesh(new THREE.SphereGeometry(0.68, 12, 10), cMat); head.position.set(-1.72, 1.88, 0); cat.add(head);
+                [-0.36, 0.36].forEach(ez => {
+                    const cheek = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.45, 5), bellyMat); cheek.position.set(-1.7, 1.72, ez * 1.45); cheek.rotation.x = ez > 0 ? 1.2 : -1.2; cat.add(cheek);
+                    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.38, 5), cMat); ear.position.set(-1.55, 2.48, ez * 0.85); cat.add(ear);
+                    const fang = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.28, 4), new THREE.MeshBasicMaterial({ color: 0xffffff })); fang.rotation.x = Math.PI; fang.position.set(-2.28, 1.52, ez * 0.45); cat.add(fang);
+                    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 6), new THREE.MeshBasicMaterial({ color: 0xfacc15 })); eye.position.set(-2.25, 2.02, ez * 0.62); cat.add(eye);
+                });
+                const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 2.1, 7), cMat); tail.rotation.z = -1.05; tail.position.set(2.15, 1.85, 0); cat.add(tail); animParts.tails.push(tail);
+                addFourLegs(cat, cMat, bellyMat, 1.05, 0.42, 1.05, 0.2);
+                root.add(cat); animParts.subBeasts.push(cat);
+            };
+            buildBigCat(true, -1.85);
+            buildBigCat(false, 1.95);
+        } else if (stageId === 'bison_herd') {
+            const buildBison = (ox, oz, sc) => {
+                const b = new THREE.Group(); b.position.set(ox, 0, oz); b.scale.setScalar(sc);
+                const bodyMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.85 });
+                const humpMat = new THREE.MeshStandardMaterial({ color: 0x292524, roughness: 0.92 });
+                const hornMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.35, roughness: 0.25 });
+                const body = new THREE.Mesh(new THREE.BoxGeometry(2.7, 1.45, 1.35), bodyMat); body.position.y = 1.65; body.castShadow = true; b.add(body);
+                const hump = new THREE.Mesh(new THREE.SphereGeometry(1.15, 10, 10), humpMat); hump.position.set(-0.65, 2.25, 0); b.add(hump);
+                const head = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.05, 1.05), humpMat); head.position.set(-1.85, 1.75, 0); b.add(head);
+                const beard = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.72, 5), humpMat); beard.rotation.x = Math.PI; beard.position.set(-1.95, 1.05, 0); b.add(beard);
+                [-0.58, 0.58].forEach(hz => {
+                    const horn = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.11, 6, 12, Math.PI * 0.85), hornMat);
+                    horn.position.set(-1.95, 2.38, hz); horn.rotation.x = hz > 0 ? 0.45 : -0.45; horn.rotation.z = 0.5; b.add(horn);
+                    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.11, 6, 6), new THREE.MeshBasicMaterial({ color: 0xfef08a })); eye.position.set(-2.4, 1.95, hz * 0.55); b.add(eye);
+                });
+                const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 1.25, 6), humpMat); tail.rotation.z = -0.5; tail.position.set(1.65, 1.5, 0); b.add(tail); animParts.tails.push(tail);
+                addFourLegs(b, bodyMat, humpMat, 1.0, 0.52, 1.05, 0.22);
+                root.add(b); animParts.subBeasts.push(b);
+            };
+            buildBison(-0.4, 0, 1.08);
+            buildBison(2.0, -2.5, 0.88);
+            buildBison(1.8, 2.5, 0.9);
+        } else if (stageId === 'ghost_elephant') {
+            const ghostMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x6366f1, emissiveIntensity: 0.75, transparent: true, opacity: 0.72, roughness: 0.2 });
+            const tuskMat = new THREE.MeshStandardMaterial({ color: 0xfef9c3, emissive: 0xfde047, emissiveIntensity: 0.45 });
+            const body = new THREE.Mesh(new THREE.SphereGeometry(2.15, 14, 12), ghostMat); body.scale.set(1.35, 1.15, 1.0); body.position.y = 2.85; root.add(body);
+            const head = new THREE.Mesh(new THREE.SphereGeometry(1.45, 12, 12), ghostMat); head.position.set(-2.55, 3.35, 0); root.add(head);
+            [-1.35, 1.35].forEach(ez => {
+                const ep = new THREE.Group(); ep.position.set(-2.15, 3.6, ez);
+                const em = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.35, 1.85), ghostMat); em.position.z = ez > 0 ? 0.75 : -0.75; ep.add(em);
+                root.add(ep); animParts.wings.push(ep);
+            });
+            const trunk = new THREE.Group(); trunk.position.set(-3.75, 2.95, 0);
+            for (let k = 0; k < 4; k++) {
+                const ts = new THREE.Mesh(new THREE.CylinderGeometry(0.32 - k * 0.05, 0.36 - k * 0.05, 0.85, 8), ghostMat);
+                ts.position.set(-k * 0.25, -k * 0.68, 0); ts.rotation.z = 0.25 * k; trunk.add(ts);
+            }
+            root.add(trunk); animParts.heads.push(trunk);
+            [-0.65, 0.65].forEach(tz => {
+                const tusk = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.16, 8, 16, Math.PI * 0.75), tuskMat);
+                tusk.position.set(-3.65, 2.55, tz); tusk.rotation.z = 1.9; root.add(tusk);
+                const eye = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 8), new THREE.MeshBasicMaterial({ color: 0xf43f5e })); eye.position.set(-3.7, 3.65, tz * 0.9); root.add(eye);
+            });
+            const aura = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.12, 8, 28), new THREE.MeshBasicMaterial({ color: 0xa855f7 }));
+            aura.rotation.x = Math.PI / 2; aura.position.y = 0.45; root.add(aura);
+            addFourLegs(root, ghostMat, ghostMat, 1.75, 1.05, 1.85, 0.48);
+        } else if (stageId === 'pterosaur') {
+            const skinMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.45 });
+            const wingMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0x9a3412, emissiveIntensity: 0.35, side: THREE.DoubleSide });
+            const crestMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.4 });
+            const flyGrp = new THREE.Group(); flyGrp.position.y = 5.4; root.add(flyGrp);
+            const torso = new THREE.Mesh(new THREE.SphereGeometry(1.25, 12, 10), skinMat); torso.scale.set(1.65, 0.82, 0.95); flyGrp.add(torso);
+            const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.48, 1.75, 8), skinMat); neck.rotation.z = Math.PI / 2 - 0.35; neck.position.set(-2.1, 0.45, 0); flyGrp.add(neck);
+            const beak = new THREE.Mesh(new THREE.ConeGeometry(0.42, 2.35, 6), crestMat); beak.rotation.z = Math.PI / 2; beak.position.set(-3.75, 0.65, 0); flyGrp.add(beak);
+            const crest = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.95, 5), new THREE.MeshStandardMaterial({ color: 0xdc2626 })); crest.rotation.z = -Math.PI / 2 + 0.35; crest.position.set(-2.05, 1.25, 0); flyGrp.add(crest);
+            [-0.85, 0.85].forEach(wz => {
+                const wp = new THREE.Group(); wp.position.set(-0.1, 0.25, wz);
+                const wm = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.12, 4.8), wingMat); wm.position.z = wz > 0 ? 2.35 : -2.35; wp.add(wm);
+                const claw = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.55, 4), crestMat); claw.position.set(-1.1, 0.1, wz > 0 ? 3.2 : -3.2); wp.add(claw);
+                flyGrp.add(wp); animParts.wings.push(wp);
+            });
+            const tail = new THREE.Mesh(new THREE.ConeGeometry(0.28, 3.4, 6), skinMat); tail.rotation.z = -Math.PI / 2; tail.position.set(3.2, 0, 0); flyGrp.add(tail); animParts.tails.push(tail);
+            animParts.flyGrp = flyGrp;
+        } else if (stageId === 'mammoth') {
+            const furMat = new THREE.MeshStandardMaterial({ color: 0x5c3317, roughness: 0.92 });
+            const darkFur = new THREE.MeshStandardMaterial({ color: 0x3b1e0a, roughness: 0.95 });
+            const tuskMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.25 });
+            const body = new THREE.Mesh(new THREE.SphereGeometry(2.25, 14, 12), furMat); body.scale.set(1.38, 1.18, 1.05); body.position.y = 2.95; body.castShadow = true; root.add(body);
+            for (let f = 0; f < 10; f++) {
+                const shaggy = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.1, 5), darkFur);
+                shaggy.rotation.x = Math.PI;
+                shaggy.position.set(-2.0 + f * 0.45, 1.65, f % 2 ? 1.85 : -1.85); root.add(shaggy);
+            }
+            const head = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 12), furMat); head.position.set(-2.65, 3.65, 0); root.add(head);
+            const crown = new THREE.Mesh(new THREE.SphereGeometry(0.95, 10, 8), darkFur); crown.position.set(-2.5, 4.75, 0); root.add(crown);
+            const trunk = new THREE.Group(); trunk.position.set(-3.9, 3.2, 0);
+            for (let k = 0; k < 4; k++) {
+                const ts = new THREE.Mesh(new THREE.CylinderGeometry(0.32 - k * 0.05, 0.36 - k * 0.05, 0.92, 8), furMat);
+                ts.position.set(-k * 0.28, -k * 0.72, 0); ts.rotation.z = 0.28 * k; trunk.add(ts);
+            }
+            root.add(trunk); animParts.heads.push(trunk);
+            [-0.72, 0.72].forEach(tz => {
+                const tusk = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.2, 8, 18, Math.PI * 0.9), tuskMat);
+                tusk.position.set(-3.8, 2.75, tz); tusk.rotation.z = 1.75; tusk.rotation.y = tz > 0 ? 0.35 : -0.35; root.add(tusk);
+                const eye = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfacc15 })); eye.position.set(-3.85, 3.9, tz * 0.95); root.add(eye);
+            });
+            const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 1.6, 6), darkFur); tail.rotation.z = -0.5; tail.position.set(2.95, 2.35, 0); root.add(tail); animParts.tails.push(tail);
+            addFourLegs(root, furMat, darkFur, 1.8, 1.15, 1.85, 0.55);
+        } else {
+            const bossMat = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, emissive: 0x450a0a, emissiveIntensity: 0.4, roughness: 0.4 });
+            const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.65, metalness: 0.55 });
+            const wingMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xdc2626, emissiveIntensity: 0.6, side: THREE.DoubleSide });
+            const body = new THREE.Mesh(new THREE.SphereGeometry(2.85, 14, 12), bossMat); body.scale.set(1.4, 1.25, 1.15); body.position.y = 3.8; body.castShadow = true; root.add(body);
+            const head = new THREE.Mesh(new THREE.SphereGeometry(1.75, 12, 12), bossMat); head.position.set(-3.3, 4.95, 0); root.add(head);
+            for (let m = 0; m < 12; m++) {
+                const ang = (m / 12) * Math.PI * 2;
+                const fl = new THREE.Mesh(new THREE.ConeGeometry(0.4, 1.35, 5), goldMat);
+                fl.position.set(-2.55, 4.8 + Math.sin(ang) * 1.9, Math.cos(ang) * 1.9); fl.rotation.x = -ang + Math.PI / 2; root.add(fl);
+            }
+            [-0.85, 0.85].forEach(hz => {
+                const horn = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.22, 8, 16, Math.PI * 0.85), goldMat);
+                horn.position.set(-3.4, 6.2, hz); horn.rotation.z = 0.45; root.add(horn);
+                const fang = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.72, 5), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+                fang.rotation.x = Math.PI; fang.position.set(-4.6, 4.15, hz * 0.55); root.add(fang);
+                const eye = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+                eye.position.set(-4.65, 5.35, hz * 0.72); root.add(eye);
+            });
+            [-1.75, 1.75].forEach(wz => {
+                const wp = new THREE.Group(); wp.position.set(-0.2, 4.6, wz);
+                const wm = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.18, 5.4), wingMat); wm.position.z = wz > 0 ? 2.6 : -2.6; wp.add(wm);
+                root.add(wp); animParts.wings.push(wp);
+            });
+            const tail = new THREE.Mesh(new THREE.ConeGeometry(0.65, 5.2, 8), bossMat); tail.rotation.z = -Math.PI / 2 - 0.12; tail.position.set(4.8, 2.8, 0); root.add(tail); animParts.tails.push(tail);
+            addFourLegs(root, bossMat, goldMat, 2.2, 1.45, 2.35, 0.65);
+        }
+
+        return { root, animParts };
+    }
+
+    // ==================== CÁC CON THÚ NHỎ 3D CHẠY QUANH QUẨN KHẮP NƠI TRÊN BẢN ĐỒ! ====================
+    function buildSmallCritter3D(THREE, kind, iceTheme = false) {
+        const g = new THREE.Group();
+        const col = iceTheme
+            ? (kind === 'bird' ? 0xf8fafc : 0xe0f2fe)
+            : (kind === 'rabbit' ? 0xf8fafc : kind === 'squirrel' ? 0xb45309 : kind === 'deer' ? 0xd97706 : 0x38bdf8);
+        const mat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.6 });
+        if (kind === 'bird') {
+            const b = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 6), mat); b.scale.set(1.3, 0.85, 0.85); g.add(b);
+            const wL = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.05, 0.68), mat); wL.position.z = 0.35; g.add(wL);
+            const wR = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.05, 0.68), mat); wR.position.z = -0.35; g.add(wR);
+            return { root: g, kind, wL, wR };
+        }
+        const b = new THREE.Mesh(new THREE.SphereGeometry(kind === 'deer' ? 0.42 : 0.28, 8, 8), mat);
+        b.scale.set(1.25, 0.95, 0.9); b.position.y = kind === 'deer' ? 0.65 : 0.32; g.add(b);
+        const h = new THREE.Mesh(new THREE.SphereGeometry(kind === 'deer' ? 0.25 : 0.2, 8, 8), mat);
+        h.position.set(kind === 'deer' ? 0.48 : 0.28, kind === 'deer' ? 0.98 : 0.48, 0); g.add(h);
+        if (kind === 'rabbit') {
+            [-0.08, 0.08].forEach(ez => {
+                const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.36, 5), mat); ear.position.set(0.24, 0.78, ez); g.add(ear);
+            });
+        } else if (kind === 'squirrel') {
+            const tail = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.55, 6), mat); tail.position.set(-0.34, 0.58, 0); tail.rotation.z = 0.55; g.add(tail);
+        } else if (kind === 'deer') {
+            [-0.1, 0.1].forEach(az => {
+                const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.32, 4), new THREE.MeshStandardMaterial({ color: 0x78350f })); ant.position.set(0.48, 1.28, az); g.add(ant);
+            });
+        }
+        return { root: g, kind };
+    }
+
+    function launchWildHunt3DMatch(onlineRoomObj = null) {
+        const keepOnline = onlineRoomObj && onlineRoomObj.gameKey === 'hunt3d';
+        if (!keepOnline) cleanup3DGames();
+        else if (active3DGame) { try { active3DGame.cleanup(); } catch (e) {} active3DGame = null; }
+        unlockIOSAudioSession(false);
+
+        const pace = keepOnline ? (onlineRoomObj.extra?.pace || 'fast') : (huntDraft.pace || 'fast');
+        const hunters = [];
+        if (keepOnline) {
+            onlineRoomObj.players.forEach((rp, i) => {
+                const ch = HUNT_CHARACTERS[(rp.charIdx ?? i) % HUNT_CHARACTERS.length];
+                hunters.push({ idx: i, id: rp.id, name: rp.name, age: rp.age, ageGroup: rp.ageGroup, ch, weaponId: rp.weaponId || HUNT_WEAPONS[i % HUNT_WEAPONS.length].id, alive: true, trapped: false, kills: 0 });
+            });
+        } else {
+            const cnt = huntDraft.playerCount || 2;
+            for (let i = 0; i < cnt; i++) {
+                const name = ($('htName_' + i)?.value || `Thợ Săn ${i + 1}`).trim();
+                const age = parseInt($('htAge_' + i)?.value, 10) || 9;
+                const charIdx = parseInt($('htChar_' + i)?.value, 10);
+                const wepId = $('htWep_' + i)?.value || HUNT_WEAPONS[i % HUNT_WEAPONS.length].id;
+                const ch = HUNT_CHARACTERS[(!isNaN(charIdx) ? charIdx : i) % HUNT_CHARACTERS.length];
+                const grp = getAgeGroupByAge(age);
+                hunters.push({ idx: i, id: 'loc_' + i, name, age, ageGroup: grp.id, ch, weaponId: wepId, alive: true, trapped: false, kills: 0 });
+            }
+        }
+
+        const area = $('gameArea');
+        area.innerHTML = `
+            <div class="space-y-3">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <div id="huntStagePills" class="flex flex-wrap gap-1"></div>
+                    <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                        ${keepOnline ? `<span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-black text-[11px]">☁️ Online #${esc(onlineRoomObj.code)}</span>` : ''}
+                        ${renderGameMusicControlsHTML()}
+                        <button type="button" onclick="hunt3D?.vp?.resetCamera()" class="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-950 rounded-xl text-xs font-black btn-bounce">🎥 Góc nhìn</button>
+                        <button type="button" onclick="startWildHunt3D()" class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-black btn-bounce">⚙️ Đổi đội</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center bg-slate-900 text-white p-2.5 rounded-2xl border-2 border-lime-400 text-xs font-black">
+                    <div id="huntTeamStatusRow" class="md:col-span-7 flex flex-wrap gap-1.5"></div>
+                    <div class="md:col-span-5 space-y-1">
+                        <div class="flex justify-between text-[11px]"><span id="huntBeastLabel" class="text-amber-300">🐗 Lợn Rừng</span><span id="huntBeastHpTxt" class="text-rose-300">100/100 HP</span></div>
+                        <div class="h-3.5 bg-slate-800 rounded-full overflow-hidden border border-rose-400">
+                            <div id="huntBeastHpBar" class="h-full bg-gradient-to-r from-red-600 via-orange-500 to-yellow-400 transition-all duration-500" style="width:100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="hunt3DStage" class="stage-3d-wrap" style="border-color:#84cc16;">
+                    <div class="hud-3d-top">
+                        <div id="htHudScene" class="hud-3d-pill text-lime-300">🐗 Màn 1/7: Rừng Cháy Rừng</div>
+                        <div id="htHudDisaster" class="hud-3d-pill text-amber-300">🔥 Cháy Rừng • 🐇 Thú nhỏ chạy quanh</div>
+                    </div>
+                    <div id="htBanner3D" class="hud-3d-banner">🏹 Đội Săn Thú Cổ Đại xuất quân! Chọn vũ khí & trả lời để khai hỏa 3D!</div>
+                </div>
+
+                <div id="huntControlBox" class="bg-amber-50/80 p-3.5 md:p-4 rounded-2xl border-2 border-lime-400"></div>
+            </div>
+        `;
+
+        const vp = create3DViewport($('hunt3DStage'), {
+            skyColor: 0x7c2d12, fogColor: 0x9a3412, fogNear: 28, fogFar: 86,
+            dist: 24.0, pitch: 0.36, yaw: 0.08, lookY: 2.3, weather: 'volcanic'
+        });
+        if (!vp) return;
+        const THREE = window.THREE;
+
+        const terrainMat = new THREE.MeshStandardMaterial({ color: 0x3f6212, roughness: 0.72 });
+        const terrain = new THREE.Mesh(new THREE.BoxGeometry(72, 1.4, 48), terrainMat);
+        terrain.position.y = -0.7; terrain.receiveShadow = true; vp.scene.add(terrain);
+
+        const floodWater = new THREE.Mesh(
+            new THREE.BoxGeometry(70, 0.35, 46),
+            new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x0369a1, emissiveIntensity: 0.25, transparent: true, opacity: 0.68, roughness: 0.18 })
+        );
+        floodWater.position.y = 0.22; floodWater.visible = false; vp.scene.add(floodWater);
+
+        const snowGroup = new THREE.Group();
+        const snowGeo = new THREE.SphereGeometry(0.12, 5, 5);
+        const snowMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const snowFlakes = [];
+        for (let si = 0; si < 80; si++) {
+            const sf = new THREE.Mesh(snowGeo, snowMat);
+            sf.position.set((Math.random() - 0.5) * 44, Math.random() * 19, (Math.random() - 0.5) * 30);
+            snowGroup.add(sf);
+            snowFlakes.push({ mesh: sf, vy: 3.2 + Math.random() * 2.5, ph: Math.random() * 6.28 });
+        }
+        snowGroup.visible = false; vp.scene.add(snowGroup);
+
+        const envGroup = new THREE.Group();
+        vp.scene.add(envGroup);
+        let fireTreeSpots = [];
+
+        const beastHolder = new THREE.Group();
+        beastHolder.position.set(8.5, 0, 0);
+        vp.scene.add(beastHolder);
+        let currentBeastObj = null;
+
+        const teamNetMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(3.4, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.72),
+            new THREE.MeshBasicMaterial({ color: 0xfef08a, wireframe: true, transparent: true, opacity: 0.92 })
+        );
+        teamNetMesh.visible = false;
+        vp.scene.add(teamNetMesh);
+
+        const missileTargetRing = new THREE.Mesh(
+            new THREE.RingGeometry(2.2, 2.8, 28),
+            new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide })
+        );
+        missileTargetRing.rotation.x = -Math.PI / 2; missileTargetRing.position.set(8.5, 0.25, 0); missileTargetRing.visible = false;
+        vp.scene.add(missileTargetRing);
+
+        const crittersGroup = new THREE.Group();
+        vp.scene.add(crittersGroup);
+        let critters = [];
+
+        const spawnStageCritters = (iceTheme) => {
+            while (crittersGroup.children.length) crittersGroup.remove(crittersGroup.children[0]);
+            const kinds = ['rabbit', 'squirrel', 'deer', 'bird', 'rabbit', 'squirrel', 'bird', 'deer'];
+            critters = kinds.map((k, idx) => {
+                const c = buildSmallCritter3D(THREE, k, iceTheme);
+                const sx = (Math.random() - 0.5) * 26;
+                const sz = (idx % 2 ? 1 : -1) * (5.5 + Math.random() * 8.5);
+                c.root.position.set(sx, k === 'bird' ? (7.5 + Math.random() * 4) : 0.05, sz);
+                crittersGroup.add(c.root);
+                return {
+                    ...c,
+                    tx: (Math.random() - 0.5) * 28,
+                    tz: (Math.random() - 0.5) * 22,
+                    spd: k === 'bird' ? 5.2 : (2.6 + Math.random() * 2.2),
+                    ph: Math.random() * 6.28
+                };
+            });
+        };
+
+        const buildStageEnvironment = (st) => {
+            while (envGroup.children.length) envGroup.remove(envGroup.children[0]);
+            fireTreeSpots = [];
+            const isIce = st.snow;
+            const isVolc = (st.id === 'pterosaur' || st.id === 'mega_boss');
+            const isGhost = (st.id === 'ghost_elephant');
+
+            const coords = [
+                [-14, -10], [-7, -12], [2, -13], [12, -11], [17, -7],
+                [-15, 9], [-6, 11], [4, 12], [13, 10], [18, 6], [-18, -2], [-17, 4]
+            ];
+            coords.forEach(([ex, ez], idx) => {
+                if (isIce) {
+                    const berg = new THREE.Mesh(new THREE.ConeGeometry(2.4 + (idx % 3) * 0.8, 5.5 + (idx % 3) * 2.2, 6), new THREE.MeshStandardMaterial({ color: 0xbae6fd, emissive: 0x38bdf8, emissiveIntensity: 0.18, roughness: 0.25 }));
+                    berg.position.set(ex, 2.5, ez); envGroup.add(berg);
+                } else if (isVolc && idx % 3 === 0) {
+                    const volc = new THREE.Mesh(new THREE.ConeGeometry(4.2, 9.2, 8), new THREE.MeshStandardMaterial({ color: 0x292524, roughness: 0.9 }));
+                    volc.position.set(ex, 4.4, ez); envGroup.add(volc);
+                    fireTreeSpots.push(new THREE.Vector3(ex, 9.0, ez));
+                } else {
+                    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.48, 4.5, 6), new THREE.MeshStandardMaterial({ color: isGhost ? 0x334155 : 0x451a03 }));
+                    trunk.position.set(ex, 2.25, ez); envGroup.add(trunk);
+                    if (!isGhost) {
+                        const leafCol = (st.fireForest && idx % 2 === 0) ? 0x9a3412 : 0x15803d;
+                        const leaf = new THREE.Mesh(new THREE.DodecahedronGeometry(2.1), new THREE.MeshStandardMaterial({ color: leafCol, roughness: 0.8 }));
+                        leaf.position.set(ex, 4.8, ez); envGroup.add(leaf);
+                    }
+                    if (st.fireForest && idx % 2 === 0) {
+                        fireTreeSpots.push(new THREE.Vector3(ex, 4.6, ez));
+                    }
+                }
+            });
+        };
+
+        const hunterMeshes = hunters.map((h, i) => {
+            const hm = buildDetailedHunter3D(THREE, h.ch, h.weaponId);
+            const zOff = (i - (hunters.length - 1) / 2) * 2.6;
+            hm.baseX = -9.5;
+            hm.baseZ = zOff;
+            hm.root.position.set(hm.baseX, 0.1, hm.baseZ);
+            vp.scene.add(hm.root);
+            return hm;
+        });
+
+        let activeAnim = null;
+        let activeProjectiles = [];
+        let qTimerIv = null;
+
+        const clearProjectiles = () => {
+            activeProjectiles.forEach(m => vp.scene.remove(m));
+            activeProjectiles = [];
+        };
+
+        const applyHuntStageScene = (stageIdx) => {
+            const st = HUNT_STAGES[stageIdx] || HUNT_STAGES[0];
+            vp.scene.background = new THREE.Color(st.sky);
+            vp.scene.fog = new THREE.Fog(st.fog, 28, 92);
+            terrainMat.color.setHex(st.ground);
+            vp.setWeather(st.weather);
+            floodWater.visible = !!st.flood;
+            snowGroup.visible = !!st.snow;
+            teamNetMesh.visible = false;
+            missileTargetRing.visible = false;
+
+            buildStageEnvironment(st);
+            spawnStageCritters(!!st.snow);
+
+            while (beastHolder.children.length) beastHolder.remove(beastHolder.children[0]);
+            currentBeastObj = buildHuntBeast3D(THREE, st.id);
+            beastHolder.position.set(8.5, 0, 0);
+            beastHolder.rotation.set(0, 0, 0);
+            beastHolder.visible = true;
+            beastHolder.add(currentBeastObj.root);
+
+            hunters.forEach((h, i) => {
+                const hm = hunterMeshes[i];
+                hm.root.position.set(hm.baseX, st.flood ? 0.35 : 0.1, hm.baseZ);
+                hm.rig.position.set(0, 0, 0);
+                hm.rig.rotation.set(0, 0, h.alive ? 0 : -1.45);
+                hm.dangerRing.visible = !!h.trapped;
+                hm.koStars.visible = !h.alive;
+            });
+
+            if (hunt3D) {
+                const hpMult = (hunt3D.pace === 'hard' && !st.isBoss) ? 200 : (hunt3D.pace === 'hard' && st.isBoss) ? 400 : st.maxHp;
+                hunt3D.beastMaxHp = hpMult;
+                hunt3D.beastHp = hpMult;
+            }
+            if ($('htHudScene')) $('htHudScene').textContent = `${st.icon} ${st.name} (${stageIdx + 1}/7)`;
+            if ($('htHudDisaster')) $('htHudDisaster').textContent = `${st.envName} • 🐇 Thú nhỏ chạy quanh`;
+            if ($('htBanner3D')) $('htBanner3D').textContent = `${st.icon} ${st.name} — ${st.actionHint}`;
+            vp.resetCamera();
+        };
+
+        vp.setUpdate((dt, t) => {
+            if (fireTreeSpots.length && Math.random() < 0.55) {
+                const fp = fireTreeSpots[Math.floor(Math.random() * fireTreeSpots.length)];
+                vp.spawnFirePlume(fp, 1.15);
+            }
+            if (floodWater.visible) {
+                floodWater.position.y = 0.24 + Math.sin(t * 3.5) * 0.1;
+                if (Math.random() < 0.22) {
+                    vp.spawnWaterSplash(new THREE.Vector3((Math.random() - 0.5) * 20, 0.3, (Math.random() - 0.5) * 14), 0.75);
+                }
+            }
+            if (snowGroup.visible) {
+                snowFlakes.forEach(sf => {
+                    sf.mesh.position.y -= sf.vy * dt;
+                    sf.mesh.position.x += Math.sin(t * 2 + sf.ph) * 1.4 * dt;
+                    if (sf.mesh.position.y < 0.1) { sf.mesh.position.y = 18; sf.mesh.position.x = (Math.random() - 0.5) * 42; }
+                });
+            }
+            critters.forEach(c => {
+                if (c.kind === 'bird') {
+                    const ang = t * 0.7 + c.ph;
+                    c.root.position.set(Math.cos(ang) * 14, 8.5 + Math.sin(t * 3 + c.ph) * 1.2, Math.sin(ang) * 11);
+                    c.root.rotation.y = -ang;
+                    const fl = Math.sin(t * 16 + c.ph) * 0.65;
+                    c.wL.rotation.x = fl; c.wR.rotation.x = -fl;
+                } else {
+                    const dx = c.tx - c.root.position.x, dz = c.tz - c.root.position.z;
+                    const dist = Math.hypot(dx, dz);
+                    if (dist < 0.8) {
+                        c.tx = (Math.random() - 0.5) * 30;
+                        c.tz = (Math.random() < 0.5 ? 1 : -1) * (4.5 + Math.random() * 10);
+                    } else {
+                        c.root.position.x += (dx / dist) * c.spd * dt;
+                        c.root.position.z += (dz / dist) * c.spd * dt;
+                        c.root.rotation.y = Math.atan2(-dz, dx);
+                        c.root.position.y = (floodWater.visible ? 0.35 : 0.05) + Math.abs(Math.sin(t * 12 + c.ph)) * (c.kind === 'rabbit' ? 0.48 : 0.18);
+                    }
+                }
+            });
+            if (currentBeastObj && beastHolder.visible) {
+                const ap = currentBeastObj.animParts;
+                ap.legs.forEach((lg, i) => { lg.rotation.z = Math.sin(t * 5.2 + i * Math.PI) * 0.25; });
+                ap.wings.forEach((wg, i) => { wg.rotation.x = (i % 2 === 0 ? 1 : -1) * (0.2 + Math.sin(t * 7.5) * 0.62); });
+                ap.tails.forEach((tl, i) => { tl.rotation.y = Math.sin(t * 6 + i) * 0.45; });
+                ap.heads.forEach(tr => { tr.rotation.z = Math.sin(t * 4) * 0.22; });
+                if (ap.flyGrp && !activeAnim) ap.flyGrp.position.y = 5.4 + Math.sin(t * 2.8) * 0.85;
+                if (!activeAnim) beastHolder.position.y = Math.abs(Math.sin(t * 3.5)) * 0.16;
+            }
+            hunterMeshes.forEach((hm, i) => {
+                const h = hunters[i];
+                if (hm.koStars.visible) hm.koStars.rotation.y += dt * 6;
+                if (hm.dangerRing.visible) hm.dangerRing.scale.setScalar(1 + Math.sin(t * 10) * 0.15);
+                if (!activeAnim && h && h.alive && !h.trapped) {
+                    hm.rig.position.y = Math.abs(Math.sin(t * 5.5 + i)) * 0.14;
+                    hm.legL.rotation.z = Math.sin(t * 5.5 + i) * 0.25;
+                    hm.legR.rotation.z = -Math.sin(t * 5.5 + i) * 0.25;
+                    hm.armL.rotation.z = Math.sin(t * 4 + i) * 0.2;
+                }
+            });
+            if (missileTargetRing.visible) {
+                missileTargetRing.rotation.z += dt * 4;
+                missileTargetRing.scale.setScalar(0.85 + Math.sin(t * 14) * 0.2);
+            }
+            if (activeAnim) {
+                activeAnim.age += dt;
+                const u = Math.min(1, activeAnim.age / activeAnim.dur);
+                activeAnim.onTick(u, dt, t);
+                if (u >= 1) {
+                    const done = activeAnim.onDone;
+                    activeAnim = null;
+                    clearProjectiles();
+                    done && done();
+                }
+            }
+        });
+
+        hunt3D = {
+            vp, THREE, hunters, hunterMeshes, pace,
+            onlineRoom: keepOnline ? onlineRoomObj : null,
+            lastPlayedActionSeq: keepOnline ? (onlineRoomObj.lastAction?.seq || 0) : 0,
+            stageIdx: 0, turnIdx: 0,
+            beastMaxHp: pace === 'hard' ? 200 : 100,
+            beastHp: pace === 'hard' ? 200 : 100,
+            rescueTargetIdx: -1,
+            selectedTactic: 'auto',
+            phase: 'question',
+            curQuestion: null, usedQuestions: new Set(),
+            beastHolder, teamNetMesh, missileTargetRing, floodWater,
+            addProj(m) { vp.scene.add(m); activeProjectiles.push(m); return m; },
+            applyHuntStageScene,
+            setAnim(a) { activeAnim = a; },
+            clearQTimer() { clearInterval(qTimerIv); qTimerIv = null; },
+            setQTimer(iv) { clearInterval(qTimerIv); qTimerIv = iv; }
+        };
+
+        active3DGame = {
+            cleanup() {
+                hunt3D?.clearQTimer();
+                clearProjectiles();
+                vp.cleanup();
+                hunt3D = null;
+            }
+        };
+
+        if (window.GameMusic) window.GameMusic.start();
+        applyHuntStageScene(0);
+        updateWildHuntHud();
+        openNextWildHuntQuestion();
+    }
+
+    function updateWildHuntHud() {
+        if (!hunt3D) return;
+        const g = hunt3D;
+        const st = HUNT_STAGES[g.stageIdx] || HUNT_STAGES[0];
+        if ($('huntStagePills')) {
+            $('huntStagePills').innerHTML = HUNT_STAGES.map((s, idx) => {
+                const done = idx < g.stageIdx || g.phase === 'won';
+                const cur = idx === g.stageIdx && g.phase !== 'won';
+                return `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-black border ${done ? 'bg-emerald-500 text-white border-emerald-600' : cur ? (s.isBoss ? 'bg-red-600 text-yellow-200 border-yellow-400 ring-2 ring-red-400' : 'bg-lime-400 text-slate-950 border-lime-600 ring-2 ring-lime-300') : 'bg-white text-slate-400 border-slate-200'}">${done ? '✅' : s.icon} ${idx + 1}</span>`;
+            }).join('');
+        }
+        if ($('huntTeamStatusRow')) {
+            $('huntTeamStatusRow').innerHTML = g.hunters.map((h, i) => {
+                const wp = HUNT_WEAPONS.find(w => w.id === h.weaponId) || HUNT_WEAPONS[0];
+                const isTurn = (i === g.turnIdx && g.phase === 'question');
+                const cls = !h.alive ? 'bg-slate-800 text-slate-500 border-slate-600 line-through'
+                    : h.trapped ? 'bg-red-600 text-yellow-200 border-yellow-300 animate-pulse'
+                    : isTurn ? 'bg-lime-400 text-slate-950 border-white'
+                    : 'bg-slate-800 text-lime-200 border-emerald-600';
+                return `<span class="px-2 py-0.5 rounded-xl border text-[10.5px] ${cls}">${!h.alive ? '💀' : h.trapped ? '🆘' : h.ch.icon} ${esc(h.name)} ${wp.icon}</span>`;
+            }).join('');
+        }
+        if ($('huntBeastLabel')) $('huntBeastLabel').textContent = `${st.icon} ${st.name}`;
+        if ($('huntBeastHpTxt')) $('huntBeastHpTxt').textContent = `${Math.max(0, g.beastHp)}/${g.beastMaxHp} HP`;
+        if ($('huntBeastHpBar')) $('huntBeastHpBar').style.width = `${Math.max(0, Math.round(g.beastHp / Math.max(1, g.beastMaxHp) * 100))}%`;
+    }
+
+    function getNextLivingHunterIdx(fromIdx, excludeIdx = -1) {
+        if (!hunt3D) return -1;
+        const n = hunt3D.hunters.length;
+        for (let step = 1; step <= n; step++) {
+            const ci = (fromIdx + step) % n;
+            if (ci !== excludeIdx && hunt3D.hunters[ci].alive && !hunt3D.hunters[ci].trapped) return ci;
+        }
+        const self = hunt3D.hunters[fromIdx];
+        if (self && self.alive) return fromIdx;
+        return -1;
+    }
+
+    window.selectWildHuntWeapon = function (wepId) {
+        if (!hunt3D || hunt3D.phase !== 'question') return;
+        const h = hunt3D.hunters[hunt3D.turnIdx];
+        if (!h) return;
+        h.weaponId = wepId;
+        updateHunterWeaponMesh(hunt3D.hunterMeshes[hunt3D.turnIdx], wepId);
+        document.querySelectorAll('.ht-wep-btn').forEach(b => {
+            const on = b.dataset.wid === wepId;
+            b.classList.toggle('ring-2', on);
+            b.classList.toggle('ring-yellow-300', on);
+            b.classList.toggle('scale-105', on);
+            b.style.opacity = on ? '1' : '0.68';
+        });
+        updateWildHuntHud();
+    };
+
+    window.selectWildHuntTactic = function (tacId) {
+        if (!hunt3D || hunt3D.phase !== 'question') return;
+        hunt3D.selectedTactic = tacId;
+        document.querySelectorAll('.ht-tac-btn').forEach(b => {
+            const on = b.dataset.tid === tacId;
+            b.className = `ht-tac-btn px-2 py-1 rounded-lg text-[10.5px] font-black border btn-bounce ${on ? 'bg-indigo-600 text-white border-indigo-800 shadow' : 'bg-white text-slate-700 border-slate-300'}`;
+        });
+    };
+
+    function openNextWildHuntQuestion() {
+        if (!hunt3D) return;
+        const g = hunt3D;
+        g.clearQTimer();
+
+        const aliveCount = g.hunters.filter(h => h.alive).length;
+        if (aliveCount === 0) {
+            g.phase = 'gameover';
+            renderWildHuntGameOver();
+            return;
+        }
+
+        const st = HUNT_STAGES[g.stageIdx];
+        const isRescue = g.rescueTargetIdx >= 0;
+        const trappedHunter = isRescue ? g.hunters[g.rescueTargetIdx] : null;
+        const activeHunter = g.hunters[g.turnIdx];
+        if (!activeHunter || !activeHunter.alive) {
+            g.turnIdx = getNextLivingHunterIdx(g.turnIdx);
+        }
+        const h = g.hunters[g.turnIdx];
+        g.phase = 'question';
+        updateWildHuntHud();
+
+        if (g.onlineRoom && h.id !== currentKidId) {
+            $('huntControlBox').innerHTML = `<div class="text-center py-4 font-black text-emerald-800 animate-pulse">☁️ ONLINE (#${esc(g.onlineRoom.code)}): ${isRescue ? `🆘 Đang chờ ${h.ch.icon} <b>${esc(h.name)}</b> giải cứu <b>${esc(trappedHunter?.name || '')}</b>...` : `Đang chờ ${h.ch.icon} <b>${esc(h.name)}</b> khai hỏa săn ${st.icon} ${esc(st.name)}...`}</div>`;
+            return;
+        }
+
+        const forceSp = (st.isBoss && g.beastHp <= 100 && !isRescue);
+        const q = generate3DBattleQuestion(h.ageGroup, g.usedQuestions, { allowSpeaking: true, forceSpeaking: forceSp });
+        g.curQuestion = q;
+        if (q?.audio) setTimeout(() => speakOneShot(q.audio, 0.85), 250);
+        const durSec = q?.isSpeaking ? 26 : 16;
+
+        $('huntControlBox').innerHTML = `
+            <div class="space-y-2.5">
+                ${isRescue ? `
+                    <div class="p-2.5 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-orange-600 text-white text-xs font-black text-center animate-pulse shadow">
+                        🆘 CẤP BÁO GIẢI CỨU ĐỒNG ĐỘI! ${trappedHunter.ch.icon} <b>${esc(trappedHunter.name)}</b> vừa trả lời sai và bị ${st.icon} vồ!
+                        ${h.idx === trappedHunter.idx ? 'Trả lời đúng ngay để tự thoát hiểm — nếu sai tiếp sẽ bị tiêu diệt!' : `${h.ch.icon} <b>${esc(h.name)}</b> hãy trả lời đúng để CỨU đồng đội — nếu cũng sai, ${esc(trappedHunter.name)} sẽ bị quái thú tiêu diệt!`}
+                    </div>` : `
+                    <div class="flex flex-wrap justify-between items-center gap-2 bg-slate-900 text-white px-3 py-2 rounded-xl text-xs font-black">
+                        <span>${h.ch.icon} Lượt: ${esc(h.name)} (${h.age}t) — ${st.icon} ${esc(st.name)}</span>
+                        <span class="text-lime-300">${esc(st.envName)}</span>
+                    </div>`}
+
+                <div class="bg-white p-2 rounded-xl border border-amber-200 space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-1">
+                        <span class="text-[10.5px] font-black text-slate-600 mr-1">⚔️ Vũ khí:</span>
+                        ${HUNT_WEAPONS.map(wp => `
+                            <button type="button" data-wid="${wp.id}" onclick="selectWildHuntWeapon('${wp.id}')" style="background:${wp.bg};opacity:${h.weaponId === wp.id ? '1' : '0.68'}" class="ht-wep-btn px-2 py-1 rounded-lg text-white text-[10.5px] font-black btn-bounce ${h.weaponId === wp.id ? 'ring-2 ring-yellow-300 scale-105' : ''}">${wp.icon} ${esc(wp.name)}</button>
+                        `).join('')}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1">
+                        <span class="text-[10.5px] font-black text-slate-600 mr-1">🤝 Phối hợp:</span>
+                        ${HUNT_TACTICS.map(tc => `
+                            <button type="button" data-tid="${tc.id}" onclick="selectWildHuntTactic('${tc.id}')" class="ht-tac-btn px-2 py-1 rounded-lg text-[10.5px] font-black border btn-bounce ${g.selectedTactic === tc.id ? 'bg-indigo-600 text-white border-indigo-800 shadow' : 'bg-white text-slate-700 border-slate-300'}">${tc.icon} ${esc(tc.name)}</button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <div class="flex-1 h-3 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="htTimerBar" class="arena-timer-ring h-full bg-emerald-500" style="width:100%"></div>
+                    </div>
+                    <span id="htTimerTxt" class="font-black text-xs text-rose-600 min-w-[54px] text-right">⏱️ ${durSec}s</span>
+                </div>
+
+                ${q?.iconBig ? `<div class="text-center text-5xl">${q.iconBig}</div>` : ''}
+                ${q?.audio ? `<div class="text-center"><button type="button" data-a="${esc(q.audio)}" onclick="speakOneShot(this.dataset.a, 0.85)" class="px-4 py-1.5 bg-amber-400 text-amber-950 font-black rounded-xl text-xs btn-bounce">🔊 Nghe lại Audio</button></div>` : ''}
+                ${q?.passage ? `<div class="p-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">${esc(q.passage)}</div>` : ''}
+                <div class="text-sm md:text-base font-black text-slate-800 text-center">${esc(q?.q || '')}</div>
+
+                ${q?.isSpeaking
+                    ? renderGameSpeakingPanel(q, 'hunt', 'answerWildHuntQuestion(__OK__, false)')
+                    : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${(q?.opts || []).map((opt, oi) => `
+                            <button type="button" onclick="answerWildHuntQuestion(${oi}, false)" class="p-3 rounded-xl border-2 border-lime-400 bg-white hover:bg-lime-50 hover:border-emerald-600 text-left text-xs md:text-sm font-black text-slate-800 shadow-sm btn-bounce">
+                                <span class="inline-block w-6 h-6 rounded-full bg-emerald-600 text-white text-center leading-6 font-black mr-1.5 text-xs">${['A', 'B', 'C', 'D'][oi]}</span>
+                                ${esc(opt)}
+                            </button>
+                        `).join('')}
+                    </div>`}
+            </div>
+        `;
+
+        let t0 = Date.now();
+        const totalMs = durSec * 1000;
+        g.setQTimer(setInterval(() => {
+            if (!hunt3D || hunt3D.phase !== 'question') { g.clearQTimer(); return; }
+            if (window.__inGameSpeakingBusy) { t0 += 150; return; }
+            const leftMs = Math.max(0, totalMs - (Date.now() - t0));
+            const leftS = Math.ceil(leftMs / 1000);
+            if ($('htTimerBar')) {
+                $('htTimerBar').style.width = (leftMs / totalMs * 100) + '%';
+                $('htTimerBar').style.backgroundColor = leftS <= 5 ? '#ef4444' : leftS <= 9 ? '#f59e0b' : '#10b981';
+            }
+            if ($('htTimerTxt')) $('htTimerTxt').textContent = `⏱️ ${leftS}s`;
+            if (leftMs <= 0) answerWildHuntQuestion(-1, true);
+        }, 150));
+    }
+
+    function answerWildHuntQuestion(optIdx, timedOut, fromRemote = false) {
+        if (!hunt3D || hunt3D.phase !== 'question') return;
+        const g = hunt3D;
+        g.clearQTimer();
+        const q = g.curQuestion;
+        const correct = !timedOut && q && (q.isSpeaking ? optIdx === 1 : optIdx === q.ans);
+        g.phase = 'animating';
+
+        const h = g.hunters[g.turnIdx];
+        const isRescue = g.rescueTargetIdx >= 0;
+
+        if (g.onlineRoom && !fromRemote) {
+            const rm = g.onlineRoom;
+            rm.lastAction = { seq: Date.now(), type: 'answer', turnIdx: g.turnIdx, correct, weaponId: h.weaponId, tacticId: g.selectedTactic, isRescue, rescueTargetIdx: g.rescueTargetIdx, exp: q?.exp || '' };
+            g.lastPlayedActionSeq = rm.lastAction.seq;
+            window.Online3D.push(rm);
+        }
+
+        const st = HUNT_STAGES[g.stageIdx];
+        if (!correct) {
+            if (!isRescue) {
+                h.trapped = true;
+                g.rescueTargetIdx = h.idx;
+                const rescuerIdx = getNextLivingHunterIdx(h.idx, g.hunters.filter(x => x.alive).length > 1 ? h.idx : -1);
+                const rescuer = g.hunters[rescuerIdx];
+
+                $('huntControlBox').innerHTML = `
+                    <div class="text-center py-3 font-black text-rose-700">
+                        ⚠️ ${esc(h.name)} ${timedOut ? 'hết giờ' : 'trả lời sai'}! ${st.icon} lao tới khống chế ${esc(h.name)}!
+                        <div class="text-xs text-amber-800 mt-1">🆘 Đồng đội <b>${esc(rescuer?.name || h.name)}</b> hãy chuẩn bị giải cứu ngay!</div>
+                        <div class="text-xs text-slate-500 mt-1">💡 ${esc(q?.exp || '')}</div>
+                    </div>`;
+                runWildHuntBeastPin3D(h.idx, () => {
+                    if (!hunt3D) return;
+                    g.turnIdx = rescuerIdx >= 0 ? rescuerIdx : h.idx;
+                    openNextWildHuntQuestion();
+                });
+            } else {
+                const victim = g.hunters[g.rescueTargetIdx];
+                victim.trapped = false;
+                victim.alive = false;
+                g.rescueTargetIdx = -1;
+
+                $('huntControlBox').innerHTML = `
+                    <div class="text-center py-3 font-black text-red-700">
+                        💀 Giải cứu thất bại! ${st.icon} đã TIÊU DIỆT ${victim.ch.icon} <b>${esc(victim.name)}</b>!!
+                        <div class="text-xs text-slate-600 mt-1">💡 ${esc(q?.exp || '')}</div>
+                    </div>`;
+                runWildHuntEliminate3D(victim.idx, () => {
+                    if (!hunt3D) return;
+                    const nextIdx = getNextLivingHunterIdx(g.turnIdx);
+                    if (nextIdx < 0 || g.hunters.every(x => !x.alive)) {
+                        g.phase = 'gameover';
+                        updateWildHuntHud();
+                        renderWildHuntGameOver();
+                    } else {
+                        g.turnIdx = nextIdx;
+                        openNextWildHuntQuestion();
+                    }
+                });
+            }
+            return;
+        }
+
+        const rescuedVictimIdx = isRescue ? g.rescueTargetIdx : -1;
+        if (isRescue) {
+            const v = g.hunters[rescuedVictimIdx];
+            if (v) v.trapped = false;
+            g.rescueTargetIdx = -1;
+        }
+        const wp = HUNT_WEAPONS.find(w => w.id === h.weaponId) || HUNT_WEAPONS[0];
+        const dmg = isRescue ? 60 : wp.dmg;
+        g.beastHp = Math.max(0, g.beastHp - dmg);
+        sessionTracker.scoreEarned = (sessionTracker.scoreEarned || 0) + 15;
+        updateSessionUI();
+
+        $('huntControlBox').innerHTML = `
+            <div class="text-center py-3 font-black text-emerald-700">
+                ${isRescue ? `🦸‍♂️ GIẢI CỨU THÀNH CÔNG ${esc(g.hunters[rescuedVictimIdx]?.name || '')}! Cả đội phản công -${dmg} HP ${st.icon}!` : `💥 CHÍNH XÁC! Cả đội phối hợp cùng ${wp.icon} ${esc(wp.name)} giáng -${dmg} HP lên ${st.icon}!`}
+                <div class="text-xs text-slate-600 mt-1">💡 ${esc(q?.exp || '')}</div>
+            </div>`;
+        updateWildHuntHud();
+        runWildHuntTeamAttack3D(h.idx, wp.id, rescuedVictimIdx);
+    }
+
+    function runWildHuntBeastPin3D(victimIdx, onDone) {
+        const g = hunt3D; if (!g) return;
+        const THREE = g.THREE, vp = g.vp;
+        const vMesh = g.hunterMeshes[victimIdx];
+        const origB = new THREE.Vector3(8.5, 0, 0);
+        const tgtP = new THREE.Vector3(vMesh.baseX + 3.2, 0, vMesh.baseZ);
+        let hit = false;
+        if ($('htBanner3D')) $('htBanner3D').textContent = `🚨 ${HUNT_STAGES[g.stageIdx].icon} LAO TỚI VỒ ${g.hunters[victimIdx].name.toUpperCase()} — ĐỒNG ĐỘI CỨU NGAY!!`;
+        g.setAnim({
+            age: 0, dur: 1.45,
+            onTick(u) {
+                const p = u < 0.48 ? (u / 0.48) : (1 - (u - 0.48) / 0.52);
+                g.beastHolder.position.lerpVectors(origB, tgtP, p);
+                g.beastHolder.position.y = Math.sin(u * Math.PI) * 1.8;
+                if (u >= 0.45 && !hit) {
+                    hit = true; sfxExplosion3D(); vp.shake(1.1, 0.45);
+                    vMesh.dangerRing.visible = true;
+                    vMesh.rig.rotation.z = -0.95;
+                    vp.spawnBurst(vMesh.root.position.clone().add(new THREE.Vector3(0, 1.3, 0)), { count: 28, colors: [0xef4444, 0xf97316, 0xfef08a], size: 0.28, speed: 7.5, gravity: -12, shape: 'octa', emissive: true, life: 0.9, bounce: 0.2 });
+                }
+            },
+            onDone() { g.beastHolder.position.copy(origB); onDone && onDone(); }
+        });
+    }
+
+    function runWildHuntEliminate3D(victimIdx, onDone) {
+        const g = hunt3D; if (!g) return;
+        const THREE = g.THREE, vp = g.vp;
+        const vMesh = g.hunterMeshes[victimIdx];
+        const origB = new THREE.Vector3(8.5, 0, 0);
+        const tgtP = new THREE.Vector3(vMesh.baseX + 2.5, 0, vMesh.baseZ);
+        let killed = false;
+        if ($('htBanner3D')) $('htBanner3D').textContent = `💀 GIẢI CỨU THẤT BẠI! ${HUNT_STAGES[g.stageIdx].icon} ĐÃ TIÊU DIỆT ${g.hunters[victimIdx].name.toUpperCase()}!!`;
+        g.setAnim({
+            age: 0, dur: 1.75,
+            onTick(u) {
+                const p = u < 0.45 ? (u / 0.45) : (1 - (u - 0.45) / 0.55);
+                g.beastHolder.position.lerpVectors(origB, tgtP, p);
+                g.beastHolder.position.y = Math.sin(u * Math.PI) * 2.4;
+                if (u >= 0.44 && !killed) {
+                    killed = true;
+                    sfxExplosion3D();
+                    vp.spawnLightningStrike(vMesh.root.position.clone(), 0xef4444);
+                    vp.spawnExplosion(vMesh.root.position.clone().add(new THREE.Vector3(0, 1.4, 0)), { scale: 1.4, coreColor: 0xef4444, ringColor: 0xf97316 });
+                    vMesh.dangerRing.visible = false;
+                    vMesh.koStars.visible = true;
+                    vMesh.rig.rotation.z = -1.52;
+                    vMesh.rig.position.y = -0.25;
+                }
+            },
+            onDone() { g.beastHolder.position.copy(origB); updateWildHuntHud(); onDone && onDone(); }
+        });
+    }
+
+    function runWildHuntTeamAttack3D(shooterIdx, weaponId, rescuedVictimIdx = -1) {
+        const g = hunt3D; if (!g) return;
+        const THREE = g.THREE, vp = g.vp;
+        const st = HUNT_STAGES[g.stageIdx];
+        const tactic = g.selectedTactic === 'auto'
+            ? pick(['advance', 'roll', 'net'])
+            : g.selectedTactic;
+        const livingIdxs = g.hunters.map((h, i) => h.alive ? i : -1).filter(i => i >= 0);
+        const shooterMesh = g.hunterMeshes[shooterIdx];
+        const beastTarget = new THREE.Vector3(8.5, st.id === 'pterosaur' ? 5.2 : 2.4, 0);
+
+        if (rescuedVictimIdx >= 0 && g.hunterMeshes[rescuedVictimIdx]) {
+            g.hunterMeshes[rescuedVictimIdx].dangerRing.visible = false;
+            g.hunterMeshes[rescuedVictimIdx].rig.rotation.z = 0;
+        }
+
+        const tacticTxt = tactic === 'roll' ? '🤸 CÙNG NHAU LĂN LỘN' : tactic === 'net' ? '🕸️ CÙNG NHAU NÉM LƯỚI' : '🏃 CÙNG NHAU TIẾN LÊN';
+        const wpObj = HUNT_WEAPONS.find(w => w.id === weaponId) || HUNT_WEAPONS[0];
+        if ($('htBanner3D')) $('htBanner3D').textContent = `${tacticTxt} & KHAI HỎA ${wpObj.icon} ${wpObj.name.toUpperCase()}!!`;
+
+        const projs = [];
+        if (weaponId === 'spear') {
+            livingIdxs.forEach((hi, k) => {
+                const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.0, 6), new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xf59e0b, emissiveIntensity: 0.7 }));
+                sp.rotation.z = Math.PI / 2; sp.visible = false;
+                g.addProj(sp); projs.push({ mesh: sp, from: g.hunterMeshes[hi].root.position.clone().add(new THREE.Vector3(1.2, 1.8, 0)), delay: k * 0.06 });
+            });
+        } else if (weaponId === 'bow') {
+            for (let k = 0; k < 8; k++) {
+                const hi = livingIdxs[k % livingIdxs.length];
+                const ar = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.0, 5), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+                ar.rotation.z = Math.PI / 2; ar.visible = false;
+                g.addProj(ar); projs.push({ mesh: ar, from: g.hunterMeshes[hi].root.position.clone().add(new THREE.Vector3(1, 1.9, (Math.random() - 0.5) * 1.4)), delay: k * 0.045, arc: 3.4 });
+            }
+        } else if (weaponId === 'ak') {
+            for (let k = 0; k < 10; k++) {
+                const bl = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.1, 0.1), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+                bl.visible = false;
+                g.addProj(bl); projs.push({ mesh: bl, from: shooterMesh.root.position.clone().add(new THREE.Vector3(2.2, 1.45, (Math.random() - 0.5) * 0.6)), delay: k * 0.045 });
+            }
+        } else if (weaponId === 'cannon') {
+            const cb = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 10), new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0xf97316, emissiveIntensity: 0.65 }));
+            cb.visible = false;
+            g.addProj(cb); projs.push({ mesh: cb, from: shooterMesh.root.position.clone().add(new THREE.Vector3(1.8, 1.2, -0.9)), delay: 0.05, arc: 5.5 });
+        } else {
+            g.missileTargetRing.visible = true;
+            for (let k = 0; k < 4; k++) {
+                const mGrp = new THREE.Group();
+                const body = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 2.3, 10), new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.45 }));
+                const nose = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.72, 10), new THREE.MeshStandardMaterial({ color: 0xef4444 })); nose.position.y = -1.5; nose.rotation.x = Math.PI;
+                const fl = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.95, 8), new THREE.MeshBasicMaterial({ color: 0xf97316 })); fl.position.y = 1.5;
+                mGrp.add(body, nose, fl); mGrp.visible = false;
+                g.addProj(mGrp);
+                projs.push({ mesh: mGrp, from: new THREE.Vector3(4.5 + k * 2.5, 22, (k - 1.5) * 2.5), delay: k * 0.09, isMissile: true });
+            }
+        }
+
+        let fireSounded = false;
+        let impactDone = false;
+
+        g.setAnim({
+            age: 0, dur: 2.25,
+            onTick(u) {
+                const baseY = st.flood ? 0.35 : 0.1;
+                livingIdxs.forEach((hi, k) => {
+                    const hm = g.hunterMeshes[hi];
+                    if (tactic === 'advance') {
+                        const dash = u < 0.55 ? (u / 0.55) : (1 - (u - 0.55) / 0.45);
+                        hm.root.position.x = hm.baseX + dash * 7.8;
+                        hm.root.position.y = baseY + Math.abs(Math.sin(u * 26 + k)) * 0.42;
+                        hm.legL.rotation.z = Math.sin(u * 30 + k) * 0.75;
+                        hm.legR.rotation.z = -Math.sin(u * 30 + k) * 0.75;
+                        if (st.flood && Math.random() < 0.25) vp.spawnWaterSplash(hm.root.position.clone(), 0.6);
+                    } else if (tactic === 'roll') {
+                        const dash = u < 0.52 ? (u / 0.52) : (1 - (u - 0.52) / 0.48);
+                        hm.root.position.x = hm.baseX + dash * 6.5;
+                        hm.rig.position.y = Math.sin(Math.min(1, u / 0.55) * Math.PI) * 2.1;
+                        hm.rig.rotation.z = u < 0.55 ? (-u / 0.55) * Math.PI * 4 : 0;
+                    } else {
+                        const dash = u < 0.4 ? (u / 0.4) : (1 - (u - 0.4) / 0.6);
+                        hm.root.position.x = hm.baseX + dash * 4.5;
+                        hm.armL.rotation.z = Math.sin(u * Math.PI * 2) * 1.4;
+                        hm.armR.rotation.z = Math.sin(u * Math.PI * 2) * 1.4;
+                    }
+                });
+
+                if (tactic === 'net') {
+                    if (u > 0.15 && u < 0.88) {
+                        g.teamNetMesh.visible = true;
+                        const nu = Math.min(1, (u - 0.15) / 0.35);
+                        g.teamNetMesh.position.lerpVectors(new THREE.Vector3(-4, 4.2, 0), new THREE.Vector3(8.5, st.id === 'pterosaur' ? 4.8 : 1.5, 0), nu);
+                        g.teamNetMesh.position.y += Math.sin(nu * Math.PI) * 3.8;
+                        g.teamNetMesh.scale.setScalar(0.45 + nu * 0.85);
+                        g.teamNetMesh.rotation.y += 0.15;
+                    } else {
+                        g.teamNetMesh.visible = false;
+                    }
+                }
+
+                if (u >= 0.24 && !fireSounded) {
+                    fireSounded = true;
+                    if (weaponId === 'ak') { sfxAKBurst3D(); vp.spawnMuzzleBlast(shooterMesh.root.position.clone().add(new THREE.Vector3(2.1, 1.45, 0)), 0xfef08a); }
+                    else if (weaponId === 'cannon') { sfxCannonFire(); vp.spawnMuzzleBlast(shooterMesh.root.position.clone().add(new THREE.Vector3(1.8, 1.2, -0.9)), 0xf97316); }
+                    else if (weaponId === 'missile') { sfxMissileWhoosh3D(); }
+                    else { sfxHarpoonFire3D(); }
+                }
+                if (weaponId === 'ak' && shooterMesh.akFlash) {
+                    shooterMesh.akFlash.visible = (u > 0.24 && u < 0.72 && Math.floor(u * 45) % 2 === 0);
+                }
+
+                projs.forEach(pr => {
+                    const pu = (u - 0.24 - pr.delay) / 0.38;
+                    if (pu >= 0 && pu <= 1) {
+                        pr.mesh.visible = true;
+                        pr.mesh.position.lerpVectors(pr.from, beastTarget, pu);
+                        if (pr.arc) pr.mesh.position.y += Math.sin(pu * Math.PI) * pr.arc;
+                        if (pr.isMissile && Math.random() < 0.6) {
+                            vp.spawnFirePlume(pr.mesh.position.clone().add(new THREE.Vector3(0, 1.5, 0)), 0.75);
+                        }
+                    } else if (pu > 1) {
+                        pr.mesh.visible = false;
+                    }
+                });
+
+                if (u >= 0.62 && !impactDone) {
+                    impactDone = true;
+                    sfxExplosion3D();
+                    vp.spawnExplosion(beastTarget, { scale: (weaponId === 'missile' || weaponId === 'cannon') ? 1.85 : 1.35, coreColor: 0xfef08a, ringColor: wpObj.color });
+                    if (weaponId === 'missile' || st.isBoss) {
+                        vp.spawnLightningStrike(beastTarget.clone(), 0x38bdf8);
+                    }
+                    if (g.beastHp <= 0) {
+                        g.beastHolder.visible = false;
+                        vp.launchFireworks(8.5, 8.0, 0, 4);
+                    }
+                }
+                if (u > 0.62 && g.beastHp > 0) {
+                    g.beastHolder.position.x = 8.5 + Math.sin((u - 0.62) * 35) * 0.75;
+                }
+            },
+            onDone() {
+                if (!hunt3D) return;
+                g.teamNetMesh.visible = false;
+                g.missileTargetRing.visible = false;
+                if (shooterMesh.akFlash) shooterMesh.akFlash.visible = false;
+                g.beastHolder.position.x = 8.5;
+                g.hunters.forEach((h, i) => {
+                    const hm = g.hunterMeshes[i];
+                    hm.root.position.set(hm.baseX, st.flood ? 0.35 : 0.1, hm.baseZ);
+                    hm.rig.position.set(0, 0, 0);
+                    hm.rig.rotation.set(0, 0, h.alive ? 0 : -1.45);
+                });
+
+                if (g.beastHp <= 0) {
+                    if (g.stageIdx >= HUNT_STAGES.length - 1) {
+                        g.phase = 'won';
+                        updateWildHuntHud();
+                        renderWildHuntFinalVictory();
+                        return;
+                    }
+                    g.stageIdx++;
+                    g.turnIdx = getNextLivingHunterIdx(g.turnIdx);
+                    g.applyHuntStageScene(g.stageIdx);
+                    updateWildHuntHud();
+                    vp.addTimer(() => openNextWildHuntQuestion(), 700);
+                } else {
+                    g.turnIdx = getNextLivingHunterIdx(g.turnIdx);
+                    openNextWildHuntQuestion();
+                }
+            }
+        });
+    }
+
+    function reviveWildHuntTeam(fromRemote = false) {
+        if (!hunt3D) return;
+        const g = hunt3D;
+        if (g.onlineRoom && !fromRemote) {
+            const rm = g.onlineRoom;
+            rm.lastAction = { seq: Date.now(), type: 'revive' };
+            g.lastPlayedActionSeq = rm.lastAction.seq;
+            window.Online3D.push(rm);
+        }
+        g.hunters.forEach((h, i) => {
+            h.alive = true; h.trapped = false;
+            const hm = g.hunterMeshes[i];
+            hm.rig.rotation.set(0, 0, 0); hm.rig.position.set(0, 0, 0);
+            hm.dangerRing.visible = false; hm.koStars.visible = false;
+        });
+        g.rescueTargetIdx = -1;
+        g.turnIdx = 0;
+        g.applyHuntStageScene(g.stageIdx);
+        updateWildHuntHud();
+        openNextWildHuntQuestion();
+    }
+
+    function renderWildHuntGameOver() {
+        if (!hunt3D) return;
+        const st = HUNT_STAGES[hunt3D.stageIdx];
+        $('huntControlBox').innerHTML = `
+            <div class="text-center space-y-3 py-2">
+                <div class="p-4 rounded-2xl bg-gradient-to-r from-red-700 via-rose-700 to-slate-900 text-white shadow-xl">
+                    <div class="text-2xl font-black text-yellow-300">💀 CẢ ĐỘI ĐÃ BỊ ${st.icon} ${esc(st.name.toUpperCase())} TIÊU DIỆT!</div>
+                    <div class="text-xs font-bold text-rose-100 mt-1">Đừng bỏ cuộc! Ôn kỹ tiếng Anh và hồi sinh cả đội phản công ngay nhé!</div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button type="button" onclick="reviveWildHuntTeam()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce">💖 Hồi Sinh Cả Đội Chơi Lại Màn Này!</button>
+                    <button type="button" onclick="launchWildHunt3DMatch()" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🔄 Săn Lại Từ Màn 1</button>
+                </div>
+            </div>`;
+    }
+
+    function renderWildHuntFinalVictory() {
+        if (!hunt3D) return;
+        const g = hunt3D;
+        g.vp.launchFireworks(0, 10, 0, 12);
+        sfxFanfare();
+        sessionTracker.gamesPlayed = (sessionTracker.gamesPlayed || 0) + 1;
+        sessionTracker.scoreEarned = (sessionTracker.scoreEarned || 0) + 90;
+        updateSessionUI();
+        burst(...ctr(), WIN, 40);
+
+        $('huntControlBox').innerHTML = `
+            <div class="text-center space-y-3">
+                <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-amber-500 to-red-600 text-white shadow-xl">
+                    <div class="text-xs font-black uppercase tracking-widest">👑🏆 HUYỀN THOẠI THỢ SĂN CỔ ĐẠI 3D — VƯỢT 7/7 CẢNH & HẠ GỤC BOSS KHỔNG LỒ 🏆👑</div>
+                    <div class="text-xl md:text-2xl font-black text-yellow-100 mt-1">CHÚC MỪNG ĐỘI: ${g.hunters.map(h => h.ch.icon + ' ' + esc(h.name)).join(' & ')}!!</div>
+                    <div class="text-xs font-black bg-black/25 rounded-xl p-2 mt-2 inline-block">🐗 Lợn Rừng ✅ • 🐯🐆 Hổ Báo ✅ • 🐃 Bò Rừng ✅ • 🐘👻 Voi Ma ✅ • 🦖 Khủng Long Bay ✅ • 🦣 Ma Mút ✅ • 👑 BOSS ✅ (+90đ Nhiệm vụ)</div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button type="button" onclick="hunt3D?.vp?.launchFireworks(0, 9.5, 0, 8)" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-500 text-red-950 font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🎆 Bắn Pháo Hoa Ăn Mừng!</button>
+                    <button type="button" onclick="launchWildHunt3DMatch()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs md:text-sm rounded-xl shadow btn-bounce">🏹 Săn Lại 7 Cảnh!</button>
+                    <button type="button" onclick="startWildHunt3D()" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-black text-xs md:text-sm rounded-xl btn-bounce">⚙️ Đổi đội / Online</button>
                 </div>
             </div>
         `;
